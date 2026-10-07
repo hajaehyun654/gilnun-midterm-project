@@ -6,34 +6,46 @@
     "category": "restaurant",
     "imageUrl": "https://pub-sample.r2.dev/signs/kimbap_cheonguk.webp",
     "summary": {
+      "ko": "가성비 분식 대중식당",
       "en": "K-Snack (Bunsik) Fast Restaurant",
-      "ja": "韓国軽食(粉食)ファストフード店",
-      "zh": "韩国简餐(粉食)快餐店"
+      "ch": "韩国简餐(粉食)快餐店",
+      "ja": "韓国軽食(粉食)ファストフード店"
     },
     "description": {
+      "ko": "김밥, 라면, 떡볶이, 돈까스 등을 저렴하고 빠르게 먹을 수 있는 한국의 대표 분식집입니다.",
       "en": "A legendary budget-friendly Korean diner selling gimbap, ramen, tteokbokki, and pork cutlet quickly.",
-      "ja": "キンパ、ラーメン、トッポッキ、トンカツなどを安く素早く食べられる韓国の定番大衆食堂です。",
-      "zh": "一家平价实惠的韩国大众餐厅，提供紫菜包饭、拉面、炒年糕、炸猪排等快速简餐。"
+      "ch": "一家平价实惠的韩国大众餐厅，提供紫菜包饭、拉面、炒年糕、炸猪排等快速简餐。",
+      "ja": "キンパ、ラーメン、トッポッキ、トンカツなどを安く素早く食べられる韓国の定番大衆食堂です。"
     },
     "visitTips": {
+      "ko": [
+        "메뉴 종이에 볼펜으로 수량을 체크하여 주문합니다",
+        "물과 김치, 단무지는 셀프서비스가 많습니다",
+        "혼자 식사(혼밥)하기에 매우 좋습니다"
+      ],
       "en": [
         "Check order items on the paper menu with a pen",
         "Water, kimchi, and pickled radish are usually self-service",
         "Great for solo dining"
       ],
+      "ch": [
+        "在桌上的菜单纸上用笔勾选数量交给店员",
+        "水、泡菜、腌黄萝卜大多为自助取用",
+        "非常适合一个人用餐（单人餐）"
+      ],
       "ja": [
         "注文伝票にボールペンで数量を記入して店員に渡します",
         "水、キムチ、たくあんはセルフサービスが多いです",
         "一人ご飯（おひとり様）に最適です"
-      ],
-      "zh": [
-        "在桌上的菜单纸上用笔勾选数量交给店员",
-        "水、泡菜、腌黄萝卜大多为自助取用",
-        "非常适合一个人用餐（单人餐）"
       ]
     },
     "difficulty": "beginner",
-    "tags": ["분식", "김밥", "혼밥", "가성비"]
+    "tags": [
+      "분식",
+      "김밥",
+      "혼밥",
+      "가성비"
+    ]
   },
   {
     "id": "res_002",
@@ -42,31 +54,42 @@
     "category": "restaurant",
     "imageUrl": "https://pub-sample.r2.dev/signs/sundae_gukbap.webp",
     "summary": {
+      "ko": "순대 & 돼지국밥 전문점",
       "en": "Blood Sausage & Pork Soup Diner",
-      "ja": "スンデ(韓国式ソーセージ)クッパ専門店",
-      "zh": "米肠猪肉汤饭专门店"
+      "ch": "米肠猪肉汤饭专门店",
+      "ja": "スンデ(韓国式ソーセージ)クッパ専門店"
     },
     "description": {
+      "ko": "진한 뼈 국물에 한국식 순대와 돼지고기가 뚝배기에 펄펄 끓여 나오는 든든한 국밥집입니다.",
       "en": "Hearty, boiling hot soup made with Korean blood sausage and tender pork cuts in a rich bone broth.",
-      "ja": "スンデと豚肉がたっぷり入った濃厚な白濁スープの温かいクッパ専門店です。",
-      "zh": "将韩国传统米肠与猪肉放入浓郁骨汤中熬煮的热腾腾汤饭店。"
+      "ch": "将韩国传统米肠与猪肉放入浓郁骨汤中熬煮的热腾腾汤饭店。",
+      "ja": "スンデと豚肉がたっぷり入った濃厚な白濁スープの温かいクッパ専門店です。"
     },
     "visitTips": {
+      "ko": [
+        "새우젓과 다대기(양념장)를 넣어 입맛에 맞게 간을 맞춥니다",
+        "공깃밥을 뜨거운 국물에 말아 깍두기와 함께 먹습니다"
+      ],
       "en": [
         "Season soup with salted shrimp sauce (saewoo-jeot) and chili paste (dadaegi)",
         "Rice is usually dumped directly into the hot broth"
       ],
+      "ch": [
+        "使用桌上的虾酱和辣椒酱自行调整咸淡与辣味",
+        "通常将米饭直接倒入滚烫的汤中搅拌食用"
+      ],
       "ja": [
         "アミの塩辛(セウジョッ)や辛味調味料(タデギ)で自分好みに味付けします",
         "ご飯を熱いスープに入れて食べるのが定番です"
-      ],
-      "zh": [
-        "使用桌上的虾酱和辣椒酱自行调整咸淡与辣味",
-        "通常将米饭直接倒入滚烫的汤中搅拌食用"
       ]
     },
     "difficulty": "intermediate",
-    "tags": ["국밥", "한식", "해장", "뜨거움"]
+    "tags": [
+      "국밥",
+      "한식",
+      "해장",
+      "뜨거움"
+    ]
   },
   {
     "id": "res_003",
@@ -75,31 +98,42 @@
     "category": "restaurant",
     "imageUrl": "https://pub-sample.r2.dev/signs/paris_baguette.webp",
     "summary": {
+      "ko": "베이커리 & 카페 체인점",
       "en": "Korean Bakery & Cafe Chain",
-      "ja": "韓国最大のベーカリーカフェチェーン",
-      "zh": "韩国大型连锁烘焙咖啡店"
+      "ch": "韩国大型连锁烘焙咖啡店",
+      "ja": "韓国最大のベーカリーカフェチェーン"
     },
     "description": {
+      "ko": "한국 길거리 어디서나 볼 수 있는 대표 빵집으로, 신선한 빵과 케이크, 커피를 판매합니다.",
       "en": "Korea's ubiquitous bakery offering fresh bread, cakes, sandwiches, and coffee.",
-      "ja": "韓国の街中どこにでもある代表的なパン屋で、パン、ケーキ、コーヒーを販売しています。",
-      "zh": "韩国随处可见的代表性面包房，销售新鲜面包、蛋糕、三明治及咖啡。"
+      "ch": "韩国随处可见的代表性面包房，销售新鲜面包、蛋糕、三明治及咖啡。",
+      "ja": "韓国の街中どこにでもある代表的なパン屋で、パン、ケーキ、コーヒーを販売しています。"
     },
     "visitTips": {
+      "ko": [
+        "입구에서 쟁반과 집게를 들고 빵을 골라 카운터에서 계산합니다",
+        "비닐봉투는 유상 판매(100원)됩니다"
+      ],
       "en": [
         "Grab a tray and tongs at the entrance, pick your breads, and pay at the counter",
         "Plastic bags cost extra (bring your own or pay 100 KRW)"
       ],
+      "ch": [
+        "进门先取托盘和夹子，选好面包后到收银台结账",
+        "塑料袋需额外付费购买"
+      ],
       "ja": [
         "入口でトレイとトングを取り、好きなパンを乗せてレジで会計します",
         "レジ袋は有料です"
-      ],
-      "zh": [
-        "进门先取托盘和夹子，选好面包后到收银台结账",
-        "塑料袋需额外付费购买"
       ]
     },
     "difficulty": "beginner",
-    "tags": ["빵집", "카페", "샌드위치", "간식"]
+    "tags": [
+      "빵집",
+      "카페",
+      "샌드위치",
+      "간식"
+    ]
   },
   {
     "id": "res_004",
@@ -108,31 +142,42 @@
     "category": "restaurant",
     "imageUrl": "https://pub-sample.r2.dev/signs/samgyeopsal.webp",
     "summary": {
+      "ko": "삼겹살 돼지고기 구이 전문점",
       "en": "Korean Pork Belly BBQ Restaurant",
-      "ja": "サムギョプサル(豚バラ焼き肉)専門店",
-      "zh": "韩国五花肉烤肉专门店"
+      "ch": "韩国五花肉烤肉专门店",
+      "ja": "サムギョプサル(豚バラ焼き肉)専門店"
     },
     "description": {
+      "ko": "불판에 돼지 삼겹살을 노릇하게 구워 마늘, 김치와 함께 상추 쌈을 싸 먹는 대표 식당입니다.",
       "en": "Classic Korean BBQ spot specializing in grilled pork belly with garlic, kimchi, and ssam (lettuce wraps).",
-      "ja": "豚バラ肉を鉄板で香ばしく焼き、サンチュやニンニクと一緒に包んで食べる定番の焼き肉店です。",
-      "zh": "韩国代表性烤肉店，在铁板上烤制五花肉，配以蒜片、泡菜并用生菜包着食用。"
+      "ch": "韩国代表性烤肉店，在铁板上烤制五花肉，配以蒜片、泡菜并用生菜包着食用。",
+      "ja": "豚バラ肉を鉄板で香ばしく焼き、サンチュやニンニクと一緒に包んで食べる定番の焼き肉店です。"
     },
     "visitTips": {
+      "ko": [
+        "첫 주문은 대개 2인분 이상부터 가능합니다",
+        "고기 냄새가 배지 않도록 외투는 의자 뚜껑을 열어 보관합니다"
+      ],
       "en": [
         "Minimum order is usually 2 servings for the first round",
         "Put clothes and bags inside the hollow storage chairs to prevent smoke smell"
       ],
+      "ch": [
+        "初次点单通常需要2人份起点",
+        "可将外套和包放入中空的椅子桶中以防油烟味"
+      ],
       "ja": [
         "初回注文は2人前からの店が多いです",
         "上着や荷物は匂いがつかないよう椅子の座面を開けて中に入れます"
-      ],
-      "zh": [
-        "初次点单通常需要2人份起点",
-        "可将外套和包放入中空的椅子桶中以防油烟味"
       ]
     },
     "difficulty": "intermediate",
-    "tags": ["고깃집", "바베큐", "소주", "회식"]
+    "tags": [
+      "고깃집",
+      "바베큐",
+      "소주",
+      "회식"
+    ]
   },
   {
     "id": "res_005",
@@ -141,31 +186,42 @@
     "category": "restaurant",
     "imageUrl": "https://pub-sample.r2.dev/signs/chicken_hof.webp",
     "summary": {
+      "ko": "치맥 & 생맥주 전문 펍",
       "en": "Fried Chicken & Draft Beer Pub (Chimaek)",
-      "ja": "フライドチキン＆生ビールパブ(チメク)",
-      "zh": "炸鸡与生啤酒酒吧(炸鸡啤酒)"
+      "ch": "炸鸡与生啤酒酒吧(炸鸡啤酒)",
+      "ja": "フライドチキン＆生ビールパブ(チメク)"
     },
     "description": {
+      "ko": "바삭한 프라이드 치킨과 시원한 생맥주(치맥 문화)를 즐기는 대중적인 야간 펍입니다.",
       "en": "A casual night pub serving crispy fried chicken paired with cold draft beer (Chimaek culture).",
-      "ja": "サクサクのフライドチキンと冷たい生ビールを楽しむ韓国の定番パブです。",
-      "zh": "品尝酥脆炸鸡与冰爽生啤的韩国代表性夜间小酒馆。"
+      "ch": "品尝酥脆炸鸡与冰爽生啤的韩国代表性夜间小酒馆。",
+      "ja": "サクサクのフライドチキンと冷たい生ビールを楽しむ韓国の定番パブです。"
     },
     "visitTips": {
+      "ko": [
+        "후라이드와 양념을 반씩 즐기는 '반반(Ban-ban)' 주문이 인기입니다",
+        "생맥주는 '생맥주(Saeng-maekju)'로 부릅니다"
+      ],
       "en": [
         "Banban (Half crispy / Half sweet & spicy sauce) is the most popular order",
         "Draft beer is called 'Saeng-maekju' (생맥주)"
       ],
+      "ch": [
+        "推荐点“半半(Ban-ban)”，可同时品尝原味和甜辣酱料炸鸡",
+        "生啤酒韩语称为“生啤酒(Saeng-maekju)”"
+      ],
       "ja": [
         "「パンバン(半々)」でフライドとヤンニョムを両方楽しむのがおすすめ",
         "生ビールは韓国語で「センメクチュ」と注文します"
-      ],
-      "zh": [
-        "推荐点“半半(Ban-ban)”，可同时品尝原味和甜辣酱料炸鸡",
-        "生啤酒韩语称为“生啤酒(Saeng-maekju)”"
       ]
     },
     "difficulty": "beginner",
-    "tags": ["치킨", "맥주", "치맥", "야식"]
+    "tags": [
+      "치킨",
+      "맥주",
+      "치맥",
+      "야식"
+    ]
   },
   {
     "id": "eme_001",
@@ -174,31 +230,42 @@
     "category": "emergency",
     "imageUrl": "https://pub-sample.r2.dev/signs/yakguk.webp",
     "summary": {
+      "ko": "약국 (의약품 판매처)",
       "en": "Pharmacy / Drugstore",
-      "ja": "薬局 (ファーマシー)",
-      "zh": "药店 / 药局"
+      "ch": "药店 / 药局",
+      "ja": "薬局 (ファーマシー)"
     },
     "description": {
+      "ko": "감기약, 소화제, 진통제, 연고, 밴드 등의 일반의약품 및 처방약을 구매할 수 있는 곳입니다.",
       "en": "Place to buy prescription and over-the-counter medicine for colds, stomach aches, painkillers, or bandages.",
-      "ja": "風邪薬、胃腸薬、鎮痛剤、絆創膏などの市販薬や処方薬を購入できる薬局です。",
-      "zh": "购买感冒药、肠胃药、止痛药、创可贴等非处方药及处方药的药店。"
+      "ch": "购买感冒药、肠胃药、止痛药、创可贴等非处方药及处方药的药店。",
+      "ja": "風邪薬、胃腸薬、鎮痛剤、絆創膏などの市販薬や処方薬を購入できる薬局です。"
     },
     "visitTips": {
+      "ko": [
+        "약사에게 증상을 설명(또는 번역기 제시)하면 적절한 약을 지어줍니다",
+        "빨간 십자가 ✚ 기호나 큰 '약' 글자가 간판에 있습니다"
+      ],
       "en": [
         "Pharmacists can recommend medicine if you describe symptoms (or show translation)",
         "Signs often feature a red cross ✚ or large '약' character"
       ],
+      "ch": [
+        "向药剂师说明或展示翻译软件中的症状，药剂师会推荐相应药品",
+        "常有红十字✚标志或醒目的“약”字"
+      ],
       "ja": [
         "症状を伝えれば薬剤師が適切な市販薬を選んでくれます",
         "赤い十字マーク✚や大きな「약(薬)」の文字が目印です"
-      ],
-      "zh": [
-        "向药剂师说明或展示翻译软件中的症状，药剂师会推荐相应药品",
-        "常有红十字✚标志或醒目的“약”字"
       ]
     },
     "difficulty": "beginner",
-    "tags": ["약", "응급", "병원", "필수"]
+    "tags": [
+      "약",
+      "응급",
+      "병원",
+      "필수"
+    ]
   },
   {
     "id": "eme_002",
@@ -207,31 +274,42 @@
     "category": "emergency",
     "imageUrl": "https://pub-sample.r2.dev/signs/naegwa.webp",
     "summary": {
+      "ko": "내과 의원 / 클리닉",
       "en": "Internal Medicine Clinic",
-      "ja": "内科クリニック",
-      "zh": "内科诊所"
+      "ch": "内科诊所",
+      "ja": "内科クリニック"
     },
     "description": {
+      "ko": "심한 감기, 발열, 배탈, 소화불량 등 몸 내부 질환을 진료받는 1차 병원입니다.",
       "en": "Primary clinic to treat internal illnesses such as severe colds, fever, indigestion, or food poisoning.",
-      "ja": "風邪、発熱、腹痛、消化不良、食中毒などの症状を診察する内科医院です。",
-      "zh": "诊治严重感冒、发烧、腹痛、消化不良、食物中毒等的内科诊所。"
+      "ch": "诊治严重感冒、发烧、腹痛、消化不良、食物中毒等的内科诊所。",
+      "ja": "風邪、発熱、腹痛、消化不良、食中毒などの症状を診察する内科医院です。"
     },
     "visitTips": {
+      "ko": [
+        "외국인 접수를 위해 여권을 지참해야 합니다",
+        "진료비 결제 후 처방전을 받아 인근 약국에서 약을 구입합니다"
+      ],
       "en": [
         "Bring your passport for foreign patient registration",
         "You pay the consultation fee at the clinic, then take the prescription to a nearby pharmacy"
       ],
+      "ch": [
+        "登记挂号时需出示护照",
+        "在诊所结清诊疗费后，拿着处方单到附近的药店买药"
+      ],
       "ja": [
         "初診受付時にパスポートの提示が必要です",
         "病院で診察代を支払った後、処方箋を持って近くの薬局で薬を受け取ります"
-      ],
-      "zh": [
-        "登记挂号时需出示护照",
-        "在诊所结清诊疗费后，拿着处方单到附近的药店买药"
       ]
     },
     "difficulty": "intermediate",
-    "tags": ["병원", "감기", "배탈", "의사"]
+    "tags": [
+      "병원",
+      "감기",
+      "배탈",
+      "의사"
+    ]
   },
   {
     "id": "eme_003",
@@ -240,31 +318,42 @@
     "category": "emergency",
     "imageUrl": "https://pub-sample.r2.dev/signs/pachulso.webp",
     "summary": {
+      "ko": "지역 경찰 파출소 / 지구대",
       "en": "Neighborhood Police Substation",
-      "ja": "交番・地域警察派出所",
-      "zh": "派出所 / 社区警务站"
+      "ch": "派出所 / 社区警务站",
+      "ja": "交番・地域警察派出所"
     },
     "description": {
+      "ko": "여권, 지갑, 스마트폰 분실 신고나 응급 길 안내, 치안 도움을 요청할 수 있는 곳입니다.",
       "en": "Local police branch for reporting lost items (passports, phones), theft, or getting directions in emergencies.",
-      "ja": "パスポートや財布の紛失届、盗難被害、道案内などに対応する地域の交番です。",
-      "zh": "负责失物招领（护照、手机）、报案求助、紧急问路等事务的社区派出所。"
+      "ch": "负责失物招领（护照、手机）、报案求助、紧急问路等事务的社区派出所。",
+      "ja": "パスポートや財布の紛失届、盗難被害、道案内などに対応する地域の交番です。"
     },
     "visitTips": {
+      "ko": [
+        "긴급 신고 전화는 112이며 통역 서비스 지원이 가능합니다",
+        "분실물 접수를 친절하게 도와줍니다"
+      ],
       "en": [
         "Emergency hotline is 112 with interpretation services available",
         "Police officers are helpful and can assist with lost and found registration"
       ],
+      "ch": [
+        "紧急报警电话为112，提供多语种翻译连线服务",
+        "遗失物品可在此办理报失登记"
+      ],
       "ja": [
         "緊急通報番号は112番で、通訳サービスも利用可能です",
         "遺失物の紛失届手続きを親切にサポートしてくれます"
-      ],
-      "zh": [
-        "紧急报警电话为112，提供多语种翻译连线服务",
-        "遗失物品可在此办理报失登记"
       ]
     },
     "difficulty": "intermediate",
-    "tags": ["경찰", "분실", "안전", "긴급"]
+    "tags": [
+      "경찰",
+      "분실",
+      "안전",
+      "긴급"
+    ]
   },
   {
     "id": "shp_001",
@@ -273,31 +362,42 @@
     "category": "shopping",
     "imageUrl": "https://pub-sample.r2.dev/signs/pyeonuijeom.webp",
     "summary": {
+      "ko": "24시간 편의점 (GS25 / CU)",
       "en": "24/7 Convenience Store",
-      "ja": "24時間コンビニエンスストア",
-      "zh": "24小时便利店"
+      "ch": "24小时便利店",
+      "ja": "24時間コンビニエンスストア"
     },
     "description": {
+      "ko": "음료, 간식, T-money 교통카드 구매/충전, 컵라면 야식을 즐길 수 있는 24시간 생활 거점입니다.",
       "en": "Korea's ultimate life hub for snacks, drinks, T-Money transit card purchase/recharge, and late-night ramen.",
-      "ja": "飲食料品、T-Money交通カードの購入・チャージ、夜食のカップラーメンなどが揃う生活拠点です。",
-      "zh": "提供零食饮料、交通卡(T-money)购买充值、简易快餐的热门24小时生活便利店。"
+      "ch": "提供零食饮料、交通卡(T-money)购买充值、简易快餐的热门24小时生活便利店。",
+      "ja": "飲食料品、T-Money交通カードの購入・チャージ、夜食のカップラーメンなどが揃う生活拠点です。"
     },
     "visitTips": {
+      "ko": [
+        "'1+1'(하나 사면 하나 더), '2+1' 행사 가격표를 확인하세요",
+        "매장 내 온수기와 전자레인지를 무료로 이용할 수 있습니다"
+      ],
       "en": [
         "Look for '1+1' (Buy 1 Get 1 Free) and '2+1' deal tags on shelves",
         "Hot water, microwaves, and dining counters are available inside"
       ],
+      "ch": [
+        "货架上标有“1+1”（买一送一）、“2+1”（买二送一）的商品非常划算",
+        "店内提供热水、微波炉及堂食台"
+      ],
       "ja": [
         "「1+1」(1個買うと1個無料)、「2+1」の割引札をチェックしましょう",
         "店内でお湯や電子レンジ、イートインスペースを自由に利用できます"
-      ],
-      "zh": [
-        "货架上标有“1+1”（买一送一）、“2+1”（买二送一）的商品非常划算",
-        "店内提供热水、微波炉及堂食台"
       ]
     },
     "difficulty": "beginner",
-    "tags": ["편의점", "교통카드", "라면", "24시간"]
+    "tags": [
+      "편의점",
+      "교통카드",
+      "라면",
+      "24시간"
+    ]
   },
   {
     "id": "shp_002",
@@ -306,31 +406,42 @@
     "category": "shopping",
     "imageUrl": "https://pub-sample.r2.dev/signs/daiso.webp",
     "summary": {
+      "ko": "균일가 생활잡화 메가스토어",
       "en": "Ultra-Budget Household Goods Variety Store",
-      "ja": "ダイソー (均一均質生活雑貨メガストア)",
-      "zh": "大创 (超平价生活百货大卖场)"
+      "ch": "大创 (超平价生活百货大卖场)",
+      "ja": "ダイソー (均一均質生活雑貨メガストア)"
     },
     "description": {
+      "ko": "화장품, 여행용품, 문구류, 기념품 등을 1,000~5,000원대의 초가성비로 판매하는 대형 매장입니다.",
       "en": "Massive variety store selling cosmetics, travel accessories, stationery, and souvenirs mostly priced between 1,000~5,000 KRW.",
-      "ja": "コスメ、旅行用品、文具、お土産などを1,000〜5,000ウォンの格安で販売する大型生活雑貨店です。",
-      "zh": "销售美妆护肤、旅行用品、文具及伴手礼的大型平价百货，价格大多在1,000~5,000韩元。"
+      "ch": "销售美妆护肤、旅行用品、文具及伴手礼的大型平价百货，价格大多在1,000~5,000韩元。",
+      "ja": "コスメ、旅行用品、文具、お土産などを1,000〜5,000ウォンの格安で販売する大型生活雑貨店です。"
     },
     "visitTips": {
+      "ko": [
+        "셀프 계산대에서 영어, 일본어, 중국어 안내를 지원합니다",
+        "여행용 변환 플러그(돼지코), 우산, 가성비 뷰티용품 구매에 최고입니다"
+      ],
       "en": [
         "Self-checkout kiosks have English/Japanese/Chinese interface",
         "Top spot to buy power adapters, umbrellas, and cheap cosmetic products"
       ],
+      "ch": [
+        "自助收银机支持中文/英文/日文操作界面",
+        "购买旅行转换插头、雨伞及高性价比美妆的好去处"
+      ],
       "ja": [
         "セルフレジは日本語・英語・中国語に対応しています",
         "変換プラグや傘、人気プチプラコスメを買うのに最適です"
-      ],
-      "zh": [
-        "自助收银机支持中文/英文/日文操作界面",
-        "购买旅行转换插头、雨伞及高性价比美妆的好去处"
       ]
     },
     "difficulty": "beginner",
-    "tags": ["쇼핑", "가성비", "생활용품", "여행필수"]
+    "tags": [
+      "쇼핑",
+      "가성비",
+      "생활용품",
+      "여행필수"
+    ]
   },
   {
     "id": "shp_003",
@@ -339,31 +450,42 @@
     "category": "shopping",
     "imageUrl": "https://pub-sample.r2.dev/signs/olive_young.webp",
     "summary": {
+      "ko": "K-뷰티 헬스 & 코스메틱 스토어",
       "en": "K-Beauty Health & Cosmetics Store",
-      "ja": "オリーブヤング (K-Beautyドラッグストア)",
-      "zh": "欧利芙洋 (K-Beauty韩妆美妆集合店)"
+      "ch": "欧利芙洋 (K-Beauty韩妆美妆集合店)",
+      "ja": "オリーブヤング (K-Beautyドラッグストア)"
     },
     "description": {
+      "ko": "한국의 스킨케어, 마스크팩, 선크림, 메이크업 화장품을 총망라한 No.1 뷰티 매장입니다.",
       "en": "The premier beauty store chain for Korean skincare, makeup, sunscreen, face masks, and wellness snacks.",
-      "ja": "韓国コスメ、スキンケア、シートマスク、健康食品を網羅する韓国No.1ヘルス＆ビューティーストアです。",
-      "zh": "集结韩国热门护肤品、彩妆、面膜、防晒霜及健康零食的国民级美妆集合店。"
+      "ch": "集结韩国热门护肤品、彩妆、面膜、防晒霜及健康零食的国民级美妆集合店。",
+      "ja": "韓国コスメ、スキンケア、シートマスク、健康食品を網羅する韓国No.1ヘルス＆ビューティーストアです。"
     },
     "visitTips": {
+      "ko": [
+        "여권을 지참하면 결제 시 현장에서 즉시 면세(Tax Free) 혜택을 받습니다",
+        "테스터 제품을 피부에 자유롭게 발라볼 수 있습니다"
+      ],
       "en": [
         "Immediate tax refund (Tax Free) available at checkout with your passport",
         "Tester products are freely available for testing on skin"
       ],
+      "ch": [
+        "结账时出示护照可直接享受现场即时退税(Tax Free)",
+        "店内设有丰富的试用装可自由体验"
+      ],
       "ja": [
         "パスポート持参でレジでの即時免税(Tax Free)が受けられます",
         "テスターを使って自由に試すことができます"
-      ],
-      "zh": [
-        "结账时出示护照可直接享受现场即时退税(Tax Free)",
-        "店内设有丰富的试用装可自由体验"
       ]
     },
     "difficulty": "beginner",
-    "tags": ["화장품", "뷰티", "면세", "선물"]
+    "tags": [
+      "화장품",
+      "뷰티",
+      "면세",
+      "선물"
+    ]
   },
   {
     "id": "lei_001",
@@ -372,31 +494,42 @@
     "category": "leisure",
     "imageUrl": "https://pub-sample.r2.dev/signs/coin_noraebang.webp",
     "summary": {
+      "ko": "코인 노래방 (코노)",
       "en": "Coin Karaoke Booth",
-      "ja": "コインカラオケ (コノ)",
-      "zh": "投币练歌房 / 迷你KTV"
+      "ch": "投币练歌房 / 迷你KTV",
+      "ja": "コインカラオケ (コノ)"
     },
     "description": {
+      "ko": "곡당 요금(예: 1,000원에 2~3곡) 또는 시간제로 동전/카드로 결제해 부르는 방음 부스입니다.",
       "en": "Individual soundproof karaoke booths where you pay per song (e.g., 1,000 KRW for 2~3 songs) using coins or credit cards.",
-      "ja": "1曲単位または時間制で小銭・カード決済して歌える個室型のコインカラオケです。",
-      "zh": "按单曲（如1,000韩元唱2~3首）或小时投币/刷卡结算的独立包间卡拉OK。"
+      "ch": "按单曲（如1,000韩元唱2~3首）或小时投币/刷卡结算的独立包间卡拉OK。",
+      "ja": "1曲単位または時間制で小銭・カード決済して歌える個室型のコインカラオケです。"
     },
     "visitTips": {
+      "ko": [
+        "카운터 앞 바구니에서 일회용 마이크 위생 커버를 챙기세요",
+        "리모컨으로 팝송, J-POP, 중국어 노래 번호를 검색할 수 있습니다"
+      ],
       "en": [
         "Pick microphone sanitary covers at the entrance desk",
         "Remote controls feature foreign pop / Japanese / Chinese song lookup modes"
       ],
+      "ch": [
+        "入场时在前台取用麦克风一次性卫生套",
+        "点歌遥控器支持搜索欧美流行曲、日语歌及中文歌曲"
+      ],
       "ja": [
         "入口付近にあるマイク専用の衛生カバーを忘れずに取りましょう",
         "リモコンで洋楽やJ-POP、C-POPの曲番号を検索できます"
-      ],
-      "zh": [
-        "入场时在前台取用麦克风一次性卫生套",
-        "点歌遥控器支持搜索欧美流行曲、日语歌及中文歌曲"
       ]
     },
     "difficulty": "intermediate",
-    "tags": ["노래방", "놀거리", "K-POP", "혼자놀기"]
+    "tags": [
+      "노래방",
+      "놀거리",
+      "K-POP",
+      "혼자놀기"
+    ]
   },
   {
     "id": "lei_002",
@@ -405,31 +538,42 @@
     "category": "leisure",
     "imageUrl": "https://pub-sample.r2.dev/signs/pcbang.webp",
     "summary": {
+      "ko": "최고사양 e스포츠 게임 라운지 & 식당",
       "en": "High-Spec Internet Gaming Lounge & Diner",
-      "ja": "PCバン (ハイスペックネットカフェ＆グルメ)",
-      "zh": "网咖 / 电子竞技游戏馆"
+      "ch": "网咖 / 电子竞技游戏馆",
+      "ja": "PCバン (ハイスペックネットカフェ＆グルメ)"
     },
     "description": {
+      "ko": "최고사양 게이밍 컴퓨터와 모니터, 그리고 자리까지 음식이 배달되는 첨단 넷카페입니다.",
       "en": "High-end gaming lounge equipped with top-tier GPUs, mechanical keyboards, curved monitors, and full food delivery to your desk.",
-      "ja": "最高スペックのゲーミングPCと、席まで料理が届く多彩なフードメニューが自慢のネットカフェです。",
-      "zh": "配备顶级电竞硬件、机械键盘，并可直接在座位电脑上下单热食美食的现代网咖。"
+      "ch": "配备顶级电竞硬件、机械键盘，并可直接在座位电脑上下单热食美食的现代网咖。",
+      "ja": "最高スペックのゲーミングPCと、席まで料理が届く多彩なフードメニューが自慢のネットカフェです。"
     },
     "visitTips": {
+      "ko": [
+        "입구 키오스크에서 '비회원'을 선택하여 이용 시간을 결제합니다",
+        "컴퓨터 화면에서 라면, 볶음밥 등 식사를 직접 주문할 수 있습니다"
+      ],
       "en": [
         "Buy guest time at the kiosk near the front door (select 'Non-member')",
         "Order snacks like kimchi fried rice or ramyeon directly via desktop interface"
       ],
+      "ch": [
+        "进门在自助机上选择“非会员(Non-member)”购买使用时长",
+        "可通过电脑屏幕界面直接点单泡菜炒饭、拉面等热食送到座位"
+      ],
       "ja": [
         "入口の自動券売機で「非会員(비회원)」を選び利用時間を購入します",
         "PC画面からラーメンやキムチチャーハンなどの本格軽食を注文できます"
-      ],
-      "zh": [
-        "进门在自助机上选择“非会员(Non-member)”购买使用时长",
-        "可通过电脑屏幕界面直接点单泡菜炒饭、拉面等热食送到座位"
       ]
     },
     "difficulty": "intermediate",
-    "tags": ["게임", "인터넷", "야식", "놀거리"]
+    "tags": [
+      "게임",
+      "인터넷",
+      "야식",
+      "놀거리"
+    ]
   },
   {
     "id": "lei_003",
@@ -438,31 +582,42 @@
     "category": "leisure",
     "imageUrl": "https://pub-sample.r2.dev/signs/insaeng_nekot.webp",
     "summary": {
+      "ko": "무인 셀프 사진관 (4컷 포토)",
       "en": "Self-Service 4-Cut Photo Booth",
-      "ja": "人生4カット (セルフ写真館)",
-      "zh": "人生四格 / 自助大头贴照相馆"
+      "ch": "人生四格 / 自助大头贴照相馆",
+      "ja": "人生4カット (セルフ写真館)"
     },
     "description": {
+      "ko": "재미있는 모자, 머리띠, 안경 소품을 착용하고 4컷 사진을 촬영하는 셀프 포토 스튜디오입니다.",
       "en": "Unmanned self-photography studios where you dress up in quirky hats and glasses to snap 4-frame strip photos.",
-      "ja": "カチューシャや小道具を自由に着けて4コマ写真を撮影する韓国大流行の無人フォトブースです。",
-      "zh": "佩戴店内免费趣味发箍和道具，自助拍摄复古四格拍立得照片的无人家相馆。"
+      "ch": "佩戴店内免费趣味发箍和道具，自助拍摄复古四格拍立得照片的无人家相馆。",
+      "ja": "カチューシャや小道具を自由に着けて4コマ写真を撮影する韓国大流行の無人フォトブースです。"
     },
     "visitTips": {
+      "ko": [
+        "매장 내 머리띠, 소품, 고데기를 무료로 자유롭게 사용합니다",
+        "출력된 사진의 QR코드를 스마트폰으로 스캔하면 사진 파일과 영상을 다운로드할 수 있습니다"
+      ],
       "en": [
         "Free hats, headbands, and hair straighteners inside the store",
         "Scan the QR code printed on the final photo strip to download digital video & image files"
       ],
+      "ch": [
+        "店内发饰、墨镜及直发夹板均可免费自由借用",
+        "扫描打印出的相纸上的二维码即可下载高清数码底片与拍照过程短视频"
+      ],
       "ja": [
         "店内のかぶりもの、カチューシャ、ヘアアイロンを無料で自由に使えます",
         "印刷された写真のQRコードをスマホで読み取ると動画と画像データを保存できます"
-      ],
-      "zh": [
-        "店内发饰、墨镜及直发夹板均可免费自由借用",
-        "扫描打印出的相纸上的二维码即可下载高清数码底片与拍照过程短视频"
       ]
     },
     "difficulty": "beginner",
-    "tags": ["사진", "추억", "기념품", "셀프"]
+    "tags": [
+      "사진",
+      "추억",
+      "기념품",
+      "셀프"
+    ]
   },
   {
     "id": "lei_004",
@@ -471,30 +626,41 @@
     "category": "leisure",
     "imageUrl": "https://pub-sample.r2.dev/signs/jjimjilbang.webp",
     "summary": {
+      "ko": "한국식 전통 사우나 & 온욕 쉼터",
       "en": "Traditional Korean Bathhouse & Heated Sauna",
-      "ja": "チムジルバン (韓国式伝統サウナ・温浴施設)",
-      "zh": "汗蒸房 / 韩国传统汗蒸幕"
+      "ch": "汗蒸房 / 韩国传统汗蒸幕",
+      "ja": "チムジルバン (韓国式伝統サウナ・温浴施設)"
     },
     "description": {
+      "ko": "대욕탕과 온욕실, 온돌 휴게실, 매점을 갖추고 24시간 운영되는 복합 휴식 공간입니다.",
       "en": "Large public bathhouse and heated sauna lounge open 24 hours with heated sleeping floors, salt rooms, and snack bars.",
-      "ja": "大浴場とお風呂、様々な温度のサウナ、休憩スペース、食堂を備えた24時間営業の複合温浴施設です。",
-      "zh": "集大型浴室、多温度特色汗蒸窑洞、地暖休息大厅及特色小吃于一体的24小时综合汗蒸馆。"
+      "ch": "集大型浴室、多温度特色汗蒸窑洞、地暖休息大厅及特色小吃于一体的24小时综合汗蒸馆。",
+      "ja": "大浴場とお風呂、様々な温度のサウナ、休憩スペース、食堂を備えた24時間営業の複合温浴施設です。"
     },
     "visitTips": {
+      "ko": [
+        "공용 찜질 구역에서는 지급된 순면 찜질복을 착용해야 합니다",
+        "대표 간식인 맥반석 구운 계란과 달콤한 식혜를 꼭 드셔보세요"
+      ],
       "en": [
         "Strip completely for the sex-separated bathhouse; wear provided cotton pajamas in communal sauna areas",
         "Signature snack combo: Roasted brown eggs and sweet rice punch (Sikhye)"
       ],
+      "ch": [
+        "男女分开的大浴池需全裸入浴；公共汗蒸休息区必须穿着店内统一发放的纯棉汗蒸服",
+        "必尝特色小吃组合：麦饭石烤鸡蛋与冰镇甜米露(食酰)"
+      ],
       "ja": [
         "浴場は男女別で全裸入浴、共有のチムジルバンエリアは貸出服を着用します",
         "名物グルメは焼き卵(クウンケラン)と甘い伝統米飲料シッケです"
-      ],
-      "zh": [
-        "男女分开的大浴池需全裸入浴；公共汗蒸休息区必须穿着店内统一发放的纯棉汗蒸服",
-        "必尝特色小吃组合：麦饭石烤鸡蛋与冰镇甜米露(食酰)"
       ]
     },
     "difficulty": "intermediate",
-    "tags": ["사우나", "휴식", "식혜", "24시간"]
+    "tags": [
+      "사우나",
+      "휴식",
+      "식혜",
+      "24시간"
+    ]
   }
 ]
