@@ -1999,8 +1999,23 @@
       playBeep(220, 'sawtooth', 0.15);
     }
 
-    // Web Speech API 한국어 TTS
-    function speakKorean(text) {
+    // Typecast AI Voice (필재) MP3 우선 재생 + Web Speech API 폴백
+    function speakKorean(text, signId) {
+      if (signId) {
+        const audioPath = `audio/${signId}.mp3`;
+        const audio = new Audio(audioPath);
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            fallbackSpeech(text);
+          });
+          return;
+        }
+      }
+      fallbackSpeech(text);
+    }
+
+    function fallbackSpeech(text) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
@@ -2237,7 +2252,7 @@
               <div class="name-kr">${sign.nameKorean}</div>
               <div class="name-roman">${sign.pronunciationRoman}</div>
             </div>
-            <button class="tts-speaker-btn" onclick="event.stopPropagation(); speakKorean('${sign.nameKorean}')">🔊</button>
+            <button class="tts-speaker-btn" onclick="event.stopPropagation(); speakKorean('${sign.nameKorean}', '${sign.id}')" title="Typecast 필재 음성 듣기">🔊</button>
           </div>
         </div>
 
@@ -2248,7 +2263,7 @@
               <div class="card-back-title">${sign.nameKorean}</div>
               <div class="card-back-subtitle">${summaryText}</div>
             </div>
-            <button class="tts-speaker-btn" onclick="event.stopPropagation(); speakKorean('${sign.nameKorean}')">🔊</button>
+            <button class="tts-speaker-btn" onclick="event.stopPropagation(); speakKorean('${sign.nameKorean}', '${sign.id}')" title="Typecast 필재 음성 듣기">🔊</button>
           </div>
           <div class="card-back-body">
             <div class="definition-box">
@@ -2396,7 +2411,7 @@
         const topCard = document.getElementById('deck-container').lastElementChild;
         if (topCard) {
           const sign = SIGNS_DATA.find(s => s.id === topCard.dataset.id);
-          if (sign) speakKorean(sign.nameKorean);
+          if (sign) speakKorean(sign.nameKorean, sign.id);
         }
       });
       document.getElementById('btn-undo').addEventListener('click', () => {
@@ -2479,7 +2494,7 @@
             <div style="font-size: 13px; color: var(--slate-500); font-style: italic;">${sign.pronunciationRoman}</div>
             <div style="font-size: 13px; color: var(--primary); font-weight: 700; margin-top: 4px;">${summaryText}</div>
           </div>
-          <button class="tts-speaker-btn" onclick="speakKorean('${sign.nameKorean}')">🔊</button>
+          <button class="tts-speaker-btn" onclick="speakKorean('${sign.nameKorean}', '${sign.id}')" title="Typecast 필재 음성 듣기">🔊</button>
         </div>
         <div class="definition-box" style="margin-bottom: 12px;">
           <div class="label">📌 상세 안내</div>
