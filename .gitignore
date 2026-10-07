@@ -1,0 +1,33 @@
+# 환경 변수 및 보안 키
+.env
+.env*.local
+*.pem
+*.key
+
+# 의존성 및 패키지
+node_modules/
+.npm/
+.yarn/
+
+# Expo / React Native / Flutter
+.expo/
+web-build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# 안드로이드 / iOS 빌드
+android/app/build/
+android/.gradle/
+ios/Pods/
+ios/build/
+
+# Cloudflare Wrangler
+.wrangler/
+
+# 에디터 및 OS 캐시
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
