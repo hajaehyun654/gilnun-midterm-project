@@ -3,6 +3,8 @@
 .env*.local
 *.pem
 *.key
+각종 api 및 아이디비번/
+각종 아이디 및 비밀번호/
 
 # 의존성 및 패키지
 node_modules/
