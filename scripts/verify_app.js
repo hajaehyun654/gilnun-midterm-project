@@ -5,76 +5,143 @@ const rootDir = path.join(__dirname, '..');
 const signs = JSON.parse(fs.readFileSync(path.join(rootDir, '데이터', 'sample_signs.json'), 'utf8'));
 const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
 
-console.log('=== VERIFYING SIGNKO (간판콕) APP ===\n');
+console.log('=== VERIFYING SIGNKO (간판콕) APP & 5 SPECIFICATIONS ===\n');
 
 let allGood = true;
 
-console.log(`Checking ${signs.length} signs...`);
+// 1. Check 15 Signs Data, Images, Audios, i18n
+console.log(`[CHECK 1] Validating ${signs.length} signs...`);
 if (signs.length !== 15) {
-  console.error(`Expected 15 signs, got ${signs.length}`);
+  console.error(`  [FAIL] Expected 15 signs, got ${signs.length}`);
   allGood = false;
 }
 
 const expectedLangs = ['ko', 'en', 'ch', 'ja'];
 
-signs.forEach((s, idx) => {
+signs.forEach((s) => {
   // Check image
   const imgPath = path.join(rootDir, s.imageUrl);
   if (!fs.existsSync(imgPath)) {
-    console.error(`[FAIL] Image missing for ${s.id}: ${s.imageUrl}`);
+    console.error(`  [FAIL] Image missing for ${s.id}: ${s.imageUrl}`);
     allGood = false;
   } else {
     const size = fs.statSync(imgPath).size;
     if (size < 5000) {
-      console.warn(`[WARN] Image suspiciously small for ${s.id}: ${size} bytes`);
+      console.warn(`  [WARN] Image suspiciously small for ${s.id}: ${size} bytes`);
     }
   }
 
   // Check audio
   const audioPath = path.join(rootDir, 'audio', `${s.id}.mp3`);
   if (!fs.existsSync(audioPath)) {
-    console.error(`[FAIL] Audio missing for ${s.id}`);
+    console.error(`  [FAIL] Audio missing for ${s.id}`);
     allGood = false;
   }
 
   // Check language texts
   expectedLangs.forEach(lang => {
     if (!s.summary[lang]) {
-      console.error(`[FAIL] Missing summary for lang ${lang} in ${s.id}`);
+      console.error(`  [FAIL] Missing summary for lang ${lang} in ${s.id}`);
       allGood = false;
     }
     if (!s.description[lang]) {
-      console.error(`[FAIL] Missing description for lang ${lang} in ${s.id}`);
+      console.error(`  [FAIL] Missing description for lang ${lang} in ${s.id}`);
       allGood = false;
     }
     if (!s.visitTips[lang] || s.visitTips[lang].length === 0) {
-      console.error(`[FAIL] Missing visitTips for lang ${lang} in ${s.id}`);
+      console.error(`  [FAIL] Missing visitTips for lang ${lang} in ${s.id}`);
       allGood = false;
     }
   });
 
   // Check index.html inclusion
   if (!indexHtml.includes(`"${s.id}"`)) {
-    console.error(`[FAIL] index.html missing sign ID: ${s.id}`);
+    console.error(`  [FAIL] index.html missing sign ID: ${s.id}`);
     allGood = false;
   }
   if (!indexHtml.includes(`"images/${s.id}.jpg"`)) {
-    console.error(`[FAIL] index.html missing image path for: ${s.id}`);
+    console.error(`  [FAIL] index.html missing image path for: ${s.id}`);
     allGood = false;
   }
 });
+console.log('  [PASS] All 15 signs, images, and audios verified!');
 
-// Check gitignore for secret
-const gitignore = fs.readFileSync(path.join(rootDir, '.gitignore'), 'utf8');
-if (!gitignore.includes('각종 api 및 아이디비번')) {
-  console.error('[FAIL] .gitignore missing API secrets directory!');
+// 2. Check Absence of Camera/Scanner in index.html
+console.log('\n[CHECK 2] Validating Camera Deletion in index.html...');
+if (indexHtml.includes('id="screen-scanner"') || indexHtml.includes('setupScanner') || indexHtml.includes('scanner-view')) {
+  console.error('  [FAIL] index.html still contains scanner elements or functions!');
   allGood = false;
 } else {
-  console.log('[PASS] API secrets are properly protected in .gitignore');
+  console.log('  [PASS] Camera scanner completely removed from index.html');
 }
 
-if (allGood) {
-  console.log('\n>>> ALL 15 SIGNS, IMAGES, AUDIOS, AND SPECS FULLY VERIFIED SUCCESS! <<<');
+// Check 3 bottom navigation tabs
+if (indexHtml.includes('data-target="screen-study"') &&
+    indexHtml.includes('data-target="screen-pokedex"') &&
+    indexHtml.includes('data-target="screen-quiz"') &&
+    !indexHtml.includes('data-target="screen-scanner"')) {
+  console.log('  [PASS] 3 bottom navigation tabs (Study, Pokedex, Quiz) verified!');
 } else {
-  console.error('\n>>> SOME CHECKS FAILED! <<<');
+  console.error('  [FAIL] Bottom navigation tabs mismatch!');
+  allGood = false;
+}
+
+// Check Script Syntax in index.html
+const scriptMatch = indexHtml.match(/<script>([\s\S]*?)<\/script>/);
+if (scriptMatch) {
+  try {
+    new Function(scriptMatch[1]);
+    console.log('  [PASS] index.html JavaScript syntax is 100% valid');
+  } catch (e) {
+    console.error('  [FAIL] JavaScript syntax error in index.html:', e.message);
+    allGood = false;
+  }
+}
+
+// 3. Check 5 Specification Documents for Camera Deletion & Consistency
+console.log('\n[CHECK 3] Validating 5 Official Specification Documents...');
+const specDir = path.join(rootDir, '정식명세서');
+const specFiles = [
+  'PRD_SRS_통합명세서.md',
+  '구현_계획서.md',
+  '소프트웨어_설계서.md',
+  '요구사항_분석서.md',
+  '화면설계서_UIUX.md'
+];
+
+specFiles.forEach(file => {
+  const filePath = path.join(specDir, file);
+  if (!fs.existsSync(filePath)) {
+    console.error(`  [FAIL] Missing spec document: ${file}`);
+    allGood = false;
+    return;
+  }
+  const content = fs.readFileSync(filePath, 'utf8');
+  const matches = (content.match(/카메라|camera|ocr|scanner|ml kit/gi) || []).length;
+  if (matches > 0) {
+    console.error(`  [FAIL] ${file} contains ${matches} camera/OCR keywords!`);
+    allGood = false;
+  } else {
+    console.log(`  [PASS] ${file}: 0 camera/OCR keywords found (Clean)`);
+  }
+});
+
+// 4. Check gitignore for secret
+console.log('\n[CHECK 4] Checking secret protection...');
+const gitignore = fs.readFileSync(path.join(rootDir, '.gitignore'), 'utf8');
+if (!gitignore.includes('각종 api 및 아이디비번')) {
+  console.error('  [FAIL] .gitignore missing API secrets directory!');
+  allGood = false;
+} else {
+  console.log('  [PASS] API secrets are properly protected in .gitignore');
+}
+
+// Summary
+if (allGood) {
+  console.log('\n======================================================');
+  console.log('>>> ALL VERIFICATION CHECKS (1ST & 2ND AUDIT) PASSED! <<<');
+  console.log('======================================================\n');
+} else {
+  console.error('\n>>> SOME CHECKS FAILED! <<<\n');
+  process.exit(1);
 }

@@ -85,7 +85,7 @@
       }
     }
 
-    /* 상단 상태바 (카메라 펀치홀 및 시간) */
+    /* 상단 상태바 (시간 및 배터리) */
     .status-bar {
       height: 44px;
       padding: 0 24px;
@@ -712,109 +712,7 @@
     }
 
     /* ------------------------------------------------------------------------- */
-    /* [SCR-04] 온디바이스 카메라 OCR 스캐너 (Scanner Mock) */
-    /* ------------------------------------------------------------------------- */
-    .scanner-view {
-      position: relative;
-      flex: 1;
-      background: #000;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-    .viewfinder-frame {
-      position: absolute;
-      top: 15%;
-      left: 10%;
-      width: 80%;
-      height: 48%;
-      border: 2px dashed rgba(255, 255, 255, 0.7);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.65);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-    }
-    .scan-laser {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 3px;
-      background: linear-gradient(90deg, transparent, var(--primary), transparent);
-      box-shadow: 0 0 12px var(--primary);
-      animation: scanMove 2.2s infinite ease-in-out;
-    }
-    @keyframes scanMove {
-      0% { top: 5%; }
-      50% { top: 95%; }
-      100% { top: 5%; }
-    }
-    .viewfinder-guide {
-      position: absolute;
-      bottom: 24px;
-      width: 100%;
-      text-align: center;
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .scanner-controls {
-      position: absolute;
-      bottom: 24px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-      z-index: 20;
-    }
-    .shutter-btn {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      border: 4px solid var(--white);
-      background: transparent;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      transition: transform 0.15s;
-    }
-    .shutter-btn:active {
-      transform: scale(0.9);
-    }
-    .shutter-btn-inner {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: var(--white);
-    }
-    .sample-select-bar {
-      display: flex;
-      gap: 8px;
-      background: rgba(15, 23, 42, 0.8);
-      padding: 6px 14px;
-      border-radius: var(--radius-full);
-      backdrop-filter: blur(8px);
-    }
-    .sample-select-btn {
-      background: transparent;
-      border: none;
-      color: var(--slate-300);
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .sample-select-btn.active {
-      color: var(--primary);
-      font-weight: 800;
-    }
-
-    /* ------------------------------------------------------------------------- */
-    /* [SCR-05] 4지선다 퀴즈 모드 (Quiz Screen) */
+    /* [SCR-04] 4지선다 퀴즈 모드 (Quiz Screen) */
     /* ------------------------------------------------------------------------- */
     .quiz-view {
       padding: 20px;
@@ -1069,33 +967,7 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- [SCR-04] 온디바이스 카메라 OCR 스캐너 -->
-      <!-- =================================================================== -->
-      <section class="tab-screen" id="screen-scanner">
-        <div class="scanner-view">
-          <div class="viewfinder-frame">
-            <div class="scan-laser"></div>
-            <img id="scanner-bg-img" src="" style="width:100%; height:100%; object-fit:cover; opacity: 0.85;" alt="Camera Preview">
-          </div>
-          <div class="viewfinder-guide">
-            📷 간판 글자를 네모 영역 안에 맞춰주세요
-          </div>
-          <div class="scanner-controls">
-            <div class="sample-select-bar">
-              <button class="sample-select-btn active" data-idx="0">김밥천국</button>
-              <button class="sample-select-btn" data-idx="5">약국</button>
-              <button class="sample-select-btn" data-idx="8">편의점</button>
-              <button class="sample-select-btn" data-idx="11">코인노래방</button>
-            </div>
-            <button class="shutter-btn" id="shutter-btn" title="촬영 및 OCR 분석">
-              <div class="shutter-btn-inner"></div>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================== -->
-      <!-- [SCR-05] 4지선다 퀴즈 모드 -->
+      <!-- [SCR-04] 4지선다 퀴즈 모드 -->
       <!-- =================================================================== -->
       <section class="tab-screen" id="screen-quiz">
         <div class="quiz-view">
@@ -1124,10 +996,6 @@
       <button class="nav-tab-item" data-target="screen-pokedex">
         <span class="tab-icon">🏆</span>
         <span>도감 Pokedex</span>
-      </button>
-      <button class="nav-tab-item" data-target="screen-scanner">
-        <span class="tab-icon">📷</span>
-        <span>스캔 OCR</span>
       </button>
       <button class="nav-tab-item" data-target="screen-quiz">
         <span class="tab-icon">🧩</span>
@@ -1842,7 +1710,6 @@
         btnRestart: "📚 전체 처음부터 다시보기",
         tabStudy: "학습 Study",
         tabPokedex: "도감 Pokedex",
-        tabScanner: "스캔 OCR",
         tabQuiz: "퀴즈 Quiz",
         pokedexTitle: "🏆 한국 간판 도감",
         pokedexUnit: "수집",
@@ -1850,7 +1717,6 @@
         badgeDining: "🔒 식당 정복자",
         badgeSafety: "🔒 응급 마스터",
         badgeAll: "🔒 서울 간판 대가",
-        scanGuide: "📷 간판 글자를 네모 영역 안에 맞춰주세요",
         quizTop: "🧩 간판 퀴즈",
         quizQuestion: "이 간판이 있는 곳은 무엇을 하는 곳일까요?",
         sheetDetail: "📌 상세 안내",
@@ -1878,7 +1744,6 @@
         btnRestart: "📚 Restart All Signs",
         tabStudy: "Study",
         tabPokedex: "Pokedex",
-        tabScanner: "Scanner",
         tabQuiz: "Quiz",
         pokedexTitle: "🏆 Korea Sign Pokedex",
         pokedexUnit: "Collected",
@@ -1886,7 +1751,6 @@
         badgeDining: "🔒 Dining Pro",
         badgeSafety: "🔒 Safety Guard",
         badgeAll: "🔒 Seoul Street Master",
-        scanGuide: "📷 Align Korean sign text inside the viewfinder",
         quizTop: "🧩 Sign Quiz",
         quizQuestion: "What kind of place has this sign?",
         sheetDetail: "📌 Place Details",
@@ -1914,7 +1778,6 @@
         btnRestart: "📚 从头重新学习全部",
         tabStudy: "学习 Study",
         tabPokedex: "图鉴 Pokedex",
-        tabScanner: "扫码 OCR",
         tabQuiz: "测验 Quiz",
         pokedexTitle: "🏆 韩国招牌图鉴",
         pokedexUnit: "已收集",
@@ -1922,7 +1785,6 @@
         badgeDining: "🔒 美食征服者",
         badgeSafety: "🔒 急救达人",
         badgeAll: "🔒 首尔招牌通",
-        scanGuide: "📷 请将招牌文字对准方框取景区域",
         quizTop: "🧩 招牌测验",
         quizQuestion: "挂着这个招牌的地方是做什么的？",
         sheetDetail: "📌 详细说明",
@@ -1950,7 +1812,6 @@
         btnRestart: "📚 最初からやり直す",
         tabStudy: "学習 Study",
         tabPokedex: "図鑑 Pokedex",
-        tabScanner: "スキャン OCR",
         tabQuiz: "クイズ Quiz",
         pokedexTitle: "🏆 韓国看板図鑑",
         pokedexUnit: "収集済み",
@@ -1958,7 +1819,6 @@
         badgeDining: "🔒 食堂の達人",
         badgeSafety: "🔒 救急マスター",
         badgeAll: "🔒 ソウル看板マスター",
-        scanGuide: "📷 看板の文字をファインダーの枠に合わせてください",
         quizTop: "🧩 看板クイズ",
         quizQuestion: "この看板がある場所は何をする所でしょうか？",
         sheetDetail: "📌 詳細案内",
@@ -2034,7 +1894,6 @@
       setupActionButtons();
       renderDeck();
       renderPokedex();
-      setupScanner();
       setupQuiz();
       updateClock();
       setInterval(updateClock, 10000);
@@ -2143,20 +2002,15 @@
 
       // 하단 네비게이션 탭 라벨
       const navTabs = document.querySelectorAll('.nav-tab-item span:last-child');
-      if (navTabs.length >= 4) {
+      if (navTabs.length >= 3) {
         navTabs[0].textContent = t.tabStudy;
         navTabs[1].textContent = t.tabPokedex;
-        navTabs[2].textContent = t.tabScanner;
-        navTabs[3].textContent = t.tabQuiz;
+        navTabs[2].textContent = t.tabQuiz;
       }
 
       // 도감 텍스트
       const pokeTitle = document.querySelector('.pokedex-header h2');
       if (pokeTitle) pokeTitle.textContent = t.pokedexTitle;
-
-      // 스캐너 가이드
-      const scanGuide = document.querySelector('.viewfinder-guide');
-      if (scanGuide) scanGuide.textContent = t.scanGuide;
 
       // 퀴즈 텍스트
       const quizTop = document.querySelector('.quiz-top span:first-child');
@@ -2518,37 +2372,7 @@
       };
     }
 
-    // 10. 온디바이스 카메라 OCR 스캐너 (Mock Scanner)
-    function setupScanner() {
-      const bgImg = document.getElementById('scanner-bg-img');
-      const shutter = document.getElementById('shutter-btn');
-      const sampleBtns = document.querySelectorAll('.sample-select-btn');
-      let currentSampleSign = SIGNS_DATA[0];
-
-      bgImg.src = currentSampleSign.imageUrl;
-
-      sampleBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          sampleBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const idx = parseInt(btn.dataset.idx, 10);
-          currentSampleSign = SIGNS_DATA[idx];
-          bgImg.src = currentSampleSign.imageUrl;
-          playBeep(500, 'sine', 0.05);
-        });
-      });
-
-      shutter.addEventListener('click', () => {
-        playBeep(800, 'square', 0.1);
-        setTimeout(() => {
-          showSignDetailSheet(currentSampleSign);
-          learnedIds.add(currentSampleSign.id);
-          saveStorage();
-        }, 600);
-      });
-    }
-
-    // 11. 4지선다 퀴즈 모드
+    // 10. 4지선다 퀴즈 모드
     let quizQuestion = null;
     function setupQuiz() {
       // 퀴즈 화면 진입 시 초기화
