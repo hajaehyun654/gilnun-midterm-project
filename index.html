@@ -37,7 +37,7 @@
       --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.12), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
       --shadow-float: 0 20px 35px -10px rgba(15, 23, 42, 0.2);
 
-      --font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-family: "Pretendard", "Samsung Sans", "Roboto", "Noto Sans KR", system-ui, sans-serif;
     }
 
     * {
@@ -116,6 +116,30 @@
       color: var(--white);
       box-shadow: 0 0 14px rgba(255, 90, 95, 0.55);
     }
+    .nav-selector {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 6px;
+      border-left: 1px solid rgba(255, 255, 255, 0.15);
+      padding-left: 8px;
+    }
+    .nav-style-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #94A3B8;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-style-btn.active {
+      background: #0284C7;
+      color: var(--white);
+      border-color: #38BDF8;
+    }
     .scale-selector {
       display: flex;
       align-items: center;
@@ -146,7 +170,7 @@
     }
 
     /* ------------------------------------------------------------------------- */
-    /* 모바일 기기 외형 섀시 & 하드웨어 디테일 */
+    /* 삼성 갤럭시 모바일 기기 외형 섀시 & 하드웨어 디테일 (Armor Aluminum/Titanium) */
     /* ------------------------------------------------------------------------- */
     .device-stage {
       display: flex;
@@ -158,9 +182,9 @@
     }
     .device-chassis {
       position: relative;
-      background: #0B0F19;
+      background: #090D16;
       padding: 12px;
-      border-radius: 54px;
+      border-radius: 50px;
       box-shadow: 
         0 0 0 2.5px #334155,
         0 0 0 6px #1E293B,
@@ -169,87 +193,86 @@
         inset 0 0 4px rgba(255, 255, 255, 0.2);
       transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
-    /* 측면 하드웨어 버튼 (Volume Up/Down, Power) */
+    /* 측면 하드웨어 버튼 - 삼성 갤럭시 표준: 모든 버튼 우측 일렬 배치 */
     .hardware-btn {
       position: absolute;
+      right: -6px;
       background: #1E293B;
-      border-radius: 4px;
-      box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.15);
+      border-radius: 3px;
+      box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.2), 0 0 2px rgba(0,0,0,0.4);
     }
     .btn-vol-up {
-      left: -6px;
-      top: 140px;
+      top: 130px;
       width: 5px;
       height: 48px;
     }
     .btn-vol-down {
-      left: -6px;
-      top: 200px;
+      top: 186px;
       width: 5px;
       height: 48px;
     }
     .btn-power {
-      right: -6px;
-      top: 160px;
+      top: 250px;
       width: 5px;
       height: 56px;
     }
-    /* 상단 스피커 리시버 */
+    /* 좌측 절연 안테나 라인 */
+    .antenna-band {
+      position: absolute;
+      left: -2px;
+      width: 2px;
+      height: 12px;
+      background: #334155;
+      border-radius: 1px;
+    }
+    .band-top { top: 110px; }
+    .band-bottom { bottom: 110px; }
+
+    /* 상단 미세 통화 스피커 리시버 그릴 */
     .speaker-receiver {
       position: absolute;
       top: 6px;
       left: 50%;
       transform: translateX(-50%);
       width: 54px;
-      height: 3.5px;
+      height: 3px;
       background: #1e293b;
-      border-radius: 3px;
+      border-radius: 2px;
       z-index: 120;
     }
-    /* 디바이스 내부 화면 (Display Screen) */
+    /* 디바이스 내부 화면 (Samsung Dynamic AMOLED 2X Viewport) */
     .device-wrapper {
       width: 412px;
-      height: 870px;
+      height: 890px;
       background-color: var(--slate-50);
       position: relative;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      border-radius: 42px;
+      border-radius: 38px;
       box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
       transition: width 0.3s ease, height 0.3s ease;
     }
 
-    /* 카메라 컷아웃 (Galaxy 펀치홀 vs iPhone 다이내믹 아일랜드) */
+    /* 삼성 인피니티-O 카메라 펀치홀 */
     .camera-cutout {
       position: absolute;
+      top: 13px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 150;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      pointer-events: none;
-    }
-    .camera-cutout.punch-hole {
-      top: 12px;
-      width: 12px;
-      height: 12px;
+      width: 13px;
+      height: 13px;
       background: #000;
       border-radius: 50%;
-      box-shadow: inset 0 0 2px #2563EB, 0 0 2px rgba(0,0,0,0.5);
-    }
-    .camera-cutout.dynamic-island {
-      top: 10px;
-      width: 110px;
-      height: 28px;
-      background: #000;
-      border-radius: 20px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+      box-shadow: inset 0 0 2px #2563EB, 0 0 2px rgba(0,0,0,0.8);
+      z-index: 150;
+      pointer-events: none;
     }
 
-    /* 상단 상태바 */
+    /* 갤럭시 One UI 안드로이드 상태바 */
     .status-bar {
       height: 44px;
-      padding: 0 24px;
+      padding: 0 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -260,17 +283,33 @@
       background: var(--white);
       flex-shrink: 0;
     }
+    .status-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .status-noti-icon {
+      font-size: 11px;
+      opacity: 0.6;
+    }
     .status-bar-spacer {
       flex: 1;
     }
-    .status-indicators {
+    .status-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 5px;
       font-size: 12px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.2px;
+    }
+    .status-bar-right .battery-pct {
+      font-size: 11.5px;
+      font-weight: 800;
     }
 
-    /* 하단 홈 인디케이터 (Gesture Bar) */
+    /* One UI 제스처 바 */
     .home-indicator-bar {
-      height: 18px;
+      height: 20px;
       background: var(--white);
       display: flex;
       justify-content: center;
@@ -279,11 +318,48 @@
       flex-shrink: 0;
     }
     .home-indicator-pill {
-      width: 134px;
+      width: 128px;
       height: 4.5px;
       background: var(--slate-900);
       border-radius: var(--radius-full);
-      opacity: 0.25;
+      opacity: 0.3;
+    }
+
+    /* One UI 3버튼 내비게이션 바 (최근앱 ||| , 홈 □ , 뒤로가기 <) */
+    .android-3btn-nav {
+      height: 42px;
+      background: var(--white);
+      border-top: 1px solid var(--slate-100);
+      display: none;
+      justify-content: space-around;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 0 32px;
+    }
+    .android-3btn-nav.show {
+      display: flex;
+    }
+    .android-nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--slate-600);
+      cursor: pointer;
+      padding: 6px 16px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .android-nav-btn:active {
+      background: var(--slate-100);
+      color: var(--primary);
+      transform: scale(0.9);
+    }
+    .android-nav-btn svg {
+      width: 19px;
+      height: 19px;
+      fill: currentColor;
     }
 
     /* 모바일 실기기 전체화면 자동 반응형 */
@@ -1222,12 +1298,16 @@
 </head>
 <body>
 
-  <!-- 데스크톱 전용 모바일 기기 프리뷰 툴바 (다양한 단말기 화면 크기 비교용) -->
+  <!-- 데스크톱 전용 갤럭시/안드로이드 기기 프리뷰어 툴바 -->
   <aside class="device-switcher-bar" id="device-switcher-bar">
-    <div class="switcher-title">📱 Phone Simulator</div>
-    <button class="switcher-btn active" data-preset="galaxy">📱 Galaxy S24 (412×870)</button>
-    <button class="switcher-btn" data-preset="iphone">🍎 iPhone 16 Pro (393×852)</button>
-    <button class="switcher-btn" data-preset="compact">📱 Compact (360×760)</button>
+    <div class="switcher-title">🤖 Android Preview</div>
+    <button class="switcher-btn active" data-preset="s24ultra">📱 Galaxy S24 Ultra (412×915)</button>
+    <button class="switcher-btn" data-preset="s24">📱 Galaxy S24 (390×844)</button>
+    <button class="switcher-btn" data-preset="galaxyA">📱 Galaxy A55 (360×780)</button>
+    <div class="nav-selector">
+      <button class="nav-style-btn active" id="btn-nav-gesture" title="One UI 제스처 바">── 제스처</button>
+      <button class="nav-style-btn" id="btn-nav-3btn" title="One UI 3버튼 내비게이션">||| □ &lt;</button>
+    </div>
     <div class="scale-selector">
       <button class="scale-btn active" data-scale="auto">Auto Fit</button>
       <button class="scale-btn" data-scale="1.0">100%</button>
@@ -1237,28 +1317,40 @@
 
   <!-- 스마트폰 외형 스테이지 -->
   <div class="device-stage" id="device-stage">
-    <!-- 스마트폰 하드웨어 섀시 (외곽 프레임, 측면 볼륨/전원 버튼, 스피커) -->
+    <!-- 삼성 갤럭시 하드웨어 섀시 (외곽 아머 알루미늄 프레임, 우측 볼륨/전원 버튼, 스피커) -->
     <div class="device-chassis" id="device-chassis">
       
-      <!-- 측면 물리 하드웨어 버튼 (Volume Up, Volume Down, Power) -->
+      <!-- 갤럭시 우측 물리 하드웨어 버튼 (Volume Up, Volume Down, Side Power Key) -->
       <div class="hardware-btn btn-vol-up" title="Volume Up"></div>
       <div class="hardware-btn btn-vol-down" title="Volume Down"></div>
-      <div class="hardware-btn btn-power" title="Power"></div>
+      <div class="hardware-btn btn-power" title="Side Key / Power"></div>
+
+      <!-- 좌측 절연 안테나 라인 -->
+      <div class="antenna-band band-top"></div>
+      <div class="antenna-band band-bottom"></div>
 
       <!-- 상단 스피커 리시버 그릴 -->
       <div class="speaker-receiver"></div>
 
-      <!-- 모바일 실제 화면 (Display Viewport) -->
+      <!-- 모바일 실제 화면 (Samsung Dynamic AMOLED 2X Viewport) -->
       <div class="device-wrapper" id="device-screen-wrapper">
         
-        <!-- 상단 펀치홀 / 다이내믹 아일랜드 -->
+        <!-- 삼성 인피니티-O 전면 카메라 펀치홀 -->
         <div class="camera-cutout punch-hole" id="camera-cutout"></div>
 
-        <!-- 안드로이드 / iOS 상태바 -->
+        <!-- 갤럭시 One UI 안드로이드 상태바 -->
         <div class="status-bar">
-          <span id="current-time">10:45</span>
+          <div class="status-bar-left">
+            <span id="current-time">10:45</span>
+            <span class="status-noti-icon">💬</span>
+          </div>
           <div class="status-bar-spacer"></div>
-          <span class="status-indicators">5G 📶 100% 🔋</span>
+          <div class="status-bar-right">
+            <span>5G</span>
+            <span>📶</span>
+            <span class="battery-pct">98%</span>
+            <span>🔋</span>
+          </div>
         </div>
 
     <!-- 앱 상단 헤더 -->
@@ -1420,9 +1512,22 @@
       </button>
     </nav>
 
-    <!-- 하단 제스처 홈 인디케이터 바 (iOS / Android Gestures) -->
-    <div class="home-indicator-bar">
+    <!-- 갤럭시 One UI 하단 제스처 인디케이터 바 -->
+    <div class="home-indicator-bar" id="gesture-nav-bar">
       <div class="home-indicator-pill"></div>
+    </div>
+
+    <!-- 갤럭시 One UI 3버튼 내비게이션 바 (최근앱 ||| , 홈 □ , 뒤로가기 <) -->
+    <div class="android-3btn-nav" id="three-btn-nav">
+      <button class="android-nav-btn" id="android-btn-recents" title="최근 실행 앱 (Recent Apps)" aria-label="최근 실행 앱">
+        <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6V5zm5 0h2v14h-2V5zm5 0h2v14h-2V5z"/></svg>
+      </button>
+      <button class="android-nav-btn" id="android-btn-home" title="홈 화면 (Home)" aria-label="홈 화면">
+        <svg viewBox="0 0 24 24"><path d="M5 6.5C5 5.67 5.67 5 6.5 5h11c.83 0 1.5.67 1.5 1.5v11c0 .83-.67 1.5-1.5 1.5h-11A1.5 1.5 0 0 1 5 17.5v-11z"/></svg>
+      </button>
+      <button class="android-nav-btn" id="android-btn-back" title="뒤로가기 (Back)" aria-label="뒤로가기">
+        <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+      </button>
     </div>
 
     <!-- 상세정보 팝업 바텀시트 모달 -->
@@ -2348,7 +2453,7 @@
       setInterval(updateClock, 10000);
     });
 
-    // 데스크톱 전용 모바일 기기 프리뷰어 스위처 (Galaxy S24, iPhone 16 Pro, Compact)
+    // 데스크톱 전용 갤럭시/안드로이드 기기 프리뷰어 스위처 (Galaxy S24 Ultra, S24, Galaxy A55)
     function setupDeviceSwitcher() {
       const stage = document.getElementById('device-stage');
       const chassis = document.getElementById('device-chassis');
@@ -2356,16 +2461,20 @@
       const cameraCutout = document.getElementById('camera-cutout');
       const presetBtns = document.querySelectorAll('.switcher-btn');
       const scaleBtns = document.querySelectorAll('.scale-btn');
+      const gestureNavBtn = document.getElementById('btn-nav-gesture');
+      const threeBtnNavBtn = document.getElementById('btn-nav-3btn');
+      const gestureNavBar = document.getElementById('gesture-nav-bar');
+      const threeBtnNav = document.getElementById('three-btn-nav');
 
       if (!stage || !screenWrapper) return;
 
       const PRESETS = {
-        galaxy: { width: 412, height: 870, type: 'punch-hole' },
-        iphone: { width: 393, height: 852, type: 'dynamic-island' },
-        compact: { width: 360, height: 760, type: 'punch-hole' }
+        s24ultra: { width: 412, height: 915, name: 'Galaxy S24 Ultra' },
+        s24: { width: 390, height: 844, name: 'Galaxy S24' },
+        galaxyA: { width: 360, height: 780, name: 'Galaxy A55' }
       };
 
-      let currentPreset = 'galaxy';
+      let currentPreset = 's24ultra';
       let currentScale = 'auto';
 
       function applyPreset(presetKey) {
@@ -2378,11 +2487,7 @@
         screenWrapper.style.height = `${config.height}px`;
 
         if (cameraCutout) {
-          if (config.type === 'dynamic-island') {
-            cameraCutout.className = 'camera-cutout dynamic-island';
-          } else {
-            cameraCutout.className = 'camera-cutout punch-hole';
-          }
+          cameraCutout.className = 'camera-cutout punch-hole';
         }
         applyAutoFit();
       }
@@ -2404,13 +2509,76 @@
           return;
         }
         const availH = window.innerHeight - 90;
-        const targetH = chassis.offsetHeight || 910;
+        const targetH = chassis.offsetHeight || 940;
         if (availH < targetH && targetH > 0) {
-          const ratio = Math.max(0.68, Math.min(1.0, (availH / targetH)));
+          const ratio = Math.max(0.65, Math.min(1.0, (availH / targetH)));
           stage.style.transform = `scale(${ratio.toFixed(2)})`;
         } else {
           stage.style.transform = 'scale(1)';
         }
+      }
+
+      // One UI 내비게이션 바 모드 전환 (제스처 바 vs 3버튼 내비게이션)
+      function setNavStyle(mode) {
+        if (mode === '3btn') {
+          if (gestureNavBtn) gestureNavBtn.classList.remove('active');
+          if (threeBtnNavBtn) threeBtnNavBtn.classList.add('active');
+          if (gestureNavBar) gestureNavBar.style.display = 'none';
+          if (threeBtnNav) threeBtnNav.classList.add('show');
+        } else {
+          if (gestureNavBtn) gestureNavBtn.classList.add('active');
+          if (threeBtnNavBtn) threeBtnNavBtn.classList.remove('active');
+          if (gestureNavBar) gestureNavBar.style.display = 'flex';
+          if (threeBtnNav) threeBtnNav.classList.remove('show');
+        }
+      }
+
+      if (gestureNavBtn) {
+        gestureNavBtn.addEventListener('click', () => setNavStyle('gesture'));
+      }
+      if (threeBtnNavBtn) {
+        threeBtnNavBtn.addEventListener('click', () => setNavStyle('3btn'));
+      }
+
+      // 안드로이드 3버튼 내비게이션 인터랙션
+      const btnBack = document.getElementById('android-btn-back');
+      const btnHome = document.getElementById('android-btn-home');
+      const btnRecents = document.getElementById('android-btn-recents');
+
+      if (btnBack) {
+        btnBack.addEventListener('click', () => {
+          const sheet = document.getElementById('bottom-sheet');
+          const backdrop = document.getElementById('modal-backdrop');
+          if (sheet && sheet.classList.contains('show')) {
+            sheet.classList.remove('show');
+            if (backdrop) backdrop.classList.remove('show');
+          } else {
+            // 다른 화면이면 학습 탭으로 복귀
+            const studyTab = document.querySelector('.nav-tab-item[data-target="screen-study"]');
+            if (studyTab) studyTab.click();
+          }
+        });
+      }
+
+      if (btnHome) {
+        btnHome.addEventListener('click', () => {
+          const sheet = document.getElementById('bottom-sheet');
+          const backdrop = document.getElementById('modal-backdrop');
+          if (sheet && sheet.classList.contains('show')) {
+            sheet.classList.remove('show');
+            if (backdrop) backdrop.classList.remove('show');
+          }
+          const studyTab = document.querySelector('.nav-tab-item[data-target="screen-study"]');
+          if (studyTab) studyTab.click();
+          const studyScroll = document.querySelector('#screen-study .screen-content');
+          if (studyScroll) studyScroll.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      if (btnRecents) {
+        btnRecents.addEventListener('click', () => {
+          playBeep(480, 'sine', 0.08);
+        });
       }
 
       presetBtns.forEach(b => {
@@ -2422,7 +2590,8 @@
       });
 
       window.addEventListener('resize', applyAutoFit);
-      applyPreset('galaxy');
+      applyPreset('s24ultra');
+      setNavStyle('gesture');
       applyAutoFit();
     }
 

@@ -155,6 +155,41 @@ if (!gitignore.includes('각종 api 및 아이디비번')) {
   console.log('  [PASS] API secrets are properly protected in .gitignore');
 }
 
+// 5. Check Galaxy / Android Exclusivity (Zero iOS/iPhone/Apple Mentions)
+console.log('\n[CHECK 5] Validating Samsung Galaxy & Android Exclusivity...');
+const iosKeywords = /\b(iphone|ios|apple)\b/i;
+
+if (iosKeywords.test(indexHtml)) {
+  console.error('  [FAIL] index.html still contains iOS/iPhone/Apple keywords!');
+  allGood = false;
+} else {
+  console.log('  [PASS] index.html: 0 iOS/iPhone/Apple keywords found!');
+}
+
+specFiles.forEach(file => {
+  const filePath = path.join(specDir, file);
+  const content = fs.readFileSync(filePath, 'utf8');
+  if (iosKeywords.test(content)) {
+    console.error(`  [FAIL] ${file} contains iOS/iPhone/Apple keywords!`);
+    allGood = false;
+  } else {
+    console.log(`  [PASS] ${file}: 0 iOS/iPhone/Apple keywords found!`);
+  }
+});
+
+// Check Galaxy Simulator Presets and One UI Navigation in index.html
+if (indexHtml.includes('s24ultra') &&
+    indexHtml.includes('s24') &&
+    indexHtml.includes('galaxyA') &&
+    indexHtml.includes('id="three-btn-nav"') &&
+    indexHtml.includes('id="gesture-nav-bar"') &&
+    indexHtml.includes('android-btn-back')) {
+  console.log('  [PASS] Samsung Galaxy S24 Ultra/S24/A55 presets and One UI 3-Button & Gesture navigation verified in index.html!');
+} else {
+  console.error('  [FAIL] Missing Galaxy presets or One UI navigation elements in index.html!');
+  allGood = false;
+}
+
 // Summary
 if (allGood) {
   console.log('\n======================================================');
@@ -164,3 +199,4 @@ if (allGood) {
   console.error('\n>>> SOME CHECKS FAILED! <<<\n');
   process.exit(1);
 }
+
