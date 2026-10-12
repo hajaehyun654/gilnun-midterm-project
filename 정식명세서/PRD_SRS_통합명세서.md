@@ -99,19 +99,22 @@ interface SignItem {
   category: "restaurant" | "cafe" | "emergency" | "shopping" | "leisure";
   imageUrl: string;              // Cloudflare R2 CDN URL
   summary: {
+    ko: string;                  // "한국식 분식 대중식당"
     en: string;                  // "K-Snack (Bunsik) Restaurant"
+    ch: string;                  // "韩国简餐(粉食)餐厅"
     ja: string;                  // "韓国軽食(粉食)レストラン"
-    zh: string;                  // "韩国简餐(粉食)餐厅"
   };
   description: {
-    en: string;                  // 상세 설명 다국어
+    ko: string;                  // 상세 설명 다국어
+    en: string;
+    ch: string;
     ja: string;
-    zh: string;
   };
   visitTips: {
-    en: string[];                // ["Check order paper", "Water and kimchi are self-service"]
+    ko: string[];                // ["메뉴 종이에 볼펜으로 수량 체크", "물과 반찬은 셀프"]
+    en: string[];
+    ch: string[];
     ja: string[];
-    zh: string[];
   };
   difficulty: "beginner" | "intermediate" | "advanced";
   tags: string[];                // ["분식", "김밥", "혼밥", "가성비"]
@@ -231,7 +234,7 @@ interface UserProgress {
   * `expo-speech` 초기화 시 사용 가능한 음성 엔진 목록을 사전 조회(`Speech.getAvailableVoicesAsync()`).
   * 한국어 보이스(`language: 'ko-KR'`)가 없을 경우:
     * 사용자에게 *"한국어 음성 데이터가 기기에 설치되어 있지 않습니다. 설정 > 일반 > 텍스트 음성 변환에서 한국어를 다운로드해 주세요."* 안내 토스트 출력.
-    * 앱 자체 캐시에 필수 30개 핵심 간판의 경량 MP3 발음 파일(각 3초 미만, 총 1MB 미만)을 번들링하여 오프라인에서도 즉시 발음 재생이 가능하도록 안전망(Fallback)을 구축.
+    * 앱 자체 캐시에 필수 15개 핵심 간판의 경량 MP3 발음 파일(각 3초 미만, 총 1MB 미만)을 번들링하여 오프라인에서도 즉시 발음 재생이 가능하도록 안전망(Fallback)을 구축.
 
 ---
 
@@ -260,9 +263,9 @@ interface UserProgress {
 * **저장소 선택**: `@react-native-async-storage/async-storage`
 * **영속성 키 구조**:
   * `@signko_user_progress_v1`: 사용자의 학습 완료/오답 목록, 달성 배지
-  * `@signko_user_settings_v1`: 선택된 인터페이스 언어 (en / ja / zh), TTS 재생 속도
+  * `@signko_user_settings_v1`: 선택된 인터페이스 언어 (ko / en / ch / ja), TTS 재생 속도
 * **스키마 버전 관리 (Migration Rule)**:
-  * 향후 30개 샘플 데이터에서 500개, 1,000개 데이터로 업데이트될 때 기존 사용자의 오답노트나 완료 상태가 유실되지 않도록 ID 기반 매핑을 유지.
+  * 향후 15개 대표 데이터에서 500개, 1,000개 데이터로 업데이트될 때 기존 사용자의 오답노트나 완료 상태가 유실되지 않도록 ID 기반 매핑을 유지.
 
 ---
 
