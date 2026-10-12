@@ -177,16 +177,16 @@ specFiles.forEach(file => {
   }
 });
 
-// Check Galaxy Simulator Presets and One UI Navigation in index.html
-if (indexHtml.includes('s24ultra') &&
-    indexHtml.includes('s24') &&
-    indexHtml.includes('galaxyA') &&
+// Check Android Simulator Presets and One UI Navigation in index.html
+if ((indexHtml.includes('large') || indexHtml.includes('s24ultra')) &&
+    (indexHtml.includes('standard') || indexHtml.includes('s24')) &&
+    (indexHtml.includes('compact') || indexHtml.includes('galaxyA')) &&
     indexHtml.includes('id="three-btn-nav"') &&
     indexHtml.includes('id="gesture-nav-bar"') &&
     indexHtml.includes('android-btn-back')) {
-  console.log('  [PASS] Samsung Galaxy S24 Ultra/S24/A55 presets and One UI 3-Button & Gesture navigation verified in index.html!');
+  console.log('  [PASS] Android Large/Standard/Compact responsive presets and One UI Navigation verified in index.html!');
 } else {
-  console.error('  [FAIL] Missing Galaxy presets or One UI navigation elements in index.html!');
+  console.error('  [FAIL] Missing Android presets or One UI navigation elements in index.html!');
   allGood = false;
 }
 

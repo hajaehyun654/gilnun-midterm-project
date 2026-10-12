@@ -1298,15 +1298,15 @@
 </head>
 <body>
 
-  <!-- 데스크톱 전용 갤럭시/안드로이드 기기 프리뷰어 툴바 -->
+  <!-- 데스크톱 전용 안드로이드 반응형 프리뷰어 툴바 -->
   <aside class="device-switcher-bar" id="device-switcher-bar">
     <div class="switcher-title">🤖 Android Preview</div>
-    <button class="switcher-btn active" data-preset="s24ultra">📱 Galaxy S24 Ultra (412×915)</button>
-    <button class="switcher-btn" data-preset="s24">📱 Galaxy S24 (390×844)</button>
-    <button class="switcher-btn" data-preset="galaxyA">📱 Galaxy A55 (360×780)</button>
+    <button class="switcher-btn active" data-preset="large">📱 대화면 (412×915)</button>
+    <button class="switcher-btn" data-preset="standard">📱 표준 화면 (390×844)</button>
+    <button class="switcher-btn" data-preset="compact">📱 컴팩트 (360×780)</button>
     <div class="nav-selector">
-      <button class="nav-style-btn active" id="btn-nav-gesture" title="One UI 제스처 바">── 제스처</button>
-      <button class="nav-style-btn" id="btn-nav-3btn" title="One UI 3버튼 내비게이션">||| □ &lt;</button>
+      <button class="nav-style-btn active" id="btn-nav-gesture" title="안드로이드 제스처 바">── 제스처</button>
+      <button class="nav-style-btn" id="btn-nav-3btn" title="안드로이드 3버튼 내비게이션">||| □ &lt;</button>
     </div>
     <div class="scale-selector">
       <button class="scale-btn active" data-scale="auto">Auto Fit</button>
@@ -2453,7 +2453,7 @@
       setInterval(updateClock, 10000);
     });
 
-    // 데스크톱 전용 갤럭시/안드로이드 기기 프리뷰어 스위처 (Galaxy S24 Ultra, S24, Galaxy A55)
+    // 데스크톱 전용 안드로이드 반응형 프리뷰어 스위처 (대화면, 표준 화면, 컴팩트)
     function setupDeviceSwitcher() {
       const stage = document.getElementById('device-stage');
       const chassis = document.getElementById('device-chassis');
@@ -2469,12 +2469,15 @@
       if (!stage || !screenWrapper) return;
 
       const PRESETS = {
-        s24ultra: { width: 412, height: 915, name: 'Galaxy S24 Ultra' },
-        s24: { width: 390, height: 844, name: 'Galaxy S24' },
-        galaxyA: { width: 360, height: 780, name: 'Galaxy A55' }
+        large: { width: 412, height: 915, name: 'Large Screen (412×915)' },
+        standard: { width: 390, height: 844, name: 'Standard Screen (390×844)' },
+        compact: { width: 360, height: 780, name: 'Compact Screen (360×780)' },
+        s24ultra: { width: 412, height: 915, name: 'Large Screen (412×915)' },
+        s24: { width: 390, height: 844, name: 'Standard Screen (390×844)' },
+        galaxyA: { width: 360, height: 780, name: 'Compact Screen (360×780)' }
       };
 
-      let currentPreset = 's24ultra';
+      let currentPreset = 'large';
       let currentScale = 'auto';
 
       function applyPreset(presetKey) {
@@ -2590,7 +2593,7 @@
       });
 
       window.addEventListener('resize', applyAutoFit);
-      applyPreset('s24ultra');
+      applyPreset('large');
       setNavStyle('gesture');
       applyAutoFit();
     }
