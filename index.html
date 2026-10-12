@@ -712,22 +712,103 @@
     }
 
     /* ------------------------------------------------------------------------- */
-    /* [SCR-04] 4지선다 퀴즈 모드 (Quiz Screen) */
+    /* [SCR-04] 퀴즈 & 1.5초 스피드 캐치 모드 (Quiz Screen) */
     /* ------------------------------------------------------------------------- */
     .quiz-view {
-      padding: 20px;
+      padding: 16px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       height: 100%;
+      overflow-y: auto;
+    }
+    .quiz-mode-switch {
+      display: flex;
+      background: var(--slate-100);
+      padding: 4px;
+      border-radius: var(--radius-full);
+      margin-bottom: 10px;
+      gap: 4px;
+    }
+    .mode-tab-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-600);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .mode-tab-btn.active {
+      background: var(--white);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
     .quiz-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       color: var(--slate-600);
+      margin-bottom: 6px;
+    }
+    .speed-score-badge {
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid #FCD34D;
+    }
+    /* 1.5초 타이머 바 */
+    .speed-timer-container {
+      margin-bottom: 8px;
+    }
+    .speed-timer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .speed-replay-btn {
+      background: var(--slate-100);
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .speed-replay-btn:hover {
+      background: var(--slate-200);
+    }
+    .speed-timer-track {
+      width: 100%;
+      height: 6px;
+      background: var(--slate-200);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+    .speed-timer-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #FF8A00, var(--primary));
+      border-radius: var(--radius-full);
+      transform-origin: left;
     }
     .quiz-card {
       background: var(--white);
@@ -735,32 +816,81 @@
       border: 1px solid var(--slate-200);
       overflow: hidden;
       box-shadow: var(--shadow-card);
-      margin: 16px 0;
+      margin: 4px 0 12px 0;
       text-align: center;
+    }
+    .quiz-img-container {
+      position: relative;
+      width: 100%;
+      height: 175px;
+      overflow: hidden;
+      background: var(--slate-900);
     }
     .quiz-img {
       width: 100%;
-      height: 180px;
+      height: 100%;
       object-fit: cover;
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+    .quiz-img.is-blurred {
+      filter: blur(16px) grayscale(35%) brightness(0.65);
+      transform: scale(1.05);
+    }
+    .speed-blur-mask {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      background: rgba(15, 23, 42, 0.25);
+    }
+    .speed-blur-mask.show {
+      opacity: 1;
+    }
+    .speed-mask-icon {
+      font-size: 38px;
+      animation: speedPulse 1s infinite alternate;
+    }
+    .speed-mask-text {
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 800;
+      background: rgba(0,0,0,0.6);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      backdrop-filter: blur(4px);
+    }
+    @keyframes speedPulse {
+      from { transform: scale(1); }
+      to { transform: scale(1.15); }
     }
     .quiz-question-title {
-      padding: 14px 16px;
-      font-size: 16px;
+      padding: 11px 14px;
+      font-size: 15px;
       font-weight: 800;
       color: var(--slate-900);
+      line-height: 1.35;
     }
     .quiz-options {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       flex: 1;
     }
     .quiz-opt-btn {
-      padding: 14px 18px;
+      padding: 12px 16px;
       background: var(--white);
       border: 1px solid var(--slate-200);
       border-radius: var(--radius-lg);
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 600;
       text-align: left;
       color: var(--slate-800);
@@ -778,6 +908,7 @@
       border-color: var(--success);
       color: #065F46;
       font-weight: 800;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.3);
     }
     .quiz-opt-btn.wrong {
       background: #FEE2E2;
@@ -967,18 +1098,50 @@
       </section>
 
       <!-- =================================================================== -->
-      <!-- [SCR-04] 4지선다 퀴즈 모드 -->
+      <!-- [SCR-04] 퀴즈 & 1.5초 스피드 캐치 모드 -->
       <!-- =================================================================== -->
       <section class="tab-screen" id="screen-quiz">
         <div class="quiz-view">
-          <div class="quiz-top">
-            <span>🧩 간판 퀴즈</span>
-            <span id="quiz-progress-text">문제 1 / 5</span>
+          <!-- 퀴즈 모드 전환 스위처 -->
+          <div class="quiz-mode-switch">
+            <button class="mode-tab-btn active" id="btn-mode-normal">
+              <span id="label-mode-normal">🧩 일반 퀴즈</span>
+            </button>
+            <button class="mode-tab-btn" id="btn-mode-speed">
+              <span id="label-mode-speed">⚡ 1.5초 스피드 캐치</span>
+            </button>
           </div>
+
+          <div class="quiz-top">
+            <span id="quiz-mode-indicator">🧩 일반 퀴즈</span>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span class="speed-score-badge" id="speed-score-badge" style="display: none;">⚡ 0 pt</span>
+              <span id="quiz-progress-text">문제 1 / 5</span>
+            </div>
+          </div>
+
+          <!-- 1.5초 타이머 바 (스피드 캐치 모드에서 활성화) -->
+          <div class="speed-timer-container" id="speed-timer-container" style="display: none;">
+            <div class="speed-timer-header">
+              <span id="speed-timer-status">⚡ 1.5초 순간 포착 중...</span>
+              <button class="speed-replay-btn" id="speed-replay-btn" title="1.5초 다시보기">👁️ 다시보기</button>
+            </div>
+            <div class="speed-timer-track">
+              <div class="speed-timer-bar" id="speed-timer-bar"></div>
+            </div>
+          </div>
+
           <div class="quiz-card">
-            <img class="quiz-img" id="quiz-target-img" src="" alt="Quiz Sign">
+            <div class="quiz-img-container" id="quiz-img-container">
+              <img class="quiz-img" id="quiz-target-img" src="" alt="Quiz Sign">
+              <div class="speed-blur-mask" id="speed-blur-mask">
+                <div class="speed-mask-icon">❓</div>
+                <div class="speed-mask-text" id="speed-mask-text">방금 스쳐 지나간 간판은?</div>
+              </div>
+            </div>
             <div class="quiz-question-title" id="quiz-question-title">이 간판이 있는 곳은 무엇을 하는 곳일까요?</div>
           </div>
+
           <div class="quiz-options" id="quiz-options-container">
             <!-- 4개 선택지 버튼 동적 렌더링 -->
           </div>
@@ -1718,6 +1881,12 @@
         badgeSafety: "🔒 응급 마스터",
         badgeAll: "🔒 서울 간판 대가",
         quizTop: "🧩 간판 퀴즈",
+        quizModeNormal: "🧩 일반 퀴즈",
+        quizModeSpeed: "⚡ 1.5초 스피드 캐치",
+        speedTimerCatching: "⚡ 1.5초 순간 포착 중...",
+        speedTimerGuess: "❓ 방금 스쳐 지나간 간판은?",
+        speedReplayBtn: "👁️ 1.5초 다시보기",
+        speedSuccessMsg: "⚡ 퍼펙트 캐치! (+100pt)",
         quizQuestion: "이 간판이 있는 곳은 무엇을 하는 곳일까요?",
         sheetDetail: "📌 상세 안내",
         sheetTips: "💡 매장 이용 꿀팁"
@@ -1752,6 +1921,12 @@
         badgeSafety: "🔒 Safety Guard",
         badgeAll: "🔒 Seoul Street Master",
         quizTop: "🧩 Sign Quiz",
+        quizModeNormal: "🧩 Standard Quiz",
+        quizModeSpeed: "⚡ 1.5s Speed Catch",
+        speedTimerCatching: "⚡ Catching signboard in 1.5s...",
+        speedTimerGuess: "❓ What sign did you just see?",
+        speedReplayBtn: "👁️ Replay 1.5s",
+        speedSuccessMsg: "⚡ Perfect Catch! (+100pt)",
         quizQuestion: "What kind of place has this sign?",
         sheetDetail: "📌 Place Details",
         sheetTips: "💡 Practical Tips"
@@ -1786,6 +1961,12 @@
         badgeSafety: "🔒 急救达人",
         badgeAll: "🔒 首尔招牌通",
         quizTop: "🧩 招牌测验",
+        quizModeNormal: "🧩 标准测验",
+        quizModeSpeed: "⚡ 1.5秒极速捕捉",
+        speedTimerCatching: "⚡ 1.5秒瞬间捕捉中...",
+        speedTimerGuess: "❓ 刚才一闪而过的招牌是？",
+        speedReplayBtn: "👁️ 再次查看1.5秒",
+        speedSuccessMsg: "⚡ 完美捕捉！(+100分)",
         quizQuestion: "挂着这个招牌的地方是做什么的？",
         sheetDetail: "📌 详细说明",
         sheetTips: "💡 实用贴士"
@@ -1820,6 +2001,12 @@
         badgeSafety: "🔒 救急マスター",
         badgeAll: "🔒 ソウル看板マスター",
         quizTop: "🧩 看板クイズ",
+        quizModeNormal: "🧩 通常クイズ",
+        quizModeSpeed: "⚡ 1.5秒スピードキャッチ",
+        speedTimerCatching: "⚡ 1.5秒瞬間キャッチ中...",
+        speedTimerGuess: "❓ さっき一瞬見えた看板は何？",
+        speedReplayBtn: "👁️ 1.5秒もう一度見る",
+        speedSuccessMsg: "⚡ パーフェクトキャッチ！(+100pt)",
         quizQuestion: "この看板がある場所は何をする所でしょうか？",
         sheetDetail: "📌 詳細案内",
         sheetTips: "💡 訪問お役立ち情報"
@@ -2013,8 +2200,16 @@
       if (pokeTitle) pokeTitle.textContent = t.pokedexTitle;
 
       // 퀴즈 텍스트
-      const quizTop = document.querySelector('.quiz-top span:first-child');
-      if (quizTop) quizTop.textContent = t.quizTop;
+      const quizIndicator = document.getElementById('quiz-mode-indicator');
+      if (quizIndicator) quizIndicator.textContent = (quizMode === 'speed') ? t.quizModeSpeed : t.quizModeNormal;
+      const lblNormal = document.getElementById('label-mode-normal');
+      if (lblNormal) lblNormal.textContent = t.quizModeNormal;
+      const lblSpeed = document.getElementById('label-mode-speed');
+      if (lblSpeed) lblSpeed.textContent = t.quizModeSpeed;
+      const replayBtn = document.getElementById('speed-replay-btn');
+      if (replayBtn) replayBtn.textContent = t.speedReplayBtn;
+      const maskText = document.getElementById('speed-mask-text');
+      if (maskText) maskText.textContent = t.speedTimerGuess;
       const quizTitle = document.getElementById('quiz-question-title');
       if (quizTitle) quizTitle.textContent = t.quizQuestion;
     }
@@ -2372,19 +2567,74 @@
       };
     }
 
-    // 10. 4지선다 퀴즈 모드
+    // 10. 퀴즈 & 1.5초 스피드 캐치 엔진
+    let quizMode = 'normal'; // 'normal' | 'speed'
+    let speedScore = 0;
+    let speedTimerTimeout = null;
+    const SPEED_DURATION = 1500; // 1.5초 (1500ms)
     let quizQuestion = null;
+    let quizQuestionCount = 1;
+
     function setupQuiz() {
-      // 퀴즈 화면 진입 시 초기화
+      const btnNormal = document.getElementById('btn-mode-normal');
+      const btnSpeed = document.getElementById('btn-mode-speed');
+      const replayBtn = document.getElementById('speed-replay-btn');
+
+      if (btnNormal && btnSpeed) {
+        btnNormal.addEventListener('click', () => {
+          if (quizMode === 'normal') return;
+          quizMode = 'normal';
+          btnNormal.classList.add('active');
+          btnSpeed.classList.remove('active');
+          document.getElementById('speed-timer-container').style.display = 'none';
+          document.getElementById('speed-score-badge').style.display = 'none';
+          applyLanguageToUI();
+          clearSpeedTimers();
+          startNewQuizQuestion();
+        });
+
+        btnSpeed.addEventListener('click', () => {
+          if (quizMode === 'speed') return;
+          quizMode = 'speed';
+          btnSpeed.classList.add('active');
+          btnNormal.classList.remove('active');
+          document.getElementById('speed-timer-container').style.display = 'block';
+          document.getElementById('speed-score-badge').style.display = 'inline-block';
+          applyLanguageToUI();
+          clearSpeedTimers();
+          startNewQuizQuestion();
+        });
+      }
+
+      if (replayBtn) {
+        replayBtn.addEventListener('click', () => {
+          if (quizMode !== 'speed' || !quizQuestion) return;
+          runSpeedExposure();
+        });
+      }
+    }
+
+    function clearSpeedTimers() {
+      if (speedTimerTimeout) {
+        clearTimeout(speedTimerTimeout);
+        speedTimerTimeout = null;
+      }
     }
 
     function startNewQuizQuestion() {
+      clearSpeedTimers();
+      const t = I18N_UI[currentLang] || I18N_UI.ko;
       const qText = document.getElementById('quiz-progress-text');
       const qImg = document.getElementById('quiz-target-img');
       const optsBox = document.getElementById('quiz-options-container');
+      const blurMask = document.getElementById('speed-blur-mask');
+      const scoreBadge = document.getElementById('speed-score-badge');
       optsBox.innerHTML = '';
 
-      // 임의의 정답 선택
+      qText.textContent = `문제 ${quizQuestionCount} / 15`;
+      scoreBadge.textContent = `⚡ ${speedScore} pt`;
+
+      // 무작위 정답 선택
       const correctIdx = Math.floor(Math.random() * SIGNS_DATA.length);
       quizQuestion = SIGNS_DATA[correctIdx];
       qImg.src = quizQuestion.imageUrl;
@@ -2404,21 +2654,108 @@
         btn.innerHTML = `<span><b>${String.fromCharCode(65 + i)}.</b> ${sign.nameKorean} (${label})</span>`;
 
         btn.addEventListener('click', () => {
-          if (sign.id === quizQuestion.id) {
-            btn.classList.add('correct');
-            playSuccessChime();
-            learnedIds.add(sign.id);
-            saveStorage();
-            setTimeout(startNewQuizQuestion, 1200);
-          } else {
-            btn.classList.add('wrong');
-            playNopeThud();
-            reviewIds.add(quizQuestion.id);
-            saveStorage();
-          }
+          handleQuizSelection(sign, btn, optsBox);
         });
         optsBox.appendChild(btn);
       });
+
+      if (quizMode === 'speed') {
+        runSpeedExposure();
+      } else {
+        // 일반 모드: 선명한 이미지, 블러 마스크 해제
+        qImg.classList.remove('is-blurred');
+        blurMask.classList.remove('show');
+      }
+    }
+
+    function runSpeedExposure() {
+      clearSpeedTimers();
+      const t = I18N_UI[currentLang] || I18N_UI.ko;
+      const qImg = document.getElementById('quiz-target-img');
+      const blurMask = document.getElementById('speed-blur-mask');
+      const timerStatus = document.getElementById('speed-timer-status');
+      const timerBar = document.getElementById('speed-timer-bar');
+
+      // 1.5초 동안 선명하게 노출
+      qImg.classList.remove('is-blurred');
+      blurMask.classList.remove('show');
+      timerStatus.textContent = t.speedTimerCatching;
+      timerBar.style.transition = 'none';
+      timerBar.style.width = '100%';
+
+      playBeep(580, 'sine', 0.08);
+
+      // 애니메이션 바 시작 (1.5초 동안 감소)
+      setTimeout(() => {
+        timerBar.style.transition = `width ${SPEED_DURATION}ms linear`;
+        timerBar.style.width = '0%';
+      }, 30);
+
+      // 1.5초 경과 시 블러 필터 및 물음표 마스크 적용
+      speedTimerTimeout = setTimeout(() => {
+        qImg.classList.add('is-blurred');
+        blurMask.classList.add('show');
+        timerStatus.textContent = t.speedTimerGuess;
+        playBeep(320, 'sine', 0.1);
+      }, SPEED_DURATION);
+    }
+
+    function handleQuizSelection(selectedSign, clickedBtn, optsBox) {
+      clearSpeedTimers();
+      const t = I18N_UI[currentLang] || I18N_UI.ko;
+      const qImg = document.getElementById('quiz-target-img');
+      const blurMask = document.getElementById('speed-blur-mask');
+      const timerStatus = document.getElementById('speed-timer-status');
+      const scoreBadge = document.getElementById('speed-score-badge');
+
+      // 선택지 비활성화
+      const allBtns = optsBox.querySelectorAll('.quiz-opt-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      // 정답 확인을 위해 블러 해제
+      qImg.classList.remove('is-blurred');
+      blurMask.classList.remove('show');
+
+      if (selectedSign.id === quizQuestion.id) {
+        clickedBtn.classList.add('correct');
+        playSuccessChime();
+        speakKorean(quizQuestion.nameKorean, quizQuestion.id);
+
+        if (quizMode === 'speed') {
+          speedScore += 100;
+          scoreBadge.textContent = `⚡ ${speedScore} pt`;
+          timerStatus.textContent = t.speedSuccessMsg;
+        }
+
+        learnedIds.add(quizQuestion.id);
+        saveStorage();
+
+        setTimeout(() => {
+          quizQuestionCount++;
+          startNewQuizQuestion();
+        }, 1400);
+      } else {
+        clickedBtn.classList.add('wrong');
+        playNopeThud();
+
+        allBtns.forEach(b => {
+          if (b.innerText.includes(quizQuestion.nameKorean)) {
+            b.classList.add('correct');
+          }
+        });
+
+        if (quizMode === 'speed') {
+          timerStatus.textContent = `❌ ${quizQuestion.nameKorean}`;
+        }
+
+        reviewIds.add(quizQuestion.id);
+        saveStorage();
+
+        setTimeout(() => {
+          quizQuestionCount++;
+          startNewQuizQuestion();
+        }, 1600);
+      }
     }
 
     function shuffleArray(array) {

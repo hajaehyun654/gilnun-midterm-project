@@ -98,7 +98,18 @@ if (scriptMatch) {
   }
 }
 
-// 3. Check 5 Specification Documents for Camera Deletion & Consistency
+// Check 1.5s Speed Catch Mode in index.html
+if (indexHtml.includes('id="btn-mode-speed"') &&
+    indexHtml.includes('id="speed-timer-bar"') &&
+    indexHtml.includes('id="speed-blur-mask"') &&
+    indexHtml.includes('runSpeedExposure')) {
+  console.log('  [PASS] 1.5s Speed Catch mode (DOM & JS Engine) verified in index.html!');
+} else {
+  console.error('  [FAIL] 1.5s Speed Catch components missing from index.html!');
+  allGood = false;
+}
+
+// 3. Check 5 Specification Documents for Camera Deletion & Speed Catch Consistency
 console.log('\n[CHECK 3] Validating 5 Official Specification Documents...');
 const specDir = path.join(rootDir, '정식명세서');
 const specFiles = [
@@ -123,6 +134,14 @@ specFiles.forEach(file => {
     allGood = false;
   } else {
     console.log(`  [PASS] ${file}: 0 camera/OCR keywords found (Clean)`);
+  }
+
+  // Check 1.5s Speed Catch integration
+  if (content.includes('스피드') || content.includes('Speed Catch') || content.includes('SPEED_CATCH')) {
+    console.log(`  [PASS] ${file}: 1.5s Speed Catch mode documented!`);
+  } else {
+    console.error(`  [FAIL] ${file}: Missing 1.5s Speed Catch documentation!`);
+    allGood = false;
   }
 });
 
