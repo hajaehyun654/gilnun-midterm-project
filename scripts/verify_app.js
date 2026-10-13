@@ -9,10 +9,10 @@ console.log('=== VERIFYING SIGNKO (간판콕) APP & 5 SPECIFICATIONS ===\n');
 
 let allGood = true;
 
-// 1. Check 15 Signs Data, Images, Audios, i18n
+// 1. Check 100 Signs Data, Images, Audios, i18n
 console.log(`[CHECK 1] Validating ${signs.length} signs...`);
-if (signs.length !== 15) {
-  console.error(`  [FAIL] Expected 15 signs, got ${signs.length}`);
+if (signs.length !== 100) {
+  console.error(`  [FAIL] Expected 100 signs, got ${signs.length}`);
   allGood = false;
 }
 
@@ -64,7 +64,7 @@ signs.forEach((s) => {
     allGood = false;
   }
 });
-console.log('  [PASS] All 15 signs, images, and audios verified!');
+console.log('  [PASS] All 100 signs, images, and audios verified!');
 
 // 2. Check Absence of Camera/Scanner in index.html
 console.log('\n[CHECK 2] Validating Camera Deletion in index.html...');

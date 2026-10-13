@@ -83,6 +83,23 @@ async function run() {
     if (sign.id === 'lei_002') textToSpeak = '피시방'; // 'PC방' 자연스러운 발음 유도
     if (sign.id === 'eme_003') textToSpeak = '지구대, 파출소';
     if (sign.id === 'shp_001') textToSpeak = '편의점';
+    if (sign.id === 'res_007') textToSpeak = '메가커피';
+    if (sign.id === 'res_010') textToSpeak = '한우 숯불갈비';
+    if (sign.id === 'res_011') textToSpeak = '감자탕, 뼈해장국';
+    if (sign.id === 'res_013') textToSpeak = '냉면, 칼국수';
+    if (sign.id === 'res_014') textToSpeak = '중국집, 짜장면, 짬뽕';
+    if (sign.id === 'res_015') textToSpeak = '곱창, 막창';
+    if (sign.id === 'res_018') textToSpeak = '족발, 보쌈';
+    if (sign.id === 'eme_004') textToSpeak = '치과';
+    if (sign.id === 'eme_010') textToSpeak = '응급실, 종합병원';
+    if (sign.id === 'shp_006') textToSpeak = '아트박스, 문구점';
+    if (sign.id === 'shp_007') textToSpeak = '전통시장';
+    if (sign.id === 'shp_008') textToSpeak = '대형마트';
+    if (sign.id === 'shp_011') textToSpeak = '지하철역';
+    if (sign.id === 'lei_008') textToSpeak = '볼링장, 락볼링장';
+    if (sign.id === 'lei_009') textToSpeak = '오락실';
+    if (sign.id === 'lei_010') textToSpeak = '만화카페';
+    if (sign.id === 'lei_011') textToSpeak = '미용실';
 
     try {
       await synthesizeText(textToSpeak, `${sign.id}.mp3`);
