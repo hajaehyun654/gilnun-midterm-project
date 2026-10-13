@@ -6162,27 +6162,56 @@
     let undoHistory = [];
     let currentStreak = 5;
 
-    // Web Audio 사운드 합성기
+    // Web Audio 사운드 합성기 (경쾌한 정답 띵! & 오답 부저 삐-!)
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function playBeep(freq = 440, type = 'sine', duration = 0.1) {
+    function playBeep(freq = 440, type = 'sine', duration = 0.1, gainVal = 0.08) {
       if (audioCtx.state === 'suspended') audioCtx.resume();
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = type;
       osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
       osc.start();
       osc.stop(audioCtx.currentTime + duration);
     }
+
+    // 퀴즈 정답 / 학습 성공: 경쾌하고 청아한 2화음 '띵~!' 사운드 (C6 1046.5Hz + G6 1568Hz 하모닉스 벨)
     function playSuccessChime() {
-      playBeep(523.25, 'triangle', 0.1);
-      setTimeout(() => playBeep(659.25, 'triangle', 0.15), 100);
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      [1046.5, 1568.0].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.18, now + idx * 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.03 + 0.55);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.03);
+        osc.stop(now + idx * 0.03 + 0.55);
+      });
     }
+
+    // 퀴즈 오답 / 모름: 퀴즈쇼 스타일의 묵직한 듀얼톤 톱니파 '삐-!(Buzzer)' 부저음 (145Hz + 153Hz)
     function playNopeThud() {
-      playBeep(220, 'sawtooth', 0.15);
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const now = audioCtx.currentTime;
+      [145, 153].forEach(freq => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.28);
+      });
     }
 
     // Typecast AI Voice (필재) MP3 우선 재생 + Web Speech API 폴백
