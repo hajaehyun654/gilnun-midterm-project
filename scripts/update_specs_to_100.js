@@ -1,6 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
+throw new Error('Deprecated: this historical utility rewrites the specifications for a 100-sign dataset. Do not run it on the current 150-sign project.');
+
 const specDir = path.join(__dirname, '..', '정식명세서');
 
 // 1. PRD_SRS_통합명세서.md

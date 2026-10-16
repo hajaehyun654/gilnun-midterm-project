@@ -1,6 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
+throw new Error('Deprecated: this historical generator overwrites the current specifications with obsolete claims. Edit the specification files directly.');
+
 const specDir = path.join(__dirname, '..', '정식명세서');
 
 // 1. PRD_SRS_통합명세서.md

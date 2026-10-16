@@ -48,8 +48,9 @@ try {
 
 console.log('\n==============================================');
 if (pass) {
-  console.log('🎉 100% PASS: ANDROID EMULATOR SETUP COMPLETE! 🎉');
-  console.log('To start emulator: Double-click start_emulator.bat or run emulator -avd SignKo_Galaxy_Device');
+  console.log('✅ Emulator and AVD configuration checks passed.');
+  console.log('This checks the emulator setup only; it does not verify that a SignKo Android app is installed.');
+  console.log('To start the emulator: double-click start_emulator.bat or run emulator -avd SignKo_Galaxy_Device');
 } else {
   console.log('❌ EMULATOR SETUP INCOMPLETE');
 }

@@ -2,21 +2,9 @@ const fs = require('fs');
 const path = require('path');
 
 const rootDir = path.join(__dirname, '..');
-const imgDir = path.join(rootDir, 'images');
-const scratchDir = 'C:\\Users\\wogus\\.gemini\\antigravity-cli\\brain\\c8cba5fa-0e3c-41e9-a0f8-7445b2f60dad\\scratch';
+const scratchDir = path.join(rootDir, '.tmp', 'image-candidates');
 const candDir = path.join(scratchDir, 'cands');
 if (!fs.existsSync(candDir)) fs.mkdirSync(candDir, { recursive: true });
-
-// 1. Copy res_012.jpg (간장게장 round sign) -> res_036.jpg
-fs.copyFileSync(path.join(imgDir, 'res_012.jpg'), path.join(imgDir, 'res_036.jpg'));
-console.log('Copied res_012.jpg -> res_036.jpg (간장게장 sign)');
-
-// 2. Copy test_tanghulu_0.jpg (왕가반점 Chinese restaurant sign) -> res_014.jpg
-const tang0 = path.join(scratchDir, 'test_tanghulu_0.jpg');
-if (fs.existsSync(tang0)) {
-  fs.copyFileSync(tang0, path.join(imgDir, 'res_014.jpg'));
-  console.log('Copied test_tanghulu_0.jpg -> res_014.jpg (왕가반점 중국집 sign)');
-}
 
 const TARGET_20 = [
   { id: 'res_012', q: '땅스부대찌개 매장 외관', kw: ['부대찌개'] },

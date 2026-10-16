@@ -146,6 +146,7 @@ async function generateAllAudios() {
 
 function mergeAndSyncFiles() {
   console.log('=== [STEP 3] Merging 150 Signs into sample_signs.json & index.html ===');
+  validateNewSignAssets();
   const existingSigns = JSON.parse(fs.readFileSync(samplePath, 'utf8'));
   const existingMap = new Map();
   existingSigns.forEach(s => existingMap.set(s.id, s));
@@ -157,16 +158,17 @@ function mergeAndSyncFiles() {
 
   const all150Signs = Array.from(existingMap.values());
   console.log(`Total merged signs count: ${all150Signs.length}`);
+  if (all150Signs.length !== 150) throw new Error(`Expected 150 unique signs, found ${all150Signs.length}`);
 
   const catCounts = {};
   all150Signs.forEach(s => {
     catCounts[s.category] = (catCounts[s.category] || 0) + 1;
   });
   console.log('Category breakdown:', catCounts);
-
-  // Save sample_signs.json
-  fs.writeFileSync(samplePath, JSON.stringify(all150Signs, null, 2), 'utf8');
-  console.log('Updated 데이터/sample_signs.json!');
+  const expectedCounts = { restaurant: 50, emergency: 30, shopping: 35, leisure: 35 };
+  if (Object.keys(expectedCounts).some(category => catCounts[category] !== expectedCounts[category])) {
+    throw new Error(`Unexpected category distribution: ${JSON.stringify(catCounts)}`);
+  }
 
   // Update index.html
   let html = fs.readFileSync(indexHtmlPath, 'utf8');
@@ -185,8 +187,31 @@ function mergeAndSyncFiles() {
     '// 1. 대표 150개 핵심 간판 데이터셋 (식당 50개, 응급 30개, 쇼핑 35개, 놀거리 35개)'
   );
 
-  fs.writeFileSync(indexHtmlPath, html, 'utf8');
-  console.log('Updated index.html with all 150 signs!');
+  const tempDir = path.join(rootDir, '.tmp');
+  fs.mkdirSync(tempDir, { recursive: true });
+  const tempSamplePath = path.join(tempDir, 'sample_signs.json.tmp');
+  const tempHtmlPath = path.join(tempDir, 'index.html.tmp');
+  fs.writeFileSync(tempSamplePath, JSON.stringify(all150Signs, null, 2), 'utf8');
+  fs.writeFileSync(tempHtmlPath, html, 'utf8');
+  fs.renameSync(tempSamplePath, samplePath);
+  fs.renameSync(tempHtmlPath, indexHtmlPath);
+  console.log('Updated 데이터/sample_signs.json and index.html!');
+}
+
+function validateNewSignAssets() {
+  const missing = [];
+  for (const sign of NEW_50_SIGNS_BATCH2) {
+    const imagePath = path.join(rootDir, sign.imageUrl);
+    const audioPath = path.join(audioDir, `${sign.id}.mp3`);
+    if (!fs.existsSync(imagePath) || fs.statSync(imagePath).size < 15000) missing.push(`image:${sign.id}`);
+    if (!fs.existsSync(audioPath) || fs.statSync(audioPath).size < 5000) missing.push(`audio:${sign.id}`);
+    for (const lang of ['ko', 'en', 'zh', 'ja']) {
+      if (!sign.summary?.[lang] || !sign.description?.[lang] || !sign.visitTips?.[lang]?.length) {
+        missing.push(`translation:${sign.id}:${lang}`);
+      }
+    }
+  }
+  if (missing.length) throw new Error(`Refusing to merge incomplete batch (${missing.length} missing items): ${missing.slice(0, 12).join(', ')}`);
 }
 
 async function main() {

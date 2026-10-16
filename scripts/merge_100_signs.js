@@ -2,6 +2,8 @@ const fs = require('fs');
 const path = require('path');
 const { NEW_50_SIGNS } = require('./new_50_signs_data');
 
+throw new Error('Deprecated: this historical utility rebuilds the dataset to 100 signs. Use the validated 150-sign workflow instead.');
+
 const rootDir = path.join(__dirname, '..');
 const samplePath = path.join(rootDir, '데이터', 'sample_signs.json');
 const indexHtmlPath = path.join(rootDir, 'index.html');

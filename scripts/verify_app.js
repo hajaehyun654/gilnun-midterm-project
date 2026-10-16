@@ -9,14 +9,14 @@ console.log('=== VERIFYING SIGNKO (간판콕) APP & 5 SPECIFICATIONS ===\n');
 
 let allGood = true;
 
-// 1. Check 100 Signs Data, Images, Audios, i18n
+// 1. Check 150 Signs Data, Images, Audios, i18n
 console.log(`[CHECK 1] Validating ${signs.length} signs...`);
-if (signs.length !== 100) {
-  console.error(`  [FAIL] Expected 100 signs, got ${signs.length}`);
+if (signs.length !== 150) {
+  console.error(`  [FAIL] Expected 150 signs, got ${signs.length}`);
   allGood = false;
 }
 
-const expectedLangs = ['ko', 'en', 'ch', 'ja'];
+const expectedLangs = ['ko', 'en', 'zh', 'ja'];
 
 signs.forEach((s) => {
   // Check image
@@ -64,7 +64,7 @@ signs.forEach((s) => {
     allGood = false;
   }
 });
-console.log('  [PASS] All 100 signs, images, and audios verified!');
+if (allGood) console.log('  [PASS] All 150 signs, images, and audios verified!');
 
 // 2. Check Absence of Camera/Scanner in index.html
 console.log('\n[CHECK 2] Validating Camera Deletion in index.html...');
@@ -91,7 +91,7 @@ const scriptMatch = indexHtml.match(/<script>([\s\S]*?)<\/script>/);
 if (scriptMatch) {
   try {
     new Function(scriptMatch[1]);
-    console.log('  [PASS] index.html JavaScript syntax is 100% valid');
+    console.log('  [PASS] index.html JavaScript parses without syntax errors');
   } catch (e) {
     console.error('  [FAIL] JavaScript syntax error in index.html:', e.message);
     allGood = false;

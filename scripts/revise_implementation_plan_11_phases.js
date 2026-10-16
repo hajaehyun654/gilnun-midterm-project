@@ -1,6 +1,8 @@
 const fs = require('fs');
 const path = require('path');
 
+throw new Error('Deprecated: this historical generator overwrites the current implementation plan with obsolete metadata. Edit the specification directly.');
+
 const filePath = path.join(__dirname, '..', '정식명세서', '구현_계획서.md');
 
 const newPlanContent = `# [구현 계획서] 외국인을 위한 한국 간판 학습 앱 (SignKo)
@@ -14,7 +16,7 @@ const newPlanContent = `# [구현 계획서] 외국인을 위한 한국 간판 �
 - **작업 디렉터리**: \`C:\\003\\중간고사 대체과제\\\`
 - **대상 플랫폼**: Android (Samsung Galaxy 전용 뷰포트 & One UI 대응) / Windows 개발 환경
 - **백엔드 인프라**: Cloudflare Workers (Wrangler CLI), Cloudflare R2 (간판 이미지 스토리지)
-- **다국어(i18n) 지원**: 한국어(\`ko\`), 영어(\`en\`), 중국어(\`ch\`), 일본어(\`ja\`) 4대 언어 런타임 동적 전환
+- **다국어(i18n) 지원**: 한국어(\`ko\`), 영어(\`en\`), 중국어(\`zh\`), 일본어(\`ja\`) 4대 언어 런타임 동적 전환
 - **기준 분석서**: [요구사항_분석서.md](file:///C:/003/%EC%A4%91%EA%B0%84%EA%B3%A0%EC%82%AC%20%EB%8C%80%EC%B2%B4%EA%B3%BC%EC%A0%9C/%EC%A0%95%EC%8B%9D%EB%AA%85%EC%84%B8%EC%84%9C/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD_%EB%B6%84%EC%84%9D%EC%84%9C.md) (v1.2 PRD & SRS 통합본)
 - **기준 설계서**: [소프트웨어_설계서.md](file:///C:/003/%EC%A4%91%EA%B0%84%EA%B3%A0%EC%82%AC%20%EB%8C%80%EC%B2%B4%EA%B3%BC%EC%A0%9C/%EC%A0%95%EC%8B%9D%EB%AA%85%EC%84%B8%EC%84%9C/%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4_%EC%84%A4%EA%B3%84%EC%84%9C.md) (5대 핵심 설계 철학 & 경량 헥사고날)
 - **기준 화면설계서**: [화면설계서_UIUX.md](file:///C:/003/%EC%A4%91%EA%B0%84%EA%B3%A0%EC%82%AC%20%EB%8C%80%EC%B2%B4%EA%B3%BC%EC%A0%9C/%EC%A0%95%EC%8B%9D%EB%AA%85%EC%84%B8%EC%84%9C/%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C_UIUX.md) (와이어프레임 & 엣지케이스)
@@ -45,7 +47,7 @@ const newPlanContent = `# [구현 계획서] 외국인을 위한 한국 간판 �
 | :--- | :--- | :--- | :--- |
 | **Phase 01** | **프로젝트 뼈대 & 기본 환경 초기화** | • Expo/React Native 프로젝트 생성 및 TypeScript 엄격 모드 설정<br>• 레이어드 폴더 구조(\`:core\`, \`:feature\`) 및 Wrangler 설정 | • \`package.json\`, \`tsconfig.json\`<br>• \`backend/wrangler.toml\` |
 | **Phase 02** | **100종 데이터셋 & 에셋 번들링** | • \`sample_signs.json\` 100종 정품 데이터 정제 배치 (식당 34, 응급 20, 쇼핑 23, 놀거리 23)<br>• \`images/\` 100장 실물 외관 사진 및 번들 에셋 파이프라인 구성 | • \`assets/data/seed_signs.json\`<br>• \`assets/images/*.jpg\` (100장) |
-| **Phase 03** | **Typecast AI 음원 & 다국어(i18n)** | • Typecast AI 필재 성우 100종 MP3 음원(\`audio/\`) 로컬 연동<br>• 한국어(KO), 영어(EN), 중국어(CH), 일본어(JA) 다국어 번들 사전 | • \`assets/audio/*.mp3\` (100개)<br>• \`:core:i18n\` 다국어 딕셔너리 |
+| **Phase 03** | **Typecast AI 음원 & 다국어(i18n)** | • Typecast AI 필재 성우 100종 MP3 음원(\`audio/\`) 로컬 연동<br>• 한국어(KO), 영어(EN), 중국어(zh), 일본어(JA) 다국어 번들 사전 | • \`assets/audio/*.mp3\` (100개)<br>• \`:core:i18n\` 다국어 딕셔너리 |
 | **Phase 04** | **로컬 저장소 (AsyncStorage) 영속성** | • \`UserProgress\` 엔티티 로컬 스토리지 CRUD 어댑터 구현<br>• 학습 완료 목록(\`learnedIds\`), 오답 목록(\`reviewIds\`) 영속화 | • \`:core:storage\` 영속성 계층<br>• 앱 재시작 복원 단위 테스트 |
 | **Phase 05** | **단어장 카드 & 3D 플립 인터랙션** | • 카드 앞면(실물 사진, 한글, 로마자, 발음버튼) 구현<br>• 카드 뒷면(업종, 상세 설명, 다국어 팁) 및 3D 플립 애니메이션 | • \`<FlipCardItem />\` 컴포넌트<br>• 300ms 3D 카드 회전 완성 |
 | **Phase 06** | **틴더형 스와이프 물리 엔진 & Undo** | • Reanimated 3 기반 좌우 드래그 물리 모션 및 회전 각도 보간<br>• \`Gesture.Exclusive\` 제스처 충돌 방지 및 ↩️ 되돌리기(Undo) 스택 | • \`<TinderCardDeck />\` 엔진<br>• 60fps 무지연 스와이프 인터랙션 |
@@ -87,7 +89,7 @@ const newPlanContent = `# [구현 계획서] 외국인을 위한 한국 간판 �
 - **작업 목표**: 100개 Typecast AI 음성 에셋 연동 및 4개 국어 실시간 번역 사전 탑재
 - **세부 내용**:
   - Typecast AI 필재 성우 100종 MP3 음원(\`audio/*.mp3\`)을 \`assets/audio/\`에 번들링
-  - 한국어(KO), 영어(EN), 중국어(CH), 일본어(JA) 4대 언어팩 리소스 구성
+  - 한국어(KO), 영어(EN), 중국어(zh), 일본어(JA) 4대 언어팩 리소스 구성
   - 런타임 언어 스위처(\`currentLang\`) 및 텍스트 반응형 바인딩 구현
 - **완료 정의 (DoD)**:
   - 언어 전환 시 모든 UI 텍스트가 깜빡임 없이 즉각 변경되고 음원 재생 가용 확인
@@ -177,7 +179,7 @@ const newPlanContent = `# [구현 계획서] 외국인을 위한 한국 간판 �
 - **세부 내용**:
   - 하단 3대 글로벌 내비게이션 탭 (학습 Study, 도감 Pokedex, 퀴즈 Quiz) 통합
   - 삼성 갤럭시 One UI 소프트웨어 3버튼 내비게이션 및 물리 뒤로가기 제어
-  - 4개 국어(KO, EN, CH, JA) 전수 검증 및 회귀 테스트 100% 통과
+  - 4개 국어(KO, EN, zh, JA) 전수 검증 및 회귀 테스트 100% 통과
 - **완료 정의 (DoD)**:
   - 전체 앱 흐름이 단 한 건의 크래시 없이 60fps로 매끄럽게 동작 확인
 

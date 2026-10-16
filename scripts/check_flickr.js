@@ -8,9 +8,9 @@ async function checkFlickr() {
     const html = await res.text();
     console.log('Flickr search HTML length:', html.length);
     const keyMatch = html.match(/"api_key":"([a-f0-9]+)"/) || html.match(/apiKey:\s*"([a-f0-9]+)"/);
-    console.log('API key match:', keyMatch ? keyMatch[1] : 'none');
+    console.log('API key matzh:', keyMatch ? keyMatch[1] : 'none');
     const modelMatch = html.match(/_data":(\{.*?\})\s*,\s*"root/);
-    console.log('Data model match:', modelMatch ? 'found' : 'none');
+    console.log('Data model matzh:', modelMatch ? 'found' : 'none');
   } catch (e) {
     console.error(e.message);
   }

@@ -5,7 +5,7 @@
  *   - emergency: 10 items (eme_021 ~ eme_030) -> Total 30
  *   - shopping: 12 items (shp_024 ~ shp_035) -> Total 35
  *   - leisure: 12 items (lei_024 ~ lei_035) -> Total 35
- * High-quality multilingual translations (KO, EN, CH, JA)
+ * High-quality multilingual translations (KO, EN, zh, JA)
  */
 
 const NEW_50_SIGNS_BATCH2 = [
@@ -23,13 +23,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "인삼·찹쌀 한국 전통 보양 닭백숙 전문점",
       en: "Ginseng Chicken Soup (Samgyetang) Restaurant",
-      ch: "韩式人参鸡汤传统滋补专门店",
+      zh: "韩式人参鸡汤传统滋补专门店",
       ja: "高麗人参・もち米入り参鶏湯（サムゲタン）専門店"
     },
     description: {
       ko: "어린 닭의 배 속에 찹쌀, 인삼, 대추, 마늘을 채워 뚝배기에 푹 고아낸 한국의 대표적인 여름철 원기회복 보양식 식당입니다.",
       en: "A traditional Korean nourishing soup restaurant serving whole young chicken stuffed with glutinous rice, ginseng, jujube, and garlic in boiling stone pots.",
-      ch: "将童子鸡腹中塞满糯米、高丽参、红枣与大蒜，在石锅中慢火炖煮的韩国代表性传统滋补养生餐厅。",
+      zh: "将童子鸡腹中塞满糯米、高丽参、红枣与大蒜，在石锅中慢火炖煮的韩国代表性传统滋补养生餐厅。",
       ja: "若鶏のお腹にもち米、高麗人参、ナツメ、ニンニクを詰めて石鍋でじっくり煮込んだ韓国伝統の滋養強壮スープ専門店です。"
     },
     visitTips: {
@@ -43,7 +43,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Mix the glutinous rice inside the chicken with the broth like savory porridge",
         "Many places serve a complimentary shot of ginseng liquor (Insamju) with the meal"
       ],
-      ch: [
+      zh: [
         "在小碟中倒入粗盐与黑胡椒，蘸着鲜嫩鸡肉食用",
         "将鸡肚里的糯米饭拌入浓汤中像粥一样享用",
         "许多老店会随餐附赠一小杯传统人参酒助兴"
@@ -68,13 +68,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "'밥도둑' 간장·매콤 양념 숙성 꽃게장 전문점",
       en: "Soy & Spicy Marinated Raw Crab (Gejang) Diner",
-      ch: "韩式酱油蟹与辣酱蟹专门店",
+      zh: "韩式酱油蟹与辣酱蟹专门店",
       ja: "カンジャンケジャン（ワタリガニの醤油漬け）専門店"
     },
     description: {
       ko: "신선한 생꽃게를 비법 간장 달인 물이나 매콤한 고추장 양념에 숙성시켜 먹는 한국 고유의 별미로, 밥 한 공기를 금세 비우게 해 '밥도둑'이라 불립니다.",
       en: "A specialty restaurant serving fresh raw crabs marinated in savory soy sauce or spicy chili sauce—nicknamed 'Rice Thief' in Korea for its addictive umami.",
-      ch: "将新鲜生梭子蟹浸泡在秘制酱油或甜辣酱中腌制熟成的韩国特色美食，因极其下饭而在韩国被称为“偷饭贼”。",
+      zh: "将新鲜生梭子蟹浸泡在秘制酱油或甜辣酱中腌制熟成的韩国特色美食，因极其下饭而在韩国被称为“偷饭贼”。",
       ja: "新鮮な生のワタリガニを秘伝の醤油ダレや甘辛ヤンニョムに漬け込んだ韓国ならではの絶品料理で、「ご飯泥棒」と呼ばれる人気店です。"
     },
     visitTips: {
@@ -88,7 +88,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Mix warm white rice and sesame oil directly inside the crab shell (Geddakji) with the roe",
         "Note that the crab is uncooked (marinated raw), so check for shellfish allergies"
       ],
-      ch: [
+      zh: [
         "戴上一次性塑料手套，轻轻挤压蟹身即可挤出鲜甜果冻般的蟹肉",
         "把热腾腾的白米饭、香油和海苔碎拌进蟹壳黄里吃是灵魂吃法",
         "生腌蟹属于生鲜甲壳类料理，海鲜过敏者请谨慎食用"
@@ -113,13 +113,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "수조 속 살아있는 생선 즉석 활어회 & 매운탕 식당",
       en: "Live Sliced Raw Fish (Hoe) & Seafood Restaurant",
-      ch: "韩式活鱼生鱼片与海鲜水产餐厅",
+      zh: "韩式活鱼生鱼片与海鲜水产餐厅",
       ja: "韓国式活魚刺し身（フェ）＆海鮮料理店"
     },
     description: {
       ko: "가게 앞 파란 수조에 헤엄치는 광어, 우럭, 연어 등을 주문 즉시 잡아 썰어주며, 푸짐한 밑반찬(스끼다시)과 얼큰한 매운탕을 함께 즐기는 해산물 식당입니다.",
       en: "Easily spotted by blue fish tanks outside, these restaurants slice live flounder or rockfish to order, served with abundant side dishes and spicy fish stew.",
-      ch: "门口摆放着蓝色水族箱的海鲜餐厅，现捞现切比目鱼、石斑鱼等活鱼刺身，并附赠丰盛小菜与鲜辣鱼汤。",
+      zh: "门口摆放着蓝色水族箱的海鲜餐厅，现捞现切比目鱼、石斑鱼等活鱼刺身，并附赠丰盛小菜与鲜辣鱼汤。",
       ja: "店先の青い水槽が目印の海鮮食堂。ヒラメやクロソイなどを注文後にさばき、多彩な突き出しやピリ辛のアラ鍋（メウンタン）と一緒に楽しめます。"
     },
     visitTips: {
@@ -133,7 +133,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "After finishing the sashimi, ask for 'Maeuntang' (spicy fish bone stew) for a small extra fee",
         "Signs ending in 'Susan' (수산 - Fisheries) or 'Hoetjip' (횟집) both indicate raw fish restaurants"
       ],
-      ch: [
+      zh: [
         "将生鱼片蘸取甜辣醋酱、芥末酱油或包饭酱，用苏子叶或生菜包裹食用",
         "吃完生鱼片后只需加几千韩元，就能点一锅用鱼骨现煮的鲜辣鱼汤（매운탕）",
         "招牌上写着“OO水产（수산）”或“OO生鱼片店（횟집）”都代表活鱼刺身餐厅"
@@ -158,13 +158,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "숙성 묵은지와 돼지고기 양은냄비 찌개·볶음 식당",
       en: "Kimchi Stew & Spicy Stir-fried Pork Diner",
-      ch: "韩式泡菜汤与辣炒猪肉专门店",
+      zh: "韩式泡菜汤与辣炒猪肉专门店",
       ja: "熟成キムチチゲ＆豚肉トゥルチギ専門店"
     },
     description: {
       ko: "잘 익은 김치와 두툼한 생돼지고기를 양은냄비에 보글보글 끓여내거나 매콤하게 볶아(두루치기) 갓 지은 대접밥과 비벼 먹는 한국인의 소울푸드 식당입니다.",
       en: "A beloved everyday Korean diner boiling aged kimchi and thick pork chunks in a pot at your table, or stir-frying them spicy (Duruchigi) with ramen noodles.",
-      ch: "在桌上用黄铜锅现煮陈年泡菜与厚切猪肉，或做成香辣炒猪肉（두루치기），配大碗米饭和拉面吃的韩国灵魂美食店。",
+      zh: "在桌上用黄铜锅现煮陈年泡菜与厚切猪肉，或做成香辣炒猪肉（두루치기），配大碗米饭和拉面吃的韩国灵魂美食店。",
       ja: "熟成キムチと厚切り豚肉をテーブルの鍋でグツグツ煮込むキムチチゲや、甘辛く炒めるトゥルチギを提供する韓国の定番大衆食堂です。"
     },
     visitTips: {
@@ -178,7 +178,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Scoop the stew and crushed seaweed flakes into your wide rice bowl to mix and eat",
         "Order a fluffy rolled omelet (Gyeran-mari) on the side to balance the spicy and sour flavors"
       ],
-      ch: [
+      zh: [
         "推荐在沸腾的泡菜锅里加一份拉面饼（라면사리），面条吸满汤汁超级美味",
         "把泡菜、猪肉和桌上免费的海苔碎舀进大碗米饭里拌着吃",
         "点一份厚蛋烧（계란말이）作为配菜，可以完美中和泡菜的酸辣感"
@@ -203,13 +203,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "구수한 메밀면과 시원한 동치미·양념장 국수 전문점",
       en: "Buckwheat Noodles (Makguksu) Specialty Diner",
-      ch: "春川荞麦面与冷荞麦面专门店",
+      zh: "春川荞麦面与冷荞麦面专门店",
       ja: "韓国式そば（マッククス）＆ざるそば専門店"
     },
     description: {
       ko: "거칠고 구수한 메밀면에 매콤달콤한 양념장, 김가루, 깨소금을 얹고 살얼음 동동 띄운 동치미 육수를 부어 비벼 먹는 강원도식 전통 메밀국수 식당입니다.",
       en: "A refreshing noodle house specializing in rustic buckwheat noodles topped with spicy-sweet sauce, seaweed, and icy radish water broth (Dongchimi).",
-      ch: "以醇香粗犷的荞麦面搭配秘制甜辣酱、海苔碎，再浇上冰镇水萝卜泡菜汤（동치미）拌食的传统荞麦面馆。",
+      zh: "以醇香粗犷的荞麦面搭配秘制甜辣酱、海苔碎，再浇上冰镇水萝卜泡菜汤（동치미）拌食的传统荞麦面馆。",
       ja: "香り高いそば粉麺に甘辛いタレと海苔、ゴマをのせ、シャリシャリに凍った大根水キムチ（トンチミ）スープをかけて混ぜる韓国伝統のそば専門店です。"
     },
     visitTips: {
@@ -223,7 +223,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Customize your bowl using vinegar, mustard, sugar, and chilled Dongchimi broth on the table",
         "Pairs wonderfully with boiled pork slices (Suyuk) or buckwheat crepes (Memil-jeonbyeong)"
       ],
-      ch: [
+      zh: [
         "如果不吃辣，强烈推荐点紫苏油荞麦面（들기름 막국수），香气浓郁醇厚",
         "可根据口味添加桌上的食醋、芥末、白糖以及冰镇水萝卜汤",
         "通常会搭配白切猪肉（수육）或荞麦煎饼卷一起享用"
@@ -248,13 +248,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "미꾸라지·민물고기를 갈아 끓인 진한 전통 보양 탕집",
       en: "Loach Soup (Chueotang) & Spicy Fish Stew House",
-      ch: "传统泥鳅汤与鲜辣淡水鱼汤店",
+      zh: "传统泥鳅汤与鲜辣淡水鱼汤店",
       ja: "ドジョウ汁（チュオタン）＆ピリ辛魚鍋専門店"
     },
     description: {
       ko: "미꾸라지를 뼈째 곱게 갈아 시래기, 들깨가루와 함께 걸쭉하게 끓여낸 추어탕이나 민물고기 매운탕을 파는 전통 보양 식당입니다.",
       en: "A hearty traditional soup restaurant serving finely ground loach simmered with dried radish greens and perilla powder—rich in calcium and protein.",
-      ch: "将泥鳅连骨精细研磨后，加入干萝卜叶和紫苏粉熬煮成浓郁醇厚汤品的韩国传统养生汤馆。",
+      zh: "将泥鳅连骨精细研磨后，加入干萝卜叶和紫苏粉熬煮成浓郁醇厚汤品的韩国传统养生汤馆。",
       ja: "ドジョウを骨ごとすり潰し、大根の葉（シレギ）やエゴマ粉とじっくり煮込んだ栄養満点の韓国伝統スープ専門店です。"
     },
     visitTips: {
@@ -268,7 +268,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Be cautious with 'Sancho' (Korean pepper powder) on the table—it has a strong citrusy-numbing aroma",
         "Add generous scoops of fresh chives and perilla seed powder for extra nutty richness"
       ],
-      ch: [
+      zh: [
         "绝大多数店铺都会把泥鳅完全打碎熬汤，看不见鱼的形状，非常容易入口",
         "桌上的花椒粉/山椒粉（산초가루）气味较重，建议先少量尝试",
         "加入满满的新鲜韭菜和紫苏籽粉会让汤头更加香浓"
@@ -293,13 +293,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "담백한 훈제오리·오리주물럭 & 회전구이 전문점",
       en: "Roast & Marinated Duck BBQ Restaurant",
-      ch: "韩式烤鸭肉與辣炒鸭肉专门店",
+      zh: "韩式烤鸭肉與辣炒鸭肉专门店",
       ja: "鴨肉ロース焼き・鴨プルコギ専門店"
     },
     description: {
       ko: "불포화지방산이 풍부한 생오리 로스구이, 매콤한 오리주물럭, 부드러운 훈제오리 또는 황토 진흙구이를 부추무침과 함께 즐기는 건강한 외식 장소입니다.",
       en: "A healthy Korean BBQ restaurant specializing in fresh duck slices, spicy marinated duck (Jumeulleok), or smoked duck served with fresh chive salad.",
-      ch: "主营鲜鸭肉烧烤、香辣腌制鸭肉（오리주물럭）、烟熏鸭或黄土泥烤鸭，搭配清爽韭菜沙拉的健康烤肉餐厅。",
+      zh: "主营鲜鸭肉烧烤、香辣腌制鸭肉（오리주물럭）、烟熏鸭或黄土泥烤鸭，搭配清爽韭菜沙拉的健康烤肉餐厅。",
       ja: "ヘルシーな鴨肉の塩焼き（ロスグイ）、甘辛いヤンニョム炒め（チュムルロク）、燻製鴨などをニラと一緒に楽しむ韓国式鴨料理専門店です。"
     },
     visitTips: {
@@ -313,7 +313,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Don't miss the fried rice mixed on the grill pan and the complimentary duck bone soup at the end",
         "If ordering 'Jinheuk-gui' (clay-baked whole duck), reserve at least 3 hours in advance"
       ],
-      ch: [
+      zh: [
         "把韭菜和洋葱放在鸭油上一起烤，蘸着甜芥末酱吃风味绝佳",
         "吃完肉后一定要在铁板上炒一份紫菜炒饭，通常还会附赠鲜美的鸭架汤",
         "若想品尝黄土泥烤全鸭（진흙구이），需提前3小时电话预约"
@@ -338,13 +338,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "자동 회전 숯불 양꼬치 & 셀프 재료 마라탕 전문점",
       en: "Lamb Skewers (Yang-kkochi) & Mala Soup Diner",
-      ch: "自动旋转炭火羊肉串与麻辣烫专门店",
+      zh: "自动旋转炭火羊肉串与麻辣烫专门店",
       ja: "自動回転ラム串焼き（ヤンコチ）＆麻辣湯専門店"
     },
     description: {
       ko: "테이블의 톱니바퀴 그릴 위에서 꼬치가 자동으로 빙글빙글 돌아가며 구워지는 양꼬치 구이집과, 원하는 채소·토핑을 볼에 담아 무게로 계산하는 마라탕 전문점입니다.",
       en: "Popular eateries in Korea featuring tabletop auto-rotating charcoal grills for lamb skewers dipped in cumin spice, alongside customizable DIY Mala hotpot bowls.",
-      ch: "配备桌面齿轮自动旋转烤架的炭火羊肉串店，以及自选食材称重计费、深受韩国年轻人喜爱的麻辣烫专门店。",
+      zh: "配备桌面齿轮自动旋转烤架的炭火羊肉串店，以及自选食材称重计费、深受韩国年轻人喜爱的麻辣烫专门店。",
       ja: "テーブルの自動回転グリルで焼くラム串（ヤンコチ）や、好きな具材をボウルに選んで量り売りで注文する韓国で大人気の麻辣湯（マーラータン）専門店です。"
     },
     visitTips: {
@@ -358,7 +358,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Rest cooked lamb skewers on the upper metal rack of the grill so they stay warm without burning",
         "Pair your meal with 'Guobaorou' (crispy sweet-and-sour glutinous rice pork)"
       ],
-      ch: [
+      zh: [
         "吃麻辣烫时先拿盆和夹子自选食材，去收银台称重并选择0至4级辣度",
         "烤熟的羊肉串可以架在烤炉上层的铁架上保温，防止烤焦",
         "点一份酥脆酸甜的锅包肉（꿔바로우）是韩国食客最爱的黄金搭配"
@@ -383,13 +383,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "가리비·키조개를 불판에 치즈와 구워 먹는 해산물 포차",
       en: "Grilled Clams & Scallops with Cheese BBQ",
-      ch: "炭火芝士烤贝壳与生蚝海鲜大排档",
+      zh: "炭火芝士烤贝壳与生蚝海鲜大排档",
       ja: "貝焼き（チョゲグイ）＆牡蠣焼き海鮮居酒屋"
     },
     description: {
       ko: "가리비, 키조개, 전복 등 신선한 패류를 테이블 화로 위에서 버터, 모차렐라 치즈, 매콤한 초장과 함께 지글지글 구워 먹는 한국식 해산물 구이 전문점입니다.",
       en: "Lively seafood BBQ spots where fresh scallops, pen shells, and clams are grilled right at your table topped with melted mozzarella cheese, butter, and chili sauce.",
-      ch: "在桌面炭火炉上将扇贝、江珧贝、鲍鱼搭配黄油、马苏里拉芝士与甜辣酱现烤现吃的韩式海鲜烧烤店。",
+      zh: "在桌面炭火炉上将扇贝、江珧贝、鲍鱼搭配黄油、马苏里拉芝士与甜辣酱现烤现吃的韩式海鲜烧烤店。",
       ja: "ホタテやタイラギ貝、アワビなどの新鮮な貝類を、テーブルのコンロでバターやモッツァレラチーズと一緒に焼いて食べる韓国式海鮮BBQ店です。"
     },
     visitTips: {
@@ -403,7 +403,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Dip cooked scallops into the bubbling foil tray of melted cheese and spicy tomato-chili sauce",
         "Finish your meal by ordering a pot of spicy Seafood Ramen (Haemul-ramyeon)"
       ],
-      ch: [
+      zh: [
         "贝壳受热后非常烫，请务必戴上店里提供的厚棉手套再用夹子操作",
         "将烤熟的扇贝肉裹满锡纸碗里沸腾的拉丝芝士和甜辣酱一起吃",
         "最后点一锅海鲜拉面（해물라면）收尾是绝佳选择"
@@ -428,13 +428,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "화끈한 불맛 매콤 해물 볶음 & 콩나물 비빔밥 식당",
       en: "Fiery Stir-Fried Octopus & Webfoot Octopus Diner",
-      ch: "火辣爆炒章鱼与小章鱼拌饭餐厅",
+      zh: "火辣爆炒章鱼与小章鱼拌饭餐厅",
       ja: "旨辛タコ炒め（ナクチポックム）＆イイダコ専門店"
     },
     description: {
       ko: "쫄깃한 낙지나 주꾸미를 불향 가득한 매콤 고추장 양념에 볶아내어, 아삭한 삶은 콩나물과 참기름을 넣은 밥에 쓱쓱 비벼 먹는 스트레스 해소 맛집입니다.",
       en: "A fiery seafood diner serving chewy octopus or webfoot octopus stir-fried in smoky chili paste, meant to be mixed into a big bowl of rice with bean sprouts.",
-      ch: "将Q弹的章鱼或小章鱼用大火爆炒出浓郁锅气，搭配爽脆豆芽菜、香油与大碗米饭拌食的韩式解压辣味餐厅。",
+      zh: "将Q弹的章鱼或小章鱼用大火爆炒出浓郁锅气，搭配爽脆豆芽菜、香油与大碗米饭拌食的韩式解压辣味餐厅。",
       ja: "プリプリのテナガダコ（ナクチ）やイイダコ（チュクミ）を直火の香り立つ激辛ダレで炒め、豆もやしとご飯に混ぜて食べる旨辛グルメ専門店です。"
     },
     visitTips: {
@@ -448,7 +448,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Wrap spicy webfoot octopus in a perilla leaf with flying fish roe and mayonnaise to tame the heat",
         "If cooked on an iron plate, order 'Nalchial Bokkeumbap' (flying fish roe fried rice) at the end"
       ],
-      ch: [
+      zh: [
         "水煮豆芽不要直接倒进热锅里，加在自己的米饭碗里拌着吃才能保持爽脆且不出水",
         "觉得太辣时，可以用苏子叶包着章鱼、飞鱼籽和蛋黄酱沙拉一起吃，香醇解辣",
         "铁板小章鱼吃完后，一定要用剩余酱汁炒一份飞鱼籽炒饭"
@@ -473,13 +473,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "시원하고 칼칼한 전주식 콩나물 해장 국밥 & 수란",
       en: "Jeonju-Style Bean Sprout Hangover Soup Diner",
-      ch: "全州式豆芽解酒汤饭与水波蛋专门店",
+      zh: "全州式豆芽解酒汤饭与水波蛋专门店",
       ja: "全州式豆もやしクッパ（コンナムルクッパ）専門店"
     },
     description: {
       ko: "멸치·다시마 육수에 아삭한 콩나물과 다진 김치, 오징어를 넣고 시원하게 끓여내며, 작은 그릇에 따로 나오는 반숙 계란(수란)과 함께 먹는 가성비 24시 해장국집입니다.",
       en: "A refreshing, budget-friendly 24-hour soup diner famous for clear, brisk bean sprout broth served with a separate poached egg (Suran) for breakfast or hangover relief.",
-      ch: "用鳀鱼海带高汤搭配爽脆豆芽、碎泡菜与鱿鱼熬煮的清爽汤饭，配有一小碗温泉水波蛋，是韩国人早餐与解酒的首选平价餐厅。",
+      zh: "用鳀鱼海带高汤搭配爽脆豆芽、碎泡菜与鱿鱼熬煮的清爽汤饭，配有一小碗温泉水波蛋，是韩国人早餐与解酒的首选平价餐厅。",
       ja: "煮干しと昆布の出汁にシャキシャキの豆もやしを入れてスッキリ煮込んだスープご飯。別皿の温泉卵（スラン）と一緒に食べる24時間営業も多い定番朝食・酔い覚まし食堂です。"
     },
     visitTips: {
@@ -493,7 +493,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Season the soup with salted fermented shrimp (Saeujeot); extra rice is often free",
         "Many branches open 24 hours or early morning, making it an ideal Korean breakfast spot"
       ],
-      ch: [
+      zh: [
         "先往水波蛋（수란）小碗里舀3~4勺热汤，捏碎海苔拌匀后一口喝下，极其鲜美",
         "用桌上的虾酱（새우젓）调节咸淡，许多店铺免费无限续加米饭和豆芽",
         "大多24小时营业或清晨开门，是体验地道韩式早餐的绝佳去处"
@@ -518,13 +518,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "선불 결제 후 매일 바뀌는 한식 반찬 무제한 뷔페",
       en: "All-You-Can-Eat Korean Home-Style Buffet & Driver's Diner",
-      ch: "韩式家常菜自助餐与司机食堂",
+      zh: "韩式家常菜自助餐与司机食堂",
       ja: "韓食ビュッフェ（食べ放題）＆ドライバーズ食堂"
     },
     description: {
       ko: "7,000~9,000원대의 저렴한 가격을 선불로 결제하면 제육볶음, 생선구이, 각종 나물과 국, 한강 라면까지 원하는 만큼 덜어 먹을 수 있는 초가성비 로컬 식당입니다.",
       en: "Ultra-value local cafeterias where paying ~$6-$7 upfront grants unlimited access to daily changing Korean home-style dishes, spicy pork, and soup.",
-      ch: "只需提前支付7000~9000韩元左右的亲民价格，即可无限畅吃每日更换的辣炒猪肉、烤鱼、各式凉拌野菜与汤品的超值本土自助餐厅。",
+      zh: "只需提前支付7000~9000韩元左右的亲民价格，即可无限畅吃每日更换的辣炒猪肉、烤鱼、各式凉拌野菜与汤品的超值本土自助餐厅。",
       ja: "7,000〜9,000ウォン前後の前払いで、豚肉のピリ辛炒めや焼き魚、日替わりの韓国惣菜、スープなどを好きなだけ盛り付けて食べられるコスパ最強のローカル食堂です。"
     },
     visitTips: {
@@ -538,7 +538,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Take as much as you can finish, and return your used dishes to the return rack ('Toesik-gu') after eating",
         "'Gisa-sikdang' literally means 'Taxi Driver's Diner'—a guaranteed badge of fast, delicious, and cheap food!"
       ],
-      ch: [
+      zh: [
         "进门先在收银台或自助机结账，随后拿餐盘自助打菜",
         "遵循勤拿少取原则，用餐完毕后需自行将餐盘送至餐具回收处（퇴식구）",
         "“기사식당（司机食堂）”原是出租车司机常去的餐厅，在韩国代表着上菜快、味道好、性价比极高"
@@ -563,13 +563,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "갓 쪄낸 꿀떡·인절미·송편 한국 전통 쌀 디저트 가게",
       en: "Traditional Korean Rice Cake (Tteok) Bakery",
-      ch: "韩式传统年糕店与糯米糕点铺",
+      zh: "韩式传统年糕店与糯米糕点铺",
       ja: "韓国伝統餅屋（トッチプ・お餅専門店）"
     },
     description: {
       ko: "새벽마다 쌀을 빻아 김이 모락모락 나는 인절미, 꿀떡, 백설기, 시루떡, 찹쌀떡 등 쫄깃하고 달콤한 한국 전통 떡을 만들어 파는 방앗간 및 떡 베이커리입니다.",
       en: "An artisanal rice cake shop steaming fresh glutinous and non-glutinous rice flour every morning into chewy treats coated in roasted soybean powder, honey, or red beans.",
-      ch: "每天清晨现磨大米、蒸制热气腾腾的豆粉年糕（인절미）、蜜年糕、白雪糕等软糯香甜传统米制糕点的韩式年糕铺。",
+      zh: "每天清晨现磨大米、蒸制热气腾腾的豆粉年糕（인절미）、蜜年糕、白雪糕等软糯香甜传统米制糕点的韩式年糕铺。",
       ja: "毎朝米粉を蒸して作られるきな粉餅（インジョルミ）、蜜餅（クルトック）、ペクソルギなど、モチモチの韓国伝統餅をパック販売するお餅屋さんです。"
     },
     visitTips: {
@@ -583,7 +583,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "First-timers love 'Injeolmi' (coated in nutty soybean powder) and 'Kkultteok' (bite-sized honey-sesame cakes)",
         "Sold in handy small packs ($2-$3)—keep at room temperature and eat on the same day before they harden"
       ],
-      ch: [
+      zh: [
         "上午光顾能买到刚出笼、温热软糯的当日现做年糕",
         "裹满香浓黄豆粉的“인절미（引绝味）”和爆浆芝麻糖馅的“꿀떡（蜜年糕）”最受外国游客欢迎",
         "多按小盒包装出售（约2000~4000韩元），非常适合买回酒店当茶点，建议当天常温食用完"
@@ -608,13 +608,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "김치·나물·계란말이 등 한국 집밥 반찬 테이크아웃 전문점",
       en: "Takeout Korean Side Dish (Banchan) Deli Shop",
-      ch: "韩式家常小菜与泡菜外带专门店",
+      zh: "韩式家常小菜与泡菜外带专门店",
       ja: "韓国惣菜・おかずテイクアウト専門店（パンチャン店）"
     },
     description: {
       ko: "식당에서 앉아서 먹는 곳이 아니라, 갓 만든 수십 가지 한국 가정식 밑반찬과 김치, 국, 찌개를 깔끔한 용기에 담아 포장 판매하는 테이크아웃 전문 상점입니다.",
       en: "Not a sit-down restaurant, but a culinary deli selling dozens of freshly prepared Korean home-style side dishes (banchan), kimchi, and soups packed to go.",
-      ch: "并非堂食餐厅，而是将数十种每日现做的韩国传统家常小菜、泡菜、酱蟹及汤品分盒包装出售的外带熟食店。",
+      zh: "并非堂食餐厅，而是将数十种每日现做的韩国传统家常小菜、泡菜、酱蟹及汤品分盒包装出售的外带熟食店。",
       ja: "イートインの食堂ではなく、手作りの韓国惣菜（パンチャン）、キムチ、チゲなどをパック詰めにしてテイクアウト販売するお惣菜専門店です。"
     },
     visitTips: {
@@ -628,7 +628,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Look for '3 or 4 packs for 10,000 KRW' bundle deals for the best value",
         "Ask if they can vacuum-seal or tightly wrap items if you want to bring kimchi or salted seafood home"
       ],
-      ch: [
+      zh: [
         "这是纯外带门店，不设堂食座位，非常适合买回民宿配微波炉米饭（햇반）享用",
         "许多店铺提供“3~4盒10,000韩元”的组合优惠，性价比极高",
         "回国前也可在此购买密封包装的辣味章鱼酱、苏子叶泡菜等带回家"
@@ -653,13 +653,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "쌍화차·대추차·수정과와 한과를 즐기는 고즈넉한 한옥 카페",
       en: "Traditional Korean Tea House & Hanok Cafe",
-      ch: "韩式传统茶馆与韩屋甜品咖啡厅",
+      zh: "韩式传统茶馆与韩屋甜品咖啡厅",
       ja: "韓国伝統茶院（チャッチプ）＆韓屋カフェ"
     },
     description: {
       ko: "서까래와 기와가 멋스러운 한옥 공간에서 계란 노른자를 띄운 쌍화차, 진한 대추차, 오미자차, 식혜와 구운 가래떡·약과를 즐기는 한국 전통 다원입니다.",
       en: "Set in serene wooden Hanok spaces, these tea houses serve herbal Korean teas like jujube tea, five-flavor berry (Omija) ade, sweet rice punch (Sikhye), and honey cookies (Yakgwa).",
-      ch: "在古色古香的韩屋庭院中，品尝浓醇红枣茶、五味子茶、双和茶、甜米露以及传统韩菓、烤年糕的静谧传统茶室。",
+      zh: "在古色古香的韩屋庭院中，品尝浓醇红枣茶、五味子茶、双和茶、甜米露以及传统韩菓、烤年糕的静谧传统茶室。",
       ja: "風情ある韓屋（ハノク）の空間で、濃厚なナツメ茶、五味子茶（オミジャ茶）、サンファ茶、シッケや伝統菓子（薬菓・焼き餅）を味わえる韓国伝統茶カフェです。"
     },
     visitTips: {
@@ -673,7 +673,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Most traditional tea houses include complimentary bite-sized rice puffs (Hangwa) with every tea order",
         "Try the pan-grilled rice cake sticks ('Garaetteok-gui') dipped in warm rice syrup!"
       ],
-      ch: [
+      zh: [
         "如果不习惯中药草本味，推荐点酸甜清爽的冰五味子茶（오미자차）或甜米露（식혜）",
         "点茶时店家通常会免费附赠一小碟传统米花糖（한과）作为茶点",
         "强烈推荐加点一份蘸着麦芽糖浆吃的烤长条年糕（가래떡구이）"
@@ -698,13 +698,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "24시간 스마트 커피 머신으로 운영하는 셀프 무인 카페",
       en: "24-Hour Automated Self-Service Cafe",
-      ch: "24小时全自助无人咖啡厅",
+      zh: "24小时全自助无人咖啡厅",
       ja: "24時間営業セルフ無人カフェ"
     },
     description: {
       ko: "상주하는 직원 없이 고성능 전자동 에스프레소 머신과 키오스크만으로 24시간 운영되며, 1,500~2,500원의 저렴한 가격에 눈치 보지 않고 쉬어갈 수 있는 카페입니다.",
       en: "A 24/7 staff-free cafe equipped with high-tech robotic or touchscreen coffee machines, offering ~$1.50 espresso drinks and cozy seating day and night.",
-      ch: "全天24小时无店员值守，通过智能触屏咖啡机现磨冲泡饮品（仅需1500~2500韩元），随时可进去歇脚充电的自助咖啡馆。",
+      zh: "全天24小时无店员值守，通过智能触屏咖啡机现磨冲泡饮品（仅需1500~2500韩元），随时可进去歇脚充电的自助咖啡馆。",
       ja: "スタッフ不在で24時間営業しているスマート無人カフェ。タッチパネル式の高性能マシンで1,500〜2,500ウォンほどの手頃な価格でコーヒーを買い、気軽に休憩できます。"
     },
     visitTips: {
@@ -718,7 +718,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "For iced drinks, dispense an ice cup from the freezer unit first, then place it into the coffee brewing bay",
         "Sleeves, lids, and straws are at the self-bar; please sort your empty cup and remaining ice at the trash station"
       ],
-      ch: [
+      zh: [
         "绝大多数无人咖啡厅仅支持刷卡或移动支付，不收现金",
         "点冰饮时，通常需先从旁边的出冰机取出装好冰块的杯子，再放进咖啡出水口接咖啡",
         "杯套、杯盖和吸管在自助台自取，离开时请将剩余冰块与空杯分类丢入回收桶"
@@ -747,13 +747,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "임신·출산 및 여성 질환 전문 진료 클리닉",
       en: "OB/GYN & Women's Health Clinic",
-      ch: "妇产科与女性专科医院",
+      zh: "妇产科与女性专科医院",
       ja: "産婦人科・レディースクリニック"
     },
     description: {
       ko: "여성 건강 검진, 방광염, 생리통, 사후피임약 처방 및 임신·출산 관련 진료를 전문으로 보는 여성 전용 메디컬 의원입니다.",
       en: "A specialized medical clinic for women's health, gynecological care, cystitis treatment, emergency contraception prescriptions, and prenatal checkups.",
-      ch: "专门提供女性妇科诊疗、膀胱炎治疗、紧急避孕药处方以及孕期产检服务的妇产科诊所。",
+      zh: "专门提供女性妇科诊疗、膀胱炎治疗、紧急避孕药处方以及孕期产检服务的妇产科诊所。",
       ja: "婦人科検診、膀胱炎、生理痛、アフターピルの処方および妊娠・出産に関する診療を専門に行うレディースクリニックです。"
     },
     visitTips: {
@@ -767,7 +767,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Signs reading 'Yeoseong-uiwon' (여성의원 - Women's Clinic) offer the exact same gynecological care",
         "Look for '여의사 진료' on the signboard if you prefer to be seen by a female doctor"
       ],
-      ch: [
+      zh: [
         "在韩国购买紧急避孕药必须先去妇产科或诊所开具医生处方，无法直接在药店购买",
         "招牌上写着“여성의원（女性医院）”的诊所同样是正规妇产科专科医院",
         "若希望由女医生问诊，可留意招牌上是否标有“여의사 진료（女医师诊疗）”字样"
@@ -792,13 +792,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "요로결석·방광염 및 비뇨기 질환 전문 의원",
       en: "Urology Clinic (Kidney Stones & UTI Care)",
-      ch: "泌尿医学科（泌尿外科）诊所",
+      zh: "泌尿医学科（泌尿外科）诊所",
       ja: "泌尿器科クリニック（尿路結石・膀胱炎）"
     },
     description: {
       ko: "갑작스러운 옆구리 통증을 유발하는 요로결석 체외충격파 쇄석술, 남녀 방광염 및 배뇨 장애 등을 신속하게 진단·치료하는 전문 의원입니다.",
       en: "A specialized medical clinic treating urinary tract infections (UTI), bladder issues for both men and women, and acute kidney stone pain.",
-      ch: "专门诊治突发剧烈腰痛的尿路结石（体外冲击波碎石）、男女膀胱炎及排尿不适等症状的专科诊所。",
+      zh: "专门诊治突发剧烈腰痛的尿路结石（体外冲击波碎石）、男女膀胱炎及排尿不适等症状的专科诊所。",
       ja: "激しい脇腹の痛みを伴う尿路結石の破砕治療や、男女の膀胱炎・排尿トラブルなどを迅速に診察・治療する専門クリニックです。"
     },
     visitTips: {
@@ -812,7 +812,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Many clinics advertise '24시 요로결석' (24h Kidney Stone Emergency) for urgent lithotripsy treatment",
         "Drink water and avoid using the restroom right before your visit, as a urine test is usually required"
       ],
-      ch: [
+      zh: [
         "招牌上的旧称“비뇨기과”与现行标准名称“비뇨의학과”均指泌尿科",
         "若突发肾结石剧痛，可寻找标有“24시 요로결석（24小时尿路结石急诊）”的诊所",
         "初诊通常需要验尿，建议就诊前适当喝水并保留尿意以节省等待时间"
@@ -837,13 +837,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "두통·어지럼증 및 허리·목 디스크 신경 통증 의원",
       en: "Neurosurgery & Pain Medicine Clinic",
-      ch: "神经外科与疼痛医学科诊所",
+      zh: "神经外科与疼痛医学科诊所",
       ja: "脳神経外科・ペインクリニック（痛症医学科）"
     },
     description: {
       ko: "심한 편두통, 어지럼증, 손발 저림부터 무거운 캐리어를 들다 삐끗한 급성 허리 통증·목 디스크까지 신경계 및 근골격계 통증을 치료하는 의원입니다.",
       en: "Local clinics specializing in severe headaches, dizziness, pinched nerves, sciatica, and acute back or neck pain from lifting heavy luggage.",
-      ch: "专门治疗严重偏头痛、眩晕、手脚麻木，以及旅途中搬运重箱子导致的急性腰扭伤、颈椎间盘疼痛的专科诊所。",
+      zh: "专门治疗严重偏头痛、眩晕、手脚麻木，以及旅途中搬运重箱子导致的急性腰扭伤、颈椎间盘疼痛的专科诊所。",
       ja: "激しい偏頭痛やめまい、手足のしびれから、重いスーツケースを持って痛めたぎっくり腰・首の痛みまでを専門に治療するクリニックです。"
     },
     visitTips: {
@@ -857,7 +857,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Great place to visit if you throw your back out or get a stiff neck during your trip",
         "Bring your passport for quick registration; X-rays and physical therapy are fast and affordable"
       ],
-      ch: [
+      zh: [
         "韩国街头的“神经外科”或“麻醉疼痛医学科”主要治疗腰部、颈椎和关节疼痛，并非做大型脑部手术",
         "旅行中若突然闪了腰或落枕，来这里打止痛针或做理疗见效非常快",
         "携带护照即可挂号，拍X光片和物理治疗通常在半小时内就能完成"
@@ -882,13 +882,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "불면증·시차 적응 수면장애 및 스트레스·불안 진료 의원",
       en: "Psychiatry & Mental Health / Sleep Clinic",
-      ch: "精神健康医学科与睡眠心理诊所",
+      zh: "精神健康医学科与睡眠心理诊所",
       ja: "精神健康医学科（心療内科・睡眠クリニック）"
     },
     description: {
       ko: "극심한 시차 불면증, 공황장애, 불안, 우울감 등 마음의 어려움과 수면 장애를 전문의와의 상담 및 약물 처방으로 치료하는 클리닉입니다.",
       en: "A confidential medical clinic providing psychiatric consultations, panic attack care, and prescription sleep aids for severe jet lag or insomnia.",
-      ch: "通过专科医生问诊与药物处方，治疗严重时差失眠、惊恐发作、焦虑及情绪压力的心理与睡眠专科诊所。",
+      zh: "通过专科医生问诊与药物处方，治疗严重时差失眠、惊恐发作、焦虑及情绪压力的心理与睡眠专科诊所。",
       ja: "深刻な時差ボケによる不眠症、パニック発作、不安、ストレスなどを専門医の診察と処方薬でケアする心療内科・メンタルクリニックです。"
     },
     visitTips: {
@@ -902,7 +902,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "First-time consultations require an appointment in advance via phone or Naver Booking",
         "If you ran out of your regular medication while traveling, bring your English prescription or pill bottle"
       ],
-      ch: [
+      zh: [
         "韩国现代医疗统一使用温和的“精神健康医学科（정신건강의학과）”或“心灵诊所”名称",
         "初诊问诊时间较长，建议提前通过电话或Naver预约挂号",
         "若旅途中常用药物吃完，请携带英文处方或原装药盒以便医生对照开药"
@@ -927,13 +927,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "물리치료·체형 교정 및 물리치료사 수기 도수치료 병원",
       en: "Rehabilitation Medicine & Physical Therapy Clinic",
-      ch: "康复医学科与徒手物理治疗诊所",
+      zh: "康复医学科与徒手物理治疗诊所",
       ja: "リハビリテーション医学科・徒手治療クリニック"
     },
     description: {
       ko: "의사의 정밀 진단을 바탕으로 전문 물리치료사가 손으로 척추·관절 정렬을 맞춰주는 '도수치료'와 온열·전기 물리치료를 제공하는 재활 병원입니다.",
       en: "Medical clinics everywhere in Korea offering doctor-supervised physical therapy and 'Dosu-chiryo' (1-on-1 manual chiropractic/myofascial therapy by licensed therapists).",
-      ch: "在专科医生诊断下，由专业物理治疗师提供一对一手法复位理疗（도수치료）以及热敷、电疗的康复医院。",
+      zh: "在专科医生诊断下，由专业物理治疗师提供一对一手法复位理疗（도수치료）以及热敷、电疗的康复医院。",
       ja: "医師の診断のもと、国家資格を持つ理学療法士が手技で骨格や筋肉の歪みを整える「徒手治療（トスチリョ）」や物理療法を提供するクリニックです。"
     },
     visitTips: {
@@ -947,7 +947,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Basic physical therapy (heat pack, TENS) is very cheap, whereas 1-on-1 manual therapy is non-insured (~$80-$120)",
         "Always ask for the exact price before agreeing to manual therapy ('Dosu') sessions"
       ],
-      ch: [
+      zh: [
         "韩国街头随处可见的“도수치료（徒手治疗）”属于正规医院内的医疗康复手法，而非普通按摩店",
         "基础理疗（热敷、电疗）非常便宜，但一对一徒手治疗属于自费项目（约10~15万韩元）",
         "接受治疗前请务必先向导医台确认具体收费标准"
@@ -972,13 +972,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "예방접종·건강검진 및 기초 진료를 제공하는 공공 의료기관",
       en: "Public Health Center (Bogeonso)",
-      ch: "政府公立保健所（公共卫生中心）",
+      zh: "政府公立保健所（公共卫生中心）",
       ja: "保健所（区立・市立公共医療機関）"
     },
     description: {
       ko: "각 구청·시청 관할로 운영되는 정부 공공 의료기관으로, 예방접종, 감염병 검사, 건강진단서(보건증) 발급 및 기초 진료를 매우 저렴하게 제공합니다.",
       en: "A government-run district public health center offering vaccinations, infectious disease testing, health certificates for part-time work, and low-cost primary care.",
-      ch: "由各区政府运营的公立医疗卫生机构，以极低廉的费用提供疫苗接种、传染病检测、打工健康证（보건증）办理及基础诊疗。",
+      zh: "由各区政府运营的公立医疗卫生机构，以极低廉的费用提供疫苗接种、传染病检测、打工健康证（보건증）办理及基础诊疗。",
       ja: "各自治体（区・市）が運営する公共の保健医療機関。予防接種や感染症検査、アルバイト用の健康診断書（保健証）発行などを格安で提供しています。"
     },
     visitTips: {
@@ -992,7 +992,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Open weekdays 9:00 AM – 6:00 PM (closed 12:00 – 1:00 PM for lunch; closed on weekends)",
         "Bring your passport or Alien Registration Card (ARC)"
       ],
-      ch: [
+      zh: [
         "留学生或打工度假者在韩国餐厅、咖啡厅兼职所需的“健康证（보건증）”可在此以3000韩元的最低价办理",
         "仅在工作日09:00~18:00开放（12:00~13:00午休），周末及法定节假日休息",
         "前往办理业务时请务必携带护照或外国人登录证"
@@ -1017,13 +1017,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "건물 화재·정전 시 탈출하는 초록색 안전 유도등 표지",
       en: "Emergency Exit & Fire Escape Stairs Sign",
-      ch: "紧急出口（安全出口）与避难楼梯指示牌",
+      zh: "紧急出口（安全出口）与避难楼梯指示牌",
       ja: "非常口・避難階段（緑色の誘導灯標識）"
     },
     description: {
       ko: "한국의 다층 상가 건물, 지하철, 노래방, PC방 등에서 화재나 비상 상황 발생 시 외부로 안전하게 탈출할 수 있는 통로와 계단을 알려주는 초록색 발광 표지입니다.",
       en: "Illuminated green pictogram signs installed across Korean multi-story buildings, underground malls, and karaoke rooms indicating emergency exits and fire stairs.",
-      ch: "广泛设置于韩国多层商业楼、地下街、KTV及网吧内的绿色发光小人标志，指示火灾或停电时的安全逃生通道与避难楼梯。",
+      zh: "广泛设置于韩国多层商业楼、地下街、KTV及网吧内的绿色发光小人标志，指示火灾或停电时的安全逃生通道与避难楼梯。",
       ja: "韓国の雑居ビルや地下街、カラオケ、PC房などで火災や緊急時に地上・屋外へ安全に脱出するための緑色の誘導灯および避難階段標識です。"
     },
     visitTips: {
@@ -1037,7 +1037,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Be careful of doors marked '추락주의 비상구' (Fall Hazard Exit) on upper floors—check that stairs exist before stepping out",
         "In a fire, never use elevators; follow '피난계단' (Fire Escape Stairs) signs"
       ],
-      ch: [
+      zh: [
         "进入地下场所或高层综合商业楼时，建议先留意绿色“비상구（紧急出口）”指示灯的位置",
         "若门上贴有“추락주의（注意坠落）”警告，开门时请务必先确认门外是否有实体楼梯",
         "发生火灾时严禁搭乘电梯，请沿着“피난계단（避难楼梯）”标识疏散"
@@ -1062,13 +1062,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "지하철역·공공장소 심정지 환자 응급 소생 장비함",
       en: "Automated External Defibrillator (AED) Cabinet",
-      ch: "自动体外除颤器（AED）急救箱",
+      zh: "自动体外除颤器（AED）急救箱",
       ja: "自動体外式除細動器（AED・救命ボックス）"
     },
     description: {
       ko: "지하철 승강장, 기차역, 공항, 대형 건물 벽면에 설치된 빨간색·초록색 하트 번개 마크의 응급 장비함으로, 심정지 환자에게 전기 충격을 주어 생명을 구합니다.",
       en: "Wall-mounted emergency cabinets marked with a heart-and-lightning symbol in subway stations and public buildings, used to revive cardiac arrest patients.",
-      ch: "安装在地铁站台、火车站、机场及大型建筑墙面上的红绿心电图标急救箱，用于对心脏骤停患者进行电击除颤抢救。",
+      zh: "安装在地铁站台、火车站、机场及大型建筑墙面上的红绿心电图标急救箱，用于对心脏骤停患者进行电击除颤抢救。",
       ja: "地下鉄のホームや駅、空港、公共施設の壁面に設置されているハートと稲妻マークの救命機器ボックス。心停止患者に電気ショックを与えて救命します。"
     },
     visitTips: {
@@ -1082,7 +1082,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Turn the device on and follow the visual pad placement diagrams on the chest; it analyzes heart rhythm automatically",
         "Point to a bystander and ask them to call 119 ('Il-il-gu') immediately while you attach the pads"
       ],
-      ch: [
+      zh: [
         "紧急情况下拉开柜门会自动响起警报声，第一时间引起周围人员及站务员注意",
         "按下电源键后按照电极片上的图示贴在患者胸口，仪器会自动分析心率并提示按键除颤",
         "抢救同时请大声向周围人求助拨打“119”急救电话"
@@ -1107,13 +1107,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "지하철·기차·공공장소 분실물 접수 및 보관 센터",
       en: "Lost & Found Center (Subway / Train / Mall)",
-      ch: "失物招领中心（遗失物保管所）",
+      zh: "失物招领中心（遗失物保管所）",
       ja: "遺失物センター（忘れ物保管所）"
     },
     description: {
       ko: "지하철 열차 안이나 역 구내, 백화점, 기차역 등에서 놓고 내린 가방, 쇼핑백, 지갑, 휴대폰 등을 모아 보관하고 주인에게 돌려주는 공식 안내 창구입니다.",
       en: "Official Lost & Found offices located in major subway transfer stations, KTX terminals, and department stores where forgotten bags, phones, and wallets are kept safely.",
-      ch: "设在主要地铁换乘站、高铁站及百货商场内的官方失物招领处，集中保管乘客遗落在车厢或站内的背包、手机与钱包。",
+      zh: "设在主要地铁换乘站、高铁站及百货商场内的官方失物招领处，集中保管乘客遗落在车厢或站内的背包、手机与钱包。",
       ja: "地下鉄の主要駅やKTXの駅、百貨店などに設置されている公式の忘れ物センター。車内や構内で置き忘れたバッグ、スマホ、財布などが保管されています。"
     },
     visitTips: {
@@ -1127,7 +1127,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "You can search all registered lost items nationwide online via the Korean Police 'LOST112' portal",
         "Always bring your passport or ID to verify ownership when claiming your lost belongings"
       ],
-      ch: [
+      zh: [
         "若把东西落在地铁上，请记下下车时间与车厢门号，立即前往站务室（역무실）求助拦截",
         "可在韩国警察厅综合失物招领网（LOST112）上实时查询全国登记的拾获物品",
         "前往认领失物时必须携带护照等身份证件进行登记核实"
@@ -1152,13 +1152,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "야간 안전 보행을 위한 CCTV·비상벨 집중 설치 구역",
       en: "Safe Night Walk Zone & Emergency SOS Bell Sign",
-      ch: "女性安心归家路与夜间治安SOS报警柱",
+      zh: "女性安心归家路与夜间治安SOS报警柱",
       ja: "女性安心帰宅路・防犯ベル＆CCTV設置区域"
     },
     description: {
       ko: "골목길 바닥에 노란색·파란색 로고젝터 조명이 비추고 전신주에 경찰청 직통 비상벨(SOS)과 고화질 CCTV가 촘촘히 설치된 야간 보행 안전 특화 거리입니다.",
       en: "Designated safe pedestrian streets marked by yellow/blue signs and ground projections, equipped with high-density CCTV cameras and direct Police 112 SOS intercom buttons.",
-      ch: "地面投射着醒目安全标志、电线杆上密集安装高清监控与112警方直通SOS紧急呼叫按钮的夜间安全步行街区。",
+      zh: "地面投射着醒目安全标志、电线杆上密集安装高清监控与112警方直通SOS紧急呼叫按钮的夜间安全步行街区。",
       ja: "夜間の安全な歩行のため、路面にライトが投影され、電柱に警察（112番）直通のSOS非常ベルと防犯カメラが集中設置された安全強化エリアの標識です。"
     },
     visitTips: {
@@ -1172,7 +1172,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Anyone (regardless of gender or nationality) can use these SOS bells in an emergency at night",
         "Read the location code printed on the yellow pole sign if calling 112 so police know your exact alley"
       ],
-      ch: [
+      zh: [
         "遇到紧急情况时按下灯柱上的红色“비상벨（紧急铃）”按钮，即可通过免提对讲直接连线警方监控中心",
         "无论男女或国籍，夜间遇到危险时任何人均可使用该报警设施",
         "标牌上印有精确的位置编号，报警时报出该编号警方即可秒级定位"
@@ -1201,13 +1201,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "연중무휴 365일 현금 인출·송금이 가능한 은행 ATM 부스",
       en: "Bank & 24/7 ATM Booth ('365 Corner')",
-      ch: "银行与365天全天候自助ATM取款厅",
+      zh: "银行与365天全天候自助ATM取款厅",
       ja: "銀行・365日自動ATMコーナー"
     },
     description: {
       ko: "신한, KB국민, 우리, 하나은행 등의 지점 및 은행 영업시간 이후에도 365일 현금 인출이 가능한 '365코너(ATM 부스)' 간판입니다.",
       en: "Major Korean banks (Shinhan, KB Kookmin, Woori, Hana) and their '365 Automated Corners'—meaning ATM booths open 365 days a year even when bank tellers close.",
-      ch: "新韩、KB国民、友利、韩亚等银行网点，以及标有“365코너（代表一年365天开放）”的自助ATM取款机房。",
+      zh: "新韩、KB国民、友利、韩亚等银行网点，以及标有“365코너（代表一年365天开放）”的自助ATM取款机房。",
       ja: "新韓・KB国民・ウリィ・ハナ銀行などの店舗と、窓口の営業時間外でも年中無休（365日）で現金引き出しができる「365コーナー（ATMブース）」の看板です。"
     },
     visitTips: {
@@ -1221,7 +1221,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "When using an overseas Visa/Mastercard, look for an ATM labeled 'Global ATM' and tap the 'Foreign Language / Foreign Card' button",
         "In-person bank teller counters close early at 4:00 PM on weekdays"
       ],
-      ch: [
+      zh: [
         "招牌上的数字“365”代表该自助ATM区一年365天全年无休开放",
         "使用银联、Visa或万事达境外卡取现时，请选择标有“Global ATM”的机器并点击外语菜单",
         "银行人工柜台的营业时间为工作日09:00至16:00"
@@ -1246,13 +1246,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "원룸·오피스텔 월세·전세 방을 구하는 부동산 중개 사무소",
       en: "Licensed Real Estate Agency (Budongsan)",
-      ch: "公认中介师事务所（房地产中介）",
+      zh: "公认中介师事务所（房地产中介）",
       ja: "公認仲介士事務所（不動産屋・賃貸仲介）"
     },
     description: {
       ko: "유리창에 원룸, 오피스텔, 아파트의 매물 가격표가 붙어 있으며, 유학생이나 장기 체류자가 집을 계약할 때 방문하는 국가 자격 공인 부동산 중개소입니다.",
       en: "Neighborhood real estate offices displaying studio ('One-room') and apartment rental listings on their windows, run by state-licensed agents.",
-      ch: "玻璃橱窗上贴满单间公寓（원룸）、商住两用楼房源信息，供留学生或长期居留者租房签约的国家持证房产中介所。",
+      zh: "玻璃橱窗上贴满单间公寓（원룸）、商住两用楼房源信息，供留学生或长期居留者租房签约的国家持证房产中介所。",
       ja: "窓ガラスにワンルームやオフィステルの物件情報が貼られており、留学生や長期滞在者が部屋を借りる際に訪れる国家資格保有の不動産仲介事務所です。"
     },
     visitTips: {
@@ -1266,7 +1266,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Numbers like '500/50' on window listings mean a 5,000,000 KRW security deposit and 500,000 KRW monthly rent",
         "Used for long-term leases (usually 6 months to 2 years) rather than nightly tourist stays"
       ],
-      ch: [
+      zh: [
         "这是韩国街头最常见的招牌之一，属于房产中介办公室而非零售商店",
         "橱窗贴纸上写的“500/50”代表保证金（押金）500万韩元、月租50万韩元",
         "主要办理半年至两年以上的长租合同，不提供日租旅游住宿"
@@ -1291,13 +1291,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "바지 기장 줄이기, 지퍼 교체 및 가방·의류 수선 전문점",
       en: "Clothing Alterations & Tailoring Repair Shop",
-      ch: "改衣店与服装箱包修补专门店",
+      zh: "改衣店与服装箱包修补专门店",
       ja: "洋服お直し・リフォーム専門店（スソンチプ）"
     },
     description: {
       ko: "새로 산 바지의 기장을 체형에 맞게 줄이거나, 여행 중 고장 난 외투 지퍼, 뜯어진 가방 끈, 떨어진 단추를 빠르고 감쪽같이 고쳐주는 동네 수선집입니다.",
       en: "Skilled local tailoring shops that hem newly bought pants in minutes, fix broken jacket zippers, or repair torn backpack straps during your trip.",
-      ch: "可以在十几分钟内帮您改短新买的长裤裤脚，或修复旅途中损坏的外套拉链、背包肩带与纽扣的街坊改衣铺。",
+      zh: "可以在十几分钟内帮您改短新买的长裤裤脚，或修复旅途中损坏的外套拉链、背包肩带与纽扣的街坊改衣铺。",
       ja: "新しく買ったズボンの裾上げや、旅行中に壊れたファスナー交換、ほつれたバッグの修理などを素早く丁寧に行ってくれる街の洋服お直し店です。"
     },
     visitTips: {
@@ -1311,7 +1311,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Small alteration stalls often prefer cash, so carrying a few thousand-won bills is handy",
         "For shoes or leather bags, look for '구두수선' (Shoe Repair) or '가방수선' (Bag Repair)"
       ],
-      ch: [
+      zh: [
         "逛街买的裤子太长时，可来此试穿并由师傅别针定位，通常20分钟即可改好（约5000韩元）",
         "小型修补店大多偏好现金交易，建议备一点零钱",
         "若需修鞋或修皮包，可留意写有“구두수선（修鞋）”或“가방수선（修包）”的店铺"
@@ -1336,13 +1336,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "순금·14K·18K 주얼리 매매 및 시계 배터리 교체 귀금속점",
       en: "Gold & Jewelry Shop / Gold Exchange",
-      ch: "金银房（珠宝金店）与韩国黄金交易所",
+      zh: "金银房（珠宝金店）与韩国黄金交易所",
       ja: "貴金属店（クムンバン）・韓国金取引所"
     },
     description: {
       ko: "24K 순금 골드바, 돌반지, 14K/18K 목걸이·반지 등 귀금속을 판매·매입하며, 멈춘 손목시계의 배터리(약) 교체나 시계줄 조절도 해주는 귀금속 상점입니다.",
       en: "Traditional jewelry stores and gold exchanges dealing in 24K pure gold, 14K/18K accessories, and offering quick wristwatch battery replacement and band resizing.",
-      ch: "买卖24K纯金金条、周岁金戒指、14K/18K首饰，同时提供手表更换电池与调节表带服务的传统金店。",
+      zh: "买卖24K纯金金条、周岁金戒指、14K/18K首饰，同时提供手表更换电池与调节表带服务的传统金店。",
       ja: "24K純金や14K/18Kのアクセサリーを売買するほか、止まった腕時計の電池交換やベルト調整も行ってくれる街の貴金属・宝飾店です。"
     },
     visitTips: {
@@ -1356,7 +1356,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "If your watch stops working during your trip, most local Geumeunbang shops can replace the battery in 5 minutes",
         "Jongno 3-ga in Seoul is Korea's largest wholesale jewelry district with hundreds of these shops"
       ],
-      ch: [
+      zh: [
         "“금은방（金银房）”是韩国对传统珠宝首饰店的称呼",
         "旅途中如果手表没电了，走进街头的金银房通常5分钟内就能换好新电池",
         "首尔钟路三街一带聚集着全韩国规模最大的珠宝首饰批发街区"
@@ -1381,13 +1381,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "제철 한국 과일(딸기·샤인머스캣·참외)을 파는 청과 상점",
       en: "Fresh Fruit & Produce Shop (Cheonggwamul)",
-      ch: "新鲜水果店与青果物专门店",
+      zh: "新鲜水果店与青果物专门店",
       ja: "果物屋・青果店（チョングァムル）"
     },
     description: {
       ko: "당도 높은 한국산 겨울 딸기, 샤인머스캣 포도, 노란 성주 참외, 제주 감귤 등 신선한 제철 과일을 소쿠리(바구니)나 박스 단위로 판매하는 과일 전문점입니다.",
       en: "Neighborhood produce shops overflowing with ultra-sweet seasonal Korean fruits like winter strawberries, Shine Muscat grapes, yellow Korean melons (Chamoe), and Jeju tangerines.",
-      ch: "按篮（소쿠리）或礼盒销售高甜度韩国冬草莓、晴王麝香葡萄、星州甜瓜（참외）、济州柑橘等当季鲜果的水果店。",
+      zh: "按篮（소쿠리）或礼盒销售高甜度韩国冬草莓、晴王麝香葡萄、星州甜瓜（참외）、济州柑橘等当季鲜果的水果店。",
       ja: "甘くてジューシーな韓国産の冬イチゴ、シャインマスカット、黄色いチャメ（まくわ瓜）、済州みかんなどの旬の果物をカゴ盛りで販売する果物専門店です。"
     },
     visitTips: {
@@ -1401,7 +1401,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Fruits are often sold by the plastic basket ('Han-sokuri'); bring the whole basket to the counter to bag and pay",
         "Don't miss seasonal Korean specialties like yellow 'Chamoe' melons in summer and giant strawberries in winter/spring"
       ],
-      ch: [
+      zh: [
         "招牌上的“청과（青果）”或“청과물”即代表新鲜水果蔬菜店",
         "门口按塑料篮（한 소쿠리）标价的水果，直接端起整篮交给老板装袋结账即可",
         "来韩旅游强烈推荐品尝脆甜的黄色韩国甜瓜（참외）以及冬春季的雪香草莓"
@@ -1426,13 +1426,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "바삭한 구운 김·오징어채·쥐포 등 마른안주 & 특산품 가게",
       en: "Dried Seafood, Roasted Seaweed (Gim) & Snack Shop",
-      ch: "干海鲜、烤紫菜与啤酒干货零食店",
+      zh: "干海鲜、烤紫菜与啤酒干货零食店",
       ja: "乾物屋・韓国海苔＆スルメ専門店（コノムル）"
     },
     description: {
       ko: "외국인 선물 1순위인 바삭한 참기름 구운 김, 김부각부터 맥주 안주로 최고인 버터구이 오징어, 쥐포, 육포, 국물용 멸치까지 말린 수산물을 전문으로 파는 상점입니다.",
       en: "Specialty shops selling freshly roasted Korean seaweed (Gim), crispy seaweed chips (Bugak), dried squid, and jerky—top souvenirs and beloved beer snacks.",
-      ch: "专门销售外国游客伴手礼首选的现烤香油紫菜、紫菜脆片，以及烤鱿鱼丝、鱼脯等下酒干货的干海产专卖店。",
+      zh: "专门销售外国游客伴手礼首选的现烤香油紫菜、紫菜脆片，以及烤鱿鱼丝、鱼脯等下酒干货的干海产专卖店。",
       ja: "お土産人気No.1の焼き海苔や海苔天（キムブガク）から、ビールのおつまみに最適なさきいか、カワハギ干し（チュイポ）までを扱う乾物専門店です。"
     },
     visitTips: {
@@ -1446,7 +1446,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Lightweight and non-perishable, dried seaweed and crispy 'Gim-bugak' chips make the easiest luggage souvenirs",
         "Grab a pack of butter-roasted dried squid ('Beoteo-gui Ojing-eo') to pair with Korean beer at your hotel"
       ],
-      ch: [
+      zh: [
         "店内现刷紫苏油烘烤的“现烤紫菜（즉석구이 김）”比超市包装紫菜更加酥脆浓香",
         "干海苔与紫菜脆片（김부각）重量轻且易保存，是塞进行李箱带回国送礼的最佳特产",
         "想买夜宵下酒菜的话，黄油烤鱿鱼丝（버터구이 오징어）绝对不容错过"
@@ -1471,13 +1471,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "부드러운 한국식 차렵이불·인견 여름이불 & 베개 매장",
       en: "Korean Bedding & Comforter Store (Ibul Shop)",
-      ch: "韩式寝具专卖店与蚕丝/冰丝被铺",
+      zh: "韩式寝具专卖店与蚕丝/冰丝被铺",
       ja: "韓国布団・寝具専門店（イブルショップ）"
     },
     description: {
       ko: "세탁기 통세탁이 편하고 촉감이 뛰어난 한국 특유의 누빔 차렵이불, 시원한 여름 인견 이불, 극세사 담요 등을 판매하는 침구 전문 매장입니다.",
       en: "Specialty bedding stores famous for Korean 'Charyeop-ibul'—lightweight, machine-washable quilted comforters, cooling summer rayon blankets, and cloud-soft pillows.",
-      ch: "销售可整张放入洗衣机水洗的韩式绗缝夏凉被（차렵이불）、冰丝空调被及防螨床品的寝具专卖店，深受外国游客青睐。",
+      zh: "销售可整张放入洗衣机水洗的韩式绗缝夏凉被（차렵이불）、冰丝空调被及防螨床品的寝具专卖店，深受外国游客青睐。",
       ja: "洗濯機で丸洗いできて肌触り抜群の韓国キルティング布団（チャリョプイブル）や、夏用の冷感イブル、枕などを販売する寝具専門店です。"
     },
     visitTips: {
@@ -1491,7 +1491,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Tell the staff you're flying ('Bihaenggi') and they will vacuum-compress the blanket into a compact, flat brick for your suitcase",
         "Extremely popular souvenir item at Gwangjang Market and neighborhood bedding brands like Evezary or Allerman"
       ],
-      ch: [
+      zh: [
         "韩国被子大多采用无需套被套的一体式绗缝设计，可直接塞进洗衣机水洗，轻便又亲肤",
         "购买时只要告诉店员需要坐飞机带走，店家会免费用抽真空机将被子压缩成薄薄一小包",
         "广藏市场二楼及街头的Evezary、Allerman等品牌店均可买到"
@@ -1516,13 +1516,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "패션·스포츠 브랜드 의류를 상시 30~70% 할인하는 쇼핑몰",
       en: "Factory & Urban Fashion Outlet Mall",
-      ch: "品牌折扣购物中心（奥特莱斯 Outlet）",
+      zh: "品牌折扣购物中心（奥特莱斯 Outlet）",
       ja: "アウトレットモール（ファッション・スポーツ割引館）"
     },
     description: {
       ko: "국내외 유명 패션, 아웃도어, 스포츠 브랜드의 이월 상품을 백화점 정가보다 30~70% 할인된 가격에 쇼핑할 수 있는 대형 도심형·교외형 아울렛 쇼핑몰입니다.",
       en: "Large shopping malls offering 30%–70% off domestic and international fashion, sportswear, and luxury brands year-round, complete with tax-free counters.",
-      ch: "常年以3至7折优惠价格销售国内外知名时尚、运动及户外品牌商品的大型都市或郊区奥特莱斯购物中心。",
+      zh: "常年以3至7折优惠价格销售国内外知名时尚、运动及户外品牌商品的大型都市或郊区奥特莱斯购物中心。",
       ja: "国内外の人気ファッション、スポーツ、アウトドアブランドを常時30〜70％オフの割引価格でショッピングできる大型アウトレットモールです。"
     },
     visitTips: {
@@ -1536,7 +1536,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Bring your passport to claim additional Tax Refund discounts on top of the outlet sale prices",
         "Most outlets feature spacious food courts, cafes, and luggage lockers in the basement"
       ],
-      ch: [
+      zh: [
         "无需远赴郊区，首尔站、东大门、加山数码园区地铁口旁就有大型城市奥特莱斯",
         "结账时出示护照可在折扣价基础上叠加办理外国人退税（Tax Refund）",
         "商场地下层或顶层通常配有大型美食广场与行李寄存柜"
@@ -1561,13 +1561,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "지하철역과 연결된 가성비 K-패션 보세 의류·액세서리 거리",
       en: "Underground Shopping Mall (Subway Fashion Arcade)",
-      ch: "地铁地下商业街（平价韩装购物中心）",
+      zh: "地铁地下商业街（平价韩装购物中心）",
       ja: "地下商店街・地下ショッピングモール（GOTOMALLなど）"
     },
     description: {
       ko: "고속터미널(고투몰), 강남역, 영등포역, 부평역 등의 지하 통로를 따라 수백 개의 옷가게, 신발, 폰케이스, 액세서리 매장이 끝없이 이어진 가성비 쇼핑 성지입니다.",
       en: "Bustling underground shopping arcades connected directly to subway stations (like Express Bus Terminal Goto Mall or Gangnam), packed with trendy clothes starting at 10,000 KRW.",
-      ch: "与高速巴士客运站（Goto Mall）、江南站、富平站等地铁通道相连，绵延数百家平价韩系女装、鞋包与配饰小店的地下购物天堂。",
+      zh: "与高速巴士客运站（Goto Mall）、江南站、富平站等地铁通道相连，绵延数百家平价韩系女装、鞋包与配饰小店的地下购物天堂。",
       ja: "高速ターミナル（GOTOMALL）や江南駅、永登浦駅などの地下通路に沿って数百軒のプチプラ服、靴、アクセサリー店が並ぶ韓国ショッピングの聖地です。"
     },
     visitTips: {
@@ -1581,7 +1581,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Note that budget 지하상가 stalls usually do not have fitting rooms and do not allow returns on sale items",
         "Perfect all-weather shopping spot on rainy, freezing, or scorching hot days!"
       ],
-      ch: [
+      zh: [
         "许多标价10,000韩元的特价美衣仅限现金购买（刷卡可能加收10%手续费），建议备好现金",
         "地下街平价小店大多没有试衣间，且特价商品不支持退换，购买前请仔细检查尺码",
         "无论刮风下雨还是酷暑严寒，在地下街都能舒适逛上一整天"
@@ -1606,13 +1606,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "비밀번호로 24시간 안전하게 택배를 수령·발송하는 무인 보관함",
       en: "24/7 Unmanned Parcel Delivery Locker (Ansim Taekbae)",
-      ch: "24小时无人自助快递柜（安心快递箱）",
+      zh: "24小时无人自助快递柜（安心快递箱）",
       ja: "無人宅配ボックス（安心宅配ロッカー）"
     },
     description: {
       ko: "주민센터, 지하철역, 원룸 밀집 지역에 설치된 공공·민간 무인 택배 보관함으로, 낯선 택배기사와 대면하지 않고 휴대폰 인증번호로 안전하게 택배를 찾을 수 있습니다.",
       en: "Automated parcel lockers installed at community centers and subway stations allowing residents to receive online shopping packages safely via SMS passcode 24/7.",
-      ch: "设置在社区中心、地铁站及单身公寓密集区的智能快递柜，无需透露门牌号或面对陌生快递员，凭手机验证码即可24小时安全取件。",
+      zh: "设置在社区中心、地铁站及单身公寓密集区的智能快递柜，无需透露门牌号或面对陌生快递员，凭手机验证码即可24小时安全取件。",
       ja: "住民センターや駅、ワンルーム街に設置された無人宅配ロッカー。対面せずにスマホに届く暗証番号で24時間安全に荷物を受け取れます。"
     },
     visitTips: {
@@ -1626,7 +1626,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "When your courier drops off the package, you receive an SMS/KakaoTalk with the locker number and PIN code",
         "Free for the first 48 hours after delivery"
       ],
-      ch: [
+      zh: [
         "请注意区分：“안심택배함”是收快递专用的智能柜，而非存放旅游行李箱的“물품보관함（寄存柜）”",
         "快递员投递后，收件人手机会收到包含柜号与取件密码的短信通知",
         "包裹送达后48小时内免费保管，超时会收取少量滞纳金"
@@ -1651,13 +1651,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "렌터카 여행 시 급속 전기차 충전 및 셀프 주유 스테이션",
       en: "EV Charging Station & Self-Service Gas Station",
-      ch: "电动汽车充电站与自助加油站",
+      zh: "电动汽车充电站与自助加油站",
       ja: "EV（電気自動車）充電ステーション＆セルフガソリンスタンド"
     },
     description: {
       ko: "제주도나 지방 렌터카 여행 시 필수인 초급속·완속 전기차 충전소(EV) 표지판과, 휘발유·경유를 직접 주유하는 셀프주유소 간판입니다.",
       en: "Essential road signs for rental car travelers in Jeju or across Korea, marking fast EV charging stations and self-service petrol/diesel stations.",
-      ch: "在济州岛或韩国自驾游时必看的快充电动汽车充电站（EV）标识，以及自助式汽油、柴油加油站招牌。",
+      zh: "在济州岛或韩国自驾游时必看的快充电动汽车充电站（EV）标识，以及自助式汽油、柴油加油站招牌。",
       ja: "済州島や地方でのレンタカー旅行に欠かせないEV急速充電ステーションの標識と、セルフ式のガソリンスタンド（주유소）の看板です。"
     },
     visitTips: {
@@ -1671,7 +1671,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Never park a regular car in a green-painted '전기차 충전구역' (EV Charging Only) spot, as it carries a 100,000 KRW fine",
         "Rental EVs in Jeju usually include an EV membership card inside the car for easy tap-to-charge"
       ],
-      ch: [
+      zh: [
         "加油时请严格区分：“휘발유”是汽油（通常为黄色油枪），“경유”是柴油（绿/蓝色油枪），切勿加错油",
         "地面涂成绿色的“전기차 충전구역（电动车充电车位）”严禁燃油车停放，违者罚款10万韩元",
         "在济州岛租电动车时，车内通常配有专用充电卡，刷卡即可启动快充"
@@ -1696,13 +1696,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "플라스틱·캔·투명페트병·종량제 쓰레기 배출 구역 표지",
       en: "Recycling & Waste Sorting Station Sign",
-      ch: "垃圾分类回收站（再生资源回收处）",
+      zh: "垃圾分类回收站（再生资源回收处）",
       ja: "リサイクルステーション・ゴミ分別回収場"
     },
     description: {
       ko: "에어비앤비 숙소, 원룸, 아파트 단지 등에서 플라스틱, 캔, 유리병, 종이, 투명 페트병과 일반·음식물 쓰레기를 엄격하게 구분해 버리는 분리배출 구역입니다.",
       en: "Designated waste sorting stations at Airbnbs, apartments, and streets where plastics, cans, clear PET bottles, food waste, and general trash must be separated.",
-      ch: "设在民宿、公寓及街区的垃圾分类投放点，需将塑料、金属罐、透明PET瓶、厨余垃圾与普通垃圾严格分类丢弃。",
+      zh: "设在民宿、公寓及街区的垃圾分类投放点，需将塑料、金属罐、透明PET瓶、厨余垃圾与普通垃圾严格分类丢弃。",
       ja: "Airbnbの宿やマンション、路地に設置されているゴミ分別回収場。プラスチック、缶、透明ペットボトル、生ゴミ、一般ゴミを細かく分けて捨てます。"
     },
     visitTips: {
@@ -1716,7 +1716,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Peel the plastic label off clear water/soda PET bottles, crush them, and put them in the clear PET bin",
         "Illegal dumping is monitored by CCTV—always check your Airbnb or guesthouse host's sorting rules"
       ],
-      ch: [
+      zh: [
         "在韩国丢弃普通垃圾与厨余垃圾，必须使用在便利店购买的本区专用“计量垃圾袋（종량제 봉투）”",
         "透明矿泉水瓶需撕掉塑料标签、踩扁后单独投入“투명페트병（透明PET瓶）”回收袋",
         "回收点大多装有监控，违规乱扔垃圾会被罚款，请务必遵守房东的分类指南"
@@ -1745,13 +1745,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "키오스크로 시간권을 결제해 집중 공부·노트북 작업하는 공간",
       en: "24/7 Quiet Study & Co-working Cafe",
-      ch: "24小时自助付费自习室咖啡厅",
+      zh: "24小时自助付费自习室咖啡厅",
       ja: "24時間無人スタディカフェ（集中自習＆作業空間）"
     },
     description: {
       ko: "음료를 파는 일반 카페와 달리, 입구 키오스크에서 2시간·4시간 등 좌석 이용권을 결제하면 조용한 독서실형 책상과 무료 커피·다과, 초고속 와이파이를 제공하는 학습 공간입니다.",
       en: "Unlike regular cafes, you pay for seat time (e.g., 2 or 4 hours) at an entrance kiosk to get a quiet desk, individual power outlets, fast Wi-Fi, and free unlimited coffee/tea.",
-      ch: "不同于普通咖啡馆，需在门口自助机购买按小时计费的座位券（如2小时/4小时），入内即可享用安静书桌、独立插座、高速Wi-Fi及免费无限畅饮咖啡茶水。",
+      zh: "不同于普通咖啡馆，需在门口自助机购买按小时计费的座位券（如2小时/4小时），入内即可享用安静书桌、独立插座、高速Wi-Fi及免费无限畅饮咖啡茶水。",
       ja: "一般的なカフェとは異なり、入口のキオスクで時間制（2時間・4時間など）の座席券を購入して入室する静かな自習・コワーキングスペース。フリードリンクや高速Wi-Fiが完備されています。"
     },
     visitTips: {
@@ -1765,7 +1765,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "If typing on a laptop, choose a seat in the designated 'Laptop / Cafe Zone' rather than the ultra-silent 'Focus Zone'",
         "Keep your printed QR/barcode ticket—you need to scan it to open the door when stepping out or checking out"
       ],
-      ch: [
+      zh: [
         "注意：这里是像图书馆一样极其安静的自习空间，不能像普通咖啡厅那样聊天！",
         "若需要使用笔记本电脑打字，选座时请选择“노트북존（电脑区/开放区）”而非绝对静音区",
         "请妥善保管打印出的二维码小票，进出自动门及离开退座时均需扫码"
@@ -1790,13 +1790,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "1인 지정석 칸막이 책상에서 시험·자격증을 준비하는 열공 공간",
       en: "Private Study Cubicle Center (Dokseosil)",
-      ch: "韩式传统独立隔间自习室（读书室）",
+      zh: "韩式传统独立隔间自习室（读书室）",
       ja: "韓国式読書室（トクソシル・個別ブース自習室）"
     },
     description: {
       ko: "한국 드라마에 자주 등장하는 고유한 학습 문화 공간으로, 아늑한 조명의 1인용 칸막이 책상이나 1인실에서 수험생과 직장인들이 밤늦게까지 공부하는 유료 독서실입니다.",
       en: "A quintessential Korean study institution seen in K-dramas (like Reply 1988), offering partitioned individual desks with desk lamps for deep exam preparation.",
-      ch: "韩剧（如《请回答1988》）中常见的韩国特色苦读场所，提供带护眼台灯的半封闭或全封闭单人隔间书桌。",
+      zh: "韩剧（如《请回答1988》）中常见的韩国特色苦读场所，提供带护眼台灯的半封闭或全封闭单人隔间书桌。",
       ja: "韓国ドラマ（『応答せよ1988』など）によく登場する韓国独特の有料自習施設。パーティションで区切られた1人用デスクで受験生や社会人が集中して勉強します。"
     },
     visitTips: {
@@ -1810,7 +1810,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Most users register monthly, though many places also offer a 1-day pass ('Il-il-gwon')",
         "You usually change into quiet indoor slippers at the entrance locker before entering the study room"
       ],
-      ch: [
+      zh: [
         "虽然汉字写作“读书室”，但它既不是书店也不是免费图书馆，而是付费的私人自习中心",
         "主要按月包座，但许多门店也提供单日体验券（일일권）",
         "进入学习区前通常需在门口鞋柜换穿静音室内拖鞋"
@@ -1835,13 +1835,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "삼색 회전등이 돌아가는 남성 전문 포마드 헤어 & 면도 살롱",
       en: "Men's Barber Shop & Traditional Barber (Iyongwon)",
-      ch: "男士复古理发厅（Barber Shop）与传统理容院",
+      zh: "男士复古理发厅（Barber Shop）与传统理容院",
       ja: "バーバーショップ・理容院（男性専門床屋）"
     },
     description: {
       ko: "정통 포마드 헤어스타일과 페이드 컷, 습식 면도를 전문으로 하는 트렌디한 '바버샵'과 정겨운 옛날식 남성 이발소인 '이용원(이발관)' 간판입니다.",
       en: "Trendy modern 'Barber Shops' specializing in men's fade cuts, pomade styling, and hot-towel straight-razor shaves, alongside classic neighborhood barbers ('Iyongwon').",
-      ch: "专做男士渐变剪发（Fade Cut）、油头造型与热毛巾修面的时尚“바버샵（Barber Shop）”，以及充满怀旧气息的传统老式理发店“이용원”。",
+      zh: "专做男士渐变剪发（Fade Cut）、油头造型与热毛巾修面的时尚“바버샵（Barber Shop）”，以及充满怀旧气息的传统老式理发店“이용원”。",
       ja: "フェードカットやポマードスタイリング、蒸しタオルシェービングを専門とするおしゃれな「バーバーショップ」や、昔ながらの床屋「理容院（이용원）」の看板です。"
     },
     visitTips: {
@@ -1855,7 +1855,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Modern barbershops usually require reservations via Naver Booking or Instagram DM",
         "Show reference photos of your preferred fade height and top length on your phone"
       ],
-      ch: [
+      zh: [
         "不同于男女皆宜的“미용실（美容室）”，“바버샵”与“이용원”是专为男士提供理发与修面服务的场所",
         "年轻时尚的Barber Shop大多采取预约制，建议提前在Naver上预约时段",
         "直接用手机向理发师展示想要的效果照片，沟通最准确"
@@ -1880,13 +1880,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "여행 피로를 풀어주는 족욕·발 마사지 & K-뷰티 경락 에스테틱",
       en: "Foot & Body Massage Spa / K-Beauty Aesthetic Salon",
-      ch: "足疗全身按摩SPA与韩式小颜经络美容院",
+      zh: "足疗全身按摩SPA与韩式小颜经络美容院",
       ja: "足つぼ・全身マッサージ＆韓国小顔コルギ・エステサロン"
     },
     description: {
       ko: "하루에 2만 보씩 걷는 한국 여행의 다리 피로를 풀어주는 아로마·발 마사지샵(더풋샵 등)과, 한국 특유의 얼굴 윤곽 관리(골기/경락) 및 피부 보습을 제공하는 에스테틱 살롱입니다.",
       en: "Relaxing foot and aroma massage spas (like The Foot Shop) to soothe tired legs after walking 20,000 steps in Seoul, plus K-beauty facial contouring ('Kyung-rak' / 'Golgi') salons.",
-      ch: "缓解在首尔日行两万步双腿酸痛的足疗SPA店（如The Foot Shop），以及提供韩式特色小颜骨气（골기/경락）护理与皮肤管理的美容沙龙。",
+      zh: "缓解在首尔日行两万步双腿酸痛的足疗SPA店（如The Foot Shop），以及提供韩式特色小颜骨气（골기/경락）护理与皮肤管理的美容沙龙。",
       ja: "韓国旅行で歩き疲れた足を癒やす足つぼ・アロママッサージ店や、韓国ならではの小顔コルギ（骨気）・経絡リンパケアが受けられるエステサロンです。"
     },
     visitTips: {
@@ -1900,7 +1900,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Most shops offer warm herbal foot baths followed by 60-minute foot or full-body care in cozy couple/friend rooms",
         "Useful phrase: Say 'Sal-sal hae-ju-se-yo' for softer pressure, or 'Se-ge hae-ju-se-yo' for stronger pressure"
       ],
-      ch: [
+      zh: [
         "推荐选择明亮正规的连锁品牌（如더풋샵 The Foot Shop、약손명가 药手名家等），环境舒适且价格透明",
         "大多提供草本足浴加60分钟足底或全身按摩，设有适合朋友、情侣同享的双人间",
         "实用韩语：觉得太痛可说“살살 해주세요（请轻一点）”，想要用力可说“세게 해주세요（请重一点）”"
@@ -1925,13 +1925,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "생년월일시(사주팔자)로 동양 운세를 보거나 타로점을 보는 카페",
       en: "Korean Fortune-Telling (Saju) & Tarot Cafe",
-      ch: "韩式四柱八字算命与塔罗牌占卜咖啡厅",
+      zh: "韩式四柱八字算命与塔罗牌占卜咖啡厅",
       ja: "韓国四柱推命（サジュ）・タロット占いカフェ"
     },
     description: {
       ko: "홍대, 강남, 대학로 거리에서 흔히 볼 수 있는 한국 젊은 층의 인기 코스로, 태어난 연·월·일·시를 바탕으로 동양 명리학 운세(사주)나 연애·진로 타로 카드를 봐주는 곳입니다.",
       en: "A hugely popular hangout trend in Hongdae and Gangnam where masters read your 'Saju' (Korean Four Pillars of Destiny based on birth date/time) or Tarot cards.",
-      ch: "弘大、江南街头极具人气的特色体验，根据出生年月日时推算东方传统命理“四柱（사주）”或进行恋爱、事业塔罗牌占卜。",
+      zh: "弘大、江南街头极具人气的特色体验，根据出生年月日时推算东方传统命理“四柱（사주）”或进行恋爱、事业塔罗牌占卜。",
       ja: "弘大（ホンデ）や江南の街中で若者に大人気のスポット。生年月日と生まれた時間から東洋占星術の「四柱推命（サジュ）」やタロットカードで恋愛運・仕事運を占ってもらえます。"
     },
     visitTips: {
@@ -1945,7 +1945,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Many shops in Hongdae and Myeongdong display 'English / Japanese / Chinese Available' signs on their windows",
         "Tarot costs ~5,000–10,000 KRW per topic, and full Saju readings cost ~20,000–30,000 KRW (cash or transfer preferred)"
       ],
-      ch: [
+      zh: [
         "想要体验韩国“四柱（사주）”算命，请提前准备好自己的公历出生年、月、日以及具体出生时辰",
         "弘大与明洞的许多占卜咖啡店提供中文、英文或日文服务，可留意门口标识",
         "塔罗牌单项问题约5000~10000韩元，综合四柱解析约2~3万韩元，建议准备现金"
@@ -1970,13 +1970,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "음료를 마시며 귀여운 고양이·강아지와 교감하는 힐링 카페",
       en: "Cat Cafe & Dog Petting Lounge Cafe",
-      ch: "猫咪咖啡厅与萌宠狗狗互动咖啡馆",
+      zh: "猫咪咖啡厅与萌宠狗狗互动咖啡馆",
       ja: "猫カフェ・ドッグカフェ（動物ふれあいカフェ）"
     },
     description: {
       ko: "입장료(음료 1잔 포함)를 내고 들어가 수십 마리의 귀여운 반려묘나 반려견들과 함께 놀아주거나 간식을 주며 시간을 보내는 동물 교감 테마 카페입니다.",
       en: "Cozy animal theme cafes where an admission fee (usually including one drink) lets you relax and play with dozens of friendly resident cats or dogs.",
-      ch: "支付包含一杯饮品的门票后，即可在温馨宽敞的空间里与数十只可爱的猫咪或狗狗互动、喂食的治愈系宠物主题咖啡厅。",
+      zh: "支付包含一杯饮品的门票后，即可在温馨宽敞的空间里与数十只可爱的猫咪或狗狗互动、喂食的治愈系宠物主题咖啡厅。",
       ja: "ワンドリンク付きの入場料を払って入店し、たくさんの人懐っこい猫ちゃんやワンちゃんと触れ合ったりおやつをあげたりして癒やされる動物カフェです。"
     },
     visitTips: {
@@ -1990,7 +1990,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Never wake sleeping animals, force-hug them, or use camera flash when taking photos",
         "Buy a small cup of pet treats (~3,000 KRW) at the counter to instantly become the most popular person in the room!"
       ],
-      ch: [
+      zh: [
         "入场前需换穿室内拖鞋，并务必使用消毒液清洁双手",
         "请勿强行抱起正在睡觉的小动物，拍照时请务必关闭手机闪光灯",
         "在吧台买一小盒专用宠物零食（约2000~3000韩元），猫狗们就会热情地围过来"
@@ -2015,13 +2015,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "나만의 향수·은반지·도자기를 직접 만드는 체험형 공방",
       en: "Craft Studio & One-Day DIY Workshop (Perfume / Ring)",
-      ch: "手作工坊与一日体验课（定制香水/银戒/陶艺）",
+      zh: "手作工坊与一日体验课（定制香水/银戒/陶艺）",
       ja: "工房・ワンデイクラス（香水・ペアリング手作り体験）"
     },
     description: {
       ko: "성수동, 연남동, 북촌, 홍대 등에서 큰 인기를 끌고 있는 체험 공간으로, 1~2시간 동안 전문가의 안내에 따라 세상에 하나뿐인 커스텀 향수, 우정·커플 은반지, 자개 공예품을 직접 만듭니다.",
       en: "Trendy artisan studios in Seongsu, Yeonnam, and Hongdae where you can craft your own custom signature perfume, sterling silver ring ('Banji Cafe'), or mother-of-pearl keepsake in 1–2 hours.",
-      ch: "遍布圣水洞、延南洞与北村的人气手作工作室，可在1~2小时内由老师指导亲手调配专属香水、打造纯银情侣戒或制作传统螺钿工艺品。",
+      zh: "遍布圣水洞、延南洞与北村的人气手作工作室，可在1~2小时内由老师指导亲手调配专属香水、打造纯银情侣戒或制作传统螺钿工艺品。",
       ja: "聖水（ソンス）や延南洞、弘大で大人気の体験型アトリエ。1〜2時間で自分だけのオリジナル香水やシルバーリング（指輪カフェ）、韓国伝統の螺鈿（らでん）細工などを手作りできます。"
     },
     visitTips: {
@@ -2035,7 +2035,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Pottery classes require kiln firing (2–3 weeks), so choose perfume, rings, or Korean mother-of-pearl ('Jagae') crafts for short trips",
         "Book a time slot in advance via Instagram, Naver, or Klook/Creatrip"
       ],
-      ch: [
+      zh: [
         "调香工坊与银戒工坊（如반지대학戒指大学）做好后当天即可带走成品，是最具意义的旅行纪念品",
         "陶艺课通常需要烧制2~3周，短期游客更推荐选择香水、银饰或韩式螺钿（자개）手作",
         "大多采取预约制，建议提前通过线上平台或Instagram预约时段"
@@ -2060,13 +2060,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "알록달록한 홀드를 잡고 벽을 오르는 도심 실내 볼더링 센터",
       en: "Indoor Bouldering & Rock Climbing Gym",
-      ch: "室内攀岩馆与抱石运动中心（Bouldering）",
+      zh: "室内攀岩馆与抱石运动中心（Bouldering）",
       ja: "クライミングジム・室内ボルダリングセンター"
     },
     description: {
       ko: "최근 한국 2030 세대 사이에서 가장 핫한 실내 스포츠로, 로프 없이 두꺼운 안전 매트 위에서 색깔별 난이도로 표시된 인공 암벽(볼더링)을 오르는 클라이밍 짐입니다.",
       en: "One of Korea's hottest young fitness trends (like 'The Climb' or 'Peakers')—spacious indoor bouldering gyms with color-coded routes and phone tripods provided everywhere.",
-      ch: "当下韩国年轻人中最火爆的室内运动场所（如The Climb），无需绳索，在厚重安全垫上方挑战按彩虹颜色区分难度的室内抱石攀岩。",
+      zh: "当下韩国年轻人中最火爆的室内运动场所（如The Climb），无需绳索，在厚重安全垫上方挑战按彩虹颜色区分难度的室内抱石攀岩。",
       ja: "韓国の若者の間で大ブームとなっている室内ボルダリングジム（ザ・クライムなど）。ロープなしで分厚いマットの上、色分けされたホールドを登るアクティブスポットです。"
     },
     visitTips: {
@@ -2080,7 +2080,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Many Korean gyms grade difficulty by rainbow colors (Red = easiest -> Orange -> Yellow -> Green -> Blue -> Purple)",
         "Free smartphone tripods are placed all around the mats so you can film your climbs!"
       ],
-      ch: [
+      zh: [
         "游客无需办理会员，直接在现场购买“单日票+攀岩鞋租赁（约2.5万韩元）”即可轻松入场体验",
         "韩国大多攀岩馆采用彩虹色系（红-橙-黄-绿-蓝-紫）代表从易到难的路线等级",
         "场馆内随处备有免费手机三脚架，方便独自或结伴拍摄攀岩打卡视频"
@@ -2105,13 +2105,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "양궁 강국 한국의 실내 양궁 체험 & 실제 타격 스크린야구장",
       en: "Indoor Archery Range & Screen Baseball Batting Cage",
-      ch: "室内射箭馆与3D屏幕棒球击球场",
+      zh: "室内射箭馆与3D屏幕棒球击球场",
       ja: "室内アーチェリー場＆スクリーン野球場"
     },
     description: {
       ko: "올림픽 양궁 최강국인 한국에서 실제 리커브 활을 쏴볼 수 있는 실내양궁장과, 거대한 스크린에서 날아오는 실제 야구공을 배트로 타격하는 스크린야구장입니다.",
       en: "Experience Korea's national pride at an indoor archery cafe with real recurve bows and coaching, or hit real pitched baseballs into a giant 3D stadium simulator screen!",
-      ch: "可以在射箭奥运强国亲手体验真实反曲弓射击的室内射箭馆，以及挥棒击打发球机投出的真实棒球、联动巨幕3D球场的屏幕棒球馆。",
+      zh: "可以在射箭奥运强国亲手体验真实反曲弓射击的室内射箭馆，以及挥棒击打发球机投出的真实棒球、联动巨幕3D球场的屏幕棒球馆。",
       ja: "オリンピックアーチェリー最強国・韓国で本物の弓を撃てる室内アーチェリー場と、巨大スクリーンから飛び出すボールを実際にバットで打つスクリーン野球場です。"
     },
     visitTips: {
@@ -2125,7 +2125,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Screen baseball rooms (like 'Strikezon') provide helmets, gloves, bats, and let you order fried chicken and beer right to your room!",
         "Free rental sneakers are usually available if you are wearing sandals or heels"
       ],
-      ch: [
+      zh: [
         "室内射箭馆会提供护臂护指并由教练进行5分钟新手教学，零基础也能轻松射中十环靶心",
         "屏幕棒球馆（如Strikezon）按独立包厢计费，可边喝啤酒吃炸鸡边与朋友进行九局棒球对决",
         "为了运动安全，穿拖鞋或高跟鞋的顾客可免费借用店内的运动鞋"
@@ -2150,13 +2150,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "네온 조명과 신나는 K-POP 음악 속 실내 롤러스케이트 트랙",
       en: "Retro Neon Indoor Roller Skating Rink",
-      ch: "复古霓虹灯K-POP室内旱冰场（轮滑馆）",
+      zh: "复古霓虹灯K-POP室内旱冰场（轮滑馆）",
       ja: "室内ローラースケート場（レトロネオン＆K-POPリンク）"
     },
     description: {
       ko: "화려한 미러볼과 네온사인 조명 아래 최신 K-POP과 8090 복고 댄스 음악을 들으며 신나게 트랙을 달리는 실내 레트로 롤러스케이트장입니다.",
       en: "Vibrant indoor roller rinks lit with neon signs and disco balls, blasting upbeat K-POP and retro hits while skaters glide around a smooth track.",
-      ch: "在炫彩迪斯科球灯与霓虹灯牌下，伴随着动感K-POP与复古舞曲畅快滑行的室内复古轮滑场。",
+      zh: "在炫彩迪斯科球灯与霓虹灯牌下，伴随着动感K-POP与复古舞曲畅快滑行的室内复古轮滑场。",
       ja: "カラフルなミラーボールやネオンサインの下、最新のK-POPやレトロなダンスミュージックを聴きながら滑る室内ローラースケートリンクです。"
     },
     visitTips: {
@@ -2170,7 +2170,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Bring crew-length socks to prevent blisters (socks are also sold at the counter for ~2,000 KRW)",
         "Snack bars inside serve cup ramen and Dippin' Dots ('Guseul Ice Cream') between skating sessions"
       ],
-      ch: [
+      zh: [
         "门票（约12000~15000韩元）通常已包含双排旱冰鞋、头盔及护膝护腕的全套租赁费用",
         "穿旱冰鞋需搭配长筒袜，若未携带可在前台购买",
         "滑累了可以在场内小卖部买一杯韩式泡面或彩虹珠珠冰淇淋补充能量"
@@ -2195,13 +2195,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "고궁 무료입장 혜택! 전통·퓨전 한복 및 댕기머리 스타일링 대여점",
       en: "Traditional Korean Hanbok Rental & Hair Styling Shop",
-      ch: "韩服租赁店（景福宫传统/改良韩服与编发造型）",
+      zh: "韩服租赁店（景福宫传统/改良韩服与编发造型）",
       ja: "韓服（ハンボク・チマチョゴリ）レンタル＆ヘアセット専門店"
     },
     description: {
       ko: "경복궁, 창덕궁, 북촌한옥마을, 전주한옥마을 주변에 밀집해 있으며, 아름다운 전통·테마 한복 대여부터 전통 댕기머리 장식, 손가방까지 풀세트로 코디해 주는 매장입니다.",
       en: "Clustered around Gyeongbokgung Palace, Bukchon, and Jeonju Hanok Village, these shops rent traditional and pastel fusion Hanbok outfits complete with braided hair styling and accessories.",
-      ch: "密集分布在景福宫、北村韩屋村与全州韩屋村周边，提供传统及仙气改良韩服租赁、传统发饰编发、手提包及储物柜一站式服务的体验店。",
+      zh: "密集分布在景福宫、北村韩屋村与全州韩屋村周边，提供传统及仙气改良韩服租赁、传统发饰编发、手提包及储物柜一站式服务的体验店。",
       ja: "景福宮や北村韓屋村、全州韓屋村の周辺に立ち並び、伝統韓服や華やかなテーマ韓服のレンタルから、韓国伝統の編み込みヘアセット、巾着バッグまでトータルコーディネートしてくれるお店です。"
     },
     visitTips: {
@@ -2215,7 +2215,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Be sure to add the hoop 'Sokchima' (petticoat underskirt) so the dress flares out gracefully in photos",
         "Free lockers are provided inside the shop to store your regular clothes and backpack while you stroll"
       ],
-      ch: [
+      zh: [
         "穿上韩服游览景福宫、昌德宫、德寿宫等首尔各大古宫可享受100%免门票优惠，且无需排队换票直接入场！",
         "建议一定要加穿蓬蓬内衬裙（속치마），拍出来的韩服裙摆会更加饱满飘逸",
         "换下的日常衣服与背包可免费寄存在店内的密码储物柜中"
@@ -2240,13 +2240,13 @@ const NEW_50_SIGNS_BATCH2 = [
     summary: {
       ko: "'숙박·대실' 표기가 있는 가성비 도심 숙소 & 부티크 호텔",
       en: "Urban Boutique Hotel & Motel ('Sukbak' / Lodging)",
-      ch: "城市精品酒店与汽车旅馆（住宿/钟点房）",
+      zh: "城市精品酒店与汽车旅馆（住宿/钟点房）",
       ja: "ブティックホテル・モーテル（宿泊・休憩表示）"
     },
     description: {
       ko: "간판에 '숙박(1박)'이나 '대실(낮 시간 단기 휴식)', 또는 온천 마크(♨)가 표시된 숙박업소로, 최근에는 대형 OTT TV와 고사양 게이밍 PC를 갖춘 깔끔한 부티크 호텔이 많습니다.",
       en: "Urban lodging buildings marked with '숙박' (Lodging) or a hot-spring symbol (♨)—modern Korean boutique motels often feature giant Netflix TVs, gaming PCs, and garment steamers at budget rates.",
-      ch: "招牌上标有“숙박（住宿）”、“대실（钟点休息）”或温泉标志（♨）的住宿设施，如今许多已升级为配备超大屏OTT电视、双人高配电竞电脑与衣物护理机的时尚精品酒店。",
+      zh: "招牌上标有“숙박（住宿）”、“대실（钟点休息）”或温泉标志（♨）的住宿设施，如今许多已升级为配备超大屏OTT电视、双人高配电竞电脑与衣物护理机的时尚精品酒店。",
       ja: "看板に「숙박（宿泊）」や「대실（デイユース・休憩）」、温泉マーク（♨）がある宿泊施設。最近の韓国のブティックホテルは大型NetflixテレビやゲーミングPC、スタイラーを備えた清潔でコスパの良い宿が増えています。"
     },
     visitTips: {
@@ -2260,7 +2260,7 @@ const NEW_50_SIGNS_BATCH2 = [
         "Use apps like Agoda, Booking.com, or Yanolja to check guest reviews and interior photos before booking",
         "Note: Due to Korea's 2024 eco-law, hotels/motels no longer provide free disposable toothbrushes—bring your own or use the lobby vending machine"
       ],
-      ch: [
+      zh: [
         "门口灯牌术语：“숙박（宿泊）”代表过夜住宿，“대실（贷室）”代表白天3~5小时的钟点房休息",
         "预订前建议通过Agoda、携程或韩国本地App（Yanolja）查看真实房间照片与评分",
         "自2024年起韩国施行环保法规，所有酒店旅馆不再免费提供一次性牙刷牙膏，请自备洗漱用品"

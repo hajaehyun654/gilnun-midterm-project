@@ -3,7 +3,7 @@ async function test() {
   const res = await fetch('https://duckduckgo.com/?q=' + encodeURIComponent(q));
   const txt = await res.text();
   const m = txt.match(/vqd=["']([^"']+)["']/);
-  console.log('Match:', m ? m[1] : 'none');
+  console.log('Matzh:', m ? m[1] : 'none');
   if (m) {
     const vqd = m[1];
     const imgUrl = `https://duckduckgo.com/i.js?l=wt-wt&o=json&q=${encodeURIComponent(q)}&vqd=${vqd}&f=,,,&p=1`;

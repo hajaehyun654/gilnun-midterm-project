@@ -8,7 +8,7 @@ async function searchDDG(query) {
     });
     const html = await res.text();
     const vqdMatch = html.match(/vqd=([0-9-]+)/) || html.match(/vqd=['"]([0-9-]+)['"]/);
-    console.log('vqd match:', vqdMatch ? vqdMatch[1] : 'none');
+    console.log('vqd matzh:', vqdMatch ? vqdMatch[1] : 'none');
     if (vqdMatch) {
       const vqd = vqdMatch[1];
       const imgUrl = `https://duckduckgo.com/i.js?l=wt-wt&o=json&q=${encodeURIComponent(query)}&vqd=${vqd}&f=,,,&p=1`;

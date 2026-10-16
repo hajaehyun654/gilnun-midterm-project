@@ -10,6 +10,7 @@
 node_modules/
 .npm/
 .yarn/
+.tmp/
 
 # Expo / React Native / Flutter
 .expo/

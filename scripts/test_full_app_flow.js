@@ -285,7 +285,7 @@ console.log('\n--- VERIFYING CORE ENGINE BEHAVIORS ---');
 // 1. Data Verification
 const signsLen = run('SIGNS_DATA.length');
 console.log(`[VERIFY 1] Dataset Count: ${signsLen} signs loaded`);
-if (signsLen !== 100) throw new Error('SIGNS_DATA count mismatch');
+if (signsLen !== 150) throw new Error('SIGNS_DATA count mismatch');
 
 // 2. Language Toggle
 console.log(`[VERIFY 2] Initial Lang: ${run('currentLang')}`);
@@ -298,7 +298,7 @@ if (run('currentLang') !== 'en') throw new Error('Expected en after 1 click');
 
 langToggleBtn.click();
 console.log(`   After Click 2: Lang = ${run('currentLang')}, UI Label = ${langLabel.textContent}`);
-if (run('currentLang') !== 'ch') throw new Error('Expected ch after 2 clicks');
+if (run('currentLang') !== 'zh') throw new Error('Expected zh after 2 clicks');
 
 langToggleBtn.click();
 console.log(`   After Click 3: Lang = ${run('currentLang')}, UI Label = ${langLabel.textContent}`);
@@ -323,7 +323,7 @@ chips.forEach(chip => {
 chips[0].click();
 const totalInDeck = run('activeDeck.length');
 console.log(`   Reset to 'all': Deck contains ${totalInDeck} cards`);
-if (totalInDeck !== 100) throw new Error(`Expected 100 cards in initial 'all' deck, got ${totalInDeck}`);
+if (totalInDeck !== 150) throw new Error(`Expected 150 cards in initial 'all' deck, got ${totalInDeck}`);
 
 // 4. Swiping Like & Nope via Action Buttons
 console.log('[VERIFY 4] Testing Action Buttons (Like, Nope, Undo)...');
@@ -357,7 +357,7 @@ const pokedexGrid = mockDocument.getElementById('pokedex-grid');
 const pokedexRatio = mockDocument.getElementById('pokedex-stat-ratio');
 console.log(`   Pokedex grid children: ${pokedexGrid.children.length} items`);
 console.log(`   Pokedex stat ratio text: "${pokedexRatio.textContent}"`);
-if (pokedexGrid.children.length !== 100) throw new Error('Pokedex did not render exactly 100 cards');
+if (pokedexGrid.children.length !== 150) throw new Error('Pokedex did not render exactly 150 cards');
 
 // 6. Quiz System & 1.5s Speed Catch Mode
 console.log('[VERIFY 6] Testing Quiz System & 1.5s Speed Mode...');
@@ -381,7 +381,7 @@ run("speakKorean('김밥천국', 'res_001')");
 console.log('   speakKorean executed without errors');
 
 console.log('\n======================================================');
-console.log('🎉 100% PASS: ALL INTERACTIVE WORKFLOWS VALIDATED! 🎉');
+console.log('🎉 PASS: ALL INTERACTIVE WORKFLOWS VALIDATED! 🎉');
 console.log('======================================================\n');
 process.exit(0);
 

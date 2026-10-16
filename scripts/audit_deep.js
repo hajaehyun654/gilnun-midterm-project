@@ -29,7 +29,7 @@ signs.forEach((s, idx) => {
     const stat = fs.statSync(audioFile);
     if (stat.size < 1000) errors.push(`[Sign #${s.id}] Audio file too small: ${stat.size} bytes`);
   }
-  ['ko', 'en', 'ch', 'ja'].forEach(lang => {
+  ['ko', 'en', 'zh', 'ja'].forEach(lang => {
     if (!s.summary?.[lang] || typeof s.summary[lang] !== 'string') errors.push(`[Sign #${s.id}] Missing summary.${lang}`);
     if (!s.description?.[lang] || typeof s.description[lang] !== 'string') errors.push(`[Sign #${s.id}] Missing description.${lang}`);
     if (!Array.isArray(s.visitTips?.[lang]) || s.visitTips[lang].length === 0) errors.push(`[Sign #${s.id}] Missing visitTips.${lang}`);
