@@ -1045,6 +1045,7 @@
     /* [SCR-04] 퀴즈 & 1.5초 스피드 캐치 모드 (Quiz Screen) */
     /* ------------------------------------------------------------------------- */
     .quiz-view {
+      position: relative;
       padding: 12px 18px 14px 18px;
       display: flex;
       flex-direction: column;
@@ -1052,6 +1053,30 @@
       height: 100%;
       overflow-y: auto;
     }
+    .quiz-view.speed-countdown > :not(.quiz-start-overlay) {
+      filter: blur(5px);
+      pointer-events: none;
+      user-select: none;
+    }
+    .quiz-start-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(15, 23, 42, 0.48);
+      color: var(--white);
+      text-align: center;
+      font-size: clamp(22px, 6vw, 32px);
+      font-weight: 900;
+      line-height: 1.4;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .quiz-start-overlay.show { opacity: 1; }
     .quiz-mode-switch {
       display: flex;
       background: var(--slate-100);
@@ -1588,6 +1613,7 @@
       <!-- =================================================================== -->
       <section class="tab-screen" id="screen-quiz">
         <div class="quiz-view">
+          <div class="quiz-start-overlay" id="quiz-start-overlay" aria-live="assertive"></div>
           <!-- 퀴즈 모드 전환 스위처 -->
           <div class="quiz-mode-switch">
             <button class="mode-tab-btn active" id="btn-mode-normal">
@@ -8827,6 +8853,7 @@
         quizTop: "🧩 간판 퀴즈",
         quizModeNormal: "🧩 일반 퀴즈",
         quizModeSpeed: "⚡ 1.5초 스피드 캐치",
+        speedStartPrompt: "⚡ 스피드 퀴즈를 시작하겠습니다",
         speedTimerCatching: "⚡ 1.5초 순간 포착 중...",
         speedTimerGuess: "❓ 방금 스쳐 지나간 간판은?",
         speedReplayBtn: "👁️ 1.5초 다시보기",
@@ -8869,6 +8896,7 @@
         quizTop: "🧩 Sign Quiz",
         quizModeNormal: "🧩 Standard Quiz",
         quizModeSpeed: "⚡ 1.5s Speed Catch",
+        speedStartPrompt: "⚡ Speed quiz starts in a moment",
         speedTimerCatching: "⚡ Catching signboard in 1.5s...",
         speedTimerGuess: "❓ What sign did you just see?",
         speedReplayBtn: "👁️ Replay 1.5s",
@@ -8911,6 +8939,7 @@
         quizTop: "🧩 招牌测验",
         quizModeNormal: "🧩 标准测验",
         quizModeSpeed: "⚡ 1.5秒极速捕捉",
+        speedStartPrompt: "⚡ 极速测验即将开始",
         speedTimerCatching: "⚡ 1.5秒瞬间捕捉中...",
         speedTimerGuess: "❓ 刚才一闪而过的招牌是？",
         speedReplayBtn: "👁️ 再次查看1.5秒",
@@ -8953,6 +8982,7 @@
         quizTop: "🧩 看板クイズ",
         quizModeNormal: "🧩 通常クイズ",
         quizModeSpeed: "⚡ 1.5秒スピードキャッチ",
+        speedStartPrompt: "⚡ スピードクイズを開始します",
         speedTimerCatching: "⚡ 1.5秒瞬間キャッチ中...",
         speedTimerGuess: "❓ さっき一瞬見えた看板は何？",
         speedReplayBtn: "👁️ 1.5秒もう一度見る",
@@ -9937,6 +9967,7 @@
     let quizMode = 'normal'; // 'normal' | 'speed'
     let speedScore = 0;
     let speedTimerTimeout = null;
+    let speedStartTimeout = null;
     let quizNextTimeout = null;
     const SPEED_DURATION = 1500; // 1.5초 (1500ms)
     let quizQuestion = null;
@@ -9995,6 +10026,10 @@
     }
 
     function clearSpeedTimers() {
+      if (speedStartTimeout) {
+        clearTimeout(speedStartTimeout);
+        speedStartTimeout = null;
+      }
       if (speedTimerTimeout) {
         clearTimeout(speedTimerTimeout);
         speedTimerTimeout = null;
@@ -10003,6 +10038,10 @@
         clearTimeout(quizNextTimeout);
         quizNextTimeout = null;
       }
+      const quizView = document.querySelector('.quiz-view');
+      const startOverlay = document.getElementById('quiz-start-overlay');
+      if (quizView) quizView.classList.remove('speed-countdown');
+      if (startOverlay) startOverlay.classList.remove('show');
     }
 
     function startQuizSession() {
@@ -10014,7 +10053,22 @@
       quizAnswered = false;
       quizQuestions = [...SIGNS_DATA];
       shuffleArray(quizQuestions);
-      startNewQuizQuestion();
+      if (quizMode === 'speed') {
+        const t = I18N_UI[currentLang] || I18N_UI.ko;
+        const quizView = document.querySelector('.quiz-view');
+        const startOverlay = document.getElementById('quiz-start-overlay');
+        startOverlay.textContent = t.speedStartPrompt;
+        quizView.classList.add('speed-countdown');
+        startOverlay.classList.add('show');
+        speedStartTimeout = setTimeout(() => {
+          speedStartTimeout = null;
+          quizView.classList.remove('speed-countdown');
+          startOverlay.classList.remove('show');
+          startNewQuizQuestion();
+        }, 5000);
+      } else {
+        startNewQuizQuestion();
+      }
     }
 
     function showQuizResults() {
