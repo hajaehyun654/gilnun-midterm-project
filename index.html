@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>SignKo (간판콕) - 외국인을 위한 한국 간판 읽기 & 장소 이해 앱</title>
   <style>
     :root {
@@ -271,8 +271,8 @@
 
     /* 갤럭시 One UI 안드로이드 상태바 */
     .status-bar {
-      height: 44px;
-      padding: 0 22px;
+      height: calc(44px + env(safe-area-inset-top, 0px));
+      padding: env(safe-area-inset-top, 0px) 22px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -309,12 +309,12 @@
 
     /* One UI 제스처 바 */
     .home-indicator-bar {
-      height: 20px;
+      height: calc(20px + env(safe-area-inset-bottom, 0px));
       background: var(--white);
       display: flex;
       justify-content: center;
       align-items: center;
-      padding-bottom: 3px;
+      padding-bottom: calc(3px + env(safe-area-inset-bottom, 0px));
       flex-shrink: 0;
     }
     .home-indicator-pill {
@@ -402,6 +402,15 @@
       }
     }
 
+    .first-run-language { position: absolute; inset: 0; z-index: 400; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(15, 23, 42, 0.68); }
+    .first-run-language.open { display: flex; }
+    .language-dialog-card { width: min(100%, 340px); padding: 24px; border-radius: 24px; background: var(--white); box-shadow: var(--shadow-float); }
+    .language-dialog-title { margin-bottom: 8px; color: var(--slate-900); font-size: 22px; line-height: 1.35; text-align: center; }
+    .language-dialog-help { margin-bottom: 18px; color: var(--slate-600); font-size: 15px; line-height: 1.45; text-align: center; }
+    .language-choice-list { display: grid; gap: 10px; }
+    .language-choice { min-height: 52px; padding: 10px 16px; border: 1px solid var(--slate-200); border-radius: 14px; background: var(--slate-50); color: var(--slate-900); font-size: 17px; font-weight: 700; text-align: left; cursor: pointer; }
+    .language-choice[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-light); }
+
     /* 앱 글로벌 헤더 */
     .app-header {
       background: var(--white);
@@ -484,6 +493,9 @@
     /* ------------------------------------------------------------------------- */
     /* [SCR-01] 틴더 스와이프 학습 덱 (Study Stack) */
     /* ------------------------------------------------------------------------- */
+    .filter-chip-region { position: relative; flex-shrink: 0; }
+    .filter-scroll-cue { position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; width: 34px; display: flex; align-items: center; justify-content: center; color: var(--slate-700); font-size: 26px; font-weight: 700; background: linear-gradient(90deg, rgba(255,255,255,0), var(--white) 42%); pointer-events: none; }
+    .filter-scroll-cue[hidden] { display: none; }
     .filter-chip-bar {
       display: flex;
       gap: 8px;
@@ -493,11 +505,12 @@
       scrollbar-width: none;
     }
     .filter-chip-bar::-webkit-scrollbar { display: none; }
-    .learning-order-note { margin: 0; padding: 0 16px 8px; color: var(--slate-600); font-size: 11px; line-height: 1.4; }
+    .filter-chip-bar { scroll-behavior: smooth; padding-right: 36px; }
+    .learning-order-note { margin: 0; padding: 0 16px 8px; color: var(--slate-600); font-size: 13px; line-height: 1.45; }
     .chip {
       padding: 6px 14px;
       border-radius: var(--radius-full);
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 600;
       color: var(--slate-600);
       background: var(--slate-100);
@@ -614,7 +627,7 @@
       color: var(--white);
       padding: 6px 12px;
       border-radius: var(--radius-full);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.3px;
     }
@@ -628,7 +641,7 @@
       color: var(--slate-800);
       padding: 6px 12px;
       border-radius: var(--radius-full);
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -652,8 +665,8 @@
       line-height: 1.2;
     }
     .card-front-text .name-roman {
-      font-size: 14px;
-      color: var(--slate-500);
+      font-size: 15px;
+      color: var(--slate-600);
       font-style: italic;
       margin-top: 4px;
     }
@@ -726,17 +739,17 @@
       padding: 12px 14px;
     }
     .definition-box .label {
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 800;
-      color: var(--slate-500);
+      color: var(--slate-600);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       margin-bottom: 4px;
     }
     .definition-box .desc {
-      font-size: 14px;
+      font-size: 16px;
       color: var(--slate-800);
-      line-height: 1.45;
+      line-height: 1.5;
       font-weight: 500;
     }
     .tips-box {
@@ -746,9 +759,9 @@
       padding: 12px 14px;
     }
     .tips-box .label {
-      font-size: 11px;
+      font-size: 13px;
       font-weight: 800;
-      color: #B45309;
+      color: #92400E;
       text-transform: uppercase;
       margin-bottom: 6px;
       display: flex;
@@ -762,8 +775,8 @@
       gap: 6px;
     }
     .tips-list li {
-      font-size: 13px;
-      color: #78350F;
+      font-size: 15px;
+      color: #713F12;
       display: flex;
       align-items: flex-start;
       gap: 6px;
@@ -815,10 +828,11 @@
 
     /* 하단 퀵 액션바 */
     .action-controls {
-      padding: 10px 20px 12px 20px;
+      padding: 8px 12px;
       display: flex;
       justify-content: space-around;
-      align-items: center;
+      align-items: flex-end;
+      gap: 4px;
       background: var(--white);
       border-top: 1px solid var(--slate-100);
       flex-shrink: 0;
@@ -826,44 +840,28 @@
     .ctrl-btn {
       border: none;
       display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
-      border-radius: 50%;
+      gap: 4px;
+      width: 76px;
+      min-height: 72px;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--slate-700);
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      box-shadow: none;
       transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
-    .ctrl-btn:active {
-      transform: scale(0.88);
-    }
-    .btn-undo {
-      width: 46px;
-      height: 46px;
-      background: var(--slate-100);
-      color: var(--slate-600);
-      font-size: 18px;
-    }
-    .btn-nope {
-      width: 60px;
-      height: 60px;
-      background: #FEE2E2;
-      color: var(--danger);
-      font-size: 24px;
-    }
-    .btn-voice {
-      width: 48px;
-      height: 48px;
-      background: #EFF6FF;
-      color: var(--secondary);
-      font-size: 20px;
-    }
-    .btn-like {
-      width: 60px;
-      height: 60px;
-      background: #D1FAE5;
-      color: var(--success);
-      font-size: 24px;
-    }
+    .ctrl-btn:active { transform: scale(0.96); }
+    .ctrl-btn .action-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 21px; }
+    .ctrl-btn .action-label { max-width: 100%; font-size: 13px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+    .btn-undo .action-icon { background: var(--slate-100); color: var(--slate-700); }
+    .btn-nope .action-icon { background: #FEE2E2; color: var(--danger); }
+    .btn-voice .action-icon { background: #EFF6FF; color: var(--secondary); }
+    .btn-like .action-icon { background: #D1FAE5; color: #047857; }
+    button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #2563EB; outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
 
     /* 덱 완료 화면 (Deck Empty State) */
     .deck-empty-view {
@@ -1514,13 +1512,16 @@
       <section class="tab-screen active" id="screen-study">
         
         <!-- 상단 테마 필터 칩바 -->
-        <div class="filter-chip-bar">
+        <div class="filter-chip-region">
+        <div class="filter-chip-bar" id="theme-chip-bar" role="group" aria-label="학습 주제 선택">
           <button class="chip active" data-cat="all">전체 All</button>
           <button class="chip" data-cat="restaurant">음식·카페 Food</button>
           <button class="chip" data-cat="emergency">안전·의료·공공서비스 Safety</button>
           <button class="chip" data-cat="shopping">쇼핑·생활 Shopping</button>
           <button class="chip" data-cat="leisure">교통·관광·여가 Transit</button>
           <button class="chip badge-chip" data-cat="review" id="review-chip">오답노트 Review (0)</button>
+        </div>
+        <span class="filter-scroll-cue" id="filter-scroll-cue" aria-hidden="true">›</span>
         </div>
 
         <p class="learning-order-note" id="learning-order-note" aria-live="polite"></p>
@@ -1551,10 +1552,10 @@
 
         <!-- 하단 퀵 액션 컨트롤 바 -->
         <div class="action-controls" id="action-controls-bar">
-          <button class="ctrl-btn btn-undo" id="btn-undo" title="되돌리기">↩</button>
-          <button class="ctrl-btn btn-nope" id="btn-nope" title="모름 (오답노트)">❌</button>
-          <button class="ctrl-btn btn-voice" id="btn-tts" title="발음 듣기">🔊</button>
-          <button class="ctrl-btn btn-like" id="btn-like" title="알아요 (수집 완료)">⭕</button>
+          <button class="ctrl-btn btn-undo" id="btn-undo" aria-label="되돌리기"> <span class="action-icon" aria-hidden="true">↩</span><span class="action-label" id="action-label-undo">되돌리기</span></button>
+          <button class="ctrl-btn btn-nope" id="btn-nope" aria-label="복습"> <span class="action-icon" aria-hidden="true">❌</span><span class="action-label" id="action-label-review">복습</span></button>
+          <button class="ctrl-btn btn-voice" id="btn-tts" aria-label="발음 듣기"> <span class="action-icon" aria-hidden="true">🔊</span><span class="action-label" id="action-label-listen">발음 듣기</span></button>
+          <button class="ctrl-btn btn-like" id="btn-like" aria-label="알아요"> <span class="action-icon" aria-hidden="true">⭕</span><span class="action-label" id="action-label-know">알아요</span></button>
         </div>
       </section>
 
@@ -1636,6 +1637,19 @@
       </section>
 
     </main>
+
+    <div class="first-run-language" id="first-run-language" aria-hidden="true">
+      <section class="language-dialog-card" role="dialog" aria-modal="true" aria-labelledby="language-dialog-title" aria-describedby="language-dialog-help">
+        <h1 class="language-dialog-title" id="language-dialog-title">Choose a language<br>언어 선택 · 选择语言 · 言語を選択</h1>
+        <p class="language-dialog-help" id="language-dialog-help">SignKo에서 사용할 언어를 선택하세요.<br>Choose your language for SignKo.<br>请选择 SignKo 的界面语言。<br>SignKoで使う言語を選んでください。</p>
+        <div class="language-choice-list">
+          <button class="language-choice" type="button" data-lang="ko" aria-pressed="false">한국어</button>
+          <button class="language-choice" type="button" data-lang="en" aria-pressed="false">English</button>
+          <button class="language-choice" type="button" data-lang="zh" aria-pressed="false">简体中文</button>
+          <button class="language-choice" type="button" data-lang="ja" aria-pressed="false">日本語</button>
+        </div>
+      </section>
+    </div>
 
     <!-- 하단 글로벌 네비게이션 탭바 -->
     <nav class="bottom-nav">
@@ -8788,6 +8802,7 @@
         chipShopping: "쇼핑·생활",
         chipLeisure: "교통·관광·여가",
         chipReviewPrefix: "오답노트 Review",
+        actionUndo: "되돌리기", actionReview: "복습", actionListen: "발음 듣기", actionKnow: "알아요", filterLabel: "학습 주제 선택",
         learningOrderNote: "핵심 여행 간판 97개를 먼저 학습하고, 나머지 53개가 이어집니다.",
         flipHint: "👆 탭하여 정보 확인",
         backHint: "👈 왼쪽: 모름 | 오른쪽: 알아요 👉",
@@ -8829,6 +8844,7 @@
         chipShopping: "Shopping & Everyday Services",
         chipLeisure: "Transit, Travel & Leisure",
         chipReviewPrefix: "Review Deck",
+        actionUndo: "Undo", actionReview: "Review", actionListen: "Listen", actionKnow: "I know", filterLabel: "Choose a study topic",
         learningOrderNote: "Start with 97 essential travel signs, followed by the remaining 53.",
         flipHint: "👆 Tap to reveal details",
         backHint: "👈 Left: Nope | Right: Got It 👉",
@@ -8870,6 +8886,7 @@
         chipShopping: "购物·生活",
         chipLeisure: "交通·观光·休闲",
         chipReviewPrefix: "错题本 Review",
+        actionUndo: "撤销", actionReview: "复习", actionListen: "听发音", actionKnow: "我会了", filterLabel: "选择学习主题",
         learningOrderNote: "先学习97个旅行常用招牌，然后继续学习其余53个。",
         flipHint: "👆 点击查看详细信息",
         backHint: "👈 左划: 没记住 | 右划: 已掌握 👉",
@@ -8911,6 +8928,7 @@
         chipShopping: "買い物・暮らし",
         chipLeisure: "交通・観光・レジャー",
         chipReviewPrefix: "復習ノート Review",
+        actionUndo: "戻す", actionReview: "復習", actionListen: "発音", actionKnow: "わかった", filterLabel: "学習テーマを選択",
         learningOrderNote: "旅行で役立つ基本の看板97件から学び、その後、残り53件も続けて学べます。",
         flipHint: "👆 タップして詳細確認",
         backHint: "👈 左: まだ | 右: 覚えた 👉",
@@ -8947,7 +8965,16 @@
 
 
     // 2. 전역 상태 관리 (App State)
-    let currentLang = "ko"; // "ko" | "en" | "zh" | "ja"
+    const SUPPORTED_LANGS = ["ko", "en", "zh", "ja"];
+    function getInitialLanguage() {
+      try {
+        const saved = localStorage.getItem("signko_language");
+        if (SUPPORTED_LANGS.includes(saved)) return saved;
+      } catch (e) {}
+      const deviceLanguage = (navigator.language || "en").split("-")[0].toLowerCase();
+      return SUPPORTED_LANGS.includes(deviceLanguage) ? deviceLanguage : "en";
+    }
+    let currentLang = getInitialLanguage();
     let currentCategory = "all";
     let activeDeck = [];
     let learnedIds = new Set();
@@ -9087,6 +9114,7 @@
       setupDeviceSwitcher();
       setupNavigation();
       setupLanguageToggle();
+      setupFirstRunLanguageChooser();
       applyLanguageToUI();
       setupThemeFilter();
       setupActionButtons();
@@ -9333,15 +9361,51 @@
       });
     }
 
-    // 5. 다국어 토글 (KO -> EN -> ZH -> JA -> KO)
+    // 5. 다국어 토글 및 최초 언어 선택
+    function setLanguagePreference(lang) {
+      currentLang = SUPPORTED_LANGS.includes(lang) ? lang : "en";
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : currentLang;
+      try { localStorage.setItem("signko_language", currentLang); } catch (e) {}
+    }
+
+    function setupFirstRunLanguageChooser() {
+      const overlay = document.getElementById("first-run-language");
+      const choices = [...overlay.querySelectorAll(".language-choice")];
+      let saved = null;
+      try { saved = localStorage.getItem("signko_language"); } catch (e) {}
+      if (SUPPORTED_LANGS.includes(saved)) return;
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      choices.forEach(button => {
+        button.setAttribute("aria-pressed", String(button.dataset.lang === currentLang));
+        button.addEventListener("click", () => {
+          setLanguagePreference(button.dataset.lang);
+          overlay.classList.remove("open");
+          overlay.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+          applyLanguageToUI();
+          renderDeck();
+          renderPokedex();
+        });
+      });
+      overlay.addEventListener("keydown", event => {
+        if (event.key === "Escape") event.preventDefault();
+        if (event.key === "Tab") {
+          const first = choices[0], last = choices[choices.length - 1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+      });
+      (choices.find(button => button.dataset.lang === currentLang) || choices[0]).focus();
+    }
+
     function setupLanguageToggle() {
       const btn = document.getElementById('lang-toggle-btn');
       const label = document.getElementById('lang-label');
       btn.addEventListener('click', () => {
-        if (currentLang === 'ko') currentLang = 'en';
-        else if (currentLang === 'en') currentLang = 'zh';
-        else if (currentLang === 'zh') currentLang = 'ja';
-        else currentLang = 'ko';
+        const nextIndex = (SUPPORTED_LANGS.indexOf(currentLang) + 1) % SUPPORTED_LANGS.length;
+        setLanguagePreference(SUPPORTED_LANGS[nextIndex]);
 
         label.textContent = currentLang.toUpperCase();
         playBeep(880, 'sine', 0.08);
@@ -9358,13 +9422,16 @@
     // 언어 변경 시 화면 UI 텍스트 전체 갱신
     function applyLanguageToUI() {
       const t = I18N_UI[currentLang] || I18N_UI.ko;
+      document.documentElement.lang = currentLang === "zh" ? "zh-CN" : currentLang;
       document.getElementById('lang-label').textContent = currentLang.toUpperCase();
       
       // 상단바 스트릭
       const streakElem = document.getElementById('streak-count');
       if (streakElem) streakElem.textContent = currentStreak;
 
-      // 테마 칩바
+      // 테마 칩바 및 접근성 이름
+      const chipBar = document.getElementById("theme-chip-bar");
+      if (chipBar) chipBar.setAttribute("aria-label", t.filterLabel);
       const chips = document.querySelectorAll('.filter-chip-bar .chip');
       if (chips.length >= 6) {
         chips[0].textContent = t.chipAll;
@@ -9373,10 +9440,18 @@
         chips[3].textContent = t.chipShopping;
         chips[4].textContent = t.chipLeisure;
         chips[5].textContent = `${t.chipReviewPrefix} (${reviewIds.size})`;
+        chips.forEach(chip => chip.setAttribute("aria-pressed", String(chip.classList.contains("active"))));
       }
 
       const learningOrderNote = document.getElementById('learning-order-note');
       if (learningOrderNote) learningOrderNote.textContent = t.learningOrderNote;
+      const actionLabels = [["undo", t.actionUndo], ["review", t.actionReview], ["listen", t.actionListen], ["know", t.actionKnow]];
+      actionLabels.forEach(([key, value]) => {
+        const label = document.getElementById(`action-label-${key}`);
+        const button = document.getElementById(key === "review" ? "btn-nope" : key === "listen" ? "btn-tts" : key === "know" ? "btn-like" : "btn-undo");
+        if (label) label.textContent = value;
+        if (button) button.setAttribute("aria-label", value);
+      });
 
       // 덱 완료 화면
       document.getElementById('empty-title-text').textContent = t.emptyTitle;
@@ -9425,11 +9500,21 @@
 
     // 6. 테마 필터 칩
     function setupThemeFilter() {
+      const chipBar = document.getElementById("theme-chip-bar");
+      const cue = document.getElementById("filter-scroll-cue");
+      const updateCue = () => {
+        if (!cue || !chipBar) return;
+        cue.hidden = chipBar.scrollWidth <= chipBar.clientWidth + 2 || chipBar.scrollLeft + chipBar.clientWidth >= chipBar.scrollWidth - 2;
+      };
+      chipBar.addEventListener("scroll", updateCue, { passive: true });
+      window.addEventListener("resize", updateCue);
+      requestAnimationFrame(updateCue);
       const chips = document.querySelectorAll('.filter-chip-bar .chip');
       chips.forEach(chip => {
         chip.addEventListener('click', () => {
           chips.forEach(c => c.classList.remove('active'));
           chip.classList.add('active');
+          chips.forEach(item => item.setAttribute("aria-pressed", String(item === chip)));
           currentCategory = chip.dataset.cat;
           playBeep(600, 'sine', 0.05);
           renderDeck();
@@ -9508,7 +9593,7 @@
         <div class="card-face card-front">
           <div class="sign-image-wrapper">
             <img class="sign-image-backdrop" src="${sign.imageUrl}" alt="" aria-hidden="true">
-            <img class="sign-image" src="${sign.imageUrl}" alt="${sign.nameKorean}">
+            <img class="sign-image" src="${sign.imageUrl}" alt="${sign.nameKorean} — ${sign.pronunciationRoman}">
             <div class="sign-category-tag">${sign.category.toUpperCase()}</div>
             <div class="flip-hint-badge">${(I18N_UI[currentLang]||I18N_UI.ko).flipHint}</div>
           </div>
@@ -9517,7 +9602,7 @@
               <div class="name-kr">${sign.nameKorean}</div>
               <div class="name-roman">${sign.pronunciationRoman}</div>
             </div>
-            <button class="tts-speaker-btn" onclick="event.stopPropagation(); speakKorean('${sign.nameKorean}', '${sign.id}')" title="Typecast 필재 음성 듣기">🔊</button>
+            <button class="tts-speaker-btn" aria-label="한국어 발음 듣기" onclick="event.stopPropagation(); speakKorean('${sign.nameKorean}', '${sign.id}')" title="Typecast 필재 음성 듣기">🔊</button>
           </div>
         </div>
 
