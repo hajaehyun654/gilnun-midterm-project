@@ -9728,7 +9728,7 @@
       card.addEventListener('touchend', onEnd);
     }
 
-    function swipeCard(card, direction) {
+    function swipeCard(card, direction, options = {}) {
       if (!card || card.dataset.swiping === 'true') return;
       card.dataset.swiping = 'true';
 
@@ -9753,7 +9753,7 @@
         learnedIds.add(signId);
         reviewIds.delete(signId);
       } else {
-        playNopeThud();
+        if (options.playFeedback !== false) playNopeThud();
         // 오답노트에서 다시 모름(왼쪽)으로 넘길 때 큐의 맨 뒤로 이동시켜 다음 카드가 나오도록 처리
         reviewIds.delete(signId);
         reviewIds.add(signId);
@@ -9775,7 +9775,10 @@
       });
       document.getElementById('btn-nope').addEventListener('click', () => {
         const topCard = document.getElementById('deck-container').lastElementChild;
-        if (topCard && topCard.dataset.swiping !== 'true') swipeCard(topCard, 'left');
+        if (topCard && topCard.dataset.swiping !== 'true') {
+          // 복습 버튼은 오답 판정이 아니라 다음으로 넘기기이므로 부저 없이 복습 목록에 보관한다.
+          swipeCard(topCard, 'left', { playFeedback: false });
+        }
       });
       document.getElementById('btn-tts').addEventListener('click', () => {
         const topCard = document.getElementById('deck-container').lastElementChild;
