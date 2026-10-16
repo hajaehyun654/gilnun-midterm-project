@@ -1691,6 +1691,10 @@
         <span class="tab-icon">🧩</span>
         <span>퀴즈 Quiz</span>
       </button>
+      <button class="nav-tab-item" data-target="screen-study" data-review-tab="true" aria-label="복습 목록">
+        <span class="tab-icon">🔁</span>
+        <span>복습 목록</span>
+      </button>
     </nav>
 
     <!-- 갤럭시 One UI 하단 제스처 인디케이터 바 -->
@@ -8844,6 +8848,7 @@
         tabStudy: "학습 Study",
         tabPokedex: "도감 Pokedex",
         tabQuiz: "퀴즈 Quiz",
+        tabReview: "복습 목록",
         pokedexTitle: "🏆 한국 간판 도감",
         pokedexUnit: "수집",
         badgeBeginner: "🥇 입문 탐험가",
@@ -8887,6 +8892,7 @@
         tabStudy: "Study",
         tabPokedex: "Pokedex",
         tabQuiz: "Quiz",
+        tabReview: "Review List",
         pokedexTitle: "🏆 Korea Sign Pokedex",
         pokedexUnit: "Collected",
         badgeBeginner: "🥇 Beginner Scout",
@@ -8930,6 +8936,7 @@
         tabStudy: "学习 Study",
         tabPokedex: "图鉴 Pokedex",
         tabQuiz: "测验 Quiz",
+        tabReview: "复习列表",
         pokedexTitle: "🏆 韩国招牌图鉴",
         pokedexUnit: "已收集",
         badgeBeginner: "🥇 入门探险家",
@@ -8973,6 +8980,7 @@
         tabStudy: "学習 Study",
         tabPokedex: "図鑑 Pokedex",
         tabQuiz: "クイズ Quiz",
+        tabReview: "復習リスト",
         pokedexTitle: "🏆 韓国看板図鑑",
         pokedexUnit: "収集済み",
         badgeBeginner: "🥇 入門探検家",
@@ -9384,6 +9392,15 @@
           if (target !== 'screen-quiz') {
             clearSpeedTimers();
           }
+          if (target === 'screen-study') {
+            currentCategory = tab.dataset.reviewTab === 'true' ? 'review' : 'all';
+            document.querySelectorAll('.filter-chip-bar .chip').forEach(chip => {
+              const isActive = chip.dataset.cat === currentCategory;
+              chip.classList.toggle('active', isActive);
+              chip.setAttribute('aria-pressed', String(isActive));
+            });
+            renderDeck();
+          }
           if (target === 'screen-pokedex') renderPokedex();
           if (target === 'screen-quiz' && !quizQuestion && !quizComplete) startQuizSession();
           if (target === 'screen-quiz' && quizComplete) showQuizResults();
@@ -9496,10 +9513,11 @@
 
       // 하단 네비게이션 탭 라벨
       const navTabs = document.querySelectorAll('.nav-tab-item span:last-child');
-      if (navTabs.length >= 3) {
+      if (navTabs.length >= 4) {
         navTabs[0].textContent = t.tabStudy;
         navTabs[1].textContent = t.tabPokedex;
         navTabs[2].textContent = t.tabQuiz;
+        navTabs[3].textContent = t.tabReview;
       }
 
       // 도감 텍스트 및 배지 다국어 적용
@@ -9546,6 +9564,11 @@
           chip.classList.add('active');
           chips.forEach(item => item.setAttribute("aria-pressed", String(item === chip)));
           currentCategory = chip.dataset.cat;
+          document.querySelectorAll('.nav-tab-item').forEach(tab => {
+            if (tab.dataset.target === 'screen-study') {
+              tab.classList.toggle('active', (tab.dataset.reviewTab === 'true') === (currentCategory === 'review'));
+            }
+          });
           playBeep(600, 'sine', 0.05);
           renderDeck();
         });
