@@ -9532,12 +9532,12 @@
 
       // 필터링 적용 (핵심 → 보조 → 선택 순으로 학습)
       if (currentCategory === 'all') {
-        activeDeck = SIGNS_DATA.filter(s => !learnedIds.has(s.id));
+        activeDeck = SIGNS_DATA.filter(s => !learnedIds.has(s.id) && !reviewIds.has(s.id));
       } else if (currentCategory === 'review') {
         const signMap = new Map(SIGNS_DATA.map(s => [s.id, s]));
         activeDeck = [...reviewIds].map(id => signMap.get(id)).filter(Boolean);
       } else {
-        activeDeck = SIGNS_DATA.filter(s => s.category === currentCategory && !learnedIds.has(s.id));
+        activeDeck = SIGNS_DATA.filter(s => s.category === currentCategory && !learnedIds.has(s.id) && !reviewIds.has(s.id));
       }
 
       if (currentCategory !== 'review') {
