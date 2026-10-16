@@ -1107,6 +1107,43 @@
       color: var(--primary);
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     }
+    .quiz-category-picker {
+      padding: 10px 0 12px;
+      text-align: center;
+    }
+    .quiz-category-title {
+      margin: 0 0 8px;
+      color: var(--slate-700);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .quiz-category-options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .quiz-category-btn {
+      padding: 7px 10px;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-full);
+      background: var(--white);
+      color: var(--slate-600);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quiz-category-btn.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--white);
+    }
+    .quiz-view.awaiting-category .quiz-top,
+    .quiz-view.awaiting-category .speed-timer-container,
+    .quiz-view.awaiting-category .quiz-card,
+    .quiz-view.awaiting-category .quiz-options {
+      display: none !important;
+    }
     .quiz-top {
       display: flex;
       justify-content: space-between;
@@ -1622,6 +1659,17 @@
             <button class="mode-tab-btn" id="btn-mode-speed">
               <span id="label-mode-speed">⚡ 1.5초 스피드 캐치</span>
             </button>
+          </div>
+
+          <div class="quiz-category-picker" aria-labelledby="quiz-category-title">
+            <p class="quiz-category-title" id="quiz-category-title">카테고리를 선택해 퀴즈를 시작하세요</p>
+            <div class="quiz-category-options" id="quiz-category-options">
+              <button class="quiz-category-btn" data-category="all">전체</button>
+              <button class="quiz-category-btn" data-category="restaurant">음식·카페</button>
+              <button class="quiz-category-btn" data-category="emergency">안전·의료</button>
+              <button class="quiz-category-btn" data-category="shopping">쇼핑·생활</button>
+              <button class="quiz-category-btn" data-category="leisure">교통·관광</button>
+            </div>
           </div>
 
           <div class="quiz-top">
@@ -8849,6 +8897,7 @@
         tabPokedex: "도감 Pokedex",
         tabQuiz: "퀴즈 Quiz",
         tabReview: "복습 목록",
+        quizCategoryPrompt: "카테고리를 선택해 퀴즈를 시작하세요",
         pokedexTitle: "🏆 한국 간판 도감",
         pokedexUnit: "수집",
         badgeBeginner: "🥇 입문 탐험가",
@@ -8893,6 +8942,7 @@
         tabPokedex: "Pokedex",
         tabQuiz: "Quiz",
         tabReview: "Review List",
+        quizCategoryPrompt: "Choose a category to start the quiz",
         pokedexTitle: "🏆 Korea Sign Pokedex",
         pokedexUnit: "Collected",
         badgeBeginner: "🥇 Beginner Scout",
@@ -8937,6 +8987,7 @@
         tabPokedex: "图鉴 Pokedex",
         tabQuiz: "测验 Quiz",
         tabReview: "复习列表",
+        quizCategoryPrompt: "选择分类后开始测验",
         pokedexTitle: "🏆 韩国招牌图鉴",
         pokedexUnit: "已收集",
         badgeBeginner: "🥇 入门探险家",
@@ -8981,6 +9032,7 @@
         tabPokedex: "図鑑 Pokedex",
         tabQuiz: "クイズ Quiz",
         tabReview: "復習リスト",
+        quizCategoryPrompt: "カテゴリーを選んでクイズを始めましょう",
         pokedexTitle: "🏆 韓国看板図鑑",
         pokedexUnit: "収集済み",
         badgeBeginner: "🥇 入門探検家",
@@ -9544,6 +9596,18 @@
       if (maskText) maskText.textContent = t.speedTimerGuess;
       const quizTitle = document.getElementById('quiz-question-title');
       if (quizTitle) quizTitle.textContent = t.quizQuestion;
+      const quizCategoryTitle = document.getElementById('quiz-category-title');
+      if (quizCategoryTitle) quizCategoryTitle.textContent = t.quizCategoryPrompt;
+      const categoryLabels = {
+        all: t.chipAll,
+        restaurant: t.chipRestaurant,
+        emergency: t.chipEmergency,
+        shopping: t.chipShopping,
+        leisure: t.chipLeisure
+      };
+      document.querySelectorAll('.quiz-category-btn').forEach(button => {
+        button.textContent = categoryLabels[button.dataset.category];
+      });
     }
 
     // 6. 테마 필터 칩
@@ -9997,6 +10061,8 @@
     let quizQuestionCount = 1;
     let quizCorrectAnswers = 0;
     let quizQuestions = [];
+    let quizCategory = null;
+    let quizTotalQuestions = 15;
     let quizComplete = false;
     let quizAnswered = false;
 
@@ -10004,6 +10070,7 @@
       const btnNormal = document.getElementById('btn-mode-normal');
       const btnSpeed = document.getElementById('btn-mode-speed');
       const replayBtn = document.getElementById('speed-replay-btn');
+      const categoryButtons = document.querySelectorAll('.quiz-category-btn');
       const imgContainer = document.getElementById('quiz-img-container');
 
       if (imgContainer) {
@@ -10024,7 +10091,7 @@
           document.getElementById('speed-score-badge').style.display = 'none';
           applyLanguageToUI();
           clearSpeedTimers();
-          startQuizSession();
+          if (quizCategory) startQuizSession();
         });
 
         btnSpeed.addEventListener('click', () => {
@@ -10036,9 +10103,17 @@
           document.getElementById('speed-score-badge').style.display = 'inline-block';
           applyLanguageToUI();
           clearSpeedTimers();
-          startQuizSession();
+          if (quizCategory) startQuizSession();
         });
       }
+
+      categoryButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          quizCategory = button.dataset.category;
+          categoryButtons.forEach(item => item.classList.toggle('active', item === button));
+          startQuizSession();
+        });
+      });
 
       if (replayBtn) {
         replayBtn.addEventListener('click', () => {
@@ -10068,14 +10143,22 @@
     }
 
     function startQuizSession() {
+      if (!quizCategory) {
+        prepareQuizCategorySelection();
+        return;
+      }
       clearSpeedTimers();
+      document.querySelector('.quiz-view').classList.remove('awaiting-category');
       quizQuestionCount = 1;
       quizCorrectAnswers = 0;
       speedScore = 0;
       quizComplete = false;
       quizAnswered = false;
-      quizQuestions = [...SIGNS_DATA];
+      quizQuestions = quizCategory === 'all'
+        ? [...SIGNS_DATA]
+        : SIGNS_DATA.filter(sign => sign.category === quizCategory);
       shuffleArray(quizQuestions);
+      quizTotalQuestions = Math.min(15, quizQuestions.length);
       if (quizMode === 'speed') {
         const t = I18N_UI[currentLang] || I18N_UI.ko;
         const quizView = document.querySelector('.quiz-view');
@@ -10094,6 +10177,13 @@
       }
     }
 
+    function prepareQuizCategorySelection() {
+      clearSpeedTimers();
+      quizQuestion = null;
+      quizComplete = false;
+      document.querySelector('.quiz-view').classList.add('awaiting-category');
+    }
+
     function showQuizResults() {
       quizComplete = true;
       quizQuestion = null;
@@ -10108,17 +10198,17 @@
       options.innerHTML = `
         <div class="quiz-result" role="status" aria-live="polite" style="grid-column:1/-1;text-align:center;padding:24px 12px;">
           <h2>${labels[0]}</h2>
-          <p style="font-size:20px;font-weight:800;color:var(--primary);">${labels[1]} ${quizCorrectAnswers} / 15</p>
+          <p style="font-size:20px;font-weight:800;color:var(--primary);">${labels[1]} ${quizCorrectAnswers} / ${quizTotalQuestions}</p>
           <button class="btn-primary-cta" id="btn-quiz-restart">${labels[2]}</button>
         </div>`;
-      document.getElementById('quiz-progress-text').textContent = '15 / 15';
+      document.getElementById('quiz-progress-text').textContent = `${quizTotalQuestions} / ${quizTotalQuestions}`;
       document.getElementById('btn-quiz-restart').addEventListener('click', startQuizSession);
     }
 
     function startNewQuizQuestion() {
       clearSpeedTimers();
       quizAnswered = false;
-      if (quizQuestionCount > 15 || quizQuestions.length === 0) {
+      if (quizQuestionCount > quizTotalQuestions || quizQuestions.length === 0) {
         showQuizResults();
         return;
       }
@@ -10134,7 +10224,7 @@
 
       const qPrefix = (currentLang === 'ko') ? '문제' : (currentLang === 'en' ? 'Q' : '第');
       const qSuffix = (currentLang === 'zh' || currentLang === 'ja') ? '题' : '';
-      qText.textContent = `${qPrefix} ${quizQuestionCount} / 15${qSuffix}`;
+      qText.textContent = `${qPrefix} ${quizQuestionCount} / ${quizTotalQuestions}${qSuffix}`;
       scoreBadge.textContent = `⚡ ${speedScore} pt`;
 
       // 무작위 정답 선택
@@ -10246,7 +10336,7 @@
         saveStorage();
 
         quizNextTimeout = setTimeout(() => {
-          if (quizQuestionCount >= 15) showQuizResults();
+          if (quizQuestionCount >= quizTotalQuestions) showQuizResults();
           else { quizQuestionCount++; startNewQuizQuestion(); }
         }, 1400);
       } else {
@@ -10268,7 +10358,7 @@
         saveStorage();
 
         quizNextTimeout = setTimeout(() => {
-          if (quizQuestionCount >= 15) showQuizResults();
+          if (quizQuestionCount >= quizTotalQuestions) showQuizResults();
           else { quizQuestionCount++; startNewQuizQuestion(); }
         }, 1600);
       }
