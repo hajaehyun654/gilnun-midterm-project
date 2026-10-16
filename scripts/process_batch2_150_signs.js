@@ -153,7 +153,11 @@ function mergeAndSyncFiles() {
 
   NEW_50_SIGNS_BATCH2.forEach(s => {
     const { searchQuery, spokenText, ...cleanSign } = s;
-    existingMap.set(cleanSign.id, cleanSign);
+    const previous = existingMap.get(cleanSign.id);
+    existingMap.set(cleanSign.id, {
+      ...cleanSign,
+      learningTier: previous?.learningTier || 'supplemental'
+    });
   });
 
   const all150Signs = Array.from(existingMap.values());
@@ -168,6 +172,14 @@ function mergeAndSyncFiles() {
   const expectedCounts = { restaurant: 50, emergency: 30, shopping: 35, leisure: 35 };
   if (Object.keys(expectedCounts).some(category => catCounts[category] !== expectedCounts[category])) {
     throw new Error(`Unexpected category distribution: ${JSON.stringify(catCounts)}`);
+  }
+  const tierCounts = { core: 0, supplemental: 0, optional: 0 };
+  all150Signs.forEach(s => {
+    if (!Object.prototype.hasOwnProperty.call(tierCounts, s.learningTier)) throw new Error(`Missing/invalid learningTier for ${s.id}`);
+    tierCounts[s.learningTier]++;
+  });
+  if (tierCounts.core !== 97 || tierCounts.supplemental !== 44 || tierCounts.optional !== 9) {
+    throw new Error(`Unexpected learning priority distribution: ${JSON.stringify(tierCounts)}`);
   }
 
   // Update index.html
@@ -184,7 +196,7 @@ function mergeAndSyncFiles() {
   html = html.replace(/0\s*\/\s*100\s*수집\s*\(0%\)/g, '0 / 150 수집 (0%)');
   html = html.replace(
     /\/\/\s*1\.\s*대표.*간판 데이터셋.*/g,
-    '// 1. 대표 150개 핵심 간판 데이터셋 (식당 50개, 응급 30개, 쇼핑 35개, 놀거리 35개)'
+    '// 1. 여행자용 150개 간판 (핵심 97개, 보조 44개, 선택 9개)'
   );
 
   const tempDir = path.join(rootDir, '.tmp');

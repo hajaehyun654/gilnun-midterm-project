@@ -493,6 +493,7 @@
       scrollbar-width: none;
     }
     .filter-chip-bar::-webkit-scrollbar { display: none; }
+    .learning-order-note { margin: 0; padding: 0 16px 8px; color: var(--slate-600); font-size: 11px; line-height: 1.4; }
     .chip {
       padding: 6px 14px;
       border-radius: var(--radius-full);
@@ -1515,12 +1516,14 @@
         <!-- 상단 테마 필터 칩바 -->
         <div class="filter-chip-bar">
           <button class="chip active" data-cat="all">전체 All</button>
-          <button class="chip" data-cat="restaurant">식당/카페 Dining</button>
-          <button class="chip" data-cat="emergency">응급/안전 Safety</button>
-          <button class="chip" data-cat="shopping">쇼핑/편의 Shopping</button>
-          <button class="chip" data-cat="leisure">놀거리 Leisure</button>
+          <button class="chip" data-cat="restaurant">음식·카페 Food</button>
+          <button class="chip" data-cat="emergency">안전·의료·공공서비스 Safety</button>
+          <button class="chip" data-cat="shopping">쇼핑·생활 Shopping</button>
+          <button class="chip" data-cat="leisure">교통·관광·여가 Transit</button>
           <button class="chip badge-chip" data-cat="review" id="review-chip">오답노트 Review (0)</button>
         </div>
+
+        <p class="learning-order-note" id="learning-order-note" aria-live="polite"></p>
 
         <!-- 카드 덱 스택 영역 -->
         <div class="deck-container" id="deck-container">
@@ -1743,7 +1746,8 @@
       "혼밥",
       "가성비"
     ],
-    "audioUrl": "audio/res_001.mp3"
+    "audioUrl": "audio/res_001.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_002",
@@ -1788,7 +1792,8 @@
       "해장",
       "뜨거움"
     ],
-    "audioUrl": "audio/res_002.mp3"
+    "audioUrl": "audio/res_002.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_003",
@@ -1833,7 +1838,8 @@
       "샌드위치",
       "간식"
     ],
-    "audioUrl": "audio/res_003.mp3"
+    "audioUrl": "audio/res_003.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_004",
@@ -1878,7 +1884,8 @@
       "소주",
       "회식"
     ],
-    "audioUrl": "audio/res_004.mp3"
+    "audioUrl": "audio/res_004.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_005",
@@ -1923,7 +1930,8 @@
       "치맥",
       "야식"
     ],
-    "audioUrl": "audio/res_005.mp3"
+    "audioUrl": "audio/res_005.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_001",
@@ -1968,7 +1976,8 @@
       "병원",
       "필수"
     ],
-    "audioUrl": "audio/eme_001.mp3"
+    "audioUrl": "audio/eme_001.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_002",
@@ -2013,7 +2022,8 @@
       "배탈",
       "의사"
     ],
-    "audioUrl": "audio/eme_002.mp3"
+    "audioUrl": "audio/eme_002.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_003",
@@ -2058,7 +2068,8 @@
       "안전",
       "긴급"
     ],
-    "audioUrl": "audio/eme_003.mp3"
+    "audioUrl": "audio/eme_003.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_001",
@@ -2103,7 +2114,8 @@
       "라면",
       "24시간"
     ],
-    "audioUrl": "audio/shp_001.mp3"
+    "audioUrl": "audio/shp_001.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_002",
@@ -2148,7 +2160,8 @@
       "생활용품",
       "여행필수"
     ],
-    "audioUrl": "audio/shp_002.mp3"
+    "audioUrl": "audio/shp_002.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_003",
@@ -2193,7 +2206,8 @@
       "면세",
       "선물"
     ],
-    "audioUrl": "audio/shp_003.mp3"
+    "audioUrl": "audio/shp_003.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_001",
@@ -2238,7 +2252,8 @@
       "K-POP",
       "혼자놀기"
     ],
-    "audioUrl": "audio/lei_001.mp3"
+    "audioUrl": "audio/lei_001.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_002",
@@ -2283,7 +2298,8 @@
       "야식",
       "놀거리"
     ],
-    "audioUrl": "audio/lei_002.mp3"
+    "audioUrl": "audio/lei_002.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_003",
@@ -2328,7 +2344,8 @@
       "기념품",
       "셀프"
     ],
-    "audioUrl": "audio/lei_003.mp3"
+    "audioUrl": "audio/lei_003.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_004",
@@ -2373,7 +2390,8 @@
       "식혜",
       "24시간"
     ],
-    "audioUrl": "audio/lei_004.mp3"
+    "audioUrl": "audio/lei_004.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_006",
@@ -2418,7 +2436,8 @@
       "붕어빵",
       "현금"
     ],
-    "audioUrl": "audio/res_006.mp3"
+    "audioUrl": "audio/res_006.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_007",
@@ -2463,7 +2482,8 @@
       "가성비",
       "키오스크"
     ],
-    "audioUrl": "audio/res_007.mp3"
+    "audioUrl": "audio/res_007.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_008",
@@ -2508,7 +2528,8 @@
       "전복죽",
       "포장"
     ],
-    "audioUrl": "audio/res_008.mp3"
+    "audioUrl": "audio/res_008.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_009",
@@ -2553,7 +2574,8 @@
       "인절미",
       "딸기"
     ],
-    "audioUrl": "audio/res_009.mp3"
+    "audioUrl": "audio/res_009.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_010",
@@ -2598,7 +2620,8 @@
       "갈비",
       "숯불"
     ],
-    "audioUrl": "audio/res_010.mp3"
+    "audioUrl": "audio/res_010.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_011",
@@ -2643,7 +2666,8 @@
       "24시간",
       "혼밥"
     ],
-    "audioUrl": "audio/res_011.mp3"
+    "audioUrl": "audio/res_011.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_012",
@@ -2688,7 +2712,8 @@
       "스팸",
       "가성비"
     ],
-    "audioUrl": "audio/res_012.mp3"
+    "audioUrl": "audio/res_012.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_013",
@@ -2733,7 +2758,8 @@
       "칼국수",
       "김치"
     ],
-    "audioUrl": "audio/res_013.mp3"
+    "audioUrl": "audio/res_013.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_014",
@@ -2778,7 +2804,8 @@
       "배달",
       "단무지"
     ],
-    "audioUrl": "audio/res_014.mp3"
+    "audioUrl": "audio/res_014.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_015",
@@ -2823,7 +2850,8 @@
       "술안주",
       "야식"
     ],
-    "audioUrl": "audio/res_015.mp3"
+    "audioUrl": "audio/res_015.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "res_016",
@@ -2868,7 +2896,8 @@
       "가성비",
       "간식"
     ],
-    "audioUrl": "audio/res_016.mp3"
+    "audioUrl": "audio/res_016.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_017",
@@ -2913,7 +2942,8 @@
       "치즈",
       "볶음밥"
     ],
-    "audioUrl": "audio/res_017.mp3"
+    "audioUrl": "audio/res_017.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_018",
@@ -2958,7 +2988,8 @@
       "야식",
       "쌈밥"
     ],
-    "audioUrl": "audio/res_018.mp3"
+    "audioUrl": "audio/res_018.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_004",
@@ -3003,7 +3034,8 @@
       "치통",
       "여권"
     ],
-    "audioUrl": "audio/eme_004.mp3"
+    "audioUrl": "audio/eme_004.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_005",
@@ -3048,7 +3080,8 @@
       "처방전",
       "병원"
     ],
-    "audioUrl": "audio/eme_005.mp3"
+    "audioUrl": "audio/eme_005.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_006",
@@ -3093,7 +3126,8 @@
       "안약",
       "렌즈"
     ],
-    "audioUrl": "audio/eme_006.mp3"
+    "audioUrl": "audio/eme_006.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_007",
@@ -3138,7 +3172,8 @@
       "발목",
       "물리치료"
     ],
-    "audioUrl": "audio/eme_007.mp3"
+    "audioUrl": "audio/eme_007.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_008",
@@ -3183,7 +3218,8 @@
       "미용",
       "클리닉"
     ],
-    "audioUrl": "audio/eme_008.mp3"
+    "audioUrl": "audio/eme_008.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_009",
@@ -3228,7 +3264,8 @@
       "부항",
       "전통의학"
     ],
-    "audioUrl": "audio/eme_009.mp3"
+    "audioUrl": "audio/eme_009.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_010",
@@ -3273,7 +3310,8 @@
       "병원",
       "여권"
     ],
-    "audioUrl": "audio/eme_010.mp3"
+    "audioUrl": "audio/eme_010.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_004",
@@ -3318,7 +3356,8 @@
       "시력검사",
       "즉석제작"
     ],
-    "audioUrl": "audio/shp_004.mp3"
+    "audioUrl": "audio/shp_004.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_005",
@@ -3363,7 +3402,8 @@
       "가성비",
       "키오스크"
     ],
-    "audioUrl": "audio/shp_005.mp3"
+    "audioUrl": "audio/shp_005.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "shp_006",
@@ -3408,7 +3448,8 @@
       "선물",
       "스티커"
     ],
-    "audioUrl": "audio/shp_006.mp3"
+    "audioUrl": "audio/shp_006.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "shp_007",
@@ -3453,7 +3494,8 @@
       "빈대떡",
       "현금"
     ],
-    "audioUrl": "audio/shp_007.mp3"
+    "audioUrl": "audio/shp_007.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_008",
@@ -3498,7 +3540,8 @@
       "김",
       "텍스프리"
     ],
-    "audioUrl": "audio/shp_008.mp3"
+    "audioUrl": "audio/shp_008.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_009",
@@ -3543,7 +3586,8 @@
       "건조기",
       "24시간"
     ],
-    "audioUrl": "audio/shp_009.mp3"
+    "audioUrl": "audio/shp_009.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_010",
@@ -3588,7 +3632,8 @@
       "푸드코트",
       "면세점"
     ],
-    "audioUrl": "audio/shp_010.mp3"
+    "audioUrl": "audio/shp_010.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_011",
@@ -3633,7 +3678,8 @@
       "출구번호",
       "티머니"
     ],
-    "audioUrl": "audio/shp_011.mp3"
+    "audioUrl": "audio/shp_011.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_005",
@@ -3678,7 +3724,8 @@
       "게임",
       "예약"
     ],
-    "audioUrl": "audio/lei_005.mp3"
+    "audioUrl": "audio/lei_005.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "lei_006",
@@ -3723,7 +3770,8 @@
       "루미큐브",
       "태블릿"
     ],
-    "audioUrl": "audio/lei_006.mp3"
+    "audioUrl": "audio/lei_006.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "lei_007",
@@ -3768,7 +3816,8 @@
       "짜장면배달",
       "시간제"
     ],
-    "audioUrl": "audio/lei_007.mp3"
+    "audioUrl": "audio/lei_007.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "lei_008",
@@ -3813,7 +3862,8 @@
       "네온",
       "맥주"
     ],
-    "audioUrl": "audio/lei_008.mp3"
+    "audioUrl": "audio/lei_008.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "lei_009",
@@ -3858,7 +3908,8 @@
       "펌프",
       "게임"
     ],
-    "audioUrl": "audio/lei_009.mp3"
+    "audioUrl": "audio/lei_009.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_010",
@@ -3903,7 +3954,8 @@
       "라면",
       "휴식"
     ],
-    "audioUrl": "audio/lei_010.mp3"
+    "audioUrl": "audio/lei_010.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "lei_011",
@@ -3948,7 +4000,8 @@
       "커트",
       "샴푸"
     ],
-    "audioUrl": "audio/lei_011.mp3"
+    "audioUrl": "audio/lei_011.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "res_019",
@@ -3997,7 +4050,8 @@
       "매운맛",
       "분식"
     ],
-    "audioUrl": "audio/res_019.mp3"
+    "audioUrl": "audio/res_019.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_020",
@@ -4042,7 +4096,8 @@
       "사골",
       "깍두기"
     ],
-    "audioUrl": "audio/res_020.mp3"
+    "audioUrl": "audio/res_020.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_021",
@@ -4087,7 +4142,8 @@
       "칼국수",
       "야채죽"
     ],
-    "audioUrl": "audio/res_021.mp3"
+    "audioUrl": "audio/res_021.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_022",
@@ -4132,7 +4188,8 @@
       "가정식",
       "밑반찬"
     ],
-    "audioUrl": "audio/res_022.mp3"
+    "audioUrl": "audio/res_022.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_023",
@@ -4177,7 +4234,8 @@
       "일식카츠",
       "크림스프"
     ],
-    "audioUrl": "audio/res_023.mp3"
+    "audioUrl": "audio/res_023.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_024",
@@ -4222,7 +4280,8 @@
       "딸기",
       "길거리간식"
     ],
-    "audioUrl": "audio/res_024.mp3"
+    "audioUrl": "audio/res_024.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_025",
@@ -4267,7 +4326,8 @@
       "길거리음식",
       "겨울간식"
     ],
-    "audioUrl": "audio/res_025.mp3"
+    "audioUrl": "audio/res_025.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_026",
@@ -4312,7 +4372,8 @@
       "납작당면",
       "닭고기"
     ],
-    "audioUrl": "audio/res_026.mp3"
+    "audioUrl": "audio/res_026.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_027",
@@ -4357,7 +4418,8 @@
       "빈대떡",
       "비오는날"
     ],
-    "audioUrl": "audio/res_027.mp3"
+    "audioUrl": "audio/res_027.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "res_028",
@@ -4402,7 +4464,8 @@
       "김치만두",
       "수제"
     ],
-    "audioUrl": "audio/res_028.mp3"
+    "audioUrl": "audio/res_028.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_029",
@@ -4447,7 +4510,8 @@
       "간식",
       "길거리"
     ],
-    "audioUrl": "audio/res_029.mp3"
+    "audioUrl": "audio/res_029.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_030",
@@ -4492,7 +4556,8 @@
       "디저트",
       "생크림"
     ],
-    "audioUrl": "audio/res_030.mp3"
+    "audioUrl": "audio/res_030.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_031",
@@ -4537,7 +4602,8 @@
       "생맥주",
       "술집"
     ],
-    "audioUrl": "audio/res_031.mp3"
+    "audioUrl": "audio/res_031.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "res_032",
@@ -4582,7 +4648,8 @@
       "숯불구이",
       "생강"
     ],
-    "audioUrl": "audio/res_032.mp3"
+    "audioUrl": "audio/res_032.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "res_033",
@@ -4627,7 +4694,8 @@
       "낙지",
       "볶음밥"
     ],
-    "audioUrl": "audio/res_033.mp3"
+    "audioUrl": "audio/res_033.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "res_034",
@@ -4672,7 +4740,8 @@
       "돌솥밥",
       "찌개"
     ],
-    "audioUrl": "audio/res_034.mp3"
+    "audioUrl": "audio/res_034.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_011",
@@ -4717,7 +4786,8 @@
       "구급차",
       "응급"
     ],
-    "audioUrl": "audio/eme_011.mp3"
+    "audioUrl": "audio/eme_011.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_012",
@@ -4762,7 +4832,8 @@
       "공공기관",
       "행정"
     ],
-    "audioUrl": "audio/eme_012.mp3"
+    "audioUrl": "audio/eme_012.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_013",
@@ -4807,7 +4878,8 @@
       "택배",
       "엽서"
     ],
-    "audioUrl": "audio/eme_013.mp3"
+    "audioUrl": "audio/eme_013.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_014",
@@ -4852,7 +4924,8 @@
       "통역",
       "여행정보"
     ],
-    "audioUrl": "audio/eme_014.mp3"
+    "audioUrl": "audio/eme_014.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_015",
@@ -4897,7 +4970,8 @@
       "봉합",
       "드레싱"
     ],
-    "audioUrl": "audio/eme_015.mp3"
+    "audioUrl": "audio/eme_015.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "eme_016",
@@ -4942,7 +5016,8 @@
       "발열",
       "감기"
     ],
-    "audioUrl": "audio/eme_016.mp3"
+    "audioUrl": "audio/eme_016.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "eme_017",
@@ -4987,7 +5062,8 @@
       "강아지",
       "24시"
     ],
-    "audioUrl": "audio/eme_017.mp3"
+    "audioUrl": "audio/eme_017.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "eme_018",
@@ -5032,7 +5108,8 @@
       "외국인등록",
       "하이코리아"
     ],
-    "audioUrl": "audio/eme_018.mp3"
+    "audioUrl": "audio/eme_018.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_019",
@@ -5075,7 +5152,8 @@
       "응급의료",
       "LateNightPharmacy"
     ],
-    "audioUrl": "audio/eme_019.mp3"
+    "audioUrl": "audio/eme_019.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_020",
@@ -5120,7 +5198,8 @@
       "관공서",
       "행정"
     ],
-    "audioUrl": "audio/eme_020.mp3"
+    "audioUrl": "audio/eme_020.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_012",
@@ -5165,7 +5244,8 @@
       "한우",
       "고기"
     ],
-    "audioUrl": "audio/shp_012.mp3"
+    "audioUrl": "audio/shp_012.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "shp_013",
@@ -5210,7 +5290,8 @@
       "드라이클리닝",
       "운동화"
     ],
-    "audioUrl": "audio/shp_013.mp3"
+    "audioUrl": "audio/shp_013.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_014",
@@ -5255,7 +5336,8 @@
       "GiftShop",
       "Souvenir"
     ],
-    "audioUrl": "audio/shp_014.mp3"
+    "audioUrl": "audio/shp_014.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "shp_015",
@@ -5300,7 +5382,8 @@
       "생화",
       "화분"
     ],
-    "audioUrl": "audio/shp_015.mp3"
+    "audioUrl": "audio/shp_015.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "shp_016",
@@ -5345,7 +5428,8 @@
       "앨범",
       "응원봉"
     ],
-    "audioUrl": "audio/shp_016.mp3"
+    "audioUrl": "audio/shp_016.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_017",
@@ -5390,7 +5474,8 @@
       "ABC마트",
       "쇼핑"
     ],
-    "audioUrl": "audio/shp_017.mp3"
+    "audioUrl": "audio/shp_017.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "shp_018",
@@ -5435,7 +5520,8 @@
       "K뷰티",
       "네일아트"
     ],
-    "audioUrl": "audio/shp_018.mp3"
+    "audioUrl": "audio/shp_018.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "shp_019",
@@ -5480,7 +5566,8 @@
       "eSIM",
       "통신사"
     ],
-    "audioUrl": "audio/shp_019.mp3"
+    "audioUrl": "audio/shp_019.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "shp_020",
@@ -5525,7 +5612,8 @@
       "한국어교재",
       "문구"
     ],
-    "audioUrl": "audio/shp_020.mp3"
+    "audioUrl": "audio/shp_020.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_021",
@@ -5570,7 +5658,8 @@
       "스피또",
       "현금"
     ],
-    "audioUrl": "audio/shp_021.mp3"
+    "audioUrl": "audio/shp_021.mp3",
+    "learningTier": "optional"
   },
   {
     "id": "shp_022",
@@ -5615,7 +5704,8 @@
       "환율",
       "여권"
     ],
-    "audioUrl": "audio/shp_022.mp3"
+    "audioUrl": "audio/shp_022.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_023",
@@ -5660,7 +5750,8 @@
       "렌터카",
       "카드전용"
     ],
-    "audioUrl": "audio/shp_023.mp3"
+    "audioUrl": "audio/shp_023.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_012",
@@ -5705,7 +5796,8 @@
       "팝콘",
       "문화"
     ],
-    "audioUrl": "audio/lei_012.mp3"
+    "audioUrl": "audio/lei_012.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_013",
@@ -5750,7 +5842,8 @@
       "실내스포츠",
       "여가"
     ],
-    "audioUrl": "audio/lei_013.mp3"
+    "audioUrl": "audio/lei_013.mp3",
+    "learningTier": "optional"
   },
   {
     "id": "lei_014",
@@ -5795,7 +5888,8 @@
       "일일권",
       "운동"
     ],
-    "audioUrl": "audio/lei_014.mp3"
+    "audioUrl": "audio/lei_014.mp3",
+    "learningTier": "optional"
   },
   {
     "id": "lei_015",
@@ -5840,7 +5934,8 @@
       "체형교정",
       "운동"
     ],
-    "audioUrl": "audio/lei_015.mp3"
+    "audioUrl": "audio/lei_015.mp3",
+    "learningTier": "optional"
   },
   {
     "id": "lei_016",
@@ -5885,7 +5980,8 @@
       "게임",
       "놀거리"
     ],
-    "audioUrl": "audio/lei_016.mp3"
+    "audioUrl": "audio/lei_016.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "lei_017",
@@ -5930,7 +6026,8 @@
       "지방여행",
       "교통"
     ],
-    "audioUrl": "audio/lei_017.mp3"
+    "audioUrl": "audio/lei_017.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_018",
@@ -5975,7 +6072,8 @@
       "한강",
       "공공교통"
     ],
-    "audioUrl": "audio/lei_018.mp3"
+    "audioUrl": "audio/lei_018.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_019",
@@ -6020,7 +6118,8 @@
       "빈차",
       "티머니"
     ],
-    "audioUrl": "audio/lei_019.mp3"
+    "audioUrl": "audio/lei_019.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_020",
@@ -6065,7 +6164,8 @@
       "서울역",
       "고속철도"
     ],
-    "audioUrl": "audio/lei_020.mp3"
+    "audioUrl": "audio/lei_020.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_021",
@@ -6110,7 +6210,8 @@
       "캐리어",
       "지하철"
     ],
-    "audioUrl": "audio/lei_021.mp3"
+    "audioUrl": "audio/lei_021.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_022",
@@ -6155,7 +6256,8 @@
       "티머니",
       "대중교통"
     ],
-    "audioUrl": "audio/lei_022.mp3"
+    "audioUrl": "audio/lei_022.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_023",
@@ -6200,7 +6302,8 @@
       "지하철",
       "편의시설"
     ],
-    "audioUrl": "audio/lei_023.mp3"
+    "audioUrl": "audio/lei_023.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_035",
@@ -6249,7 +6352,8 @@
       "인삼",
       "한식"
     ],
-    "audioUrl": "audio/res_035.mp3"
+    "audioUrl": "audio/res_035.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_036",
@@ -6298,7 +6402,8 @@
       "밥도둑",
       "꽃게"
     ],
-    "audioUrl": "audio/res_036.mp3"
+    "audioUrl": "audio/res_036.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "res_037",
@@ -6347,7 +6452,8 @@
       "수산",
       "매운탕"
     ],
-    "audioUrl": "audio/res_037.mp3"
+    "audioUrl": "audio/res_037.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "res_038",
@@ -6396,7 +6502,8 @@
       "라면사리",
       "한식"
     ],
-    "audioUrl": "audio/res_038.mp3"
+    "audioUrl": "audio/res_038.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_039",
@@ -6445,7 +6552,8 @@
       "국수",
       "별미"
     ],
-    "audioUrl": "audio/res_039.mp3"
+    "audioUrl": "audio/res_039.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_040",
@@ -6494,7 +6602,8 @@
       "보양식",
       "전통음식"
     ],
-    "audioUrl": "audio/res_040.mp3"
+    "audioUrl": "audio/res_040.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "res_041",
@@ -6539,7 +6648,8 @@
       "Dakgangjeong",
       "KoreanFriedChicken"
     ],
-    "audioUrl": "audio/res_041.mp3"
+    "audioUrl": "audio/res_041.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_042",
@@ -6588,7 +6698,8 @@
       "꿔바로우",
       "외식"
     ],
-    "audioUrl": "audio/res_042.mp3"
+    "audioUrl": "audio/res_042.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_043",
@@ -6637,7 +6748,8 @@
       "가리비",
       "포차"
     ],
-    "audioUrl": "audio/res_043.mp3"
+    "audioUrl": "audio/res_043.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "res_044",
@@ -6686,7 +6798,8 @@
       "매운맛",
       "비빔밥"
     ],
-    "audioUrl": "audio/res_044.mp3"
+    "audioUrl": "audio/res_044.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "res_045",
@@ -6735,7 +6848,8 @@
       "아침식사",
       "가성비"
     ],
-    "audioUrl": "audio/res_045.mp3"
+    "audioUrl": "audio/res_045.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_046",
@@ -6784,7 +6898,8 @@
       "백반",
       "가성비"
     ],
-    "audioUrl": "audio/res_046.mp3"
+    "audioUrl": "audio/res_046.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_047",
@@ -6833,7 +6948,8 @@
       "꿀떡",
       "전통간식"
     ],
-    "audioUrl": "audio/res_047.mp3"
+    "audioUrl": "audio/res_047.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_048",
@@ -6881,7 +6997,8 @@
       "Hodugwaja",
       "Gyeranppang"
     ],
-    "audioUrl": "audio/res_048.mp3"
+    "audioUrl": "audio/res_048.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_049",
@@ -6930,7 +7047,8 @@
       "대추차",
       "디저트"
     ],
-    "audioUrl": "audio/res_049.mp3"
+    "audioUrl": "audio/res_049.mp3",
+    "learningTier": "core"
   },
   {
     "id": "res_050",
@@ -6979,7 +7097,8 @@
       "커피",
       "가성비"
     ],
-    "audioUrl": "audio/res_050.mp3"
+    "audioUrl": "audio/res_050.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_021",
@@ -7028,7 +7147,8 @@
       "병원",
       "응급"
     ],
-    "audioUrl": "audio/eme_021.mp3"
+    "audioUrl": "audio/eme_021.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "eme_022",
@@ -7072,7 +7192,8 @@
       "TouristPolice",
       "EmergencyHelp"
     ],
-    "audioUrl": "audio/eme_022.mp3"
+    "audioUrl": "audio/eme_022.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_023",
@@ -7121,7 +7242,8 @@
       "허리통증",
       "두통"
     ],
-    "audioUrl": "audio/eme_023.mp3"
+    "audioUrl": "audio/eme_023.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "eme_024",
@@ -7170,7 +7292,8 @@
       "불면증",
       "병원"
     ],
-    "audioUrl": "audio/eme_024.mp3"
+    "audioUrl": "audio/eme_024.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "eme_025",
@@ -7219,7 +7342,8 @@
       "물리치료",
       "체형교정"
     ],
-    "audioUrl": "audio/eme_025.mp3"
+    "audioUrl": "audio/eme_025.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "eme_026",
@@ -7268,7 +7392,8 @@
       "보건증",
       "건강검진"
     ],
-    "audioUrl": "audio/eme_026.mp3"
+    "audioUrl": "audio/eme_026.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_027",
@@ -7317,7 +7442,8 @@
       "안전",
       "응급"
     ],
-    "audioUrl": "audio/eme_027.mp3"
+    "audioUrl": "audio/eme_027.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_028",
@@ -7366,7 +7492,8 @@
       "응급처치",
       "119"
     ],
-    "audioUrl": "audio/eme_028.mp3"
+    "audioUrl": "audio/eme_028.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_029",
@@ -7415,7 +7542,8 @@
       "지하철",
       "안내"
     ],
-    "audioUrl": "audio/eme_029.mp3"
+    "audioUrl": "audio/eme_029.mp3",
+    "learningTier": "core"
   },
   {
     "id": "eme_030",
@@ -7464,7 +7592,8 @@
       "안전",
       "치안"
     ],
-    "audioUrl": "audio/eme_030.mp3"
+    "audioUrl": "audio/eme_030.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_024",
@@ -7513,7 +7642,8 @@
       "365코너",
       "현금인출"
     ],
-    "audioUrl": "audio/shp_024.mp3"
+    "audioUrl": "audio/shp_024.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_025",
@@ -7562,7 +7692,8 @@
       "원룸",
       "생활"
     ],
-    "audioUrl": "audio/shp_025.mp3"
+    "audioUrl": "audio/shp_025.mp3",
+    "learningTier": "optional"
   },
   {
     "id": "shp_026",
@@ -7611,7 +7742,8 @@
       "바지기장",
       "생활편의"
     ],
-    "audioUrl": "audio/shp_026.mp3"
+    "audioUrl": "audio/shp_026.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "shp_027",
@@ -7660,7 +7792,8 @@
       "주얼리",
       "시계수리"
     ],
-    "audioUrl": "audio/shp_027.mp3"
+    "audioUrl": "audio/shp_027.mp3",
+    "learningTier": "optional"
   },
   {
     "id": "shp_028",
@@ -7707,7 +7840,8 @@
       "PopupStore",
       "Seongsu"
     ],
-    "audioUrl": "audio/shp_028.mp3"
+    "audioUrl": "audio/shp_028.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "shp_029",
@@ -7756,7 +7890,8 @@
       "오징어",
       "기념품"
     ],
-    "audioUrl": "audio/shp_029.mp3"
+    "audioUrl": "audio/shp_029.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "shp_030",
@@ -7800,7 +7935,8 @@
       "VintageShop",
       "ThriftStore"
     ],
-    "audioUrl": "audio/shp_030.mp3"
+    "audioUrl": "audio/shp_030.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "shp_031",
@@ -7849,7 +7985,8 @@
       "패션",
       "면세"
     ],
-    "audioUrl": "audio/shp_031.mp3"
+    "audioUrl": "audio/shp_031.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "shp_032",
@@ -7898,7 +8035,8 @@
       "보세옷",
       "가성비쇼핑"
     ],
-    "audioUrl": "audio/shp_032.mp3"
+    "audioUrl": "audio/shp_032.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_033",
@@ -7942,7 +8080,8 @@
       "TaxFree",
       "TaxRefund"
     ],
-    "audioUrl": "audio/shp_033.mp3"
+    "audioUrl": "audio/shp_033.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_034",
@@ -7989,7 +8128,8 @@
       "WOWPASS",
       "CurrencyExchange"
     ],
-    "audioUrl": "audio/shp_034.mp3"
+    "audioUrl": "audio/shp_034.mp3",
+    "learningTier": "core"
   },
   {
     "id": "shp_035",
@@ -8033,7 +8173,8 @@
       "SmokingBooth",
       "NoSmoking"
     ],
-    "audioUrl": "audio/shp_035.mp3"
+    "audioUrl": "audio/shp_035.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_024",
@@ -8082,7 +8223,8 @@
       "노트북작업",
       "공부"
     ],
-    "audioUrl": "audio/lei_024.mp3"
+    "audioUrl": "audio/lei_024.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "lei_025",
@@ -8130,7 +8272,8 @@
       "PalaceTicket",
       "Gyeongbokgung"
     ],
-    "audioUrl": "audio/lei_025.mp3"
+    "audioUrl": "audio/lei_025.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_026",
@@ -8179,7 +8322,8 @@
       "이발소",
       "남성헤어"
     ],
-    "audioUrl": "audio/lei_026.mp3"
+    "audioUrl": "audio/lei_026.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "lei_027",
@@ -8228,7 +8372,8 @@
       "발마사지",
       "힐링"
     ],
-    "audioUrl": "audio/lei_027.mp3"
+    "audioUrl": "audio/lei_027.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "lei_028",
@@ -8277,7 +8422,8 @@
       "운세",
       "홍대놀거리"
     ],
-    "audioUrl": "audio/lei_028.mp3"
+    "audioUrl": "audio/lei_028.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "lei_029",
@@ -8326,7 +8472,8 @@
       "반려동물",
       "이색카페"
     ],
-    "audioUrl": "audio/lei_029.mp3"
+    "audioUrl": "audio/lei_029.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "lei_030",
@@ -8375,7 +8522,8 @@
       "향수공방",
       "반지카페"
     ],
-    "audioUrl": "audio/lei_030.mp3"
+    "audioUrl": "audio/lei_030.mp3",
+    "learningTier": "supplemental"
   },
   {
     "id": "lei_031",
@@ -8424,7 +8572,8 @@
       "더클라임",
       "실내스포츠"
     ],
-    "audioUrl": "audio/lei_031.mp3"
+    "audioUrl": "audio/lei_031.mp3",
+    "learningTier": "optional"
   },
   {
     "id": "lei_032",
@@ -8473,7 +8622,8 @@
       "이색체험",
       "놀거리"
     ],
-    "audioUrl": "audio/lei_032.mp3"
+    "audioUrl": "audio/lei_032.mp3",
+    "learningTier": "optional"
   },
   {
     "id": "lei_033",
@@ -8522,7 +8672,8 @@
       "레트로",
       "실내액티비티"
     ],
-    "audioUrl": "audio/lei_033.mp3"
+    "audioUrl": "audio/lei_033.mp3",
+    "learningTier": "optional"
   },
   {
     "id": "lei_034",
@@ -8571,7 +8722,8 @@
       "전통체험",
       "인생샷"
     ],
-    "audioUrl": "audio/lei_034.mp3"
+    "audioUrl": "audio/lei_034.mp3",
+    "learningTier": "core"
   },
   {
     "id": "lei_035",
@@ -8620,7 +8772,8 @@
       "모텔",
       "여행숙소"
     ],
-    "audioUrl": "audio/lei_035.mp3"
+    "audioUrl": "audio/lei_035.mp3",
+    "learningTier": "supplemental"
   }
 ];
 
@@ -8630,11 +8783,12 @@
         langBtn: "KO",
         streak: "일",
         chipAll: "전체 All",
-        chipRestaurant: "식당/카페",
-        chipEmergency: "안전/공공서비스",
-        chipShopping: "쇼핑/생활서비스",
-        chipLeisure: "교통/여가",
+        chipRestaurant: "음식·카페",
+        chipEmergency: "안전·의료·공공서비스",
+        chipShopping: "쇼핑·생활",
+        chipLeisure: "교통·관광·여가",
         chipReviewPrefix: "오답노트 Review",
+        learningOrderNote: "핵심 여행 간판 97개를 먼저 학습하고, 나머지 53개가 이어집니다.",
         flipHint: "👆 탭하여 정보 확인",
         backHint: "👈 왼쪽: 모름 | 오른쪽: 알아요 👉",
         backTag: "3D 뒤집기",
@@ -8670,11 +8824,12 @@
         langBtn: "EN",
         streak: "Days",
         chipAll: "All",
-        chipRestaurant: "Dining & Cafe",
-        chipEmergency: "Safety & Public Services",
-        chipShopping: "Shopping & Daily Services",
-        chipLeisure: "Transit & Leisure",
+        chipRestaurant: "Food & Cafés",
+        chipEmergency: "Safety, Health & Public Services",
+        chipShopping: "Shopping & Everyday Services",
+        chipLeisure: "Transit, Travel & Leisure",
         chipReviewPrefix: "Review Deck",
+        learningOrderNote: "Start with 97 essential travel signs, followed by the remaining 53.",
         flipHint: "👆 Tap to reveal details",
         backHint: "👈 Left: Nope | Right: Got It 👉",
         backTag: "3D FLIP",
@@ -8710,11 +8865,12 @@
         langBtn: "ZH",
         streak: "天",
         chipAll: "全部 All",
-        chipRestaurant: "餐厅/咖啡",
-        chipEmergency: "安全/公共服务",
-        chipShopping: "购物/生活服务",
-        chipLeisure: "交通/休闲",
+        chipRestaurant: "饮食·咖啡",
+        chipEmergency: "安全·医疗·公共服务",
+        chipShopping: "购物·生活",
+        chipLeisure: "交通·观光·休闲",
         chipReviewPrefix: "错题本 Review",
+        learningOrderNote: "先学习97个旅行常用招牌，然后继续学习其余53个。",
         flipHint: "👆 点击查看详细信息",
         backHint: "👈 左划: 没记住 | 右划: 已掌握 👉",
         backTag: "3D 翻转",
@@ -8750,11 +8906,12 @@
         langBtn: "JA",
         streak: "日",
         chipAll: "すべて All",
-        chipRestaurant: "食堂/カフェ",
-        chipEmergency: "安全・公共サービス",
-        chipShopping: "買い物・生活サービス",
-        chipLeisure: "交通・レジャー",
+        chipRestaurant: "食事・カフェ",
+        chipEmergency: "安全・医療・公共サービス",
+        chipShopping: "買い物・暮らし",
+        chipLeisure: "交通・観光・レジャー",
         chipReviewPrefix: "復習ノート Review",
+        learningOrderNote: "旅行で役立つ基本の看板97件から学び、その後、残り53件も続けて学べます。",
         flipHint: "👆 タップして詳細確認",
         backHint: "👈 左: まだ | 右: 覚えた 👉",
         backTag: "3D 回転",
@@ -9218,6 +9375,9 @@
         chips[5].textContent = `${t.chipReviewPrefix} (${reviewIds.size})`;
       }
 
+      const learningOrderNote = document.getElementById('learning-order-note');
+      if (learningOrderNote) learningOrderNote.textContent = t.learningOrderNote;
+
       // 덱 완료 화면
       document.getElementById('empty-title-text').textContent = t.emptyTitle;
       document.getElementById('empty-sub-text').textContent = t.emptySub;
@@ -9285,7 +9445,7 @@
       deckContainer.innerHTML = '';
       updateHeaderBadges();
 
-      // 필터링 적용 (오답노트 탭에서는 reviewIds 큐 순서대로 순환)
+      // 필터링 적용 (핵심 → 보조 → 선택 순으로 학습)
       if (currentCategory === 'all') {
         activeDeck = SIGNS_DATA.filter(s => !learnedIds.has(s.id));
       } else if (currentCategory === 'review') {
@@ -9293,6 +9453,11 @@
         activeDeck = [...reviewIds].map(id => signMap.get(id)).filter(Boolean);
       } else {
         activeDeck = SIGNS_DATA.filter(s => s.category === currentCategory && !learnedIds.has(s.id));
+      }
+
+      if (currentCategory !== 'review') {
+        const tierOrder = { core: 0, supplemental: 1, optional: 2 };
+        activeDeck.sort((a, b) => tierOrder[a.learningTier] - tierOrder[b.learningTier]);
       }
 
       if (activeDeck.length === 0) {
