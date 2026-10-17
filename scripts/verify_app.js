@@ -75,13 +75,14 @@ if (indexHtml.includes('id="screen-scanner"') || indexHtml.includes('setupScanne
   console.log('  [PASS] Camera scanner completely removed from index.html');
 }
 
-// Check 4 bottom navigation tabs
+// Check 5 bottom navigation tabs
 if (indexHtml.includes('data-target="screen-study"') &&
+    indexHtml.includes('data-target="screen-missions"') &&
     indexHtml.includes('data-target="screen-pokedex"') &&
     indexHtml.includes('data-target="screen-quiz"') &&
     indexHtml.includes('data-review-tab="true"') &&
     !indexHtml.includes('data-target="screen-scanner"')) {
-  console.log('  [PASS] 4 bottom navigation tabs (Study, Pokedex, Quiz, Review List) verified!');
+  console.log('  [PASS] 5 bottom navigation tabs (Study, Mission, Pokedex, Quiz, Review List) verified!');
 } else {
   console.error('  [FAIL] Bottom navigation tabs mismatch!');
   allGood = false;

@@ -432,8 +432,21 @@ btnModeNormal.click();
 console.log(`   Switched to Normal Mode: quizMode = ${run('quizMode')}`);
 if (run('quizMode') !== 'normal') throw new Error('Quiz mode not normal');
 
-// 7. Review List bottom navigation
-console.log('[VERIFY 7] Testing Review List bottom navigation...');
+// 7. Situation mission learning and mission-only quiz
+console.log('[VERIFY 7] Testing situation mission learning...');
+run("reviewIds.clear(); startMission('restaurant_order')");
+console.log(`   Active mission: ${run('currentMissionId')}, deck size: ${run('activeDeck.length')}`);
+if (run('currentMissionId') !== 'restaurant_order' || run('activeDeck.length') === 0 || !run("activeDeck.every(sign => MISSIONS.find(m => m.id === 'restaurant_order').signIds.includes(sign.id))")) {
+  throw new Error('Restaurant mission did not create its dedicated sign deck');
+}
+run("MISSIONS.find(m => m.id === 'restaurant_order').signIds.forEach(id => learnedIds.add(id)); startMissionQuiz('restaurant_order')");
+console.log(`   Mission quiz pool: ${run('quizQuestions.length')}, category: ${run('quizCategory')}`);
+if (run('quizCategory') !== 'mission' || run('quizQuestions.length') !== 7) {
+  throw new Error('Mission quiz did not use the mission-only sign pool');
+}
+
+// 8. Review List bottom navigation
+console.log('[VERIFY 8] Testing Review List bottom navigation...');
 run("reviewIds.add(SIGNS_DATA[0].id); renderDeck()");
 const reviewTab = mockDocument.querySelectorAll('.nav-tab-item').find(tab => tab.dataset.reviewTab === 'true');
 if (!reviewTab) throw new Error('Review List bottom tab is missing');
@@ -443,8 +456,8 @@ if (run('currentCategory') !== 'review' || run('activeDeck.length') !== 1) {
   throw new Error('Review List tab did not show saved review cards');
 }
 
-// 8. Typecast Audio Trigger
-console.log('[VERIFY 8] Testing Typecast Audio trigger function...');
+// 9. Typecast Audio Trigger
+console.log('[VERIFY 9] Testing Typecast Audio trigger function...');
 run("speakKorean('김밥천국', 'res_001')");
 console.log('   speakKorean executed without errors');
 

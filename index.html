@@ -491,6 +491,43 @@
     }
 
     /* ------------------------------------------------------------------------- */
+    /* [SCR-02] 상황별 미션 학습 */
+    /* ------------------------------------------------------------------------- */
+    .mission-view {
+      padding: 18px 16px 24px;
+      overflow-y: auto;
+    }
+    .mission-intro {
+      margin: 0 0 16px;
+      color: var(--slate-600);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .mission-list {
+      display: grid;
+      gap: 12px;
+    }
+    .mission-card {
+      padding: 16px;
+      border: 1px solid var(--slate-200);
+      border-radius: 18px;
+      background: var(--white);
+      box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+    }
+    .mission-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .mission-icon { font-size: 29px; line-height: 1; }
+    .mission-card h2 { margin: 0; color: var(--slate-900); font-size: 17px; }
+    .mission-card p { margin: 5px 0 12px; color: var(--slate-600); font-size: 13px; line-height: 1.45; }
+    .mission-progress-label { display: flex; justify-content: space-between; margin-bottom: 6px; color: var(--slate-600); font-size: 12px; font-weight: 700; }
+    .mission-progress-track { height: 7px; overflow: hidden; border-radius: var(--radius-full); background: var(--slate-100); }
+    .mission-progress-fill { height: 100%; border-radius: inherit; background: var(--primary); transition: width 0.2s ease; }
+    .mission-start-btn { width: 100%; margin-top: 14px; padding: 10px; border: 0; border-radius: 12px; background: var(--primary); color: var(--white); font-weight: 800; cursor: pointer; }
+
+    /* ------------------------------------------------------------------------- */
     /* [SCR-01] 틴더 스와이프 학습 덱 (Study Stack) */
     /* ------------------------------------------------------------------------- */
     .filter-chip-region { position: relative; flex-shrink: 0; }
@@ -1609,6 +1646,7 @@
             </div>
           </div>
           <button class="btn-primary-cta" id="btn-review-now">🔁 오답노트 복습하기</button>
+          <button class="btn-primary-cta" id="btn-mission-quiz" style="display:none">🧩 미션 퀴즈 도전하기</button>
           <button class="btn-secondary-cta" id="btn-restart-deck">📚 전체 처음부터 다시보기</button>
         </div>
 
@@ -1618,6 +1656,17 @@
           <button class="ctrl-btn btn-nope" id="btn-nope" aria-label="복습"> <span class="action-icon" aria-hidden="true">❌</span><span class="action-label" id="action-label-review">복습</span></button>
           <button class="ctrl-btn btn-voice" id="btn-tts" aria-label="발음 듣기"> <span class="action-icon" aria-hidden="true">🔊</span><span class="action-label" id="action-label-listen">발음 듣기</span></button>
           <button class="ctrl-btn btn-like" id="btn-like" aria-label="알아요"> <span class="action-icon" aria-hidden="true">⭕</span><span class="action-label" id="action-label-know">알아요</span></button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- [SCR-02] 상황별 미션 학습 -->
+      <!-- =================================================================== -->
+      <section class="tab-screen" id="screen-missions">
+        <div class="mission-view">
+          <h1 id="mission-title">🎯 상황별 미션</h1>
+          <p class="mission-intro" id="mission-intro">여행 상황을 선택하면 꼭 필요한 간판만 순서대로 학습할 수 있어요.</p>
+          <div class="mission-list" id="mission-list"></div>
         </div>
       </section>
 
@@ -1730,6 +1779,10 @@
       <button class="nav-tab-item active" data-target="screen-study">
         <span class="tab-icon">🃏</span>
         <span>학습 Study</span>
+      </button>
+      <button class="nav-tab-item" data-target="screen-missions">
+        <span class="tab-icon">🎯</span>
+        <span>미션 Mission</span>
       </button>
       <button class="nav-tab-item" data-target="screen-pokedex">
         <span class="tab-icon">🏆</span>
@@ -8894,10 +8947,24 @@
         btnReviewNow: "🔁 오답노트 복습하기",
         btnRestart: "📚 전체 처음부터 다시보기",
         tabStudy: "학습 Study",
+        tabMission: "미션",
         tabPokedex: "도감 Pokedex",
         tabQuiz: "퀴즈 Quiz",
         tabReview: "복습 목록",
         quizCategoryPrompt: "카테고리를 선택해 퀴즈를 시작하세요",
+        missionTitle: "🎯 상황별 미션",
+        missionIntro: "여행 상황을 선택하면 꼭 필요한 간판만 순서대로 학습할 수 있어요.",
+        missionStart: "미션 시작하기",
+        missionProgress: "학습",
+        missionQuiz: "🧩 미션 퀴즈 도전하기",
+        missionRestaurantTitle: "식당에서 주문하기",
+        missionRestaurantDesc: "식당과 카페에서 자주 만나는 간판을 익혀 보세요.",
+        missionEmergencyTitle: "아플 때 도움 찾기",
+        missionEmergencyDesc: "약국·병원·관광 안내처럼 도움이 필요한 곳을 익혀 보세요.",
+        missionTransitTitle: "지하철·기차 타기",
+        missionTransitDesc: "역, 터미널, 택시처럼 이동 중 필요한 간판을 익혀 보세요.",
+        missionShoppingTitle: "쇼핑과 편의점 이용하기",
+        missionShoppingDesc: "편의점과 마트에서 필요한 생활 간판을 익혀 보세요.",
         pokedexTitle: "🏆 한국 간판 도감",
         pokedexUnit: "수집",
         badgeBeginner: "🥇 입문 탐험가",
@@ -8939,10 +9006,24 @@
         btnReviewNow: "🔁 Review Wrong Cards",
         btnRestart: "📚 Restart All Signs",
         tabStudy: "Study",
+        tabMission: "Missions",
         tabPokedex: "Pokedex",
         tabQuiz: "Quiz",
         tabReview: "Review List",
         quizCategoryPrompt: "Choose a category to start the quiz",
+        missionTitle: "🎯 Situation Missions",
+        missionIntro: "Choose a travel situation and learn only the signs you need.",
+        missionStart: "Start mission",
+        missionProgress: "learned",
+        missionQuiz: "🧩 Take the mission quiz",
+        missionRestaurantTitle: "Ordering at a restaurant",
+        missionRestaurantDesc: "Learn the signs you will often see in restaurants and cafés.",
+        missionEmergencyTitle: "Finding help when sick",
+        missionEmergencyDesc: "Learn signs for pharmacies, hospitals, and tourist assistance.",
+        missionTransitTitle: "Taking the subway or train",
+        missionTransitDesc: "Learn signs for stations, terminals, and taxis.",
+        missionShoppingTitle: "Shopping and convenience stores",
+        missionShoppingDesc: "Learn everyday signs for convenience stores and markets.",
         pokedexTitle: "🏆 Korea Sign Pokedex",
         pokedexUnit: "Collected",
         badgeBeginner: "🥇 Beginner Scout",
@@ -8984,10 +9065,24 @@
         btnReviewNow: "🔁 立即复习错题本",
         btnRestart: "📚 从头重新学习全部",
         tabStudy: "学习 Study",
+        tabMission: "任务",
         tabPokedex: "图鉴 Pokedex",
         tabQuiz: "测验 Quiz",
         tabReview: "复习列表",
         quizCategoryPrompt: "选择分类后开始测验",
+        missionTitle: "🎯 情境任务",
+        missionIntro: "选择旅行情境，只学习需要的招牌。",
+        missionStart: "开始任务",
+        missionProgress: "已学习",
+        missionQuiz: "🧩 挑战任务测验",
+        missionRestaurantTitle: "在餐厅点餐",
+        missionRestaurantDesc: "学习餐厅和咖啡馆常见的招牌。",
+        missionEmergencyTitle: "生病时寻找帮助",
+        missionEmergencyDesc: "学习药店、医院和旅游帮助相关招牌。",
+        missionTransitTitle: "乘坐地铁和火车",
+        missionTransitDesc: "学习车站、客运站和出租车相关招牌。",
+        missionShoppingTitle: "购物和便利店",
+        missionShoppingDesc: "学习便利店和市场的日常招牌。",
         pokedexTitle: "🏆 韩国招牌图鉴",
         pokedexUnit: "已收集",
         badgeBeginner: "🥇 入门探险家",
@@ -9029,10 +9124,24 @@
         btnReviewNow: "🔁 復習ノートを解く",
         btnRestart: "📚 最初からやり直す",
         tabStudy: "学習 Study",
+        tabMission: "ミッション",
         tabPokedex: "図鑑 Pokedex",
         tabQuiz: "クイズ Quiz",
         tabReview: "復習リスト",
         quizCategoryPrompt: "カテゴリーを選んでクイズを始めましょう",
+        missionTitle: "🎯 シチュエーションミッション",
+        missionIntro: "旅行の場面を選び、必要な看板だけを順番に学べます。",
+        missionStart: "ミッションを始める",
+        missionProgress: "学習済み",
+        missionQuiz: "🧩 ミッションクイズに挑戦",
+        missionRestaurantTitle: "飲食店で注文する",
+        missionRestaurantDesc: "飲食店やカフェでよく見る看板を学びます。",
+        missionEmergencyTitle: "体調不良時に助けを探す",
+        missionEmergencyDesc: "薬局、病院、観光案内の看板を学びます。",
+        missionTransitTitle: "地下鉄・列車に乗る",
+        missionTransitDesc: "駅、ターミナル、タクシーの看板を学びます。",
+        missionShoppingTitle: "買い物とコンビニ利用",
+        missionShoppingDesc: "コンビニや市場で必要な生活看板を学びます。",
         pokedexTitle: "🏆 韓国看板図鑑",
         pokedexUnit: "収集済み",
         badgeBeginner: "🥇 入門探検家",
@@ -9069,6 +9178,13 @@
     let activeDeck = [];
     let learnedIds = new Set();
     let reviewIds = new Set();
+    let currentMissionId = null;
+    const MISSIONS = [
+      { id: 'restaurant_order', icon: '🍜', titleKey: 'missionRestaurantTitle', descKey: 'missionRestaurantDesc', signIds: ['res_001', 'res_003', 'res_006', 'res_007', 'res_016', 'res_019', 'res_025', 'res_030'] },
+      { id: 'emergency_help', icon: '💊', titleKey: 'missionEmergencyTitle', descKey: 'missionEmergencyDesc', signIds: ['eme_001', 'eme_002', 'eme_010', 'eme_011', 'eme_014', 'eme_018', 'eme_019'] },
+      { id: 'transit', icon: '🚇', titleKey: 'missionTransitTitle', descKey: 'missionTransitDesc', signIds: ['shp_011', 'lei_017', 'lei_019', 'lei_020', 'lei_021', 'lei_022', 'eme_014'] },
+      { id: 'shopping', icon: '🛍️', titleKey: 'missionShoppingTitle', descKey: 'missionShoppingDesc', signIds: ['shp_001', 'shp_002', 'shp_003', 'shp_006', 'shp_007', 'shp_008', 'shp_010'] }
+    ];
     let undoHistory = [];
     let currentStreak = 0;
     let learningDates = new Set();
@@ -9418,6 +9534,7 @@
       } catch (e) {}
       updateHeaderBadges();
       renderPokedex();
+      renderMissions();
     }
 
     function updateHeaderBadges() {
@@ -9427,6 +9544,66 @@
       document.getElementById('stat-review').textContent = reviewIds.size;
       const streakElem = document.getElementById('streak-count');
       if (streakElem) streakElem.textContent = currentStreak;
+    }
+
+    function renderMissions() {
+      const t = I18N_UI[currentLang] || I18N_UI.ko;
+      const title = document.getElementById('mission-title');
+      const intro = document.getElementById('mission-intro');
+      const list = document.getElementById('mission-list');
+      if (!list) return;
+      if (title) title.textContent = t.missionTitle;
+      if (intro) intro.textContent = t.missionIntro;
+
+      list.innerHTML = MISSIONS.map(mission => {
+        const learnedCount = mission.signIds.filter(id => learnedIds.has(id)).length;
+        const progress = Math.round((learnedCount / mission.signIds.length) * 100);
+        return `
+          <article class="mission-card">
+            <div class="mission-card-top">
+              <span class="mission-icon" aria-hidden="true">${mission.icon}</span>
+              <div><h2>${t[mission.titleKey]}</h2><p>${t[mission.descKey]}</p></div>
+            </div>
+            <div class="mission-progress-label"><span>${t.missionProgress}</span><span>${learnedCount} / ${mission.signIds.length}</span></div>
+            <div class="mission-progress-track"><div class="mission-progress-fill" style="width:${progress}%"></div></div>
+            <button class="mission-start-btn" data-mission-id="${mission.id}">${t.missionStart}</button>
+          </article>`;
+      }).join('');
+
+      list.querySelectorAll('.mission-start-btn').forEach(button => {
+        button.addEventListener('click', () => startMission(button.dataset.missionId));
+      });
+    }
+
+    function startMission(missionId) {
+      if (!MISSIONS.some(mission => mission.id === missionId)) return;
+      currentMissionId = missionId;
+      currentCategory = 'mission';
+      document.querySelectorAll('.filter-chip-bar .chip').forEach(chip => {
+        chip.classList.toggle('active', false);
+        chip.setAttribute('aria-pressed', 'false');
+      });
+      document.querySelectorAll('.nav-tab-item').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.target === 'screen-study' && !tab.dataset.reviewTab);
+      });
+      document.querySelectorAll('.tab-screen').forEach(screen => screen.classList.remove('active'));
+      document.getElementById('screen-study').classList.add('active');
+      renderDeck();
+    }
+
+    function startMissionQuiz(missionId) {
+      const mission = MISSIONS.find(item => item.id === missionId);
+      if (!mission) return;
+      quizSignIds = [...mission.signIds];
+      quizCategory = 'mission';
+      quizComplete = false;
+      quizQuestion = null;
+      document.querySelectorAll('.nav-tab-item').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.target === 'screen-quiz');
+      });
+      document.querySelectorAll('.tab-screen').forEach(screen => screen.classList.remove('active'));
+      document.getElementById('screen-quiz').classList.add('active');
+      startQuizSession();
     }
 
     // 4. 하단 탭 네비게이션
@@ -9445,6 +9622,7 @@
             clearSpeedTimers();
           }
           if (target === 'screen-study') {
+            currentMissionId = null;
             currentCategory = tab.dataset.reviewTab === 'true' ? 'review' : 'all';
             document.querySelectorAll('.filter-chip-bar .chip').forEach(chip => {
               const isActive = chip.dataset.cat === currentCategory;
@@ -9453,6 +9631,7 @@
             });
             renderDeck();
           }
+          if (target === 'screen-missions') renderMissions();
           if (target === 'screen-pokedex') renderPokedex();
           if (target === 'screen-quiz' && !quizQuestion && !quizComplete) startQuizSession();
           if (target === 'screen-quiz' && quizComplete) showQuizResults();
@@ -9561,15 +9740,17 @@
         statLabels[1].textContent = t.statReview;
       }
       document.getElementById('btn-review-now').textContent = t.btnReviewNow;
+      document.getElementById('btn-mission-quiz').textContent = t.missionQuiz;
       document.getElementById('btn-restart-deck').textContent = t.btnRestart;
 
       // 하단 네비게이션 탭 라벨
       const navTabs = document.querySelectorAll('.nav-tab-item span:last-child');
-      if (navTabs.length >= 4) {
+      if (navTabs.length >= 5) {
         navTabs[0].textContent = t.tabStudy;
-        navTabs[1].textContent = t.tabPokedex;
-        navTabs[2].textContent = t.tabQuiz;
-        navTabs[3].textContent = t.tabReview;
+        navTabs[1].textContent = t.tabMission;
+        navTabs[2].textContent = t.tabPokedex;
+        navTabs[3].textContent = t.tabQuiz;
+        navTabs[4].textContent = t.tabReview;
       }
 
       // 도감 텍스트 및 배지 다국어 적용
@@ -9608,6 +9789,7 @@
       document.querySelectorAll('.quiz-category-btn').forEach(button => {
         button.textContent = categoryLabels[button.dataset.category];
       });
+      renderMissions();
     }
 
     // 6. 테마 필터 칩
@@ -9644,11 +9826,16 @@
       const deckContainer = document.getElementById('deck-container');
       const emptyView = document.getElementById('deck-empty-view');
       const controls = document.getElementById('action-controls-bar');
+      const missionQuizButton = document.getElementById('btn-mission-quiz');
       deckContainer.innerHTML = '';
       updateHeaderBadges();
 
       // 필터링 적용 (핵심 → 보조 → 선택 순으로 학습)
-      if (currentCategory === 'all') {
+      if (currentMissionId) {
+        const mission = MISSIONS.find(item => item.id === currentMissionId);
+        const signMap = new Map(SIGNS_DATA.map(sign => [sign.id, sign]));
+        activeDeck = mission ? mission.signIds.map(id => signMap.get(id)).filter(sign => sign && !learnedIds.has(sign.id) && !reviewIds.has(sign.id)) : [];
+      } else if (currentCategory === 'all') {
         activeDeck = SIGNS_DATA.filter(s => !learnedIds.has(s.id) && !reviewIds.has(s.id));
       } else if (currentCategory === 'review') {
         const signMap = new Map(SIGNS_DATA.map(s => [s.id, s]));
@@ -9657,9 +9844,21 @@
         activeDeck = SIGNS_DATA.filter(s => s.category === currentCategory && !learnedIds.has(s.id) && !reviewIds.has(s.id));
       }
 
-      if (currentCategory !== 'review') {
+      if (currentCategory !== 'review' && !currentMissionId) {
         const tierOrder = { core: 0, supplemental: 1, optional: 2 };
         activeDeck.sort((a, b) => tierOrder[a.learningTier] - tierOrder[b.learningTier]);
+      }
+
+      const activeMission = MISSIONS.find(item => item.id === currentMissionId);
+      const learningOrderNote = document.getElementById('learning-order-note');
+      if (learningOrderNote) {
+        learningOrderNote.textContent = activeMission
+          ? `${activeMission.icon} ${I18N_UI[currentLang][activeMission.titleKey]}`
+          : (I18N_UI[currentLang] || I18N_UI.ko).learningOrderNote;
+      }
+      if (missionQuizButton) {
+        const missionLearned = activeMission && activeMission.signIds.every(id => learnedIds.has(id));
+        missionQuizButton.style.display = missionLearned ? 'block' : 'none';
       }
 
       if (activeDeck.length === 0) {
@@ -9925,6 +10124,9 @@
         currentCategory = 'review';
         renderDeck();
       });
+      document.getElementById('btn-mission-quiz').addEventListener('click', () => {
+        if (currentMissionId) startMissionQuiz(currentMissionId);
+      });
       document.getElementById('btn-restart-deck').addEventListener('click', () => {
         learnedIds.clear();
         undoHistory = [];
@@ -10062,6 +10264,7 @@
     let quizCorrectAnswers = 0;
     let quizQuestions = [];
     let quizCategory = null;
+    let quizSignIds = null;
     let quizTotalQuestions = 15;
     let quizComplete = false;
     let quizAnswered = false;
@@ -10109,6 +10312,7 @@
 
       categoryButtons.forEach(button => {
         button.addEventListener('click', () => {
+          quizSignIds = null;
           quizCategory = button.dataset.category;
           categoryButtons.forEach(item => item.classList.toggle('active', item === button));
           startQuizSession();
@@ -10154,7 +10358,9 @@
       speedScore = 0;
       quizComplete = false;
       quizAnswered = false;
-      quizQuestions = quizCategory === 'all'
+      quizQuestions = quizSignIds
+        ? quizSignIds.map(id => SIGNS_DATA.find(sign => sign.id === id)).filter(Boolean)
+        : quizCategory === 'all'
         ? [...SIGNS_DATA]
         : SIGNS_DATA.filter(sign => sign.category === quizCategory);
       shuffleArray(quizQuestions);
