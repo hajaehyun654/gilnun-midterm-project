@@ -2,16 +2,22 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-console.log('=== VERIFYING SIGNKO GALAXY EMULATOR SETUP ===\n');
+console.log('=== VERIFYING 길눈 ANDROID EMULATOR SETUP ===\n');
 
-const sdkPath = path.join(process.env.LOCALAPPDATA, 'Android', 'Sdk');
-const emulatorExe = path.join(sdkPath, 'emulator', 'emulator.exe');
+const sdkCandidates = [
+  process.env.ANDROID_HOME,
+  process.env.ANDROID_SDK_ROOT,
+  process.env.LOCALAPPDATA && path.join(process.env.LOCALAPPDATA, 'Android', 'Sdk'),
+  path.join(process.env.USERPROFILE, 'AppData', 'Local', 'Android', 'Sdk')
+].filter(Boolean);
+const sdkPath = sdkCandidates.find(candidate => fs.existsSync(path.join(candidate, 'emulator', 'emulator.exe')));
+const emulatorExe = sdkPath && path.join(sdkPath, 'emulator', 'emulator.exe');
 const avdConfig = path.join(process.env.USERPROFILE, '.android', 'avd', 'SignKo_Galaxy_Device.avd', 'config.ini');
 
 let pass = true;
 
 // 1. Check emulator.exe
-if (fs.existsSync(emulatorExe)) {
+if (emulatorExe && fs.existsSync(emulatorExe)) {
   console.log('  [PASS] Android emulator engine found:', emulatorExe);
 } else {
   console.error('  [FAIL] Android emulator.exe not found!');
@@ -34,6 +40,7 @@ if (fs.existsSync(avdConfig)) {
 
 // 3. Check avdmanager list
 try {
+  if (!emulatorExe) throw new Error('Android SDK emulator executable is missing');
   const avdList = execSync(`"${emulatorExe}" -list-avds`, { encoding: 'utf8' });
   if (avdList.includes('SignKo_Galaxy_Device')) {
     console.log('  [PASS] AVD registered and ready to launch via emulator.exe -list-avds');
@@ -49,9 +56,11 @@ try {
 console.log('\n==============================================');
 if (pass) {
   console.log('✅ Emulator and AVD configuration checks passed.');
-  console.log('This checks the emulator setup only; it does not verify that a SignKo Android app is installed.');
+  console.log('This checks emulator registration only; it does not boot the device or verify a 길눈 app installation.');
+  console.log('The existing Galaxy-named AVD uses a Pixel device profile, not Samsung One UI.');
   console.log('To start the emulator: double-click start_emulator.bat or run emulator -avd SignKo_Galaxy_Device');
 } else {
   console.log('❌ EMULATOR SETUP INCOMPLETE');
+  process.exitCode = 1;
 }
 console.log('==============================================\n');

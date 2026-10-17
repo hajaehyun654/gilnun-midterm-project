@@ -211,12 +211,23 @@ specFiles.forEach(file => {
   console.log(`     Version: ${vMatch ? vMatch[1] : 'N/A'}, Date: ${dMatch ? dMatch[0] : 'N/A'}`);
 });
 
+console.log('\n[AUDIT 9] Checking shared state and lifecycle rules across five specifications...');
+if (specFiles.length !== 5) issues.push({ type: 'SPEC_COUNT', actual: specFiles.length });
+const rulePrefixes = ['- 학습 상태:', '- 덱 출처:', '- 미션:', '- 퀴즈:', '- 이탈과 복귀:', '- 학습일:', '- 저장소:'];
+for (const prefix of rulePrefixes) {
+  const rules = specFiles.map(file => ({ file, text: fs.readFileSync(path.join(specDir, file), 'utf8').split(/\r?\n/).find(line => line.startsWith(prefix)) }));
+  if (rules.some(rule => !rule.text || rule.text !== rules[0].text)) {
+    issues.push({ type: 'SHARED_RULE_MISMATCH', rule: prefix, files: rules });
+  }
+}
+if (!issues.some(issue => issue.type === 'SHARED_RULE_MISMATCH')) console.log('  PASS: declared state, quiz, storage and lifecycle rules match across all five documents.');
+
 console.log('\n================================================================');
 console.log(`🏁 AUDIT COMPLETE: Total Issues Found = ${issues.length}`);
 console.log('================================================================\n');
 
 if (issues.length === 0) {
-  console.log('🎉 PERFECT SCORE: 5 SPECS AND PROTOTYPE (INDEX.HTML) ARE 100% CONSISTENT!');
+  console.log('PASS: static content, data and asset checks passed. This does not validate document semantics, UI rendering or Android runtime behavior.');
 } else {
   console.log('Issues summary:');
   console.log(JSON.stringify(issues, null, 2));

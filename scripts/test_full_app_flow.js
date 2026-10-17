@@ -13,6 +13,34 @@ if (!scriptMatch) {
 }
 const js = scriptMatch[1];
 
+// Deterministic time lets the regression checks finish whole quiz sessions,
+// pause across screen changes and prove cancelled callbacks do not fire.
+let fakeNow = Date.now();
+let nextTimerId = 1;
+const pendingTimers = new Map();
+class FakeDate extends Date {
+  constructor(...args) { super(...(args.length ? args : [fakeNow])); }
+  static now() { return fakeNow; }
+}
+function fakeSetTimeout(callback, delay = 0) {
+  const id = nextTimerId++;
+  pendingTimers.set(id, { callback, at: fakeNow + Math.max(0, delay) });
+  return id;
+}
+function advanceTimers(duration) {
+  const end = fakeNow + duration;
+  let steps = 0;
+  while (true) {
+    const due = [...pendingTimers].filter(([, timer]) => timer.at <= end).sort((a, b) => a[1].at - b[1].at)[0];
+    if (!due) break;
+    if (++steps > 10000) throw new Error('Unexpected timer loop');
+    pendingTimers.delete(due[0]);
+    fakeNow = due[1].at;
+    due[1].callback();
+  }
+  fakeNow = end;
+}
+
 // DOM Mock Infrastructure
 const elementsById = new Map();
 const allElements = [];
@@ -21,7 +49,12 @@ function createMockElement(tag, id = '', className = '', dataset = {}) {
   const el = {
     tagName: tag.toUpperCase(),
     id: id,
-    className: className,
+    _className: className,
+    get className() { return this._className; },
+    set className(value) {
+      this._className = value;
+      if (this.classList) this.classList.classes = new Set(value.split(/\s+/).filter(Boolean));
+    },
     style: {},
     classList: {
       classes: new Set(className ? className.split(/\s+/).filter(Boolean) : []),
@@ -275,11 +308,11 @@ const mockWindow = {
     getVoices() { return []; }
   },
   SpeechSynthesisUtterance: class {},
-  setTimeout: setTimeout,
-  clearTimeout: clearTimeout,
+  setTimeout: fakeSetTimeout,
+  clearTimeout: id => pendingTimers.delete(id),
   requestAnimationFrame(callback) { callback(); return 0; },
-  setInterval: setInterval,
-  clearInterval: clearInterval
+  setInterval() { return 0; },
+  clearInterval() {}
 };
 mockWindow.webkitAudioContext = mockWindow.AudioContext;
 
@@ -294,11 +327,12 @@ const context = vm.createContext({
   webkitAudioContext: mockWindow.webkitAudioContext,
   speechSynthesis: mockWindow.speechSynthesis,
   SpeechSynthesisUtterance: mockWindow.SpeechSynthesisUtterance,
-  setTimeout: setTimeout,
-  clearTimeout: clearTimeout,
+  Date: FakeDate,
+  setTimeout: fakeSetTimeout,
+  clearTimeout: id => pendingTimers.delete(id),
   requestAnimationFrame: mockWindow.requestAnimationFrame,
-  setInterval: setInterval,
-  clearInterval: clearInterval,
+  setInterval: mockWindow.setInterval,
+  clearInterval: mockWindow.clearInterval,
   console: console
 });
 
@@ -461,8 +495,129 @@ console.log('[VERIFY 9] Testing Typecast Audio trigger function...');
 run("speakKorean('김밥천국', 'res_001')");
 console.log('   speakKorean executed without errors');
 
+console.log('[VERIFY 10] Mission navigation, review state and restart regressions...');
+advanceTimers(2000); // settle swipe callbacks before isolated regression cases
+run("learnedIds.clear(); reviewIds.clear(); startMission('restaurant_order')");
+chips.find(chip => chip.dataset.cat === 'shopping').click();
+if (run('currentMissionId') !== null || !run("activeDeck.length === 35 && activeDeck.every(s=>s.category==='shopping')")) {
+  throw new Error('Mission state leaked into category selection');
+}
+run("startMission('restaurant_order'); MISSIONS[0].signIds.forEach(id=>reviewIds.add(id)); renderDeck()");
+if (run('activeDeck.length') !== 0 || mockDocument.getElementById('btn-mission-quiz').style.display !== 'none' ||
+    !mockDocument.getElementById('empty-title-text').textContent.includes('복습')) {
+  throw new Error('Review-only mission was incorrectly shown as complete');
+}
+mockDocument.getElementById('btn-review-now').click();
+if (run('currentMissionId') !== null || run('activeDeck.length') !== 8) throw new Error('Mission review CTA did not show review deck');
+mockDocument.getElementById('btn-restart-deck').click();
+if (run('currentMissionId') !== null || run('activeDeck.length') !== 142) throw new Error('Restart did not show all non-review signs');
+
+const quizTab = mockDocument.querySelectorAll('.nav-tab-item').find(tab=>tab.dataset.target==='screen-quiz');
+const missionTab = mockDocument.querySelectorAll('.nav-tab-item').find(tab=>tab.dataset.target==='screen-missions');
+const answerCorrectly = () => run("handleQuizSelection(quizQuestion, [...document.getElementById('quiz-options-container').children].find(b=>b.dataset.id===quizQuestion.id), document.getElementById('quiz-options-container'))");
+
+console.log('[VERIFY 11] Feedback pause/resume preserves remaining time and avoids duplicate scoring...');
+quizTab.click();
+run("quizCategory='all'; quizSignIds=null; quizMode='normal'; startQuizSession()");
+answerCorrectly();
+advanceTimers(600);
+missionTab.click();
+advanceTimers(5000);
+if (run('quizQuestionCount') !== 1 || !run('quizPaused')) throw new Error('Quiz progressed while paused');
+quizTab.click();
+advanceTimers(799);
+if (run('quizQuestionCount') !== 1) throw new Error('Feedback remaining time was lost');
+advanceTimers(1);
+if (run('quizQuestionCount') !== 2 || run('quizCorrectAnswers') !== 1 || run('quizAnswered')) throw new Error('Quiz return stalled or repeated scoring');
+
+console.log('[VERIFY 12] Countdown, exposure, background resume and language stability...');
+run("quizMode='speed'; startQuizSession()");
+advanceTimers(2000);
+missionTab.click();
+advanceTimers(10000);
+quizTab.click();
+advanceTimers(2999);
+if (run('quizPhase') !== 'countdown' || run('quizQuestion') !== null) throw new Error('5-second countdown was skipped');
+advanceTimers(1);
+if (run('quizPhase') !== 'exposure') throw new Error('Countdown failed to start exposure');
+const currentQuestionId = run('quizQuestion.id');
+const optionIds = run("document.getElementById('quiz-options-container').children.map(b=>b.dataset.id).join(',')");
+langToggleBtn.click();
+if (run('quizQuestion.id') !== currentQuestionId || run("document.getElementById('quiz-options-container').children.map(b=>b.dataset.id).join(',')") !== optionIds) {
+  throw new Error('Language toggle changed quiz question or options');
+}
+advanceTimers(500);
+mockDocument.hidden = true;
+mockDocument.dispatchEvent('visibilitychange');
+advanceTimers(5000);
+if (run('quizPhase') !== 'exposure') throw new Error('Exposure progressed in background');
+mockDocument.hidden = false;
+mockDocument.dispatchEvent('visibilitychange');
+advanceTimers(999);
+if (run('quizPhase') !== 'exposure') throw new Error('Exposure resumed with the wrong remaining time');
+advanceTimers(1);
+if (run('quizPhase') !== 'occluded') throw new Error('Exposure did not finish after resume');
+run('runSpeedExposure()');
+advanceTimers(1500);
+if (run('quizPhase') !== 'occluded') throw new Error('Speed replay did not finish');
+
+console.log('[VERIFY 13] Wrong answer removes learned state and locks mission quiz...');
+run("quizMode='normal'; learnedIds.clear(); reviewIds.clear(); MISSIONS[0].signIds.forEach(id=>learnedIds.add(id)); startMissionQuiz('restaurant_order')");
+const wrongTargetId = run('quizQuestion.id');
+run("handleQuizSelection(SIGNS_DATA.find(s=>s.id!==quizQuestion.id), [...document.getElementById('quiz-options-container').children].find(b=>b.dataset.id!==quizQuestion.id), document.getElementById('quiz-options-container'))");
+if (run(`learnedIds.has('${wrongTargetId}')`) || !run(`reviewIds.has('${wrongTargetId}')`)) throw new Error('Wrong answer left overlapping learned/review states');
+run("startMission('restaurant_order')");
+if (mockDocument.getElementById('btn-mission-quiz').style.display !== 'none') throw new Error('Mission quiz stayed unlocked after wrong answer');
+
+console.log('[VERIFY 14] Complete full normal and all mission quiz sessions...');
+run("quizMode='normal'; quizCategory='all'; quizSignIds=null; startQuizSession()");
+const seenQuestions = new Set();
+for (let i=0;i<15;i++) {
+  const id = run('quizQuestion.id');
+  if (seenQuestions.has(id)) throw new Error('Repeated question in normal quiz');
+  seenQuestions.add(id);
+  if (!run("document.getElementById('quiz-options-container').children.filter(b=>SIGNS_DATA.find(s=>s.id===b.dataset.id).category===quizQuestion.category).length===2")) throw new Error('Distractor category balance incorrect');
+  answerCorrectly();
+  advanceTimers(1400);
+}
+if (!run('quizComplete') || run('quizCorrectAnswers') !== 15) throw new Error('Normal quiz did not finish with correct score');
+for (const missionId of run('MISSIONS.map(m=>m.id)')) {
+  run(`reviewIds.clear(); SIGNS_DATA.forEach(s=>learnedIds.add(s.id)); startMissionQuiz('${missionId}')`);
+  const total = run('quizTotalQuestions');
+  for (let i=0;i<total;i++) {
+    if (!run('quizSignIds.includes(quizQuestion.id)')) throw new Error('Non-mission question was used');
+    answerCorrectly();
+    advanceTimers(1400);
+  }
+  if (!run('quizComplete') || run('quizCorrectAnswers') !== total) throw new Error('Mission session did not complete');
+}
+run("quizMode='speed'; quizCategory='all'; quizSignIds=null; startQuizSession()");
+advanceTimers(5000);
+for (let i=0;i<15;i++) {
+  advanceTimers(1500);
+  if (run('quizPhase') !== 'occluded') throw new Error('Full speed session skipped the occlusion phase');
+  answerCorrectly();
+  advanceTimers(1400);
+}
+if (!run('quizComplete') || run('speedScore') !== 1500) throw new Error('Speed session failed to finish with expected score');
+
+console.log('[VERIFY 15] Persistence round-trip, corrupt keys, conflicting IDs and streak...');
+run("learnedIds=new Set(['res_001']); reviewIds=new Set(['res_003']); learningDates=new Set([getLocalDateKey()]); saveStorage(); learnedIds.clear(); reviewIds.clear(); learningDates.clear(); loadStorage()");
+if (!run("learnedIds.has('res_001') && reviewIds.has('res_003') && currentStreak===1")) throw new Error('Saved state did not restore');
+mockWindow.localStorage.setItem('signko_learned','broken json');
+run('loadStorage()');
+if (!run("learnedIds.size===0 && reviewIds.has('res_003') && currentStreak===1")) throw new Error('Corrupt key prevented independent recovery');
+mockWindow.localStorage.setItem('signko_learned',JSON.stringify(['res_003','res_001','unknown','res_001']));
+run('loadStorage()');
+if (!run("learnedIds.size===1 && !learnedIds.has('res_003') && reviewIds.size===1")) throw new Error('Persistence overlap or invalid IDs were not reconciled');
+mockWindow.localStorage.setItem('signko_learning_dates',JSON.stringify(['2026-02-30','2999-01-01',null]));
+run('loadStorage()');
+if (run('learningDates.size') !== 0) throw new Error('Invalid or future study dates were accepted');
+run("learningDates.clear(); recordLearningActivity()");
+if (run('currentStreak') !== 1) throw new Error('Single activity should count as a study day');
+
 console.log('\n======================================================');
-console.log('🎉 PASS: ALL INTERACTIVE WORKFLOWS VALIDATED! 🎉');
+console.log('PASS: simulated interaction, timer and storage regression checks passed (not browser or Android device validation).');
 console.log('======================================================\n');
 process.exit(0);
 

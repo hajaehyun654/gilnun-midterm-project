@@ -1,6 +1,6 @@
 # [PRD & SRS 통합 명세서] 길눈: 외국인을 위한 한국 간판 학습 및 여행 상황별 미션 앱
 > **프로젝트명**: 길눈 (Gilnun)
-> **버전**: v1.7.0
+> **버전**: v1.8.0
 > **문서 수정일**: 2026-10-17
 > **문서 상태**: Android 앱 목표 명세 (상황별 미션 학습 반영)
 > **대상 플랫폼**: Android (Galaxy) / Windows 개발 환경
@@ -80,7 +80,7 @@
   ├─ [UI Layer]: React Native / Expo (Tinder Swipe, 3D Flip, Pokedex, Quiz)
   ├─ [Local Engine]: 
   │    ├─ Audio Engine (Typecast AI Audio + TextToSpeech 폴백)
-  │    └─ SQLite / AsyncStorage (오프라인 학습 진도, 오답노트, 도감 수집 상태 저장)
+  │    └─ AsyncStorage (오프라인 학습 진도, 오답노트, 도감 수집 상태 저장)
   │
   └─ [Network Layer] (인터넷 연결 시)
        │
@@ -91,10 +91,10 @@
 ```
 
 ### 3.2 기술 스택 선정 (Tech Stack)
-* **Mobile Framework**: React Native (Expo SDK 51+)
+* **Mobile Framework**: React Native / Expo (초기화 시 안정 SDK와 호환 버전 고정)
   * 선정 근거: Windows 환경에서 쉬운 안드로이드 빌드, 강력한 제스처 라이브러리(`react-native-reanimated`, `react-native-gesture-handler`) 보유.
 * **Audio Engine**: Typecast AI 음성 에셋(필재 보이스 MP3) + `expo-speech` (기기 내장 로컬 한국어 음성 엔진 폴백)
-* **로컬 스토리지**: `expo-sqlite` 또는 `@react-native-async-storage/async-storage`
+* **로컬 스토리지**: `@react-native-async-storage/async-storage`
 * **백엔드 & 스토리지**: Cloudflare Workers + Cloudflare R2 (Wrangler CLI 배포)
 * **이미지 포맷**: WebP (품질 80%, 해상도 가로 800px 기준 이미지당 평균 40~50KB)
 
@@ -136,18 +136,17 @@ interface SignItem {
 #### (2) 사용자 학습 상태 엔티티 (`UserProgress`)
 ```typescript
 interface UserProgress {
-  userId: string;
-  learnedSignIds: string[];      // 우측 스와이프(알아요) 목록
-  reviewSignIds: string[];       // 복습 버튼 또는 좌측 스와이프 카드 목록
-  categoryProgress: {
-    [category: string]: {
-      total: number;
-      completed: number;
-    };
-  };
-  earnedBadgeIds: string[];      // 획득한 배지 ID 목록
-  lastDailyStudyDate: string;    // YYYY-MM-DD
+  schemaVersion: 1;
+  learnedSignIds: string[];
+  reviewSignIds: string[]; // learnedSignIds와 중복 불가; 복원 충돌 시 복습 우선
+  learningDates: string[]; // YYYY-MM-DD, 기기 로컬 날짜
 }
+
+interface UserSettings {
+  schemaVersion: 1;
+  language: "ko" | "en" | "zh" | "ja";
+}
+// 카테고리 진도·획득 배지·미션 진행률·연속 학습일은 저장값에서 계산한다.
 ```
 
 ---
@@ -169,7 +168,7 @@ interface UserProgress {
    - 그리드 뷰(3열)로 전체 간판 썸네일 노출
    - 미학습 간판: 물음표/실루엣 처리
    - 학습 완료 간판: 컬러 사진 및 배지 표시, 상세 바텀시트 열람 가능
-    - 상단 달성률 프로그레스 바 (예: "총 150개 중 25개 수집 - 25%") 및 업적 배지
+    - 상단 달성률 프로그레스 바 (예: "총 150개 중 25개 수집 - 17%") 및 업적 배지
 
 3. **인터랙티브 퀴즈 & ⚡ 1.5초 스피드 캐치 화면 (Quiz & Speed Catch Screen)**
    - 상단 모드 전환 세그먼트 스위처: `[ 🧩 일반 퀴즈 ]` vs `[ ⚡ 1.5초 스피드 캐치 ]`
@@ -200,7 +199,7 @@ interface UserProgress {
 3. **오프라인 동작 (Offline Resilience)**:
    - 로컬에 포함한 간판 데이터와 오디오가 네트워크 없이 재생되는 것을 Android에서 검증한다. 원격 이미지가 필요한 구조가 추가되면 오프라인 정책을 별도로 정의한다.
 4. **안정성 (Reliability)**:
-   - 비정상 종료 방지를 위해 네트워크 에러 시 로컬 캐시 자동 폴백 및 Web Speech API 오디오 이중 안전망 구축.
+   - 비정상 종료 방지를 위해 네트워크 에러 시 로컬 캐시 자동 폴백 및 Android 네이티브 TTS 폴백 구축.
 5. **모바일 사용성·접근성 (Usability & Accessibility)**:
    - 최초 실행에서 기기 언어를 기본값으로 제안하고 4개 지원 언어 선택을 제공한다. 지원하지 않는 기기 언어는 영어를 제안하며 선택은 기기에 저장한다.
    - 학습 핵심 동작은 아이콘과 텍스트를 함께 표시하고, 스크린리더용 이름 및 키보드 포커스 표시를 제공한다.
@@ -250,10 +249,11 @@ interface UserProgress {
   * 외국인 사용자의 스마트폰은 기본 언어가 영어(en-US) 또는 일본어/중국어로 설정되어 있어, 기기 내에 한국어(ko-KR) 음성 데이터 팩이 기본 다운로드되어 있지 않을 수 있다.
   * 이 상태에서 TTS를 호출하면 무음(Silence)이 출력되거나 에러가 발생한다.
 * **해결 방안**:
-  * `expo-speech` 초기화 시 사용 가능한 음성 엔진 목록을 사전 조회(`Speech.getAvailableVoicesAsync()`).
-  * 한국어 보이스(`language: 'ko-KR'`)가 없을 경우:
-    * 사용자에게 *"한국어 음성 데이터가 기기에 설치되어 있지 않습니다. 설정 > 일반 > 텍스트 음성 변환에서 한국어를 다운로드해 주세요."* 안내 토스트 출력.
-    * 앱 자체 캐시에 필수 150개 핵심 간판의 경량 MP3 발음 파일(각 3초 미만, 총 6.8MB 미만)을 번들링하여 오프라인에서도 즉시 발음 재생이 가능하도록 안전망(Fallback)을 구축.
+  * 앱에 번들된 로컬 MP3를 먼저 재생한다. 한국어 보이스 유무 때문에 정상 MP3 재생을 막지 않는다.
+  * MP3 재생이 실패한 경우에만 expo-speech의 Speech.getAvailableVoicesAsync()로 한국어 보이스를 확인하고 폴백한다.
+  * 두 경로 모두 사용할 수 없을 때 재생 불가 및 음성 데이터 설치 안내를 표시한다.
+  * 현재 음원 150개 합계는 약 12.4MiB이며 APK 용량은 별도 빌드로 측정한다.
+
 
 ---
 
@@ -281,8 +281,9 @@ interface UserProgress {
 ### 5.5 로컬 스토리지 데이터 무결성 및 스키마 마이그레이션 정책
 * **저장소 선택**: `@react-native-async-storage/async-storage`
 * **영속성 키 구조**:
-  * `@signko_user_progress_v1`: 사용자의 학습 완료/오답 목록, 달성 배지
-  * `@signko_user_settings_v1`: 선택된 인터페이스 언어 (ko / en / zh / ja), TTS 재생 속도
+  * `@gilnun_user_progress_v1`: schemaVersion, learnedSignIds, reviewSignIds, learningDates. 배지·진도는 파생 계산한다.
+  * `@gilnun_user_settings_v1`: schemaVersion, language (ko / en / zh / ja). TTS 속도 설정 UI는 초기 범위에 포함하지 않는다.
+  * 위 키는 Android 앱의 신규 저장소 기준이다. 웹 프로토타입은 기존 signko_* 키를 유지한다.
 * **스키마 버전 관리 (Migration Rule)**:
   * 향후 150개 대표 데이터에서 500개, 1,000개 데이터로 업데이트될 때 기존 사용자의 오답노트나 완료 상태가 유실되지 않도록 ID 기반 매핑을 유지.
 
@@ -313,6 +314,45 @@ interface UserProgress {
   3. **3단계 (JSON 스키마 검증)**: TypeScript 인터페이스(`SignItem`)와 스키마 일치 여부를 자동 검증하여 결측치 0% 유지.
 
 ### 6.2 AI 페어 프로그래밍을 통한 개발 생산성 극대화
-* 화면 설계, 복잡한 3D 제스처 물리 연산(Reanimated 3), TypeScript 타입 안전성 확보를 위해 Antigravity AI 어시스턴트와 협업.
-* 학생 개인의 1인 개발 한계를 극복하고 기업 수준의 PRD/SRS/화면설계서와 동작 가능한 완성형 모바일 앱을 단기간에 구축.
+* 화면 설계, 복잡한 3D 제스처 물리 연산(SDK 호환 Reanimated), TypeScript 타입 안전성 확보를 위해 Antigravity AI 어시스턴트와 협업.
+* 현재 명세서와 동작하는 HTML 프로토타입을 구축했으며, Android 앱 구현과 검증은 이후 수행한다.
 
+
+
+## Android 초기 개발 공통 기준 (2026-10-17)
+
+이 절과 PRD/SRS의 공통 상태 규칙을 초기 앱 구현 기준으로 삼는다. 과거 개정 이력은 현재 기능을 추가로 요구하지 않는다.
+
+- 학습 상태: 미학습·완료·복습은 상호 배타적이다. 퀴즈 오답 또는 복습 동작은 완료를 해제하고 복습에 넣으며, 알아요 또는 퀴즈 정답은 복습을 해제하고 완료로 바꾼다. 도감과 미션 진행률은 현재 완료 상태로 계산하므로 오답 후 낮아질 수 있다.
+- 덱 출처: 전체·주제·복습·미션 중 하나만 활성화한다. 일반 칩·복습 CTA·전체 다시보기로 이동하면 미션 ID를 해제한다. 전체 다시보기는 전체 완료 목록과 Undo를 초기화하며 복습 목록·언어·활동 날짜는 보존한다.
+- 미션: restaurant_order(8개), emergency_help(7개), transit(7개), shopping(7개)의 지정 ID 순서로 구성한다. 복습만 남은 경우 완료가 아닌 복습 필요 안내를 표시한다. 모든 카드가 완료이고 복습이 없을 때 미션 퀴즈를 해금한다. 문제 대상만 미션으로 제한하며 오답 선택지는 전체 데이터에서 구성한다.
+- 퀴즈: 전체·주제·미션별 중복 없는 최대 15문제(미션은 7~8문제). 정답 하나와 동일 카테고리 오답 하나·다른 카테고리 오답 둘을 제시한다. 일반/스피드 모드 또는 출제 범위를 변경하면 새 세션이다. 언어 변경은 같은 문제·선택지·채점 상태를 유지한다.
+- 시각 가림: CSS filter는 웹 전용이다. Android는 Image.blurRadius와 오버레이로 구현하고, 선택 SDK에서 성능과 가림 정도를 검증한다.
+- 이탈과 복귀: 탭·뒤로가기는 같은 실행 중 세션을 일시정지한다. 전경 복귀 시 시작 안내·사진 노출·답변 피드백의 남은 시간을 재개한다. 백그라운드에서는 타이머·음성을 중지한다. 세션은 메모리에만 유지하며 프로세스 종료 후 카테고리 선택으로 시작한다. 답변까지 확정된 학습 진도는 별도 저장한다. 중단 확인창은 초기 범위에 포함하지 않는다.
+- 학습일: 카드 좌/우 동작 또는 퀴즈 답변을 하루 한 번 이상 수행한 로컬 날짜를 기록한다. 오늘 또는 어제부터 연속 날짜를 계산한다. Undo는 활동 날짜를 삭제하지 않는다. 하루 5장 조건은 사용하지 않는다.
+- 저장소: 초기 앱은 AsyncStorage를 사용한다. schemaVersion=1, learnedSignIds, reviewSignIds, learningDates를 저장하고 진도·배지는 파생 계산한다. 설정은 language를 저장한다. 저장 복원 완료 후 학습 액션을 활성화하고 쓰기는 순서대로 처리한다. ID 검증·중복 제거·복습 우선 충돌 정리·개별 손상 복구를 수행한다. 웹의 기존 signko_* 키는 진도 보존을 위해 유지한다. 웹 브라우저 데이터는 Android로 자동 이관되지 않는다.
+- 초기 Android는 React Native/Expo와 TypeScript로 구현한다. 프로젝트 생성 시 사용할 안정 SDK를 선택하고 해당 SDK 공식 문서에 맞춰 expo install로 의존성을 설치한 뒤 package.json·잠금 파일을 커밋한다. 구버전 SDK 51 또는 Reanimated 3을 강제하지 않는다. 현재는 네이티브 프로젝트가 없어 정확한 버전 조합과 APK 동작은 미검증이다.
+- 이미지·MP3는 로컬 번들을 우선하고 정적 require 매핑을 생성한다. DOM/CSS·localStorage·Web Audio·Web Speech는 웹 구현이며, Android에서는 View/Image·AsyncStorage·expo-audio·expo-speech 등의 네이티브 어댑터를 사용한다. AppState와 화면 포커스로 이탈/복귀를 처리한다. Cloudflare·Wrangler는 초기 앱의 필수 선행 작업에서 제외한다.
+- 화면은 학습·미션·도감·퀴즈·복습 목록의 5탭이다. 핵심→보조→선택의 내부 정렬은 유지하지만 97/53 안내 문구는 표시하지 않는다. 도감은 미수집 항목도 상세 열람 가능하며 도감 필터·폭죽 축하 모달·바텀시트 드래그 닫기는 후속 범위다. 초기 바텀시트는 배경 탭/뒤로가기로 닫는다.
+- 웹 동작 검증과 Android 수용 검증을 구분한다. 네이티브 완료 조건은 릴리즈/개발 빌드, 오프라인 첫 실행, 진도 재시작 복원, 15문제 및 미션 완주, 전경/배경 복귀, 네 언어·TalkBack·안전 영역·실기기 오디오다. 실제 측정 전 성능·용량 목표를 달성 사실로 표기하지 않는다.
+
+
+### 공통 요구사항 ID 연결
+
+PRD의 FR-xx는 제품 요약 ID이고 요구사항 분석서의 FR-xxx는 구현 추적 ID다. 동일 번호로 간주하지 않고 아래 연결을 사용한다.
+
+| PRD | 요구사항 분석서 | 화면 |
+| --- | --- | --- |
+| FR-01, FR-02 | FR-001 | SCR-01 |
+| FR-03 | FR-002 | SCR-01, SCR-05 |
+| FR-04 | FR-003 | SCR-02 |
+| FR-05 | FR-006 | SCR-01 |
+| FR-06 | FR-007 | SCR-03 |
+| FR-07 | FR-008, FR-010 | SCR-04 |
+| FR-08 | FR-009 | 공통 상단바 |
+| FR-09 | FR-004 | 공통 언어 선택 |
+| FR-10 | FR-011, FR-MISSION-01~04 | SCR-02A, SCR-01, SCR-04 |
+| 카드 되돌리기 | FR-005 | SCR-01 |
+
+
+기술 기준 출처: [Expo Reanimated](https://docs.expo.dev/versions/latest/sdk/reanimated/), [Expo Audio](https://docs.expo.dev/versions/latest/sdk/audio/), [React Native AppState](https://reactnative.dev/docs/appstate). 실제 버전은 프로젝트 초기화 시 채택한 SDK의 문서로 확인한다.

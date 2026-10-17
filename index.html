@@ -1623,7 +1623,7 @@
         <span class="filter-scroll-cue" id="filter-scroll-cue" aria-hidden="true">›</span>
         </div>
 
-        <p class="learning-order-note" id="learning-order-note" aria-live="polite"></p>
+        <p class="learning-order-note" id="learning-order-note" aria-live="polite" hidden></p>
 
         <!-- 카드 덱 스택 영역 -->
         <div class="deck-container" id="deck-container">
@@ -8934,7 +8934,6 @@
         chipLeisure: "교통·관광·여가",
         chipReviewPrefix: "복습 목록 Review List",
         actionUndo: "되돌리기", actionReview: "복습", actionListen: "발음 듣기", actionKnow: "알아요", filterLabel: "학습 주제 선택",
-        learningOrderNote: "핵심 여행 간판 97개를 먼저 학습하고, 나머지 53개가 이어집니다.",
         flipHint: "👆 탭하여 정보 확인",
         backHint: "👈 왼쪽: 모름 | 오른쪽: 알아요 👉",
         backTag: "3D 뒤집기",
@@ -8942,6 +8941,8 @@
         tipsLabel: "💡 외국인 방문 꿀팁",
         emptyTitle: "학습 완료! (All Clear)",
         emptySub: "현재 선택된 카테고리의 모든 간판을 확인했습니다.",
+        reviewPendingTitle: "복습할 간판이 남아 있어요",
+        reviewPendingSub: "복습 목록의 간판 {count}개를 학습하면 완료할 수 있어요.",
         statLearned: "외운 간판",
         statReview: "오답노트",
         btnReviewNow: "🔁 오답노트 복습하기",
@@ -8993,7 +8994,6 @@
         chipLeisure: "Transit, Travel & Leisure",
         chipReviewPrefix: "Review List",
         actionUndo: "Undo", actionReview: "Review", actionListen: "Listen", actionKnow: "I know", filterLabel: "Choose a study topic",
-        learningOrderNote: "Start with 97 essential travel signs, followed by the remaining 53.",
         flipHint: "👆 Tap to reveal details",
         backHint: "👈 Left: Nope | Right: Got It 👉",
         backTag: "3D FLIP",
@@ -9001,6 +9001,8 @@
         tipsLabel: "💡 Tourist Survival Tips",
         emptyTitle: "All Done! (Clear)",
         emptySub: "You have reviewed all signs in this category.",
+        reviewPendingTitle: "Some signs still need review",
+        reviewPendingSub: "Learn the {count} remaining signs in your review list to finish.",
         statLearned: "Learned",
         statReview: "Review Deck",
         btnReviewNow: "🔁 Review Wrong Cards",
@@ -9052,7 +9054,6 @@
         chipLeisure: "交通·观光·休闲",
         chipReviewPrefix: "复习列表 Review List",
         actionUndo: "撤销", actionReview: "复习", actionListen: "听发音", actionKnow: "我会了", filterLabel: "选择学习主题",
-        learningOrderNote: "先学习97个旅行常用招牌，然后继续学习其余53个。",
         flipHint: "👆 点击查看详细信息",
         backHint: "👈 左划: 没记住 | 右划: 已掌握 👉",
         backTag: "3D 翻转",
@@ -9060,6 +9061,8 @@
         tipsLabel: "💡 访韩实用消费贴士",
         emptyTitle: "学习完毕！(全部搞定)",
         emptySub: "当前分类的所有招牌均已浏览完毕。",
+        reviewPendingTitle: "还有招牌需要复习",
+        reviewPendingSub: "学会复习列表中剩余的{count}个招牌即可完成。",
         statLearned: "已掌握",
         statReview: "错题本",
         btnReviewNow: "🔁 立即复习错题本",
@@ -9111,7 +9114,6 @@
         chipLeisure: "交通・観光・レジャー",
         chipReviewPrefix: "復習リスト Review List",
         actionUndo: "戻す", actionReview: "復習", actionListen: "発音", actionKnow: "わかった", filterLabel: "学習テーマを選択",
-        learningOrderNote: "旅行で役立つ基本の看板97件から学び、その後、残り53件も続けて学べます。",
         flipHint: "👆 タップして詳細確認",
         backHint: "👈 左: まだ | 右: 覚えた 👉",
         backTag: "3D 回転",
@@ -9119,6 +9121,8 @@
         tipsLabel: "💡 旅行者向けお役立ち情報",
         emptyTitle: "学習完了！(クリア)",
         emptySub: "このカテゴリーの看板をすべて確認しました。",
+        reviewPendingTitle: "復習が必要な看板が残っています",
+        reviewPendingSub: "復習リストの残り{count}件を学習すると完了します。",
         statLearned: "覚えた看板",
         statReview: "復習ノート",
         btnReviewNow: "🔁 復習ノートを解く",
@@ -9283,7 +9287,8 @@
         const playPromise = audio.play();
         if (playPromise !== undefined) {
           playPromise.catch(() => {
-            if (currentAudio === audio) currentAudio = null;
+            if (currentAudio !== audio) return; // Ignore an old request after navigation or another playback.
+            currentAudio = null;
             fallbackSpeech(text);
           });
           return;
@@ -9509,22 +9514,21 @@
 
     // 로컬 스토리지 복원 (유효한 ID만 필터링하여 정합성 보장)
     function loadStorage() {
-      try {
-        const validIdSet = new Set(SIGNS_DATA.map(s => s.id));
-        const savedLearned = localStorage.getItem('signko_learned');
-        if (savedLearned) {
-          learnedIds = new Set(JSON.parse(savedLearned).filter(id => validIdSet.has(id)));
-        }
-        const savedReview = localStorage.getItem('signko_review');
-        if (savedReview) {
-          reviewIds = new Set(JSON.parse(savedReview).filter(id => validIdSet.has(id)));
-        }
-        const savedLearningDates = localStorage.getItem('signko_learning_dates');
-        if (savedLearningDates) {
-          learningDates = new Set(JSON.parse(savedLearningDates).filter(date => /^\d{4}-\d{2}-\d{2}$/.test(date)));
-        }
-        currentStreak = calculateCurrentStreak();
-      } catch (e) {}
+      const readArray = key => {
+        try {
+          const value = JSON.parse(localStorage.getItem(key) || '[]');
+          return Array.isArray(value) ? value : [];
+        } catch (e) { return []; }
+      };
+      const validIdSet = new Set(SIGNS_DATA.map(s => s.id));
+      reviewIds = new Set(readArray('signko_review').filter(id => validIdSet.has(id)));
+      learnedIds = new Set(readArray('signko_learned').filter(id => validIdSet.has(id) && !reviewIds.has(id)));
+      learningDates = new Set(readArray('signko_learning_dates').filter(date => {
+        if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+        const parsed = new Date(`${date}T12:00:00`);
+        return !Number.isNaN(parsed.getTime()) && getLocalDateKey(parsed) === date && date <= getLocalDateKey();
+      }));
+      currentStreak = calculateCurrentStreak();
     }
     function saveStorage() {
       try {
@@ -9577,6 +9581,7 @@
 
     function startMission(missionId) {
       if (!MISSIONS.some(mission => mission.id === missionId)) return;
+      pauseQuiz();
       currentMissionId = missionId;
       currentCategory = 'mission';
       document.querySelectorAll('.filter-chip-bar .chip').forEach(chip => {
@@ -9593,7 +9598,7 @@
 
     function startMissionQuiz(missionId) {
       const mission = MISSIONS.find(item => item.id === missionId);
-      if (!mission) return;
+      if (!mission || !mission.signIds.every(id => learnedIds.has(id) && !reviewIds.has(id))) return;
       quizSignIds = [...mission.signIds];
       quizCategory = 'mission';
       quizComplete = false;
@@ -9619,7 +9624,7 @@
           playBeep(700, 'sine', 0.05);
 
           if (target !== 'screen-quiz') {
-            clearSpeedTimers();
+            pauseQuiz();
           }
           if (target === 'screen-study') {
             currentMissionId = null;
@@ -9633,8 +9638,7 @@
           }
           if (target === 'screen-missions') renderMissions();
           if (target === 'screen-pokedex') renderPokedex();
-          if (target === 'screen-quiz' && !quizQuestion && !quizComplete) startQuizSession();
-          if (target === 'screen-quiz' && quizComplete) showQuizResults();
+          if (target === 'screen-quiz') resumeQuiz();
         });
       });
     }
@@ -9692,7 +9696,7 @@
         renderPokedex();
         if (document.getElementById('screen-quiz').classList.contains('active')) {
           if (quizComplete) showQuizResults();
-          else if (quizQuestion) { quizQuestions.unshift(quizQuestion); startNewQuizQuestion(); }
+          else if (quizQuestion) refreshQuizQuestionText();
         }
       });
     }
@@ -9722,7 +9726,11 @@
       }
 
       const learningOrderNote = document.getElementById('learning-order-note');
-      if (learningOrderNote) learningOrderNote.textContent = t.learningOrderNote;
+      if (learningOrderNote) {
+        const activeMission = MISSIONS.find(item => item.id === currentMissionId);
+        learningOrderNote.hidden = !activeMission;
+        learningOrderNote.textContent = activeMission ? `${activeMission.icon} ${t[activeMission.titleKey]}` : '';
+      }
       const actionLabels = [["undo", t.actionUndo], ["review", t.actionReview], ["listen", t.actionListen], ["know", t.actionKnow]];
       actionLabels.forEach(([key, value]) => {
         const label = document.getElementById(`action-label-${key}`);
@@ -9777,6 +9785,7 @@
       if (maskText) maskText.textContent = t.speedTimerGuess;
       const quizTitle = document.getElementById('quiz-question-title');
       if (quizTitle) quizTitle.textContent = t.quizQuestion;
+      document.getElementById('quiz-start-overlay').textContent = t.speedStartPrompt;
       const quizCategoryTitle = document.getElementById('quiz-category-title');
       if (quizCategoryTitle) quizCategoryTitle.textContent = t.quizCategoryPrompt;
       const categoryLabels = {
@@ -9810,6 +9819,7 @@
           chip.classList.add('active');
           chips.forEach(item => item.setAttribute("aria-pressed", String(item === chip)));
           currentCategory = chip.dataset.cat;
+          currentMissionId = null;
           document.querySelectorAll('.nav-tab-item').forEach(tab => {
             if (tab.dataset.target === 'screen-study') {
               tab.classList.toggle('active', (tab.dataset.reviewTab === 'true') === (currentCategory === 'review'));
@@ -9850,11 +9860,19 @@
       }
 
       const activeMission = MISSIONS.find(item => item.id === currentMissionId);
+      const t = I18N_UI[currentLang] || I18N_UI.ko;
+      const pendingReview = activeMission
+        ? activeMission.signIds.filter(id => reviewIds.has(id)).length
+        : currentCategory === 'review' ? 0 : SIGNS_DATA.filter(sign => reviewIds.has(sign.id) && (currentCategory === 'all' || sign.category === currentCategory)).length;
+      document.getElementById('empty-title-text').textContent = pendingReview ? t.reviewPendingTitle : t.emptyTitle;
+      document.getElementById('empty-sub-text').textContent = pendingReview ? t.reviewPendingSub.replace('{count}', pendingReview) : t.emptySub;
+      document.getElementById('btn-review-now').style.display = reviewIds.size > 0 ? 'block' : 'none';
       const learningOrderNote = document.getElementById('learning-order-note');
       if (learningOrderNote) {
+        learningOrderNote.hidden = !activeMission;
         learningOrderNote.textContent = activeMission
           ? `${activeMission.icon} ${I18N_UI[currentLang][activeMission.titleKey]}`
-          : (I18N_UI[currentLang] || I18N_UI.ko).learningOrderNote;
+          : '';
       }
       if (missionQuizButton) {
         const missionLearned = activeMission && activeMission.signIds.every(id => learnedIds.has(id));
@@ -10070,6 +10088,7 @@
         reviewIds.delete(signId);
       } else {
         playNopeThud();
+        learnedIds.delete(signId);
         // 오답노트에서 다시 모름(왼쪽)으로 넘길 때 큐의 맨 뒤로 이동시켜 다음 카드가 나오도록 처리
         reviewIds.delete(signId);
         reviewIds.add(signId);
@@ -10122,6 +10141,9 @@
         document.querySelectorAll('.filter-chip-bar .chip').forEach(c => c.classList.remove('active'));
         document.getElementById('review-chip').classList.add('active');
         currentCategory = 'review';
+        currentMissionId = null;
+        document.querySelectorAll('.nav-tab-item').forEach(tab => tab.classList.toggle('active', tab.dataset.reviewTab === 'true'));
+        document.querySelectorAll('.filter-chip-bar .chip').forEach(chip => chip.setAttribute('aria-pressed', String(chip.dataset.cat === 'review')));
         renderDeck();
       });
       document.getElementById('btn-mission-quiz').addEventListener('click', () => {
@@ -10131,7 +10153,10 @@
         learnedIds.clear();
         undoHistory = [];
         currentCategory = 'all';
+        currentMissionId = null;
+        document.querySelectorAll('.nav-tab-item').forEach(tab => tab.classList.toggle('active', tab.dataset.target === 'screen-study' && !tab.dataset.reviewTab));
         document.querySelectorAll('.filter-chip-bar .chip').forEach(chip => chip.classList.toggle('active', chip.dataset.cat === 'all'));
+        document.querySelectorAll('.filter-chip-bar .chip').forEach(chip => chip.setAttribute('aria-pressed', String(chip.dataset.cat === 'all')));
         saveStorage();
         renderDeck();
       });
@@ -10258,6 +10283,11 @@
     let speedTimerTimeout = null;
     let speedStartTimeout = null;
     let quizNextTimeout = null;
+    let speedAnimationTimeout = null;
+    let quizPhase = 'selection'; // selection | countdown | question | exposure | occluded | feedback | complete
+    let quizPaused = false;
+    let quizDeadline = 0;
+    let quizRemaining = 0;
     const SPEED_DURATION = 1500; // 1.5초 (1500ms)
     let quizQuestion = null;
     let quizQuestionCount = 1;
@@ -10270,6 +10300,10 @@
     let quizAnswered = false;
 
     function setupQuiz() {
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pauseQuiz();
+        else if (document.getElementById('screen-quiz').classList.contains('active')) resumeQuiz();
+      });
       const btnNormal = document.getElementById('btn-mode-normal');
       const btnSpeed = document.getElementById('btn-mode-speed');
       const replayBtn = document.getElementById('speed-replay-btn');
@@ -10328,6 +10362,10 @@
     }
 
     function clearSpeedTimers() {
+      if (speedAnimationTimeout) {
+        clearTimeout(speedAnimationTimeout);
+        speedAnimationTimeout = null;
+      }
       if (speedStartTimeout) {
         clearTimeout(speedStartTimeout);
         speedStartTimeout = null;
@@ -10346,6 +10384,62 @@
       if (startOverlay) startOverlay.classList.remove('show');
     }
 
+    function pauseQuiz() {
+      if (quizPaused) return;
+      quizRemaining = Math.max(0, quizDeadline - Date.now());
+      quizPaused = true;
+      clearSpeedTimers();
+      if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function resumeQuiz() {
+      if (document.hidden) return;
+      if (!quizPaused) {
+        if (quizPhase === 'selection') prepareQuizCategorySelection();
+        return;
+      }
+      quizPaused = false;
+      if (quizPhase === 'countdown') showSpeedStartNotice(quizRemaining);
+      else if (quizPhase === 'feedback') scheduleNextQuizQuestion(quizRemaining);
+      else if (quizPhase === 'exposure') runSpeedExposure(quizRemaining);
+      else if (quizPhase === 'complete') showQuizResults();
+      else if (quizPhase === 'selection') prepareQuizCategorySelection();
+    }
+
+    function showSpeedStartNotice(duration = 5000) {
+      const t = I18N_UI[currentLang] || I18N_UI.ko;
+      quizPhase = 'countdown';
+      quizDeadline = Date.now() + duration;
+      document.getElementById('quiz-start-overlay').textContent = t.speedStartPrompt;
+      document.querySelector('.quiz-view').classList.add('speed-countdown');
+      document.getElementById('quiz-start-overlay').classList.add('show');
+      speedStartTimeout = setTimeout(startNewQuizQuestion, duration);
+    }
+
+    function scheduleNextQuizQuestion(duration) {
+      quizPhase = 'feedback';
+      quizDeadline = Date.now() + duration;
+      quizNextTimeout = setTimeout(() => {
+        if (quizQuestionCount >= quizTotalQuestions) showQuizResults();
+        else { quizQuestionCount++; startNewQuizQuestion(); }
+      }, duration);
+    }
+
+    function refreshQuizQuestionText() {
+      if (!quizQuestion) return;
+      const t = I18N_UI[currentLang] || I18N_UI.ko;
+      document.getElementById('quiz-progress-text').textContent = `${quizQuestionCount} / ${quizTotalQuestions}`;
+      document.getElementById('quiz-options-container').querySelectorAll('.quiz-opt-btn').forEach((button, i) => {
+        const sign = SIGNS_DATA.find(item => item.id === button.dataset.id);
+        if (sign) button.innerHTML = `<span><b>${String.fromCharCode(65 + i)}.</b> ${sign.nameKorean} (${sign.summary[currentLang] || sign.summary.en})</span>`;
+      });
+      const status = document.getElementById('speed-timer-status');
+      if (quizPhase === 'exposure') status.textContent = t.speedTimerCatching;
+      else if (quizPhase === 'occluded') status.textContent = t.speedTimerGuess;
+      if (quizPhase === 'countdown') document.getElementById('quiz-start-overlay').textContent = t.speedStartPrompt;
+    }
+
     function startQuizSession() {
       if (!quizCategory) {
         prepareQuizCategorySelection();
@@ -10353,6 +10447,10 @@
       }
       clearSpeedTimers();
       document.querySelector('.quiz-view').classList.remove('awaiting-category');
+      quizPaused = false;
+      quizQuestion = null;
+      document.getElementById('quiz-options-container').innerHTML = '';
+      document.querySelectorAll('.quiz-category-btn').forEach(button => button.classList.toggle('active', !quizSignIds && button.dataset.category === quizCategory));
       quizQuestionCount = 1;
       quizCorrectAnswers = 0;
       speedScore = 0;
@@ -10366,18 +10464,7 @@
       shuffleArray(quizQuestions);
       quizTotalQuestions = Math.min(15, quizQuestions.length);
       if (quizMode === 'speed') {
-        const t = I18N_UI[currentLang] || I18N_UI.ko;
-        const quizView = document.querySelector('.quiz-view');
-        const startOverlay = document.getElementById('quiz-start-overlay');
-        startOverlay.textContent = t.speedStartPrompt;
-        quizView.classList.add('speed-countdown');
-        startOverlay.classList.add('show');
-        speedStartTimeout = setTimeout(() => {
-          speedStartTimeout = null;
-          quizView.classList.remove('speed-countdown');
-          startOverlay.classList.remove('show');
-          startNewQuizQuestion();
-        }, 5000);
+        showSpeedStartNotice();
       } else {
         startNewQuizQuestion();
       }
@@ -10385,6 +10472,7 @@
 
     function prepareQuizCategorySelection() {
       clearSpeedTimers();
+      quizPhase = 'selection';
       quizQuestion = null;
       quizComplete = false;
       document.querySelector('.quiz-view').classList.add('awaiting-category');
@@ -10392,6 +10480,7 @@
 
     function showQuizResults() {
       quizComplete = true;
+      quizPhase = 'complete';
       quizQuestion = null;
       clearSpeedTimers();
       const labels = {
@@ -10413,6 +10502,7 @@
 
     function startNewQuizQuestion() {
       clearSpeedTimers();
+      quizPhase = 'question';
       quizAnswered = false;
       if (quizQuestionCount > quizTotalQuestions || quizQuestions.length === 0) {
         showQuizResults();
@@ -10439,9 +10529,11 @@
       if (qBackdrop) qBackdrop.src = quizQuestion.imageUrl;
 
       // 오답 3개 무작위 추출
-      const wrongCandidates = SIGNS_DATA.filter(s => s.id !== quizQuestion.id);
-      shuffleArray(wrongCandidates);
-      const wrongThree = wrongCandidates.slice(0, 3);
+      const sameCategory = SIGNS_DATA.filter(s => s.id !== quizQuestion.id && s.category === quizQuestion.category);
+      const otherCategories = SIGNS_DATA.filter(s => s.category !== quizQuestion.category);
+      shuffleArray(sameCategory);
+      shuffleArray(otherCategories);
+      const wrongThree = [...sameCategory.slice(0, 1), ...otherCategories.slice(0, 2)];
 
       const allFour = [quizQuestion, ...wrongThree];
       shuffleArray(allFour);
@@ -10469,9 +10561,11 @@
       }
     }
 
-    function runSpeedExposure() {
-      if (!quizQuestion || quizAnswered) return;
+    function runSpeedExposure(duration = SPEED_DURATION) {
+      if (!quizQuestion || quizAnswered || quizPaused || quizPhase === 'countdown') return;
       clearSpeedTimers();
+      quizPhase = 'exposure';
+      quizDeadline = Date.now() + duration;
       const t = I18N_UI[currentLang] || I18N_UI.ko;
       const qImg = document.getElementById('quiz-target-img');
       const zoomBadge = document.getElementById('quiz-zoom-badge');
@@ -10485,27 +10579,30 @@
       if (zoomBadge) zoomBadge.style.opacity = '0';
       timerStatus.textContent = t.speedTimerCatching;
       timerBar.style.transition = 'none';
-      timerBar.style.width = '100%';
+      timerBar.style.width = `${Math.min(100, duration / SPEED_DURATION * 100)}%`;
 
       playBeep(580, 'sine', 0.08);
 
       // 애니메이션 바 시작 (1.5초 동안 감소)
-      setTimeout(() => {
-        timerBar.style.transition = `width ${SPEED_DURATION}ms linear`;
+      speedAnimationTimeout = setTimeout(() => {
+        speedAnimationTimeout = null;
+        timerBar.style.transition = `width ${Math.max(0, quizDeadline - Date.now())}ms linear`;
         timerBar.style.width = '0%';
       }, 30);
 
       // 1.5초 경과 시 블러 필터 및 물음표 마스크 적용
       speedTimerTimeout = setTimeout(() => {
+        speedTimerTimeout = null;
+        quizPhase = 'occluded';
         qImg.classList.add('is-blurred');
         blurMask.classList.add('show');
         timerStatus.textContent = t.speedTimerGuess;
         playBeep(320, 'sine', 0.1);
-      }, SPEED_DURATION);
+      }, duration);
     }
 
     function handleQuizSelection(selectedSign, clickedBtn, optsBox) {
-      if (quizAnswered) return;
+      if (!quizQuestion || quizAnswered || quizPaused || quizPhase === 'countdown') return;
       quizAnswered = true;
       clearSpeedTimers();
       const t = I18N_UI[currentLang] || I18N_UI.ko;
@@ -10541,10 +10638,7 @@
         recordLearningActivity();
         saveStorage();
 
-        quizNextTimeout = setTimeout(() => {
-          if (quizQuestionCount >= quizTotalQuestions) showQuizResults();
-          else { quizQuestionCount++; startNewQuizQuestion(); }
-        }, 1400);
+        scheduleNextQuizQuestion(1400);
       } else {
         clickedBtn.classList.add('wrong');
         playNopeThud();
@@ -10560,13 +10654,11 @@
         }
 
         reviewIds.add(quizQuestion.id);
+        learnedIds.delete(quizQuestion.id);
         recordLearningActivity();
         saveStorage();
 
-        quizNextTimeout = setTimeout(() => {
-          if (quizQuestionCount >= quizTotalQuestions) showQuizResults();
-          else { quizQuestionCount++; startNewQuizQuestion(); }
-        }, 1600);
+        scheduleNextQuizQuestion(1600);
       }
     }
 

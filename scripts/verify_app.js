@@ -5,7 +5,7 @@ const rootDir = path.join(__dirname, '..');
 const signs = JSON.parse(fs.readFileSync(path.join(rootDir, '데이터', 'sample_signs.json'), 'utf8'));
 const indexHtml = fs.readFileSync(path.join(rootDir, 'index.html'), 'utf8');
 
-console.log('=== VERIFYING SIGNKO (간판콕) APP & 5 SPECIFICATIONS ===\n');
+console.log('=== VERIFYING 길눈 (Gilnun) PROTOTYPE & 5 SPECIFICATIONS ===\n');
 
 let allGood = true;
 
