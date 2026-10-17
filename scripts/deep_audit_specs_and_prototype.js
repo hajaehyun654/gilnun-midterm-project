@@ -12,14 +12,14 @@ console.log('================================================================\n'
 let issues = [];
 
 // 1. Check Obsolete Counts in 5 Specs
-console.log('[AUDIT 1] Scanning 5 Spec Documents for obsolete active sign counts (15 or 50)...');
+console.log('[AUDIT 1] Scanning 5 Spec Documents for obsolete active sign counts...');
 specFiles.forEach(file => {
   const content = fs.readFileSync(path.join(specDir, file), 'utf8');
   const lines = content.split('\n');
   lines.forEach((l, idx) => {
-    // Look for 15개, 15종, 50개, 50종 in active specification text (exclude past revision history rows)
-    if (/(?<!\d)(15|50)\s*(개|종|장)/.test(l)) {
-      // Exclude legitimate cases like 15px, 15pt, 50%, 15:00 time, and historical v0.9 changelog
+    // The current dataset has 150 signs; historical 15-sign references are obsolete.
+    if (/(?<!\d)15\s*(개|종|장)/.test(l)) {
+      // Exclude legitimate cases like 15px, 15pt, 15:00 time, and historical v0.9 changelog
       if (!l.includes('15:00') && !l.includes('15:30') && !l.includes('50%') && !l.includes('v0.9')) {
         issues.push({
           type: 'OBSOLETE_COUNT',
@@ -33,7 +33,7 @@ specFiles.forEach(file => {
 });
 
 if (issues.filter(i => i.type === 'OBSOLETE_COUNT').length === 0) {
-  console.log('  ✅ No obsolete active count (15 or 50 signs) found in any specification documents!');
+  console.log('  ✅ No obsolete active 15-sign count found in any specification documents!');
 } else {
   console.log(`  ⚠️ Found potential obsolete counts:`);
   issues.filter(i => i.type === 'OBSOLETE_COUNT').forEach(i => {
@@ -144,7 +144,7 @@ const categoryCounts = {};
 signsData.forEach(s => categoryCounts[s.category] = (categoryCounts[s.category] || 0) + 1);
 console.log('  - Categories:', categoryCounts);
 
-const expectedCounts = { restaurant: 34, emergency: 20, shopping: 23, leisure: 23 };
+const expectedCounts = { restaurant: 50, emergency: 30, shopping: 35, leisure: 35 };
 let countsMatch = true;
 Object.entries(expectedCounts).forEach(([cat, count]) => {
   if (categoryCounts[cat] !== count) {
@@ -154,7 +154,7 @@ Object.entries(expectedCounts).forEach(([cat, count]) => {
   }
 });
 if (countsMatch) {
-  console.log(`  ✅ Category breakdown exactly matches: Restaurant 34, Emergency 20, Shopping 23, Leisure 23 (Total 100)`);
+  console.log(`  ✅ Category breakdown exactly matches: Restaurant 50, Emergency 30, Shopping 35, Leisure 35 (Total 150)`);
 }
 
 // 7. Verify index.html inline data match
@@ -164,6 +164,12 @@ if (htmlSignsMatch) {
     const inlineData = JSON.parse(htmlSignsMatch[1]);
     if (inlineData.length === signsData.length) {
       console.log(`  ✅ index.html inline SIGNS_DATA count matches canonical JSON: ${inlineData.length} items`);
+      if (JSON.stringify(inlineData) === JSON.stringify(signsData)) {
+        console.log('  ✅ index.html inline SIGNS_DATA content matches canonical JSON exactly');
+      } else {
+        issues.push({ type: 'INLINE_DATA_CONTENT_MISMATCH' });
+        console.log('  ❌ index.html SIGNS_DATA content differs from sample_signs.json');
+      }
     } else {
       issues.push({ type: 'INLINE_DATA_MISMATCH', expected: signsData.length, actual: inlineData.length });
       console.log(`  ❌ index.html SIGNS_DATA count (${inlineData.length}) !== sample_signs.json (${signsData.length})`);
@@ -175,7 +181,7 @@ if (htmlSignsMatch) {
 }
 
 // 8. Verify Assets (Images & Audio files)
-console.log('\n[AUDIT 7] Validating 100 Image and 100 Audio files on disk...');
+console.log('\n[AUDIT 7] Validating 150 Image and 150 Audio files on disk...');
 let missingImages = 0;
 let missingAudios = 0;
 signsData.forEach(s => {
@@ -187,7 +193,7 @@ signsData.forEach(s => {
 });
 
 if (missingImages === 0 && missingAudios === 0) {
-  console.log(`  ✅ All 100 images (>=10KB) and all 100 Typecast MP3s (>=5KB) present and valid!`);
+  console.log(`  ✅ All 150 images (>=10KB) and all 150 Typecast MP3s (>=5KB) present and valid!`);
 } else {
   if (missingImages > 0) issues.push({ type: 'MISSING_IMAGES', count: missingImages });
   if (missingAudios > 0) issues.push({ type: 'MISSING_AUDIOS', count: missingAudios });
@@ -214,4 +220,5 @@ if (issues.length === 0) {
 } else {
   console.log('Issues summary:');
   console.log(JSON.stringify(issues, null, 2));
+  process.exitCode = 1;
 }

@@ -74,6 +74,14 @@ function createMockElement(tag, id = '', className = '', dataset = {}) {
     disabled: false,
     src: '',
     dataset: { ...dataset },
+    attributes: {},
+    setAttribute(name, value) {
+      this.attributes[name] = String(value);
+    },
+    getAttribute(name) {
+      return this.attributes[name] ?? null;
+    },
+    focus() {},
     listeners: {},
     addEventListener(evt, fn) {
       if (!this.listeners[evt]) this.listeners[evt] = [];
@@ -112,6 +120,9 @@ function matchesSelector(el, sel) {
 
 function findMatchingElements(sel, rootList = allElements) {
   // Support compound selectors like '.filter-chip-bar .chip' or 'button[data-target="screen-study"]'
+  if (sel === 'button[data-lang]') {
+    return allElements.filter(el => el.tagName === 'BUTTON' && el.dataset.lang !== undefined);
+  }
   const parts = sel.trim().split(/\s+/);
   const targetPart = parts[parts.length - 1];
 
@@ -131,6 +142,15 @@ function findMatchingElements(sel, rootList = allElements) {
           const tagMatch = !tag || (el.tagName && el.tagName.toLowerCase() === tag.toLowerCase());
           const attrVal = attr.startsWith('data-') ? el.dataset[attr.slice(5).replace(/-([a-z])/g, (_, l) => l.toUpperCase())] : el[attr];
           if (tagMatch && attrVal === val) results.push(el);
+        } else {
+          const attrOnly = targetPart.match(/^([a-zA-Z0-9-]*)?\[([a-zA-Z0-9-]+)\]$/);
+          if (attrOnly) {
+            const tag = attrOnly[1];
+            const attr = attrOnly[2];
+            const attrVal = attr.startsWith('data-') ? el.dataset[attr.slice(5).replace(/-([a-z])/g, (_, l) => l.toUpperCase())] : el[attr];
+            const tagMatch = !tag || (el.tagName && el.tagName.toLowerCase() === tag.toLowerCase());
+            if (tagMatch && attrVal !== undefined) results.push(el);
+          }
         }
       } else if (el.tagName && el.tagName.toLowerCase() === targetPart.toLowerCase()) {
         results.push(el);
@@ -165,9 +185,22 @@ tagMatches.forEach(m => {
   allElements.push(elem);
 });
 
+// The lightweight parser does not build a nested HTML tree. Provide the
+// language dialog's scoped lookup used during first-run initialization.
+const languageOverlay = elementsById.get('first-run-language');
+if (languageOverlay) {
+  languageOverlay.querySelectorAll = (sel) => {
+    if (sel === '.language-choice') {
+      return allElements.filter(el => el.classList?.contains('language-choice'));
+    }
+    return [];
+  };
+}
+
 // Mock Document
 const docListeners = {};
 const mockDocument = {
+  documentElement: createMockElement('html'),
   getElementById(id) {
     if (!elementsById.has(id)) {
       const el = createMockElement('div', id);
@@ -212,6 +245,7 @@ if (streakElem && !streakElem.parentElement) {
 // Mock Window
 const mockWindow = {
   document: mockDocument,
+  navigator: { language: 'ko-KR' },
   innerWidth: 1080,
   innerHeight: 1920,
   addEventListener(evt, fn) {},
@@ -243,6 +277,7 @@ const mockWindow = {
   SpeechSynthesisUtterance: class {},
   setTimeout: setTimeout,
   clearTimeout: clearTimeout,
+  requestAnimationFrame(callback) { callback(); return 0; },
   setInterval: setInterval,
   clearInterval: clearInterval
 };
@@ -252,6 +287,7 @@ mockWindow.webkitAudioContext = mockWindow.AudioContext;
 const context = vm.createContext({
   window: mockWindow,
   document: mockDocument,
+  navigator: mockWindow.navigator,
   localStorage: mockWindow.localStorage,
   Audio: mockWindow.Audio,
   AudioContext: mockWindow.AudioContext,
@@ -260,6 +296,7 @@ const context = vm.createContext({
   SpeechSynthesisUtterance: mockWindow.SpeechSynthesisUtterance,
   setTimeout: setTimeout,
   clearTimeout: clearTimeout,
+  requestAnimationFrame: mockWindow.requestAnimationFrame,
   setInterval: setInterval,
   clearInterval: clearInterval,
   console: console
@@ -339,6 +376,10 @@ btnLike.click();
 console.log(`   Liked card: Learned size = ${run('learnedIds.size')} (was ${initialLearned})`);
 if (run('learnedIds.size') !== initialLearned + 1) throw new Error('Learned set not incremented');
 
+// In the UI, the next card becomes interactive after the 350ms swipe-out
+// animation. Render the next card directly in this synchronous DOM mock.
+run('renderDeck()');
+
 // Click Nope (Need Review)
 btnNope.click();
 console.log(`   Noped card: Review size = ${run('reviewIds.size')} (was ${initialReview})`);
@@ -363,6 +404,18 @@ if (pokedexGrid.children.length !== 150) throw new Error('Pokedex did not render
 console.log('[VERIFY 6] Testing Quiz System & 1.5s Speed Mode...');
 const btnModeSpeed = mockDocument.getElementById('btn-mode-speed');
 const btnModeNormal = mockDocument.getElementById('btn-mode-normal');
+const quizCategoryButtons = mockDocument.querySelectorAll('.quiz-category-btn');
+
+console.log(`   Category choices available: ${quizCategoryButtons.length}`);
+if (quizCategoryButtons.length !== 5) throw new Error('Expected five quiz category choices');
+
+const restaurantQuizButton = quizCategoryButtons.find(button => button.dataset.category === 'restaurant');
+restaurantQuizButton.click();
+console.log(`   Selected quiz category: ${run('quizCategory')}, question pool remaining: ${run('quizQuestions.length')}`);
+if (run('quizCategory') !== 'restaurant') throw new Error('Quiz category was not selected');
+if (!run('quizQuestion') || run('quizQuestion.category') !== 'restaurant') {
+  throw new Error('Quiz did not start with the selected category');
+}
 
 btnModeSpeed.click();
 console.log(`   Switched to Speed Mode: quizMode = ${run('quizMode')}`);
@@ -370,13 +423,28 @@ if (run('quizMode') !== 'speed') throw new Error('Quiz mode not speed');
 
 const speedTimerContainer = mockDocument.getElementById('speed-timer-container');
 console.log(`   Speed timer container display: ${speedTimerContainer.style.display} (Expected: block)`);
+if (!run("document.querySelector('.quiz-view').classList.contains('speed-countdown')")) {
+  throw new Error('Speed quiz start notice was not shown');
+}
+run('clearSpeedTimers()');
 
 btnModeNormal.click();
 console.log(`   Switched to Normal Mode: quizMode = ${run('quizMode')}`);
 if (run('quizMode') !== 'normal') throw new Error('Quiz mode not normal');
 
-// 7. Typecast Audio Trigger
-console.log('[VERIFY 7] Testing Typecast Audio trigger function...');
+// 7. Review List bottom navigation
+console.log('[VERIFY 7] Testing Review List bottom navigation...');
+run("reviewIds.add(SIGNS_DATA[0].id); renderDeck()");
+const reviewTab = mockDocument.querySelectorAll('.nav-tab-item').find(tab => tab.dataset.reviewTab === 'true');
+if (!reviewTab) throw new Error('Review List bottom tab is missing');
+reviewTab.click();
+console.log(`   Review List deck size: ${run('activeDeck.length')}`);
+if (run('currentCategory') !== 'review' || run('activeDeck.length') !== 1) {
+  throw new Error('Review List tab did not show saved review cards');
+}
+
+// 8. Typecast Audio Trigger
+console.log('[VERIFY 8] Testing Typecast Audio trigger function...');
 run("speakKorean('김밥천국', 'res_001')");
 console.log('   speakKorean executed without errors');
 
