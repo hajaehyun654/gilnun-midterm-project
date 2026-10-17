@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>SignKo (간판콕) - 외국인을 위한 한국 간판 읽기 & 장소 이해 앱</title>
+  <title>길눈 (Gilnun) - 외국인을 위한 한국 간판 학습 및 여행 상황별 미션 앱</title>
   <style>
     :root {
       --primary: #FF5A5F;
@@ -1590,7 +1590,7 @@
     <!-- 앱 상단 헤더 -->
     <header class="app-header">
       <div class="app-logo">
-        SignKo <span>간판콕</span>
+        길눈 <span>Gilnun</span>
       </div>
       <div class="header-actions">
         <div class="streak-badge" title="연속 학습일수">
@@ -1764,7 +1764,7 @@
     <div class="first-run-language" id="first-run-language" aria-hidden="true">
       <section class="language-dialog-card" role="dialog" aria-modal="true" aria-labelledby="language-dialog-title" aria-describedby="language-dialog-help">
         <h1 class="language-dialog-title" id="language-dialog-title">Choose a language<br>언어 선택 · 选择语言 · 言語を選択</h1>
-        <p class="language-dialog-help" id="language-dialog-help">SignKo에서 사용할 언어를 선택하세요.<br>Choose your language for SignKo.<br>请选择 SignKo 的界面语言。<br>SignKoで使う言語を選んでください。</p>
+        <p class="language-dialog-help" id="language-dialog-help">길눈에서 사용할 언어를 선택하세요.<br>Choose your language for Gilnun.<br>请选择 Gilnun 的界面语言。<br>Gilnunで使う言語を選んでください。</p>
         <div class="language-choice-list">
           <button class="language-choice" type="button" data-lang="ko" aria-pressed="false">한국어</button>
           <button class="language-choice" type="button" data-lang="en" aria-pressed="false">English</button>
@@ -9451,7 +9451,7 @@
           // 메인 학습 화면일 때 2회 터치 뒤로가기 종료 알림 (One UI 표준)
           const now = Date.now();
           if (now - lastBackClick < 2000) {
-            showAndroidToast("SignKo 앱을 종료합니다 (시뮬레이션)");
+            showAndroidToast("길눈 앱을 종료합니다 (시뮬레이션)");
           } else {
             lastBackClick = now;
             showAndroidToast("뒤로가기를 한 번 더 누르면 앱이 종료됩니다");
