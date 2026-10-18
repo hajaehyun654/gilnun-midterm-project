@@ -1,0 +1,73 @@
+const en = {
+  missionRestaurantTitle: 'Order a meal', missionRestaurantDesc: 'Find somewhere to eat and order with confidence.',
+  missionEmergencyTitle: 'Find help', missionEmergencyDesc: 'Recognize places for health, safety, and urgent help.',
+  missionTransitTitle: 'Get around', missionTransitDesc: 'Find transport and useful places along your route.',
+  missionShoppingTitle: 'Go shopping', missionShoppingDesc: 'Recognize shops and services you may need.',
+  missionStart: 'Start mission', missionContinue: 'Continue mission', learnedCount: '{learned} / {total} learned',
+  remainingCount: '{count} new signs', reviewCount: '{count} signs to review', missionComplete: 'Mission complete!',
+  missionNeedsReview: 'Review the remaining signs to complete this mission.', missionQuizReady: 'You have learned every sign in this mission.', missionQuizSoon: 'The mission quiz is coming soon.',
+  openReview: 'Open review list', backToMissions: 'Choose another mission', reviewStart: 'Study saved signs', reviewOpenSign: 'Study {name}',
+  reviewEmpty: 'No signs to review', reviewEmptyHint: 'Tap Review later or swipe left while learning to save unfamiliar signs here.',
+  reviewQueueHint: 'Signs stay in saved order. Review later moves a sign to the end; I know it removes it.',
+  goStudy: 'Explore all signs', categoryComplete: 'You have learned this category!', allComplete: 'You have learned every sign!',
+  reviewFinished: 'No signs left in your review list. Keep exploring!', deckFinished: 'You have finished the new cards in this list.',
+  completionHint: 'Well done! These signs will help you on your trip.', sourceLabel: 'Learning list: {name}', viewMissions: 'Travel missions', learnedStatus: 'Learned', reviewStatus: 'Needs review', newStatus: 'New',
+};
+export const learningMessages: Record<'en' | 'ko' | 'zh' | 'ja', Record<keyof typeof en, string>> = {
+  en,
+  ko: {
+    missionRestaurantTitle: '식당에서 주문하기', missionRestaurantDesc: '먹을 곳을 찾고 주문할 때 필요한 간판을 익혀요.',
+    missionEmergencyTitle: '응급 상황에 도움받기', missionEmergencyDesc: '건강·안전과 급한 도움에 필요한 장소를 알아봐요.',
+    missionTransitTitle: '대중교통 이용하기', missionTransitDesc: '이동할 때 필요한 교통과 주변 시설을 익혀요.',
+    missionShoppingTitle: '쇼핑하기', missionShoppingDesc: '여행 중 필요한 가게와 생활 서비스를 찾아봐요.',
+    missionStart: '미션 시작하기', missionContinue: '이어서 학습하기', learnedCount: '학습 완료 {learned} / {total}',
+    remainingCount: '새로 배울 간판 {count}개', reviewCount: '복습할 간판 {count}개', missionComplete: '미션을 완료했어요!',
+    missionNeedsReview: '남은 간판을 복습하면 미션을 완료할 수 있어요.', missionQuizReady: '이 미션의 모든 간판을 익혔어요.', missionQuizSoon: '미션 퀴즈를 준비하고 있어요.',
+    openReview: '복습 목록 보기', backToMissions: '다른 미션 고르기', reviewStart: '저장한 간판 학습하기', reviewOpenSign: '{name} 학습하기',
+    reviewEmpty: '복습할 간판이 없어요', reviewEmptyHint: '학습 중 복습을 누르거나 왼쪽으로 넘기면 모르는 간판이 여기에 모여요.',
+    reviewQueueHint: '저장한 순서대로 보여요. 복습을 누르면 맨 뒤로, 알아요를 누르면 목록에서 빠져요.',
+    goStudy: '전체 간판 학습하기', categoryComplete: '이 주제의 간판을 모두 익혔어요!', allComplete: '모든 간판을 익혔어요!',
+    reviewFinished: '복습 목록을 모두 비웠어요. 다른 간판도 만나보세요!', deckFinished: '이 목록의 새 간판을 모두 살펴봤어요.',
+    completionHint: '잘했어요! 익힌 간판이 여행에서 도움이 될 거예요.', sourceLabel: '학습 목록: {name}', viewMissions: '여행 미션', learnedStatus: '학습 완료', reviewStatus: '복습 필요', newStatus: '새 간판',
+  },
+  zh: {
+    missionRestaurantTitle: '在餐厅点餐', missionRestaurantDesc: '认识寻找餐厅和点餐时需要的招牌。',
+    missionEmergencyTitle: '紧急求助', missionEmergencyDesc: '认识提供医疗、安全和紧急帮助的场所。',
+    missionTransitTitle: '乘坐公共交通', missionTransitDesc: '认识出行时需要的交通和周边设施。',
+    missionShoppingTitle: '购物', missionShoppingDesc: '寻找旅行中需要的商店和生活服务。',
+    missionStart: '开始任务', missionContinue: '继续学习', learnedCount: '已学 {learned} / {total}',
+    remainingCount: '{count} 个新招牌', reviewCount: '{count} 个招牌待复习', missionComplete: '任务完成！',
+    missionNeedsReview: '复习剩余招牌即可完成任务。', missionQuizReady: '你已认识本任务的所有招牌。', missionQuizSoon: '任务测验即将推出。',
+    openReview: '查看复习列表', backToMissions: '选择其他任务', reviewStart: '学习已保存的招牌', reviewOpenSign: '学习{name}',
+    reviewEmpty: '没有待复习的招牌', reviewEmptyHint: '学习时点击稍后复习或向左滑动，即可将不熟悉的招牌保存在这里。',
+    reviewQueueHint: '按保存顺序显示。稍后复习会移到末尾，我认识会从列表中移除。',
+    goStudy: '学习全部招牌', categoryComplete: '你已学完这个类别！', allComplete: '你已学完所有招牌！',
+    reviewFinished: '复习列表已清空，继续认识其他招牌吧！', deckFinished: '你已看完此列表的新招牌。',
+    completionHint: '做得好！这些招牌知识会在旅途中帮助你。', sourceLabel: '学习列表：{name}', viewMissions: '旅行任务', learnedStatus: '已学', reviewStatus: '待复习', newStatus: '新招牌',
+  },
+  ja: {
+    missionRestaurantTitle: '飲食店で注文する', missionRestaurantDesc: 'お店探しや注文に必要な看板を覚えましょう。',
+    missionEmergencyTitle: '助けを求める', missionEmergencyDesc: '健康、安全、緊急時に頼れる場所を覚えましょう。',
+    missionTransitTitle: '公共交通を利用する', missionTransitDesc: '移動に必要な交通と周辺の施設を覚えましょう。',
+    missionShoppingTitle: '買い物をする', missionShoppingDesc: '旅行中に必要なお店や生活サービスを探しましょう。',
+    missionStart: 'ミッションを始める', missionContinue: '学習を続ける', learnedCount: '学習済み {learned} / {total}',
+    remainingCount: '新しい看板 {count} 件', reviewCount: '復習する看板 {count} 件', missionComplete: 'ミッション完了！',
+    missionNeedsReview: '残りの看板を復習するとミッションを完了できます。', missionQuizReady: 'このミッションの看板をすべて覚えました。', missionQuizSoon: 'ミッションクイズは近日公開です。',
+    openReview: '復習リストを見る', backToMissions: '別のミッションを選ぶ', reviewStart: '保存した看板を学ぶ', reviewOpenSign: '{name}を学ぶ',
+    reviewEmpty: '復習する看板はありません', reviewEmptyHint: '学習中に後で復習を押すか左にスワイプすると、知らない看板がここに集まります。',
+    reviewQueueHint: '保存した順に表示します。後で復習で末尾に移り、わかるでリストから外れます。',
+    goStudy: 'すべての看板を学ぶ', categoryComplete: 'このカテゴリーをすべて覚えました！', allComplete: 'すべての看板を覚えました！',
+    reviewFinished: '復習リストが空になりました。他の看板も学びましょう！', deckFinished: 'このリストの新しい看板をすべて見ました。',
+    completionHint: 'よくできました！覚えた看板が旅先で役立ちます。', sourceLabel: '学習リスト：{name}', viewMissions: '旅行ミッション', learnedStatus: '学習済み', reviewStatus: '復習が必要', newStatus: '新しい看板',
+  },
+};
+
+export const missionTextKeys = {
+  restaurant_order: { title: 'missionRestaurantTitle', description: 'missionRestaurantDesc' },
+  emergency_help: { title: 'missionEmergencyTitle', description: 'missionEmergencyDesc' },
+  transit: { title: 'missionTransitTitle', description: 'missionTransitDesc' },
+  shopping: { title: 'missionShoppingTitle', description: 'missionShoppingDesc' },
+} as const;
+export function getMissionTextKeys(id: string) {
+  return Object.hasOwn(missionTextKeys, id) ? missionTextKeys[id as keyof typeof missionTextKeys] : undefined;
+}

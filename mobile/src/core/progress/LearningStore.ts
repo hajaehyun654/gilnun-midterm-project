@@ -7,6 +7,7 @@ export interface LearningSnapshot {
   readonly status: 'loading' | 'ready' | 'error';
   readonly value: SavedLearning;
   readonly source: DeckSource;
+  readonly deckVersion: number;
   readonly focusSignId?: SignId;
   readonly undoCount: number;
   readonly saving: boolean;
@@ -14,7 +15,7 @@ export interface LearningSnapshot {
   readonly recovered: boolean;
 }
 export class LearningStore {
-  private snapshot: LearningSnapshot = deepFreeze({ status: 'loading', value: { progress: emptyProgress(), settings: { schemaVersion: 1 } }, source: { type: 'all' }, undoCount: 0, saving: false, saveError: false, recovered: false });
+  private snapshot: LearningSnapshot = deepFreeze({ status: 'loading', value: { progress: emptyProgress(), settings: { schemaVersion: 1 } }, source: { type: 'all' }, deckVersion: 0, undoCount: 0, saving: false, saveError: false, recovered: false });
   private listeners = new Set<() => void>();
   private history: UndoEntry[] = [];
   private queue: Promise<void> = Promise.resolve();
@@ -66,11 +67,12 @@ export class LearningStore {
   getDeck = () => activeDeck(this.signs, this.missions, this.snapshot.value.progress, this.snapshot.source);
   getSummary = (date = new Date()) => summarize(this.signs, this.missions, this.snapshot.value.progress, date);
   getUndoDecision = () => this.history.at(-1)?.decision;
-  selectSource = (source: DeckSource) => {
+  selectSource = (source: DeckSource, focusSignId?: SignId) => {
     if (!this.canAct() || !['all', 'category', 'review', 'mission'].includes(source.type)) return false;
     if (source.type === 'category' && !this.signs.some(sign => sign.category === source.category)) return false;
     if (source.type === 'mission' && !this.missions.some(mission => mission.id === source.missionId)) return false;
-    this.publish({ source, focusSignId: undefined }); return true;
+    if (focusSignId && !activeDeck(this.signs, this.missions, this.snapshot.value.progress, source).some(sign => sign.id === focusSignId)) return false;
+    this.publish({ source, focusSignId, deckVersion: this.snapshot.deckVersion + 1 }); return true;
   };
   decide = (id: SignId, decision: Decision, date = new Date(), fromQuiz = false) => {
     if (!this.canAct() || !['learned', 'review'].includes(decision) || !isDateKey(localDateKey(date)) || !this.ids.has(id) || (!fromQuiz && !this.getDeck().some(sign => sign.id === id))) return false;
@@ -88,13 +90,13 @@ export class LearningStore {
     if (!this.canAct()) return false;
     const previous = this.history.pop();
     if (!previous) return false;
-    this.commit({ ...previous.progress, learningDates: this.snapshot.value.progress.learningDates }, { source: previous.source, focusSignId: previous.signId });
+    this.commit({ ...previous.progress, learningDates: this.snapshot.value.progress.learningDates }, { source: previous.source, focusSignId: previous.signId, deckVersion: this.snapshot.deckVersion + 1 });
     return true;
   };
   restartAll = () => {
     if (!this.canAct()) return false;
     this.history = [];
-    this.commit({ ...this.snapshot.value.progress, learnedSignIds: [] }, { source: { type: 'all' }, focusSignId: undefined });
+    this.commit({ ...this.snapshot.value.progress, learnedSignIds: [] }, { source: { type: 'all' }, focusSignId: undefined, deckVersion: this.snapshot.deckVersion + 1 });
     return true;
   };
   writeLanguage = async (language: Language): Promise<void> => {

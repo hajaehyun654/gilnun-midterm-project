@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -16,6 +16,9 @@ import type { Decision } from '../../core/progress/LearningDomain';
 import type { SignId } from '../../core/model/SignItem';
 import { audioService } from '../../core/audio/AudioService';
 import { TinderCardDeck, type DeckHandle } from './TinderCardDeck';
+import { missions } from '../../core/data/signCatalog';
+import { getMissionTextKeys } from '../../core/i18n/learningMessages';
+import { LearningAction, LearningProgress } from '../shared/LearningComponents';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
 export function StudyScreen({ route, navigation }: BottomTabScreenProps<RootTabParamList, 'Study'>) {
@@ -25,23 +28,24 @@ export function StudyScreen({ route, navigation }: BottomTabScreenProps<RootTabP
   const { snapshot, store, canAct } = useLearning();
   const source = snapshot.source;
   const category = source.type === 'category' ? source.category : source.type === 'review' ? 'review' : undefined;
-  const [index, setIndex] = useState(0);
+  const [position, setPosition] = useState({ version: snapshot.deckVersion, index: 0 });
+  const setIndex = (index: number) => setPosition({ version: store.getSnapshot().deckVersion, index });
   const [cardRevision, resetCard] = useState(0);
   const [turning, setTurning] = useState(false);
   const [entrance, setEntrance] = useState<-1 | 0 | 1>(0);
   const deckController = useRef<DeckHandle>(null);
   const scroll = useRef<ScrollView>(null);
+  useLayoutEffect(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, [snapshot.deckVersion]);
   const scrollGesture = useMemo(() => Gesture.Native(), []);
   const deck = store.getDeck();
   const summary = store.getSummary();
+  const focusIndex = snapshot.focusSignId ? deck.findIndex(item => item.id === snapshot.focusSignId) : 0;
+  const index = position.version === snapshot.deckVersion ? position.index : Math.max(0, focusIndex);
   const safeIndex = Math.min(index, Math.max(0, deck.length - 1));
   const sign = deck[safeIndex];
   const nextSign = source.type === 'review' ? deck.find(item => item.id !== sign?.id) : deck[safeIndex + 1] ?? deck[safeIndex - 1];
   const audio = usePronunciation(active, sign?.id, language);
   const canInteract = canAct && active && !pickerOpen && !turning;
-  useEffect(() => {
-    if (snapshot.focusSignId) setIndex(Math.max(0, store.getDeck().findIndex(item => item.id === snapshot.focusSignId)));
-  }, [snapshot.focusSignId, store]);
   const selectCategory = (next: typeof category) => {
     if (!canInteract) return;
     if (store.selectSource(next === 'review' ? { type: 'review' } : next ? { type: 'category', category: next } : { type: 'all' })) { setIndex(0); setEntrance(0); resetCard(value => value + 1); }
@@ -72,13 +76,22 @@ export function StudyScreen({ route, navigation }: BottomTabScreenProps<RootTabP
   };
   const pendingReview = source.type === 'mission' ? summary.missions.find(item => item.missionId === source.missionId)?.review ?? 0 : source.type === 'category' ? summary.categories[source.category].review : source.type === 'all' ? summary.review : 0;
 
+  const mission = source.type === 'mission' ? missions.find(item => item.id === source.missionId) : undefined;
+  const missionKeys = mission ? getMissionTextKeys(mission.id) : undefined;
+  const missionProgress = mission ? summary.missions.find(item => item.missionId === mission.id) : undefined;
+  const sourceName = source.type === 'mission' ? t(missionKeys?.title ?? 'missions') : t(source.type === 'category' ? source.category : source.type === 'review' ? 'review' : 'all');
+  const complete = source.type === 'mission' ? !!missionProgress?.isQuizUnlocked : source.type === 'category' ? summary.categories[source.category].complete : source.type === 'review' ? false : summary.learned === summary.total;
+  const emptyTitle = source.type === 'mission' && complete ? 'missionComplete' : source.type === 'review' ? 'reviewEmpty' : complete ? source.type === 'category' ? 'categoryComplete' : 'allComplete' : 'deckFinished';
+
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.screen}>
       <GestureDetector gesture={scrollGesture}><ScrollView ref={scroll} contentContainerStyle={styles.content}>
         <Text style={styles.brand} accessibilityRole="header">길눈 <Text style={styles.roman}>Gilnun</Text></Text>
         <LanguageButton />
         <Text style={styles.title} accessibilityRole="header">{t('studyTitle')}</Text>
-        <Text style={styles.description}>{t('studyDescription')}</Text>
+        <Text style={styles.description} accessibilityLiveRegion="polite">{t('sourceLabel', { name: sourceName })}</Text>
+        {missionProgress && <LearningProgress learned={missionProgress.learned} total={missionProgress.total} />}
+        <LearningAction title={t('viewMissions')} disabled={!canInteract} onPress={() => navigation.navigate('Missions')} />
         <StorageStatus />
         <Text style={styles.description} accessibilityLiveRegion="polite">{t('progressSummary', { learned: summary.learned, review: summary.review, streak: summary.streak })}</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters}>
@@ -92,16 +105,20 @@ export function StudyScreen({ route, navigation }: BottomTabScreenProps<RootTabP
         </ScrollView>
         <Pressable accessibilityRole="button" disabled={!canInteract || snapshot.undoCount === 0} accessibilityState={{ disabled: !canInteract || snapshot.undoCount === 0 }}
           testID="learning-undo" onPress={undo} style={[styles.chip, (!canInteract || !snapshot.undoCount) && styles.disabled]}><Text style={styles.chipText}>{t('undo')}</Text></Pressable>
-        {!sign && <>
-          <Text style={styles.description}>{pendingReview ? t('reviewPending', { count: pendingReview }) : t('noCards')}</Text>
-          {summary.review > 0 && source.type !== 'review' && <Pressable accessibilityRole="button" disabled={!canInteract} onPress={() => selectCategory('review')} style={styles.chip}><Text style={styles.chipText}>{t('review')}</Text></Pressable>}
-        </>}
+        {!sign && <View style={styles.empty}>
+          <Text style={styles.title} accessibilityRole="header">{complete ? '✓ ' : ''}{t(emptyTitle)}</Text>
+          <Text style={styles.description}>{t(source.type === 'mission' && pendingReview ? 'missionNeedsReview' : source.type === 'review' ? 'reviewEmptyHint' : pendingReview ? 'reviewPending' : complete ? source.type === 'mission' ? 'missionQuizReady' : 'completionHint' : 'noCards', { count: pendingReview })}</Text>
+          {missionProgress?.isQuizUnlocked && <Text style={styles.description}>{t('missionQuizSoon')}</Text>}
+          {summary.review > 0 && source.type !== 'review' && <LearningAction title={t('openReview')} disabled={!canInteract} onPress={() => navigation.navigate('Review')} />}
+          {source.type !== 'all' && <LearningAction title={t('goStudy')} disabled={!canInteract} onPress={() => selectCategory(undefined)} />}
+          {source.type === 'mission' && <LearningAction title={t('backToMissions')} disabled={!canInteract} onPress={() => navigation.navigate('Missions')} />}
+        </View>}
         {sign && <>
           <View style={styles.metadata}>
             <Text style={styles.description}>{t(sign.category)}</Text>
             <Text style={styles.description} accessibilityLiveRegion="polite">{t('position', { current: safeIndex + 1, total: deck.length })}</Text>
           </View>
-          <TinderCardDeck ref={deckController} key={`${sign.id}:${cardRevision}`} sign={sign} nextSign={nextSign} active={active} disabled={!canAct || pickerOpen} paused={pickerOpen} scrollGesture={scrollGesture} audio={audio} entrance={entrance} canDecide={canDecide} onDecision={commitDecision} onBusyChange={setTurning} />
+          <TinderCardDeck ref={deckController} key={`${sign.id}:${snapshot.deckVersion}:${cardRevision}`} sign={sign} nextSign={nextSign} active={active} disabled={!canAct || pickerOpen} paused={pickerOpen} scrollGesture={scrollGesture} audio={audio} entrance={position.version === snapshot.deckVersion ? entrance : 0} canDecide={canDecide} onDecision={commitDecision} onBusyChange={setTurning} />
           <View style={styles.navigation}>
             <Pressable accessibilityRole="button" disabled={!canInteract} accessibilityState={{ disabled: !canInteract }} testID="learning-review" onPress={() => deckController.current?.decide('review')} style={[styles.button, !canInteract && styles.disabled]}><Text style={styles.buttonText}>{t('reviewAction')}</Text></Pressable>
             <Pressable accessibilityRole="button" disabled={!canInteract} accessibilityState={{ disabled: !canInteract }} testID="learning-learned" onPress={() => deckController.current?.decide('learned')} style={[styles.button, !canInteract && styles.disabled]}><Text style={styles.buttonText}>{t('learnedAction')}</Text></Pressable>
@@ -126,6 +143,7 @@ const styles = StyleSheet.create({
   selectedChip: { backgroundColor: colors.accentSurface, borderColor: colors.primaryText },
   chipText: { color: colors.muted, fontSize: 14 },
   selectedText: { color: colors.primaryText, fontWeight: '700' },
+  empty: { gap: 16, padding: 20, borderRadius: 20, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   metadata: { flexDirection: 'row', justifyContent: 'space-between', gap: 8 },
   navigation: { flexDirection: 'row', gap: 12, marginTop: 8 },
   button: { flex: 1, backgroundColor: colors.primaryText, padding: 14, borderRadius: 12, minHeight: 48, alignItems: 'center' },

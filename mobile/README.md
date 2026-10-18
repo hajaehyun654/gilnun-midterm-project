@@ -4,7 +4,15 @@ React Native/Expo 기반 Android 앱 프로젝트다. 기존 루트 `index.html`
 
 ## 현재 범위
 
-Phase 01~03 기반 위에 Phase 04의 학습·복습·언어 저장과 Undo를 연결했다. 학습 탭에서 알아요/복습을 선택하고, 되돌리거나 복습 필터로 모아 볼 수 있다. Phase 05에서 카드 양면·300ms 플립을 연결했다. Phase 06에서 좌우 스와이프·스탬프·방향별 Undo·햅틱을 연결했다. 미션/복습 전용 화면·실제 퀴즈는 후속 단계다.
+Phase 01~03 기반 위에 Phase 04의 학습·복습·언어 저장과 Undo를 연결했다. 학습 탭에서 알아요/복습을 선택하고, 되돌리거나 복습 필터로 모아 볼 수 있다. Phase 05에서 카드 양면·300ms 플립을 연결했다. Phase 06에서 좌우 스와이프·스탬프·방향별 Undo·햅틱을 연결했다. Phase 07에서 4개 여행 미션과 복습 목록 전용 탭을 연결했다. 도감과 실제 퀴즈는 후속 단계다.
+
+## 미션과 복습 목록 (Phase 07)
+
+- MissionsScreen: 4개 미션 설명·완료율·새 간판/복습 수·시작/이어서 학습을 표시한다. 지정 덱의 새 간판이 없으면 복습 대기와 전체 완료를 구분한다. 미션 퀴즈는 해금 상태와 준비 안내만 표시하고 실제 시작은 Phase 10에서 연결한다.
+- ReviewScreen: 저장 큐 순서의 FlatList에 사진·한글·로마자·주제·선택 언어 요약과 항목 학습 버튼을 표시한다. 전체 시작/선택 간판 시작은 동일한 Study 덱을 사용한다. 항목을 열어도 큐 순서는 바뀌지 않으며 복습 재판정은 뒤로, 알아요는 목록에서 제거한다.
+- Store.selectSource의 선택 ID는 해당 덱에서 확인한다. 세션 deckVersion과 위치를 묶어 같은 ID 재진입·미션/주제/복습/전체 이동·Undo 때도 올바른 카드와 앞면에서 시작한다. 버전·출처·위치는 영속 저장하지 않는다. navigation params에 별도 덱을 복제하지 않는다.
+- 목록을 열람하는 것만으로 판정/활동 날짜를 기록하지 않는다. 명시적 시작 동작에서 출처를 바꾼다. 미션에서 주제/복습/전체로 바꾸면 미션 출처를 해제한다. 공통 저장/입력 차단·음성·Undo·제스처를 재사용한다.
+- 네 언어의 완료·복습 대기·빈 목록을 연결했다. 기기 수용/오류 테스트는 이번 단계에서 추가 실행하지 않았다.
 
 ## 스와이프와 Undo (Phase 06)
 
@@ -95,8 +103,10 @@ Android Studio에서 네이티브 빌드 로그를 확인할 때는 생성된 `C
 - `src/core/audio`: 발음/TTS/효과음과 재생 중지·생명주기 연결
 - `src/core/lifecycle`: AppState/화면 포커스에 따른 활성 상태 훅
 - `src/core/navigation`: 오버레이→학습 탭→종료 순서의 뒤로가기 기반
-- `src/features/shared`: 초기 기능 준비 중 화면
+- `src/features/shared`: 준비 화면과 학습 액션·진행률 공통 UI
 - `src/features/study`: 학습 화면·양면 플립 카드·UI thread 스와이프 덱
+- `src/features/missions`: 미션 목록·진행률·지정 덱 시작
+- `src/features/review`: 저장 순서 복습 목록과 선택 간판 시작
 
 `useScreenActivity`를 사용해 향후 타이머·음성을 포커스/배경 상태와 연결한다. 오버레이는 `useBackActions().registerOverlay`로 닫기 처리를 등록하고, 닫힘/언마운트 시 등록을 해제한다. 네이티브 Modal은 자체 `onRequestClose`도 연결해야 한다.
 
@@ -108,4 +118,4 @@ Expo SDK 58의 React Native 0.88은 Android compile SDK 37을 요구했지만, �
 
 설치된 Android 가상 기기 `SignKo_Galaxy_Device`는 Pixel 기반 Android 14/API 34다. 앱의 compile SDK와 실행 기기의 API는 서로 다른 설정이며, Galaxy One UI 검증은 별도 실기기에서 수행한다.
 
-실제 확인 범위는 [Phase 01 실행 기록](../개발기록/Phase01_실행기록.md), [Phase 02 실행 기록](../개발기록/Phase02_실행기록.md), [Phase 03 실행 기록](../개발기록/Phase03_실행기록.md), [Phase 04 실행 기록](../개발기록/Phase04_실행기록.md), [Phase 05 실행 기록](../개발기록/Phase05_실행기록.md), [Phase 06 실행 기록](../개발기록/Phase06_실행기록.md)을 따른다. 빌드 성공과 기기 수용 검증은 구분한다.
+실제 확인 범위는 [Phase 01 실행 기록](../개발기록/Phase01_실행기록.md), [Phase 02 실행 기록](../개발기록/Phase02_실행기록.md), [Phase 03 실행 기록](../개발기록/Phase03_실행기록.md), [Phase 04 실행 기록](../개발기록/Phase04_실행기록.md), [Phase 05 실행 기록](../개발기록/Phase05_실행기록.md), [Phase 06 실행 기록](../개발기록/Phase06_실행기록.md), [Phase 07 실행 기록](../개발기록/Phase07_실행기록.md)을 따른다. 빌드 성공과 기기 수용 검증은 구분한다.

@@ -8,8 +8,10 @@ import { AppLifecycleProvider } from '../core/lifecycle/AppLifecycle';
 import { BackActionsProvider } from '../core/navigation/BackActions';
 import { colors } from '../core/ui/theme';
 import { FeaturePlaceholder } from '../features/shared/FeaturePlaceholder';
+import { MissionsScreen } from '../features/missions/MissionsScreen';
+import { ReviewScreen } from '../features/review/ReviewScreen';
 import { StudyScreen } from '../features/study/StudyScreen';
-import { RootTabParamList, TabName, tabDefinitions } from './routes';
+import { RootTabParamList, tabDefinitions } from './routes';
 import { I18nProvider, useI18n } from '../core/i18n/I18nProvider';
 import { LanguageDialog } from '../core/i18n/LanguageControls';
 import { AudioLifecycle } from '../core/audio/AudioLifecycle';
@@ -41,9 +43,10 @@ function GilnunNavigation() {
               tabBarButtonTestID: `tab-${route.name.toLowerCase()}`,
             })}>
               <Tabs.Screen name="Study" component={StudyScreen} options={{ title: t(tabDefinitions.Study.label), tabBarAccessibilityLabel: t(tabDefinitions.Study.label) }} />
-              {(Object.keys(tabDefinitions) as TabName[]).filter(name => name !== 'Study').map(name => (
-                <Tabs.Screen key={name} name={name} component={FeaturePlaceholder} options={{ title: t(tabDefinitions[name].label), tabBarAccessibilityLabel: t(tabDefinitions[name].label) }} />
-              ))}
+              <Tabs.Screen name="Missions" component={MissionsScreen} options={{ title: t('missions'), tabBarAccessibilityLabel: t('missions') }} />
+              <Tabs.Screen name="Pokedex" component={FeaturePlaceholder} options={{ title: t('pokedex'), tabBarAccessibilityLabel: t('pokedex') }} />
+              <Tabs.Screen name="Quiz" component={FeaturePlaceholder} options={{ title: t('quiz'), tabBarAccessibilityLabel: t('quiz') }} />
+              <Tabs.Screen name="Review" component={ReviewScreen} options={{ title: t('review'), tabBarAccessibilityLabel: t('review') }} />
             </Tabs.Navigator>
           </NavigationContainer>
         </BackActionsProvider>
