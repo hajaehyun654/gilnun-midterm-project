@@ -1,3 +1,4 @@
+import { startQuiz } from '../quiz/QuizRuntime';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -37,7 +38,7 @@ export function MissionsScreen({ route, navigation }: BottomTabScreenProps<RootT
           {progress.isQuizUnlocked ? <>
             <Text style={styles.heading}>✓ {t('missionComplete')}</Text>
             <Text style={styles.body}>{t('missionQuizReady')}</Text>
-            <Text style={styles.body}>{t('missionQuizSoon')}</Text>
+            <LearningAction title={t('quizMissionStart')} disabled={!enabled} testID={`mission-quiz-${mission.id}`} onPress={() => { if (enabled && startQuiz({ type: 'mission', missionId: mission.id }, 'normal')) navigation.navigate('Quiz'); }} />
           </> : <>
             {remaining > 0 ? <LearningAction title={t(progress.learned || progress.review ? 'missionContinue' : 'missionStart')} disabled={!enabled} testID={`mission-start-${mission.id}`}
               onPress={() => { if (enabled && store.selectSource({ type: 'mission', missionId: mission.id })) navigation.navigate('Study'); }} />

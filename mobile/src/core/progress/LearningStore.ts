@@ -76,7 +76,10 @@ export class LearningStore {
   };
   decide = (id: SignId, decision: Decision, date = new Date(), fromQuiz = false) => {
     if (!this.canAct() || !['learned', 'review'].includes(decision) || !isDateKey(localDateKey(date)) || !this.ids.has(id) || (!fromQuiz && !this.getDeck().some(sign => sign.id === id))) return false;
-    this.history.push({ progress: this.snapshot.value.progress, source: this.snapshot.source, signId: id, decision });
+    // A confirmed quiz grade ends the older card Undo chain; it must not erase
+    // later quiz progress or restore a card outside the previous deck's scope.
+    if (fromQuiz) this.history = [];
+    else this.history.push({ progress: this.snapshot.value.progress, source: this.snapshot.source, signId: id, decision });
     if (this.history.length > 150) this.history.shift();
     this.commit(applyDecision(this.snapshot.value.progress, id, decision, date), { focusSignId: undefined });
     return true;

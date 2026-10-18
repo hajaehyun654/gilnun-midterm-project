@@ -1,0 +1,43 @@
+const en = {
+  quizNormal: 'Standard quiz', quizSpeed: '1.5s Speed Catch', quizPickScope: 'Choose a category to start.',
+  quizStartNotice: 'The speed quiz is about to begin', quizCountdown: 'Starting in {seconds}', quizPrompt: 'What place does this sign belong to?',
+  quizPhoto: 'Quiz sign photo', quizHidden: 'The photo is hidden. Choose an answer or view it again.', quizExposure: 'Photo visible: {seconds}s', quizReplay: 'View again for 1.5 seconds',
+  quizScore: '{score} points', quizCorrect: 'Correct!', quizWrong: 'Not quite', quizCorrectAnswer: 'Answer: {answer}',
+  quizResult: 'Quiz complete!', quizResultCount: '{correct} / {total} correct', quizAgain: 'Try again', quizChooseAnother: 'Choose another category',
+  quizPaused: 'Paused', quizResumeHint: 'Return here to continue. Progress resumes after saving or closing language settings.',
+  quizMissionStart: 'Take the mission quiz', quizMissionLocked: 'Learn this mission’s remaining signs before trying its quiz again.',
+  quizPhotoError: 'The quiz photo could not be displayed. Reload it to continue.', quizRetryPhoto: 'Reload photo', quizLoading: 'Loading the sign photo…',
+};
+export const quizMessages: Record<'en' | 'ko' | 'zh' | 'ja', Record<keyof typeof en, string>> = {
+  en,
+  ko: {
+    quizNormal: '일반 퀴즈', quizSpeed: '1.5초 스피드 캐치', quizPickScope: '카테고리를 선택해 퀴즈를 시작하세요.',
+    quizStartNotice: '스피드 퀴즈를 시작하겠습니다', quizCountdown: '{seconds}초 후 시작', quizPrompt: '이 간판은 어떤 곳의 간판일까요?',
+    quizPhoto: '퀴즈 간판 사진', quizHidden: '사진을 가렸어요. 정답을 고르거나 다시 볼 수 있어요.', quizExposure: '사진 노출: {seconds}초', quizReplay: '1.5초 다시보기',
+    quizScore: '{score}점', quizCorrect: '정답이에요!', quizWrong: '아쉬워요', quizCorrectAnswer: '정답: {answer}',
+    quizResult: '퀴즈 완료!', quizResultCount: '정답 {correct} / {total}', quizAgain: '다시 도전하기', quizChooseAnother: '다른 카테고리 고르기',
+    quizPaused: '잠시 멈췄어요', quizResumeHint: '이 화면으로 돌아오면 이어서 진행해요. 저장이나 언어 선택이 끝나면 계속됩니다.',
+    quizMissionStart: '미션 퀴즈 도전하기', quizMissionLocked: '미션의 남은 간판을 학습한 뒤 다시 도전할 수 있어요.',
+    quizPhotoError: '퀴즈 사진을 표시하지 못했어요. 사진을 다시 불러온 뒤 계속해 주세요.', quizRetryPhoto: '사진 다시 불러오기', quizLoading: '간판 사진을 불러오고 있어요…',
+  },
+  zh: {
+    quizNormal: '普通测验', quizSpeed: '1.5秒极速捕捉', quizPickScope: '选择类别后开始测验。',
+    quizStartNotice: '即将开始极速测验', quizCountdown: '{seconds}秒后开始', quizPrompt: '这个招牌属于什么场所？',
+    quizPhoto: '测验招牌照片', quizHidden: '照片已隐藏，请选择答案或再次查看。', quizExposure: '照片显示：{seconds}秒', quizReplay: '再次查看1.5秒',
+    quizScore: '{score}分', quizCorrect: '答对了！', quizWrong: '再接再厉', quizCorrectAnswer: '正确答案：{answer}',
+    quizResult: '测验完成！', quizResultCount: '答对 {correct} / {total}', quizAgain: '再试一次', quizChooseAnother: '选择其他类别',
+    quizPaused: '已暂停', quizResumeHint: '返回此页面后继续，保存或语言选择结束后将恢复。',
+    quizMissionStart: '挑战任务测验', quizMissionLocked: '学会本任务剩余招牌后才能再次挑战。',
+    quizPhotoError: '无法显示测验照片，请重新加载后继续。', quizRetryPhoto: '重新加载照片', quizLoading: '正在加载招牌照片…',
+  },
+  ja: {
+    quizNormal: '通常クイズ', quizSpeed: '1.5秒スピードキャッチ', quizPickScope: 'カテゴリーを選んでクイズを始めましょう。',
+    quizStartNotice: 'スピードクイズを開始します', quizCountdown: '{seconds}秒後に開始', quizPrompt: 'どんな場所の看板でしょう？',
+    quizPhoto: 'クイズの看板写真', quizHidden: '写真を隠しました。答えを選ぶか、もう一度見てください。', quizExposure: '写真表示：{seconds}秒', quizReplay: '1.5秒もう一度見る',
+    quizScore: '{score}点', quizCorrect: '正解です！', quizWrong: '惜しいです', quizCorrectAnswer: '正解：{answer}',
+    quizResult: 'クイズ完了！', quizResultCount: '正解 {correct} / {total}', quizAgain: 'もう一度挑戦', quizChooseAnother: '別のカテゴリーを選ぶ',
+    quizPaused: '一時停止中', quizResumeHint: 'この画面に戻ると再開します。保存や言語選択が終わると続行します。',
+    quizMissionStart: 'ミッションクイズに挑戦', quizMissionLocked: 'このミッションの残りの看板を覚えてから再挑戦できます。',
+    quizPhotoError: 'クイズの写真を表示できませんでした。再読み込みして続けてください。', quizRetryPhoto: '写真を再読み込み', quizLoading: '看板の写真を読み込んでいます…',
+  },
+};

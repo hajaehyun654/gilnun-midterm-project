@@ -1,3 +1,4 @@
+import { quizMessages } from './quizMessages';
 import { pokedexMessages } from './pokedexMessages';
 import { learningMessages } from './learningMessages';
 import type { Language } from '../model/SignItem';
@@ -5,6 +6,7 @@ import type { Language } from '../model/SignItem';
 const en = {
   ...learningMessages.en,
     ...pokedexMessages.en,
+    ...quizMessages.en,
   study: 'Learn', missions: 'Missions', pokedex: 'Guide', quiz: 'Quiz', review: 'Review',
   studyTitle: 'Start with one sign', studyDescription: 'Get to know the signs you see on Korean streets.', studyNext: 'Sign learning cards are coming soon.',
   missionsTitle: 'Learn for your trip', missionsDescription: 'Restaurants, shopping, transport, and finding help.', missionsNext: 'Travel missions are coming soon.',
@@ -30,6 +32,7 @@ export const messages: Record<Language, Messages> = {
   ko: {
     ...learningMessages.ko,
     ...pokedexMessages.ko,
+    ...quizMessages.ko,
     study: '학습', missions: '미션', pokedex: '도감', quiz: '퀴즈', review: '복습 목록',
     studyTitle: '간판 한 장으로 시작해요', studyDescription: '한국의 거리에서 만나는 간판을 하나씩 알아가요.', studyNext: '간판 카드 학습을 준비하고 있어요.',
     missionsTitle: '여행 상황에 맞춰 배워요', missionsDescription: '식당, 쇼핑, 대중교통, 도움이 필요한 순간까지.', missionsNext: '상황별 미션을 준비하고 있어요.',
@@ -51,6 +54,7 @@ export const messages: Record<Language, Messages> = {
   zh: {
     ...learningMessages.zh,
     ...pokedexMessages.zh,
+    ...quizMessages.zh,
     study: '学习', missions: '任务', pokedex: '图鉴', quiz: '测验', review: '复习列表',
     studyTitle: '从一个招牌开始', studyDescription: '逐个认识韩国街头的招牌。', studyNext: '招牌学习卡片即将推出。',
     missionsTitle: '为旅行做好准备', missionsDescription: '餐厅、购物、交通以及需要帮助的时刻。', missionsNext: '旅行情境任务即将推出。',
@@ -72,6 +76,7 @@ export const messages: Record<Language, Messages> = {
   ja: {
     ...learningMessages.ja,
     ...pokedexMessages.ja,
+    ...quizMessages.ja,
     study: '学習', missions: 'ミッション', pokedex: '図鑑', quiz: 'クイズ', review: '復習リスト',
     studyTitle: '一枚の看板から始めよう', studyDescription: '韓国の街で出会う看板を一つずつ学びましょう。', studyNext: '看板の学習カードを準備しています。',
     missionsTitle: '旅の場面に合わせて学ぼう', missionsDescription: '飲食店、買い物、交通、助けが必要な場面まで。', missionsNext: '旅行のミッションを準備しています。',

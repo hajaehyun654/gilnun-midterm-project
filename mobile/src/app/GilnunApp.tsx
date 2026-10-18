@@ -8,7 +8,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AppLifecycleProvider } from '../core/lifecycle/AppLifecycle';
 import { BackActionsProvider } from '../core/navigation/BackActions';
 import { colors } from '../core/ui/theme';
-import { FeaturePlaceholder } from '../features/shared/FeaturePlaceholder';
+import { QuizScreen } from '../features/quiz/QuizScreen';
 import { MissionsScreen } from '../features/missions/MissionsScreen';
 import { ReviewScreen } from '../features/review/ReviewScreen';
 import { StudyScreen } from '../features/study/StudyScreen';
@@ -46,7 +46,7 @@ function GilnunNavigation() {
               <Tabs.Screen name="Study" component={StudyScreen} options={{ title: t(tabDefinitions.Study.label), tabBarAccessibilityLabel: t(tabDefinitions.Study.label) }} />
               <Tabs.Screen name="Missions" component={MissionsScreen} options={{ title: t('missions'), tabBarAccessibilityLabel: t('missions') }} />
               <Tabs.Screen name="Pokedex" component={PokedexScreen} options={{ title: t('pokedex'), tabBarAccessibilityLabel: t('pokedex') }} />
-              <Tabs.Screen name="Quiz" component={FeaturePlaceholder} options={{ title: t('quiz'), tabBarAccessibilityLabel: t('quiz') }} />
+              <Tabs.Screen name="Quiz" component={QuizScreen} options={{ title: t('quiz'), tabBarAccessibilityLabel: t('quiz') }} />
               <Tabs.Screen name="Review" component={ReviewScreen} options={{ title: t('review'), tabBarAccessibilityLabel: t('review') }} />
             </Tabs.Navigator>
           </NavigationContainer>

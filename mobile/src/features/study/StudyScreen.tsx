@@ -1,3 +1,4 @@
+import { startQuiz } from '../quiz/QuizRuntime';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -108,7 +109,7 @@ export function StudyScreen({ route, navigation }: BottomTabScreenProps<RootTabP
         {!sign && <View style={styles.empty}>
           <Text style={styles.title} accessibilityRole="header">{complete ? '✓ ' : ''}{t(emptyTitle)}</Text>
           <Text style={styles.description}>{t(source.type === 'mission' && pendingReview ? 'missionNeedsReview' : source.type === 'review' ? 'reviewEmptyHint' : pendingReview ? 'reviewPending' : complete ? source.type === 'mission' ? 'missionQuizReady' : 'completionHint' : 'noCards', { count: pendingReview })}</Text>
-          {missionProgress?.isQuizUnlocked && <Text style={styles.description}>{t('missionQuizSoon')}</Text>}
+          {missionProgress?.isQuizUnlocked && mission && <LearningAction title={t('quizMissionStart')} disabled={!canInteract} onPress={() => { if (canInteract && startQuiz({ type: 'mission', missionId: mission.id }, 'normal')) navigation.navigate('Quiz'); }} />}
           {summary.review > 0 && source.type !== 'review' && <LearningAction title={t('openReview')} disabled={!canInteract} onPress={() => navigation.navigate('Review')} />}
           {source.type !== 'all' && <LearningAction title={t('goStudy')} disabled={!canInteract} onPress={() => selectCategory(undefined)} />}
           {source.type === 'mission' && <LearningAction title={t('backToMissions')} disabled={!canInteract} onPress={() => navigation.navigate('Missions')} />}
