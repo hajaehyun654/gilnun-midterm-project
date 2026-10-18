@@ -1,17 +1,24 @@
 import { createContext, PropsWithChildren, useCallback, useContext, useEffect, useState } from 'react';
 import { getLocales } from 'expo-localization';
 import type { Language } from '../model/SignItem';
-import { MemoryLanguageSettings, type LanguageSettingsPort } from '../settings/LanguageSettings';
+import type { LanguageSettingsPort } from '../settings/LanguageSettings';
+import { learningStore, persistentLanguageSettings } from '../progress/LearningRuntime';
 import { messages, type TranslationKey } from './messages';
 
 export const languageNames: Record<Language, string> = { ko: '한국어', en: 'English', zh: '简体中文', ja: '日本語' };
-const defaultSettings = new MemoryLanguageSettings();
+const defaultSettings = persistentLanguageSettings;
 type Translate = (key: TranslationKey, params?: Record<string, string | number>) => string;
 type I18n = { language: Language; ready: boolean; pickerOpen: boolean; t: Translate; openPicker(): void; closePicker(): void; chooseLanguage(language: Language): void };
 const Context = createContext<I18n | null>(null);
 
 export function I18nProvider({ children, settings = defaultSettings }: PropsWithChildren<{ settings?: LanguageSettingsPort }>) {
   const [language, setLanguage] = useState<Language>(() => {
+    // Bootstrap has already restored this value before mounting the screens.
+    // Use it on the first render instead of flashing the device language.
+    if (settings === defaultSettings) {
+      const saved = learningStore.getSnapshot().value.settings.language;
+      if (saved) return saved;
+    }
     const code = getLocales()[0]?.languageCode;
     return code && Object.hasOwn(languageNames, code) ? code as Language : 'en';
   });
@@ -31,7 +38,8 @@ export function I18nProvider({ children, settings = defaultSettings }: PropsWith
   const chooseLanguage = (next: Language) => {
     if (!ready) return;
     setLanguage(next);
-    void settings.writeLanguage(next).catch(() => { /* Phase 03 memory adapter cannot fail. */ });
+    // The persistent store exposes save errors and a retry action to the UI.
+    void settings.writeLanguage(next).catch(() => {});
   };
   return <Context.Provider value={{ language, ready, pickerOpen, t, chooseLanguage, openPicker: () => setPickerOpen(true), closePicker: () => { chooseLanguage(language); setPickerOpen(false); } }}>{children}</Context.Provider>;
 }

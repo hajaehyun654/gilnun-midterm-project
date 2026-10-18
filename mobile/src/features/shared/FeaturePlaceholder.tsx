@@ -8,10 +8,13 @@ import { useAndroidBack } from '../../core/navigation/BackActions';
 import { colors } from '../../core/ui/theme';
 import { useI18n } from '../../core/i18n/I18nProvider';
 import { LanguageButton } from '../../core/i18n/LanguageControls';
+import { StorageStatus, useLearning } from '../../core/progress/LearningBootstrap';
 
 export function FeaturePlaceholder({ route, navigation }: BottomTabScreenProps<RootTabParamList>) {
   const tab = tabDefinitions[route.name];
   const { t } = useI18n();
+  const { store } = useLearning();
+  const summary = store.getSummary();
   useScreenActivity(route.name);
   useAndroidBack(route.name, navigation);
   return (
@@ -20,6 +23,8 @@ export function FeaturePlaceholder({ route, navigation }: BottomTabScreenProps<R
         <View style={styles.header}>
           <Text style={styles.brand} accessibilityRole="header">길눈 <Text style={styles.roman}>Gilnun</Text></Text>
           <LanguageButton />
+          <StorageStatus />
+          <Text style={styles.description}>{t('progressSummary', { learned: summary.learned, review: summary.review, streak: summary.streak })}</Text>
           <Text style={styles.section}>{t(tab.label)}</Text>
         </View>
         <View style={styles.hero}>

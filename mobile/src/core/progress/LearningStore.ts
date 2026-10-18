@@ -1,0 +1,111 @@
+import { deepFreeze, type Language, type MissionDefinition, type SignId, type SignItem } from '../model/SignItem';
+import { activeDeck, applyDecision, emptyProgress, isDateKey, localDateKey, recordActivity, summarize, type DeckSource, type Decision, type SavedLearning, type UserProgress } from './LearningDomain';
+import type { LearningRepositoryPort } from './LearningRepository';
+
+type UndoEntry = { readonly progress: UserProgress; readonly source: DeckSource; readonly signId: SignId };
+export interface LearningSnapshot {
+  readonly status: 'loading' | 'ready' | 'error';
+  readonly value: SavedLearning;
+  readonly source: DeckSource;
+  readonly focusSignId?: SignId;
+  readonly undoCount: number;
+  readonly saving: boolean;
+  readonly saveError: boolean;
+  readonly recovered: boolean;
+}
+export class LearningStore {
+  private snapshot: LearningSnapshot = deepFreeze({ status: 'loading', value: { progress: emptyProgress(), settings: { schemaVersion: 1 } }, source: { type: 'all' }, undoCount: 0, saving: false, saveError: false, recovered: false });
+  private listeners = new Set<() => void>();
+  private history: UndoEntry[] = [];
+  private queue: Promise<void> = Promise.resolve();
+  private pending = 0;
+  private restoring?: Promise<void>;
+  private readonly ids: ReadonlySet<string>;
+  constructor(private readonly repository: LearningRepositoryPort, private readonly signs: readonly SignItem[], private readonly missions: readonly MissionDefinition[], private readonly assetsReady: () => boolean = () => true) {
+    this.ids = new Set(signs.map(sign => sign.id));
+  }
+  getSnapshot = () => this.snapshot;
+  subscribe = (listener: () => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; };
+  private publish(patch: Partial<LearningSnapshot>) {
+    this.snapshot = deepFreeze({ ...this.snapshot, ...patch });
+    this.listeners.forEach(listener => listener());
+  }
+  initialize = (): Promise<void> => {
+    if (this.snapshot.status === 'ready') return Promise.resolve();
+    if (this.restoring) return this.restoring;
+    this.publish({ status: 'loading' });
+    this.restoring = Promise.resolve().then(async () => {
+      try {
+        if (this.signs.length !== 150 || this.ids.size !== 150 || !this.assetsReady() || this.missions.some(mission => mission.signIds.some(id => !this.ids.has(id)))) throw new Error('Invalid bundled catalog');
+        const result = await this.repository.restore(this.ids);
+        this.history = [];
+        this.publish({ status: 'ready', value: result.value, recovered: result.issues.length > 0, undoCount: 0, saveError: false });
+      } catch { this.publish({ status: 'error' }); }
+    }).finally(() => { this.restoring = undefined; });
+    return this.restoring;
+  };
+  private persist(value: SavedLearning): Promise<void> {
+    this.pending++;
+    this.publish({ saving: true });
+    const job = this.queue.catch(() => {}).then(() => this.repository.save(value));
+    this.queue = job.then(() => {
+      this.pending--;
+      this.publish({ saving: this.pending > 0, saveError: false });
+    }, () => {
+      this.pending--;
+      this.publish({ saving: this.pending > 0, saveError: true });
+    });
+    return job;
+  }
+  private canAct() { return this.snapshot.status === 'ready' && !this.snapshot.saving && !this.snapshot.saveError; }
+  private commit(progress: UserProgress, patch: Partial<LearningSnapshot> = {}) {
+    const value = { progress, settings: this.snapshot.value.settings };
+    this.publish({ value, ...patch, undoCount: this.history.length });
+    void this.persist(value).catch(() => {});
+  }
+  getDeck = () => activeDeck(this.signs, this.missions, this.snapshot.value.progress, this.snapshot.source);
+  getSummary = (date = new Date()) => summarize(this.signs, this.missions, this.snapshot.value.progress, date);
+  selectSource = (source: DeckSource) => {
+    if (!this.canAct() || !['all', 'category', 'review', 'mission'].includes(source.type)) return false;
+    if (source.type === 'category' && !this.signs.some(sign => sign.category === source.category)) return false;
+    if (source.type === 'mission' && !this.missions.some(mission => mission.id === source.missionId)) return false;
+    this.publish({ source, focusSignId: undefined }); return true;
+  };
+  decide = (id: SignId, decision: Decision, date = new Date(), fromQuiz = false) => {
+    if (!this.canAct() || !['learned', 'review'].includes(decision) || !isDateKey(localDateKey(date)) || !this.ids.has(id) || (!fromQuiz && !this.getDeck().some(sign => sign.id === id))) return false;
+    this.history.push({ progress: this.snapshot.value.progress, source: this.snapshot.source, signId: id });
+    if (this.history.length > 150) this.history.shift();
+    this.commit(applyDecision(this.snapshot.value.progress, id, decision, date), { focusSignId: undefined });
+    return true;
+  };
+  recordQuizAnswer = (id: SignId, correct: boolean, date = new Date()) => this.decide(id, correct ? 'learned' : 'review', date, true);
+  recordActivity = (date = new Date()) => {
+    if (!this.canAct() || !isDateKey(localDateKey(date))) return false;
+    this.commit(recordActivity(this.snapshot.value.progress, date)); return true;
+  };
+  undo = () => {
+    if (!this.canAct()) return false;
+    const previous = this.history.pop();
+    if (!previous) return false;
+    this.commit({ ...previous.progress, learningDates: this.snapshot.value.progress.learningDates }, { source: previous.source, focusSignId: previous.signId });
+    return true;
+  };
+  restartAll = () => {
+    if (!this.canAct()) return false;
+    this.history = [];
+    this.commit({ ...this.snapshot.value.progress, learnedSignIds: [] }, { source: { type: 'all' }, focusSignId: undefined });
+    return true;
+  };
+  writeLanguage = async (language: Language): Promise<void> => {
+    if (this.snapshot.status !== 'ready' || this.snapshot.saveError || !['ko', 'en', 'zh', 'ja'].includes(language)) throw new Error('Storage unavailable');
+    const value = { ...this.snapshot.value, settings: { schemaVersion: 1 as const, language } };
+    this.publish({ value });
+    await this.persist(value);
+  };
+  retrySave = async () => {
+    if (this.snapshot.status !== 'ready' || this.snapshot.saving) return;
+    await this.persist(this.snapshot.value);
+  };
+  flush = async () => { await this.queue; if (this.snapshot.saveError) throw new Error('Pending save failed'); };
+  refreshClock = () => this.publish({});
+}

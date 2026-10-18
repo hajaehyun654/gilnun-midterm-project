@@ -12,11 +12,12 @@ import { RootTabParamList, TabName, tabDefinitions } from './routes';
 import { I18nProvider, useI18n } from '../core/i18n/I18nProvider';
 import { LanguageDialog } from '../core/i18n/LanguageControls';
 import { AudioLifecycle } from '../core/audio/AudioLifecycle';
+import { LearningBootstrap } from '../core/progress/LearningBootstrap';
 
 const Tabs = createBottomTabNavigator<RootTabParamList>();
 
 export default function GilnunApp() {
-  return <SafeAreaProvider><I18nProvider><GilnunNavigation /></I18nProvider></SafeAreaProvider>;
+  return <SafeAreaProvider><LearningBootstrap><I18nProvider><GilnunNavigation /></I18nProvider></LearningBootstrap></SafeAreaProvider>;
 }
 
 function GilnunNavigation() {

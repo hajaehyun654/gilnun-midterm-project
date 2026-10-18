@@ -4,22 +4,25 @@ import { colors } from '../ui/theme';
 import type { Language } from '../model/SignItem';
 import { languageNames, useI18n } from './I18nProvider';
 import { audioService } from '../audio/AudioService';
+import { useLearning } from '../progress/LearningBootstrap';
 
 export function LanguageButton() {
   const { t, language, ready, openPicker } = useI18n();
-  return <Pressable onPress={() => { void audioService.stop().catch(() => {}); openPicker(); }} disabled={!ready} accessibilityRole="button" accessibilityLabel={`${t('language')}: ${languageNames[language]}`} testID="language-open" style={styles.button}>
+  const { canAct } = useLearning();
+  return <Pressable onPress={() => { void audioService.stop().catch(() => {}); openPicker(); }} disabled={!ready || !canAct} accessibilityState={{ disabled: !ready || !canAct }} accessibilityRole="button" accessibilityLabel={`${t('language')}: ${languageNames[language]}`} testID="language-open" style={styles.button}>
     <Text style={styles.text}>🌐 {languageNames[language]}</Text>
   </Pressable>;
 }
 
 export function LanguageDialog() {
   const { t, language, ready, pickerOpen, chooseLanguage, closePicker } = useI18n();
+  const { canAct } = useLearning();
   return <Modal visible={ready && pickerOpen} animationType="none" onRequestClose={closePicker}>
     <SafeAreaView style={styles.screen}><ScrollView contentContainerStyle={styles.content}>
       <Text style={styles.title} accessibilityRole="header">{t('chooseLanguage')}</Text>
       <Text style={styles.text}>{t('languageHint')}</Text>
-      {(Object.keys(languageNames) as Language[]).map(code => <Pressable key={code} testID={`language-${code}`} accessibilityRole="radio" accessibilityState={{ checked: code === language }}
-        onPress={() => chooseLanguage(code)} style={[styles.button, code === language && styles.selected]}><Text style={styles.text}>{languageNames[code]} {code === language ? '✓' : ''}</Text></Pressable>)}
+      {(Object.keys(languageNames) as Language[]).map(code => <Pressable key={code} testID={`language-${code}`} accessibilityRole="radio" accessibilityState={{ checked: code === language, disabled: !canAct }}
+        disabled={!canAct} onPress={() => chooseLanguage(code)} style={[styles.button, code === language && styles.selected]}><Text style={styles.text}>{languageNames[code]} {code === language ? '✓' : ''}</Text></Pressable>)}
       <Pressable accessibilityRole="button" testID="language-confirm" onPress={closePicker} style={[styles.button, styles.selected]}><Text style={styles.text}>{t('confirm')}</Text></Pressable>
     </ScrollView></SafeAreaView>
   </Modal>;

@@ -1,17 +1,18 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
-import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { RootTabParamList } from '../../app/routes';
-import { getSigns } from '../../core/data/signCatalog';
 import { signImages } from '../../core/data/generated/assets';
-import { categories, type Category, type SignItem } from '../../core/model/SignItem';
+import { categories, type SignItem } from '../../core/model/SignItem';
 import { useAndroidBack } from '../../core/navigation/BackActions';
 import { useScreenActivity } from '../../core/lifecycle/AppLifecycle';
 import { colors } from '../../core/ui/theme';
 import { useI18n } from '../../core/i18n/I18nProvider';
 import { LanguageButton } from '../../core/i18n/LanguageControls';
 import { usePronunciation } from '../../core/audio/AudioLifecycle';
+import { StorageStatus, useLearning } from '../../core/progress/LearningBootstrap';
+import { audioService } from '../../core/audio/AudioService';
 
 function SignPhoto({ sign }: { sign: SignItem }) {
   const { t } = useI18n();
@@ -26,21 +27,37 @@ function SignPhoto({ sign }: { sign: SignItem }) {
   );
 }
 
-// Phase 02 data viewer. Learning decisions and progress persistence follow later.
+// State controls remain a simple preview until the Phase 05/06 card interactions.
 export function ContentPreview({ route, navigation }: BottomTabScreenProps<RootTabParamList, 'Study'>) {
   useAndroidBack(route.name, navigation);
   const active = useScreenActivity(route.name);
   const { t, language } = useI18n();
-  const [category, setCategory] = useState<Category | undefined>();
+  const { snapshot, store, canAct } = useLearning();
+  const source = snapshot.source;
+  const category = source.type === 'category' ? source.category : source.type === 'review' ? 'review' : undefined;
   const [index, setIndex] = useState(0);
   const scroll = useRef<ScrollView>(null);
-  const deck = getSigns(category);
-  const sign = deck[index];
+  const deck = store.getDeck();
+  const summary = store.getSummary();
+  const safeIndex = Math.min(index, Math.max(0, deck.length - 1));
+  const sign = deck[safeIndex];
   const audio = usePronunciation(active, sign?.id, language);
   const busy = ['loading', 'playing', 'tts'].includes(audio.state.phase);
-  const selectCategory = (next: Category | undefined) => { setCategory(next); setIndex(0); };
+  useEffect(() => {
+    if (snapshot.focusSignId) setIndex(Math.max(0, store.getDeck().findIndex(item => item.id === snapshot.focusSignId)));
+  }, [snapshot.focusSignId, store]);
+  const selectCategory = (next: typeof category) => {
+    if (store.selectSource(next === 'review' ? { type: 'review' } : next ? { type: 'category', category: next } : { type: 'all' })) setIndex(0);
+  };
+  const decide = (decision: 'learned' | 'review') => {
+    if (!sign || !store.decide(sign.id, decision)) return;
+    setIndex(source.type === 'review' ? 0 : Math.min(safeIndex, Math.max(0, store.getDeck().length - 1)));
+    scroll.current?.scrollTo({ y: 0, animated: false });
+    void (decision === 'learned' ? audioService.playQuizSuccessDing() : audioService.playQuizWrongBuzzer()).catch(() => {});
+  };
+  const pendingReview = source.type === 'mission' ? summary.missions.find(item => item.missionId === source.missionId)?.review ?? 0 : source.type === 'category' ? summary.categories[source.category].review : source.type === 'all' ? summary.review : 0;
   const move = (offset: number) => {
-    setIndex(value => Math.max(0, Math.min(deck.length - 1, value + offset)));
+    setIndex(Math.max(0, Math.min(deck.length - 1, safeIndex + offset)));
     scroll.current?.scrollTo({ y: 0, animated: false });
   };
 
@@ -52,23 +69,35 @@ export function ContentPreview({ route, navigation }: BottomTabScreenProps<RootT
         <Text style={styles.title} accessibilityRole="header">{t('browse')}</Text>
         <Text style={styles.description}>{t('browseDescription')}</Text>
         <Text style={styles.note}>{t('preview')}</Text>
+        <StorageStatus />
+        <Text style={styles.description} accessibilityLiveRegion="polite">{t('progressSummary', { learned: summary.learned, review: summary.review, streak: summary.streak })}</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters}>
-          {[undefined, ...categories].map(item => (
+          {([undefined, ...categories, 'review'] as const).map(item => (
             <Pressable key={item ?? 'all'} onPress={() => selectCategory(item)} accessibilityRole="button"
-              accessibilityState={{ selected: item === category }} testID={`category-${item ?? 'all'}`}
-              style={[styles.chip, item === category && styles.selectedChip]}>
-              <Text style={[styles.chipText, item === category && styles.selectedText]}>{t(item ?? 'all')}</Text>
+              disabled={!canAct} accessibilityState={{ selected: source.type !== 'mission' && item === category, disabled: !canAct }} testID={`category-${item ?? 'all'}`}
+              style={[styles.chip, source.type !== 'mission' && item === category && styles.selectedChip]}>
+              <Text style={[styles.chipText, source.type !== 'mission' && item === category && styles.selectedText]}>{t(item ?? 'all')}</Text>
             </Pressable>
           ))}
         </ScrollView>
+        <Pressable accessibilityRole="button" disabled={!canAct || snapshot.undoCount === 0} accessibilityState={{ disabled: !canAct || snapshot.undoCount === 0 }}
+          testID="learning-undo" onPress={() => { if (store.undo()) scroll.current?.scrollTo({ y: 0, animated: false }); }} style={[styles.chip, (!canAct || !snapshot.undoCount) && styles.disabled]}><Text style={styles.chipText}>{t('undo')}</Text></Pressable>
+        {!sign && <>
+          <Text style={styles.description}>{pendingReview ? t('reviewPending', { count: pendingReview }) : t('noCards')}</Text>
+          {summary.review > 0 && source.type !== 'review' && <Pressable accessibilityRole="button" disabled={!canAct} onPress={() => selectCategory('review')} style={styles.chip}><Text style={styles.chipText}>{t('review')}</Text></Pressable>}
+        </>}
         {sign && <>
           <View style={styles.metadata}>
             <Text style={styles.description}>{t(sign.category)}</Text>
-            <Text style={styles.description} accessibilityLiveRegion="polite">{t('position', { current: index + 1, total: deck.length })}</Text>
+            <Text style={styles.description} accessibilityLiveRegion="polite">{t('position', { current: safeIndex + 1, total: deck.length })}</Text>
           </View>
           <SignPhoto key={sign.id} sign={sign} />
           <Text style={styles.name} accessibilityRole="header">{sign.nameKorean}</Text>
           <Text style={styles.roman}>{sign.pronunciationRoman}</Text>
+          <View style={styles.navigation}>
+            <Pressable accessibilityRole="button" disabled={!canAct} accessibilityState={{ disabled: !canAct }} testID="learning-review" onPress={() => decide('review')} style={[styles.button, !canAct && styles.disabled]}><Text style={styles.buttonText}>{t('reviewAction')}</Text></Pressable>
+            <Pressable accessibilityRole="button" disabled={!canAct} accessibilityState={{ disabled: !canAct }} testID="learning-learned" onPress={() => decide('learned')} style={[styles.button, !canAct && styles.disabled]}><Text style={styles.buttonText}>{t('learnedAction')}</Text></Pressable>
+          </View>
           <Pressable accessibilityRole="button" accessibilityState={{ disabled: !active }} disabled={!active} testID="pronunciation-play"
             onPress={() => { void audio.speak(sign.nameKorean, sign.id); }} style={styles.button}><Text style={styles.buttonText}>🔊 {t('listen')}</Text></Pressable>
           {busy && <Pressable accessibilityRole="button" testID="pronunciation-stop" onPress={() => { void audio.stop().catch(() => {}); }} style={styles.chip}><Text style={styles.chipText}>{t('stop')}</Text></Pressable>}
@@ -77,16 +106,18 @@ export function ContentPreview({ route, navigation }: BottomTabScreenProps<RootT
           <Text style={styles.description}>{sign.description[language]}</Text>
           <View style={styles.tips}>{sign.visitTips[language].map((tip, position) => <Text style={styles.description} key={position}>• {tip}</Text>)}</View>
           <View style={styles.navigation}>
-            <Pressable accessibilityRole="button" accessibilityState={{ disabled: index === 0 }} disabled={index === 0}
+            <Pressable accessibilityRole="button" accessibilityState={{ disabled: !canAct || safeIndex === 0 }} disabled={!canAct || safeIndex === 0}
               testID="preview-previous" onPress={() => move(-1)} style={[styles.button, index === 0 && styles.disabled]}>
               <Text style={styles.buttonText}>{t('previous')}</Text>
             </Pressable>
-            <Pressable accessibilityRole="button" accessibilityState={{ disabled: index === deck.length - 1 }} disabled={index === deck.length - 1}
+            <Pressable accessibilityRole="button" accessibilityState={{ disabled: !canAct || safeIndex === deck.length - 1 }} disabled={!canAct || safeIndex === deck.length - 1}
               testID="preview-next" onPress={() => move(1)} style={[styles.button, index === deck.length - 1 && styles.disabled]}>
               <Text style={styles.buttonText}>{t('next')}</Text>
             </Pressable>
           </View>
         </>}
+        {summary.learned > 0 && <Pressable accessibilityRole="button" disabled={!canAct} testID="learning-restart" style={styles.chip}
+          onPress={() => Alert.alert(t('restart'), t('restartHint'), [{ text: t('cancel'), style: 'cancel' }, { text: t('restart'), onPress: () => { if (store.restartAll()) setIndex(0); } }])}><Text style={styles.chipText}>{t('restart')}</Text></Pressable>}
       </ScrollView>
     </SafeAreaView>
   );

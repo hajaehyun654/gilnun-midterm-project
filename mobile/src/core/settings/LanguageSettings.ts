@@ -5,7 +5,7 @@ export interface LanguageSettingsPort {
   writeLanguage(language: Language): Promise<void>;
 }
 
-// Phase 04 will replace this session-only adapter with persistent storage.
+// Optional session adapter for isolated previews; the app uses AsyncStorage.
 export class MemoryLanguageSettings implements LanguageSettingsPort {
   private language: Language | undefined;
   async readLanguage() { return this.language; }

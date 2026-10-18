@@ -16,6 +16,11 @@ export function usePronunciation(active: boolean, signId: string | undefined, la
   useEffect(() => {
     if (!active) void audioService.stop().catch(() => {});
     return () => { void audioService.stop().catch(() => {}); };
-  }, [active, signId, language]);
+  }, [active]);
+  useEffect(() => () => {
+    // Advancing a card stops its pronunciation but keeps the decision chime.
+    // Tab blur/background/unmount still stop every kind of audio above.
+    if (audioService.getSnapshot().source !== 'sfx') void audioService.stop().catch(() => {});
+  }, [signId, language]);
   return { state, speak: audioService.speakKorean.bind(audioService), stop: audioService.stop };
 }
