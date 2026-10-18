@@ -21,6 +21,9 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
+    "content:prepare": "node scripts/prepare-content.cjs",
+    "content:release": "node scripts/prepare-content.cjs --release",
+    "prestart": "npm run content:prepare",
     "start": "node --dns-result-order=ipv4first node_modules/expo/bin/cli start --dev-client",
     "android": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-android.ps1",
     "typecheck": "tsc --noEmit",

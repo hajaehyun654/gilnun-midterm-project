@@ -7,6 +7,7 @@ import { AppLifecycleProvider } from '../core/lifecycle/AppLifecycle';
 import { BackActionsProvider } from '../core/navigation/BackActions';
 import { colors } from '../core/ui/theme';
 import { FeaturePlaceholder } from '../features/shared/FeaturePlaceholder';
+import { ContentPreview } from '../features/study/ContentPreview';
 import { RootTabParamList, TabName, tabDefinitions } from './routes';
 
 const Tabs = createBottomTabNavigator<RootTabParamList>();
@@ -27,7 +28,8 @@ export default function GilnunApp() {
               tabBarIcon: ({ color, size }) => <Ionicons name={tabDefinitions[route.name].icon} size={size} color={color} accessible={false} />,
               tabBarButtonTestID: `tab-${route.name.toLowerCase()}`,
             })}>
-              {(Object.keys(tabDefinitions) as TabName[]).map(name => (
+              <Tabs.Screen name="Study" component={ContentPreview} options={{ title: tabDefinitions.Study.label, tabBarAccessibilityLabel: tabDefinitions.Study.label }} />
+              {(Object.keys(tabDefinitions) as TabName[]).filter(name => name !== 'Study').map(name => (
                 <Tabs.Screen key={name} name={name} component={FeaturePlaceholder} options={{ title: tabDefinitions[name].label, tabBarAccessibilityLabel: tabDefinitions[name].label }} />
               ))}
             </Tabs.Navigator>

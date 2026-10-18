@@ -1,4 +1,7 @@
-param([string]$Device = 'SignKo_Galaxy_Device')
+param(
+    [string]$Device = 'SignKo_Galaxy_Device',
+    [ValidateSet('debug', 'release')][string]$Variant = 'debug'
+)
 
 $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..')).Path
@@ -6,6 +9,11 @@ $previousJavaOptions = $env:JAVA_TOOL_OPTIONS
 $buildExitCode = 1
 
 try {
+    Push-Location -LiteralPath $projectRoot
+    try {
+        & npm.cmd run content:prepare
+        if ($LASTEXITCODE -ne 0) { throw 'Content generation failed.' }
+    } finally { Pop-Location }
     # JDK 17 on a Korean Windows locale must decode Node's UTF-8 paths correctly.
     $env:JAVA_TOOL_OPTIONS = ($previousJavaOptions + ' -Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8').Trim()
     $buildRoot = $projectRoot
@@ -52,7 +60,7 @@ try {
         }
         & npx.cmd expo prebuild --platform android --no-install
         if ($LASTEXITCODE -ne 0) { throw 'Android prebuild failed.' }
-        & npx.cmd expo run:android --no-bundler --device $Device
+        & npx.cmd expo run:android --no-bundler --device $Device --variant $Variant
         $buildExitCode = $LASTEXITCODE
     } finally { Pop-Location }
 } finally {

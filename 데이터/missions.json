@@ -1,0 +1,6 @@
+[
+  { "id": "restaurant_order", "icon": "🍜", "titleKey": "missionRestaurantTitle", "descKey": "missionRestaurantDesc", "signIds": ["res_001", "res_003", "res_006", "res_007", "res_016", "res_019", "res_025", "res_030"] },
+  { "id": "emergency_help", "icon": "💊", "titleKey": "missionEmergencyTitle", "descKey": "missionEmergencyDesc", "signIds": ["eme_001", "eme_002", "eme_010", "eme_011", "eme_014", "eme_018", "eme_019"] },
+  { "id": "transit", "icon": "🚇", "titleKey": "missionTransitTitle", "descKey": "missionTransitDesc", "signIds": ["shp_011", "lei_017", "lei_019", "lei_020", "lei_021", "lei_022", "eme_014"] },
+  { "id": "shopping", "icon": "🛍️", "titleKey": "missionShoppingTitle", "descKey": "missionShoppingDesc", "signIds": ["shp_001", "shp_002", "shp_003", "shp_006", "shp_007", "shp_008", "shp_010"] }
+]
