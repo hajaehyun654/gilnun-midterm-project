@@ -1,0 +1,13 @@
+{
+  "file": "mp3-native-output.wav",
+  "language": "ko",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.0,
+      "text": " 김밥천국",
+      "avg_logprob": -0.5418729952403477,
+      "no_speech_prob": 0.349327027797699
+    }
+  ]
+}

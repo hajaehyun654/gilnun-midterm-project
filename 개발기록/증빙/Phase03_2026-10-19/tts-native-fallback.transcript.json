@@ -1,0 +1,20 @@
+{
+  "file": "tts-native-fallback.wav",
+  "language": "ko",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.0,
+      "text": " 긴받은 곡",
+      "avg_logprob": -0.9954026166130515,
+      "no_speech_prob": 0.4778325855731964
+    },
+    {
+      "start": 6.0,
+      "end": 8.0,
+      "text": " 긴받은 곡",
+      "avg_logprob": -0.9954026166130515,
+      "no_speech_prob": 0.4778325855731964
+    }
+  ]
+}

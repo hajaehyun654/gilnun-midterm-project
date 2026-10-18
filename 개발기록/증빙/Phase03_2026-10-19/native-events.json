@@ -1,0 +1,226 @@
+[
+  {
+    "at": 1792336947713,
+    "event": {
+      "case": "fallback"
+    }
+  },
+  {
+    "at": 1792336947722,
+    "event": {
+      "phase": "idle",
+      "source": null
+    }
+  },
+  {
+    "at": 1792336947728,
+    "event": {
+      "phase": "loading",
+      "source": "mp3"
+    }
+  },
+  {
+    "at": 1792336951835,
+    "event": {
+      "phase": "tts",
+      "source": "tts"
+    }
+  },
+  {
+    "at": 1792336954685,
+    "event": {
+      "phase": "idle",
+      "source": null
+    }
+  },
+  {
+    "at": 1792337498638,
+    "event": {
+      "voiceCount": 421,
+      "korean": [
+        {
+          "id": "ko-kr-x-ism-local",
+          "language": "ko-KR"
+        },
+        {
+          "id": "ko-kr-x-ism-network",
+          "language": "ko-KR"
+        },
+        {
+          "id": "ko-kr-x-kob-network",
+          "language": "ko-KR"
+        },
+        {
+          "id": "ko-kr-x-koc-network",
+          "language": "ko-KR"
+        },
+        {
+          "id": "ko-kr-x-kod-network",
+          "language": "ko-KR"
+        },
+        {
+          "id": "ko-KR-language",
+          "language": "ko-KR"
+        },
+        {
+          "id": "ko-kr-x-kob-local",
+          "language": "ko-KR"
+        },
+        {
+          "id": "ko-kr-x-kod-local",
+          "language": "ko-KR"
+        },
+        {
+          "id": "ko-kr-x-koc-local",
+          "language": "ko-KR"
+        }
+      ]
+    }
+  },
+  {
+    "at": 1792337498641,
+    "event": {
+      "case": "no-voice"
+    }
+  },
+  {
+    "at": 1792337498646,
+    "event": {
+      "phase": "idle",
+      "source": null
+    }
+  },
+  {
+    "at": 1792337498649,
+    "event": {
+      "phase": "loading",
+      "source": "mp3"
+    }
+  },
+  {
+    "at": 1792337501791,
+    "event": {
+      "phase": "unavailable",
+      "source": null
+    }
+  },
+  {
+    "at": 1792337503627,
+    "event": {
+      "phase": "idle",
+      "source": null
+    }
+  },
+  {
+    "at": 1792337503668,
+    "event": {
+      "case": "tts-error"
+    }
+  },
+  {
+    "at": 1792337503671,
+    "event": {
+      "phase": "idle",
+      "source": null
+    }
+  },
+  {
+    "at": 1792337503675,
+    "event": {
+      "phase": "loading",
+      "source": "mp3"
+    }
+  },
+  {
+    "at": 1792337506792,
+    "event": {
+      "phase": "tts",
+      "source": "tts"
+    }
+  },
+  {
+    "at": 1792337506797,
+    "event": {
+      "phase": "error",
+      "source": null
+    }
+  },
+  {
+    "at": 1792337508712,
+    "event": {
+      "phase": "idle",
+      "source": null
+    }
+  },
+  {
+    "at": 1792337508746,
+    "event": {
+      "case": "voice-error"
+    }
+  },
+  {
+    "at": 1792337508750,
+    "event": {
+      "phase": "idle",
+      "source": null
+    }
+  },
+  {
+    "at": 1792337508754,
+    "event": {
+      "phase": "loading",
+      "source": "mp3"
+    }
+  },
+  {
+    "at": 1792337511872,
+    "event": {
+      "phase": "error",
+      "source": null
+    }
+  },
+  {
+    "at": 1792337513794,
+    "event": {
+      "phase": "idle",
+      "source": null
+    }
+  },
+  {
+    "at": 1792337513829,
+    "event": {
+      "case": "cancel"
+    }
+  },
+  {
+    "at": 1792337513831,
+    "event": {
+      "phase": "idle",
+      "source": null
+    }
+  },
+  {
+    "at": 1792337513834,
+    "event": {
+      "phase": "loading",
+      "source": "mp3"
+    }
+  },
+  {
+    "at": 1792337514030,
+    "event": {
+      "phase": "idle",
+      "source": null
+    }
+  },
+  {
+    "at": 1792337516527,
+    "event": {
+      "cancelledSpeakCalls": 0,
+      "final": {
+        "phase": "idle",
+        "source": null
+      }
+    }
+  }
+]

@@ -16,7 +16,25 @@ export interface AudioServicePort {
 const success = require('../../../assets/sfx/success.wav');
 const buzzer = require('../../../assets/sfx/buzzer.wav');
 
+// Dependency boundary also lets the validation app reproduce failures without
+// replacing production assets or changing the device's installed TTS voices.
+export type AudioRuntime = {
+  createPlayer: typeof createAudioPlayer;
+  configureMode: typeof setAudioModeAsync;
+  getVoices: typeof Speech.getAvailableVoicesAsync;
+  speak: typeof Speech.speak;
+  stopSpeech: typeof Speech.stop;
+  sourceForSign: (id: SignId) => AudioSource | undefined;
+};
+const nativeRuntime: AudioRuntime = {
+  createPlayer: createAudioPlayer, configureMode: setAudioModeAsync,
+  getVoices: Speech.getAvailableVoicesAsync, speak: Speech.speak, stopSpeech: Speech.stop,
+  sourceForSign: id => signAudio[id],
+};
+
 export class AudioService implements AudioServicePort {
+  private readonly runtime: AudioRuntime;
+  constructor(overrides: Partial<AudioRuntime> = {}) { this.runtime = { ...nativeRuntime, ...overrides }; }
   private generation = 0;
   private snapshot: AudioSnapshot = { phase: 'idle', source: null };
   private listeners = new Set<() => void>();
@@ -41,7 +59,7 @@ export class AudioService implements AudioServicePort {
     this.disposePlayback = undefined;
     this.publish('idle');
     // Serialize native TTS stop so an old stop cannot cancel a newer utterance.
-    this.stopQueue = this.stopQueue.catch(() => {}).then(() => Speech.stop());
+    this.stopQueue = this.stopQueue.catch(() => {}).then(() => this.runtime.stopSpeech());
     void this.stopQueue.catch(() => { if (token === this.generation) this.publish('error'); });
     return this.stopQueue;
   };
@@ -50,7 +68,7 @@ export class AudioService implements AudioServicePort {
     let timeout: ReturnType<typeof setTimeout> | undefined;
     try {
       return await Promise.race([
-        Speech.getAvailableVoicesAsync(),
+        this.runtime.getVoices(),
         new Promise<never>((_, reject) => { timeout = setTimeout(() => reject(new Error('Voice discovery timeout')), 5000); }),
       ]);
     } finally { if (timeout) clearTimeout(timeout); }
@@ -84,7 +102,7 @@ export class AudioService implements AudioServicePort {
         this.publish('error');
       }, 15000);
       this.publish('tts', 'tts');
-      Speech.speak(text, { language: 'ko-KR', voice: voice.identifier, rate: 0.9,
+      this.runtime.speak(text, { language: 'ko-KR', voice: voice.identifier, rate: 0.9,
         onDone: () => finish('idle'), onStopped: () => finish('idle'), onError: () => finish('error') });
     } catch {
       if (this.current(token)) { this.disposePlayback?.(); this.disposePlayback = undefined; this.publish('error'); }
@@ -100,7 +118,7 @@ export class AudioService implements AudioServicePort {
     catch { if (this.current(token)) this.publish('error'); return; }
     try {
       if (!this.current(token)) return;
-      this.mode ??= setAudioModeAsync({ shouldPlayInBackground: false, interruptionMode: 'doNotMix', shouldRouteThroughEarpiece: false }).catch(error => { this.mode = undefined; throw error; });
+      this.mode ??= this.runtime.configureMode({ shouldPlayInBackground: false, interruptionMode: 'doNotMix', shouldRouteThroughEarpiece: false }).catch(error => { this.mode = undefined; throw error; });
       await this.mode;
       if (!this.current(token)) return;
       let player: AudioPlayer | undefined;
@@ -122,7 +140,7 @@ export class AudioService implements AudioServicePort {
         else { release(); this.disposePlayback = undefined; this.publish('error'); }
       };
       timeout = setTimeout(failure, 8000);
-      player = createAudioPlayer(source, { updateInterval: 100 });
+      player = this.runtime.createPlayer(source, { updateInterval: 100 });
       subscription = player.addListener('playbackStatusUpdate', status => {
         if (!this.current(token) || failed) return;
         if (status.error) { failure(); return; }
@@ -142,7 +160,8 @@ export class AudioService implements AudioServicePort {
   }
 
   async speakKorean(text: string, signId?: SignId) {
-    if (signId && signAudio[signId]) return this.play(signAudio[signId], text);
+    const source = signId ? this.runtime.sourceForSign(signId) : undefined;
+    if (source) return this.play(source, text);
     const stopped = this.stop(); const token = this.generation;
     try { await stopped; await this.fallback(text, token); } catch { if (this.current(token)) this.publish('error'); }
   }
