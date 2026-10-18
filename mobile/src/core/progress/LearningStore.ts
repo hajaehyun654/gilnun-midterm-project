@@ -2,7 +2,7 @@ import { deepFreeze, type Language, type MissionDefinition, type SignId, type Si
 import { activeDeck, applyDecision, emptyProgress, isDateKey, localDateKey, recordActivity, summarize, type DeckSource, type Decision, type SavedLearning, type UserProgress } from './LearningDomain';
 import type { LearningRepositoryPort } from './LearningRepository';
 
-type UndoEntry = { readonly progress: UserProgress; readonly source: DeckSource; readonly signId: SignId };
+type UndoEntry = { readonly progress: UserProgress; readonly source: DeckSource; readonly signId: SignId; readonly decision: Decision };
 export interface LearningSnapshot {
   readonly status: 'loading' | 'ready' | 'error';
   readonly value: SavedLearning;
@@ -65,6 +65,7 @@ export class LearningStore {
   }
   getDeck = () => activeDeck(this.signs, this.missions, this.snapshot.value.progress, this.snapshot.source);
   getSummary = (date = new Date()) => summarize(this.signs, this.missions, this.snapshot.value.progress, date);
+  getUndoDecision = () => this.history.at(-1)?.decision;
   selectSource = (source: DeckSource) => {
     if (!this.canAct() || !['all', 'category', 'review', 'mission'].includes(source.type)) return false;
     if (source.type === 'category' && !this.signs.some(sign => sign.category === source.category)) return false;
@@ -73,7 +74,7 @@ export class LearningStore {
   };
   decide = (id: SignId, decision: Decision, date = new Date(), fromQuiz = false) => {
     if (!this.canAct() || !['learned', 'review'].includes(decision) || !isDateKey(localDateKey(date)) || !this.ids.has(id) || (!fromQuiz && !this.getDeck().some(sign => sign.id === id))) return false;
-    this.history.push({ progress: this.snapshot.value.progress, source: this.snapshot.source, signId: id });
+    this.history.push({ progress: this.snapshot.value.progress, source: this.snapshot.source, signId: id, decision });
     if (this.history.length > 150) this.history.shift();
     this.commit(applyDecision(this.snapshot.value.progress, id, decision, date), { focusSignId: undefined });
     return true;

@@ -4,14 +4,23 @@ React Native/Expo 기반 Android 앱 프로젝트다. 기존 루트 `index.html`
 
 ## 현재 범위
 
-Phase 01~03 기반 위에 Phase 04의 학습·복습·언어 저장과 Undo를 연결했다. 학습 탭에서 알아요/복습을 선택하고, 되돌리거나 복습 필터로 모아 볼 수 있다. Phase 05에서 카드 양면·300ms 플립을 연결했다. 최종 좌우 스와이프·미션/복습 전용 화면·실제 퀴즈는 후속 단계다.
+Phase 01~03 기반 위에 Phase 04의 학습·복습·언어 저장과 Undo를 연결했다. 학습 탭에서 알아요/복습을 선택하고, 되돌리거나 복습 필터로 모아 볼 수 있다. Phase 05에서 카드 양면·300ms 플립을 연결했다. Phase 06에서 좌우 스와이프·스탬프·방향별 Undo·햅틱을 연결했다. 미션/복습 전용 화면·실제 퀴즈는 후속 단계다.
+
+## 스와이프와 Undo (Phase 06)
+
+- TinderCardDeck은 Reanimated 4.5.1 / Worklets 0.10.1 / RNGH 2.32.x를 사용한다. GestureHandlerRootView를 앱 루트에 둔다. Expo SDK 57의 기본 Babel preset이 Worklets 플러그인을 자동 적용하므로 중복 설정하지 않는다.
+- 드래그 X ±15pt / Y 실패 ±20pt, 탭 250ms·8pt, 판정은 손을 뗀 위치 ±100pt 초과다. 속도만으로 넘기지 않는다. Exclusive pan/tap, Native 스크롤 동시 처리와 버튼 영역 차단을 사용한다.
+- X 이동·±15도 회전·스탬프는 UI thread에서 계산한다. 다음 카드 정적 미리보기를 아래에 두며 미달/취소는 spring으로 돌아간다. 알아요/복습 버튼도 같은 경로로 240ms 퇴장 후 Store.decide를 한 번 호출한다. 이전/다음 단순 탐색 버튼은 제거했다.
+- 복습: 부저·가벼운 진동 → 왼쪽 퇴장 → 복습 저장/일반 덱 제외 → 다음 카드. 알아요는 차임·성공 진동과 오른쪽 퇴장이다. 플립은 선택 진동, Undo는 가벼운 진동과 직전 방향에서의 spring 복귀다.
+- 전환/저장 중 입력을 막고, 미완료 전환은 뒤로가기·비활성화·언어창·화면 크기 변경 시 취소한다. 완료 전 취소는 학습/복습에 기록하지 않는다. 모션 감소는 자동 이동/회전을 즉시 마친다. Undo 방향은 Store의 최대 150개 Undo 항목과 함께 세션 메모리에서 관리한다.
+- 추가 오류·기기 수용 테스트는 실행하지 않았다. 실제 프레임 성능·스크롤/탭/팬 충돌·진동·TalkBack은 검증 전이다.
 
 ## 카드 앞·뒷면 (Phase 05)
 
 - `StudyScreen`이 기존 `ContentPreview`를 대체한다. 카드 앞면은 4:5 원본 사진·한글·로마자·발음 버튼, 뒷면은 주제·난이도·선택 언어의 업종/설명/팁을 표시한다. 뒷면은 내부 스크롤을 제공하고 큰 글자의 줄수/텍스트 높이를 제한하지 않는다.
-- `FlipCardItem`은 native driver의 Animated.timing으로 300ms Y축 회전을 수행하며 90도에서 opacity를 교차한다. 숨긴 면의 터치와 접근성을 차단하고 회전 중 필터·판정·Undo·이전/다음을 막는다.
+- `FlipCardItem`은 native driver의 Animated.timing으로 300ms Y축 회전을 수행하며 90도에서 opacity를 교차한다. 숨긴 면의 터치와 접근성을 차단하고 회전 중 필터·판정·Undo를 막는다.
 - 250ms/8pt 이하의 본문 터치와 별도의 뜻 확인/사진 복귀 버튼으로 뒤집는다. 발음·중지는 뒤집기를 실행하지 않고 공통 서비스를 사용한다. 모션 감소 설정에서는 즉시 전환한다.
-- 카드 교체·Undo·탭/배경 이탈 시 앞면으로 초기화하고, Android 뒤로가기는 카드 앞면 복귀를 종료보다 우선한다. 플립은 학습 완료/복습을 기록하지 않는다. 최종 탭/팬 독점 결합·햅틱은 Phase 06 범위다.
+- 카드 교체·Undo·탭/배경 이탈 시 앞면으로 초기화하고, Android 뒤로가기는 카드 앞면 복귀를 종료보다 우선한다. 플립은 학습 완료/복습을 기록하지 않는다. Phase 06에서 탭/팬 독점 결합·햅틱을 연결했다.
 - 기기별 GPU·네 언어 가독성·큰 글자·TalkBack·스크롤/터치 수용 테스트는 실행하지 않았다.
 
 ## 학습 상태와 저장 (Phase 04)
@@ -66,6 +75,8 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 
 debug 변형의 첫 실행 개발 메뉴 안내는 Continue 후 Close로 닫는다. 기본 개발용 APK는 Metro가 필요하다. 공개 배포용 빌드의 서명과 전체 기능은 Phase 11에서 검증한다.
 
+설치 없이 APK만 만들려면 `npm run android -- -Variant release -BuildOnly`를 사용한다. 이 경로는 ADB를 호출하지 않으며 동일한 동기화/의존성/prebuild 과정을 거친다.
+
 Phase 02의 오프라인 확인용으로 `npm run android -- -Variant release`를 사용할 수 있다. 이 변형은 JS와 에셋을 APK에 포함하므로 Metro 없이 실행된다. 현재 Expo 생성 설정의 개발 서명으로 로컬에 설치하는 확인용이며 공개 배포용 서명·사용 허가·보안·전체 기능 검증은 Phase 11에서 마무리한다. `app-release.apk`는 빌드 폴더의 `android/app/build/outputs/apk/release/`에 생성된다. 설치된 변형을 개발 클라이언트로 되돌릴 때는 기본 `npm run android`로 다시 설치한다.
 
 Windows의 한글 경로 문제를 피하기 위해 실행 스크립트는 `C:\003\gilnun-native-build`에 네이티브 빌드용 복사본을 만든다. 원본 `mobile/`에서 수정하고 실행해야 하며, 빌드 복사본을 직접 수정하지 않는다. 스크립트는 소유권 표식을 검증한 전용 폴더만 동기화하고, 관계없는 기존 폴더나 연결 폴더는 덮어쓰지 않는다. 의존성·생성 Android 파일은 해당 빌드 폴더에 별도로 유지한다. 다른 컴퓨터에서는 프로젝트 상위 작업 공간 경로에 같은 이름의 빌드 폴더를 만든다. `npm run android -- -Device AVD이름`으로 대상 기기를 지정할 수 있다.
@@ -85,7 +96,7 @@ Android Studio에서 네이티브 빌드 로그를 확인할 때는 생성된 `C
 - `src/core/lifecycle`: AppState/화면 포커스에 따른 활성 상태 훅
 - `src/core/navigation`: 오버레이→학습 탭→종료 순서의 뒤로가기 기반
 - `src/features/shared`: 초기 기능 준비 중 화면
-- `src/features/study`: 학습 덱 화면과 양면 플립 카드
+- `src/features/study`: 학습 화면·양면 플립 카드·UI thread 스와이프 덱
 
 `useScreenActivity`를 사용해 향후 타이머·음성을 포커스/배경 상태와 연결한다. 오버레이는 `useBackActions().registerOverlay`로 닫기 처리를 등록하고, 닫힘/언마운트 시 등록을 해제한다. 네이티브 Modal은 자체 `onRequestClose`도 연결해야 한다.
 
@@ -97,4 +108,4 @@ Expo SDK 58의 React Native 0.88은 Android compile SDK 37을 요구했지만, �
 
 설치된 Android 가상 기기 `SignKo_Galaxy_Device`는 Pixel 기반 Android 14/API 34다. 앱의 compile SDK와 실행 기기의 API는 서로 다른 설정이며, Galaxy One UI 검증은 별도 실기기에서 수행한다.
 
-실제 확인 범위는 [Phase 01 실행 기록](../개발기록/Phase01_실행기록.md), [Phase 02 실행 기록](../개발기록/Phase02_실행기록.md), [Phase 03 실행 기록](../개발기록/Phase03_실행기록.md), [Phase 04 실행 기록](../개발기록/Phase04_실행기록.md), [Phase 05 실행 기록](../개발기록/Phase05_실행기록.md)을 따른다. 빌드 성공과 기기 수용 검증은 구분한다.
+실제 확인 범위는 [Phase 01 실행 기록](../개발기록/Phase01_실행기록.md), [Phase 02 실행 기록](../개발기록/Phase02_실행기록.md), [Phase 03 실행 기록](../개발기록/Phase03_실행기록.md), [Phase 04 실행 기록](../개발기록/Phase04_실행기록.md), [Phase 05 실행 기록](../개발기록/Phase05_실행기록.md), [Phase 06 실행 기록](../개발기록/Phase06_실행기록.md)을 따른다. 빌드 성공과 기기 수용 검증은 구분한다.

@@ -1,3 +1,4 @@
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -17,7 +18,7 @@ import { LearningBootstrap } from '../core/progress/LearningBootstrap';
 const Tabs = createBottomTabNavigator<RootTabParamList>();
 
 export default function GilnunApp() {
-  return <SafeAreaProvider><LearningBootstrap><I18nProvider><GilnunNavigation /></I18nProvider></LearningBootstrap></SafeAreaProvider>;
+  return <GestureHandlerRootView style={{ flex: 1 }}><SafeAreaProvider><LearningBootstrap><I18nProvider><GilnunNavigation /></I18nProvider></LearningBootstrap></SafeAreaProvider></GestureHandlerRootView>;
 }
 
 function GilnunNavigation() {

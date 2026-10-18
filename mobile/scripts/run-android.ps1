@@ -1,6 +1,7 @@
 param(
     [string]$Device = 'SignKo_Galaxy_Device',
-    [ValidateSet('debug', 'release')][string]$Variant = 'debug'
+    [ValidateSet('debug', 'release')][string]$Variant = 'debug',
+    [switch]$BuildOnly
 )
 
 $ErrorActionPreference = 'Stop'
@@ -60,8 +61,17 @@ try {
         }
         & npx.cmd expo prebuild --platform android --no-install
         if ($LASTEXITCODE -ne 0) { throw 'Android prebuild failed.' }
-        & npx.cmd expo run:android --no-bundler --device $Device --variant $Variant
-        $buildExitCode = $LASTEXITCODE
+        if ($BuildOnly) {
+            Push-Location -LiteralPath (Join-Path $buildRoot 'android')
+            try {
+                $assembleTask = if ($Variant -eq 'release') { 'app:assembleRelease' } else { 'app:assembleDebug' }
+                & .\gradlew.bat $assembleTask -x test -x lint --build-cache
+                $buildExitCode = $LASTEXITCODE
+            } finally { Pop-Location }
+        } else {
+            & npx.cmd expo run:android --no-bundler --device $Device --variant $Variant
+            $buildExitCode = $LASTEXITCODE
+        }
     } finally { Pop-Location }
 } finally {
     $env:JAVA_TOOL_OPTIONS = $previousJavaOptions
