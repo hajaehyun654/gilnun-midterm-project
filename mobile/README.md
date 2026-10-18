@@ -4,7 +4,15 @@ React Native/Expo 기반 Android 앱 프로젝트다. 기존 루트 `index.html`
 
 ## 현재 범위
 
-Phase 01~03 기반 위에 Phase 04의 학습·복습·언어 저장과 Undo를 연결했다. 학습 탭에서 알아요/복습을 선택하고, 되돌리거나 복습 필터로 모아 볼 수 있다. 현재는 상태 저장용 기본 화면이며 최종 카드 플립·스와이프·미션/복습 화면·실제 퀴즈는 후속 단계다.
+Phase 01~03 기반 위에 Phase 04의 학습·복습·언어 저장과 Undo를 연결했다. 학습 탭에서 알아요/복습을 선택하고, 되돌리거나 복습 필터로 모아 볼 수 있다. Phase 05에서 카드 양면·300ms 플립을 연결했다. 최종 좌우 스와이프·미션/복습 전용 화면·실제 퀴즈는 후속 단계다.
+
+## 카드 앞·뒷면 (Phase 05)
+
+- `StudyScreen`이 기존 `ContentPreview`를 대체한다. 카드 앞면은 4:5 원본 사진·한글·로마자·발음 버튼, 뒷면은 주제·난이도·선택 언어의 업종/설명/팁을 표시한다. 뒷면은 내부 스크롤을 제공하고 큰 글자의 줄수/텍스트 높이를 제한하지 않는다.
+- `FlipCardItem`은 native driver의 Animated.timing으로 300ms Y축 회전을 수행하며 90도에서 opacity를 교차한다. 숨긴 면의 터치와 접근성을 차단하고 회전 중 필터·판정·Undo·이전/다음을 막는다.
+- 250ms/8pt 이하의 본문 터치와 별도의 뜻 확인/사진 복귀 버튼으로 뒤집는다. 발음·중지는 뒤집기를 실행하지 않고 공통 서비스를 사용한다. 모션 감소 설정에서는 즉시 전환한다.
+- 카드 교체·Undo·탭/배경 이탈 시 앞면으로 초기화하고, Android 뒤로가기는 카드 앞면 복귀를 종료보다 우선한다. 플립은 학습 완료/복습을 기록하지 않는다. 최종 탭/팬 독점 결합·햅틱은 Phase 06 범위다.
+- 기기별 GPU·네 언어 가독성·큰 글자·TalkBack·스크롤/터치 수용 테스트는 실행하지 않았다.
 
 ## 학습 상태와 저장 (Phase 04)
 
@@ -77,7 +85,7 @@ Android Studio에서 네이티브 빌드 로그를 확인할 때는 생성된 `C
 - `src/core/lifecycle`: AppState/화면 포커스에 따른 활성 상태 훅
 - `src/core/navigation`: 오버레이→학습 탭→종료 순서의 뒤로가기 기반
 - `src/features/shared`: 초기 기능 준비 중 화면
-- `src/features/study`: Phase 02 간판 데이터 미리보기
+- `src/features/study`: 학습 덱 화면과 양면 플립 카드
 
 `useScreenActivity`를 사용해 향후 타이머·음성을 포커스/배경 상태와 연결한다. 오버레이는 `useBackActions().registerOverlay`로 닫기 처리를 등록하고, 닫힘/언마운트 시 등록을 해제한다. 네이티브 Modal은 자체 `onRequestClose`도 연결해야 한다.
 
@@ -89,4 +97,4 @@ Expo SDK 58의 React Native 0.88은 Android compile SDK 37을 요구했지만, �
 
 설치된 Android 가상 기기 `SignKo_Galaxy_Device`는 Pixel 기반 Android 14/API 34다. 앱의 compile SDK와 실행 기기의 API는 서로 다른 설정이며, Galaxy One UI 검증은 별도 실기기에서 수행한다.
 
-실제 확인 범위는 [Phase 01 실행 기록](../개발기록/Phase01_실행기록.md), [Phase 02 실행 기록](../개발기록/Phase02_실행기록.md), [Phase 03 실행 기록](../개발기록/Phase03_실행기록.md), [Phase 04 실행 기록](../개발기록/Phase04_실행기록.md)을 따른다. 빌드 성공과 기기 수용 검증은 구분한다.
+실제 확인 범위는 [Phase 01 실행 기록](../개발기록/Phase01_실행기록.md), [Phase 02 실행 기록](../개발기록/Phase02_실행기록.md), [Phase 03 실행 기록](../개발기록/Phase03_실행기록.md), [Phase 04 실행 기록](../개발기록/Phase04_실행기록.md), [Phase 05 실행 기록](../개발기록/Phase05_실행기록.md)을 따른다. 빌드 성공과 기기 수용 검증은 구분한다.
