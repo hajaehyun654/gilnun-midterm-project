@@ -36,6 +36,7 @@
     "start": "node --dns-result-order=ipv4first node_modules/expo/bin/cli start --dev-client",
     "android": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-android.ps1",
     "typecheck": "tsc --noEmit",
+    "artifact:internal": "node scripts/export-internal.cjs",
     "test:audio": "node --test validation/audio-service.test.cjs",
     "check:versions": "expo install --check"
   },

@@ -4,7 +4,14 @@ React Native/Expo 기반 Android 앱 프로젝트다. 기존 루트 `index.html`
 
 ## 현재 범위
 
-Phase 01~03 기반 위에 Phase 04의 학습·복습·언어 저장과 Undo를 연결했다. 학습 탭에서 알아요/복습을 선택하고, 되돌리거나 복습 필터로 모아 볼 수 있다. Phase 05에서 카드 양면·300ms 플립을 연결했다. Phase 06에서 좌우 스와이프·스탬프·방향별 Undo·햅틱을 연결했다. Phase 07에서 4개 여행 미션과 복습 목록 전용 탭을 연결했다. Phase 08에서 150개 간판의 도감 그리드를 연결했다. Phase 09에서 상세 시트·수집률·배지를 연결했다. Phase 10에서 일반·스피드·미션 퀴즈를 연결했다.
+Phase 01~03 기반 위에 Phase 04의 학습·복습·언어 저장과 Undo를 연결했다. 학습 탭에서 알아요/복습을 선택하고, 되돌리거나 복습 필터로 모아 볼 수 있다. Phase 05에서 카드 양면·300ms 플립을 연결했다. Phase 06에서 좌우 스와이프·스탬프·방향별 Undo·햅틱을 연결했다. Phase 07에서 4개 여행 미션과 복습 목록 전용 탭을 연결했다. Phase 08에서 150개 간판의 도감 그리드를 연결했다. Phase 09에서 상세 시트·수집률·배지를 연결했다. Phase 10에서 일반·스피드·미션 퀴즈를 연결했다. Phase 11에서 전용 아이콘·내부 APK 내보내기와 배포 인수인계를 정리했다.
+
+## 최종 내부 빌드·인수인계 (Phase 11)
+
+- 전용 간판·눈 아이콘을 SVG 원본과 PNG로 관리한다. 앱 이름 길눈, 패키지 com.gilnun.app, 첫 내부 버전 0.1.0/versionCode 1은 유지한다.
+- `npm run artifact:internal`로 기존 release APK와 실제 버전/권한/인증서·크기/해시·소스 반영 보고서를 `dist/internal/`에 내보낸다. 설치·서명 키 생성·업로드는 수행하지 않는다.
+- 상세 명령, 설치/업데이트·전체 데이터 삭제와 공개 배포 잔여 조건은 [배포 인수인계](배포_인수인계.md)를 따른다.
+- TypeScript·APK 빌드와 실제 수용 검증을 구분한다. 사용자 요청에 따라 추가 오류·기기 회귀/설치는 생략했다. 공개 배포용 서명·사진/음원 권리·보안/실기기 확인은 미완료다.
 
 ## 일반·스피드·미션 퀴즈 (Phase 10)
 
@@ -106,11 +113,11 @@ $adb = "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe"
 & $adb -s emulator-5554 shell am start -a android.intent.action.VIEW -d 'exp+gilnun://expo-development-client/?url=http%3A%2F%2F127.0.0.1%3A8081' com.gilnun.app
 ```
 
-debug 변형의 첫 실행 개발 메뉴 안내는 Continue 후 Close로 닫는다. 기본 개발용 APK는 Metro가 필요하다. 공개 배포용 빌드의 서명과 전체 기능은 Phase 11에서 검증한다.
+debug 변형의 첫 실행 개발 메뉴 안내는 Continue 후 Close로 닫는다. 기본 개발용 APK는 Metro가 필요하다. 공개 배포용 서명과 실제 기기 수용 검증은 인수인계 문서의 남은 조건으로 관리한다.
 
 설치 없이 APK만 만들려면 `npm run android -- -Variant release -BuildOnly`를 사용한다. 이 경로는 ADB를 호출하지 않으며 동일한 동기화/의존성/prebuild 과정을 거친다.
 
-Phase 02의 오프라인 확인용으로 `npm run android -- -Variant release`를 사용할 수 있다. 이 변형은 JS와 에셋을 APK에 포함하므로 Metro 없이 실행된다. 현재 Expo 생성 설정의 개발 서명으로 로컬에 설치하는 확인용이며 공개 배포용 서명·사용 허가·보안·전체 기능 검증은 Phase 11에서 마무리한다. `app-release.apk`는 빌드 폴더의 `android/app/build/outputs/apk/release/`에 생성된다. 설치된 변형을 개발 클라이언트로 되돌릴 때는 기본 `npm run android`로 다시 설치한다.
+Phase 02의 오프라인 확인용으로 `npm run android -- -Variant release`를 사용할 수 있다. 이 변형은 JS와 에셋을 APK에 포함하므로 Metro 없이 실행된다. 현재 Expo 생성 설정의 개발 서명으로 로컬에 설치하는 확인용이며 공개 배포용 서명·사용 허가·보안·실제 기기 수용 검증은 아직 완료하지 않았다. `app-release.apk`는 빌드 폴더의 `android/app/build/outputs/apk/release/`에 생성된다. 설치된 변형을 개발 클라이언트로 되돌릴 때는 기본 `npm run android`로 다시 설치한다.
 
 Windows의 한글 경로 문제를 피하기 위해 실행 스크립트는 `C:\003\gilnun-native-build`에 네이티브 빌드용 복사본을 만든다. 원본 `mobile/`에서 수정하고 실행해야 하며, 빌드 복사본을 직접 수정하지 않는다. 스크립트는 소유권 표식을 검증한 전용 폴더만 동기화하고, 관계없는 기존 폴더나 연결 폴더는 덮어쓰지 않는다. 의존성·생성 Android 파일은 해당 빌드 폴더에 별도로 유지한다. 다른 컴퓨터에서는 프로젝트 상위 작업 공간 경로에 같은 이름의 빌드 폴더를 만든다. `npm run android -- -Device AVD이름`으로 대상 기기를 지정할 수 있다.
 
@@ -133,6 +140,7 @@ Android Studio에서 네이티브 빌드 로그를 확인할 때는 생성된 `C
 - `src/features/missions`: 미션 목록·진행률·지정 덱 시작
 - `src/features/review`: 저장 순서 복습 목록과 선택 간판 시작
 - `src/features/pokedex`: 150개 간판 그리드·상세 모달·수집률·배지
+- `src/features/quiz`: 일반·스피드·미션 출제·세션·타이머·결과
 
 `useScreenActivity`를 사용해 향후 타이머·음성을 포커스/배경 상태와 연결한다. 오버레이는 `useBackActions().registerOverlay`로 닫기 처리를 등록하고, 닫힘/언마운트 시 등록을 해제한다. 네이티브 Modal은 자체 `onRequestClose`도 연결해야 한다.
 
@@ -144,4 +152,4 @@ Expo SDK 58의 React Native 0.88은 Android compile SDK 37을 요구했지만, �
 
 설치된 Android 가상 기기 `SignKo_Galaxy_Device`는 Pixel 기반 Android 14/API 34다. 앱의 compile SDK와 실행 기기의 API는 서로 다른 설정이며, Galaxy One UI 검증은 별도 실기기에서 수행한다.
 
-실제 확인 범위는 [Phase 01 실행 기록](../개발기록/Phase01_실행기록.md), [Phase 02 실행 기록](../개발기록/Phase02_실행기록.md), [Phase 03 실행 기록](../개발기록/Phase03_실행기록.md), [Phase 04 실행 기록](../개발기록/Phase04_실행기록.md), [Phase 05 실행 기록](../개발기록/Phase05_실행기록.md), [Phase 06 실행 기록](../개발기록/Phase06_실행기록.md), [Phase 07 실행 기록](../개발기록/Phase07_실행기록.md), [Phase 08 실행 기록](../개발기록/Phase08_실행기록.md), [Phase 09 실행 기록](../개발기록/Phase09_실행기록.md), [Phase 10 실행 기록](../개발기록/Phase10_실행기록.md)을 따른다. 빌드 성공과 기기 수용 검증은 구분한다.
+실제 확인 범위는 [Phase 01 실행 기록](../개발기록/Phase01_실행기록.md), [Phase 02 실행 기록](../개발기록/Phase02_실행기록.md), [Phase 03 실행 기록](../개발기록/Phase03_실행기록.md), [Phase 04 실행 기록](../개발기록/Phase04_실행기록.md), [Phase 05 실행 기록](../개발기록/Phase05_실행기록.md), [Phase 06 실행 기록](../개발기록/Phase06_실행기록.md), [Phase 07 실행 기록](../개발기록/Phase07_실행기록.md), [Phase 08 실행 기록](../개발기록/Phase08_실행기록.md), [Phase 09 실행 기록](../개발기록/Phase09_실행기록.md), [Phase 10 실행 기록](../개발기록/Phase10_실행기록.md), [Phase 11 실행 기록](../개발기록/Phase11_실행기록.md)을 따른다. 빌드 성공과 기기 수용 검증은 구분한다.

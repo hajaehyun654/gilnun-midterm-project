@@ -40,7 +40,7 @@ try {
         }
         # Mirror only this marked build copy. Generated native/dependency files
         # and private configuration are excluded from synchronization/deletion.
-        & robocopy.exe $projectRoot $buildRoot /MIR /XJ /XD node_modules android .expo .git .tmp docs /XF .gilnun-build.json '.env*' '*.jks' '*.keystore' '*.pem' '*.key' /NFL /NDL /NJH /NJS /NP
+        & robocopy.exe $projectRoot $buildRoot /MIR /XJ /XD node_modules android .expo .git .tmp docs dist /XF .gilnun-build.json '.env*' '*.jks' '*.keystore' '*.pem' '*.key' /NFL /NDL /NJH /NJS /NP
         if ($LASTEXITCODE -ge 8) { throw 'Build workspace synchronization failed.' }
         Write-Host ('Using native build workspace ' + $buildRoot)
     }
