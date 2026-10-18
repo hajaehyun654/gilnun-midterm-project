@@ -1,0 +1,30 @@
+{
+  "name": "gilnun-mobile",
+  "version": "0.1.0",
+  "main": "index.ts",
+  "dependencies": {
+    "@expo/vector-icons": "^15.0.2",
+    "@react-navigation/bottom-tabs": "7.21.0",
+    "@react-navigation/native": "7.5.1",
+    "expo": "57.0.30",
+    "expo-dev-client": "~57.0.20",
+    "expo-font": "~57.0.4",
+    "expo-status-bar": "~57.0.1",
+    "expo-system-ui": "~57.0.4",
+    "react": "19.2.3",
+    "react-native": "0.86.3",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-screens": "~4.26.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.2",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "node --dns-result-order=ipv4first node_modules/expo/bin/cli start --dev-client",
+    "android": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/run-android.ps1",
+    "typecheck": "tsc --noEmit",
+    "check:versions": "expo install --check"
+  },
+  "private": true
+}
