@@ -1,3 +1,4 @@
+import { PokedexScreen } from '../features/pokedex/PokedexScreen';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { NavigationContainer } from '@react-navigation/native';
@@ -44,7 +45,7 @@ function GilnunNavigation() {
             })}>
               <Tabs.Screen name="Study" component={StudyScreen} options={{ title: t(tabDefinitions.Study.label), tabBarAccessibilityLabel: t(tabDefinitions.Study.label) }} />
               <Tabs.Screen name="Missions" component={MissionsScreen} options={{ title: t('missions'), tabBarAccessibilityLabel: t('missions') }} />
-              <Tabs.Screen name="Pokedex" component={FeaturePlaceholder} options={{ title: t('pokedex'), tabBarAccessibilityLabel: t('pokedex') }} />
+              <Tabs.Screen name="Pokedex" component={PokedexScreen} options={{ title: t('pokedex'), tabBarAccessibilityLabel: t('pokedex') }} />
               <Tabs.Screen name="Quiz" component={FeaturePlaceholder} options={{ title: t('quiz'), tabBarAccessibilityLabel: t('quiz') }} />
               <Tabs.Screen name="Review" component={ReviewScreen} options={{ title: t('review'), tabBarAccessibilityLabel: t('review') }} />
             </Tabs.Navigator>
