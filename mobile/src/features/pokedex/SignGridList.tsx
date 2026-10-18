@@ -1,5 +1,5 @@
-import { memo, useMemo, useState, type ReactElement } from 'react';
-import { FlatList, Image, StyleSheet, Text, View } from 'react-native';
+import { memo, useCallback, useImperativeHandle, useMemo, useRef, useState, type ReactElement, type Ref } from 'react';
+import { AccessibilityInfo, findNodeHandle, FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { signs } from '../../core/data/signCatalog';
 import { signImages } from '../../core/data/generated/assets';
 import { useI18n } from '../../core/i18n/I18nProvider';
@@ -9,14 +9,17 @@ import { colors } from '../../core/ui/theme';
 const COLUMNS = 3;
 const PADDING = 16;
 const GAP = 10;
-const GridItem = memo(function GridItem({ sign, index, width, learned, review }: {
+export interface SignGridHandle { focusItem(id: SignId): boolean }
+const GridItem = memo(function GridItem({ sign, index, width, learned, review, enabled, onSelect, registerNode }: {
   sign: SignItem; index: number; width: number; learned: boolean; review: boolean;
+  enabled: boolean; onSelect(id: SignId): void; registerNode(id: SignId, node: View | null): void;
 }) {
   const { t } = useI18n();
   const [failed, setFailed] = useState(false);
   const status = t(learned ? 'collected' : review ? 'reviewStatus' : 'uncollected');
   const label = t('gridItemLabel', { name: sign.nameKorean, category: t(sign.category), status, current: index + 1, total: signs.length });
-  return <View accessible accessibilityRole="text" accessibilityLabel={failed ? `${label}, ${t('gridPhotoMissing')}` : label}
+  return <Pressable ref={node => registerNode(sign.id, node)} onPress={() => onSelect(sign.id)} disabled={!enabled} accessibilityState={{ disabled: !enabled }}
+    accessible accessibilityRole="button" accessibilityHint={t('openDetailHint')} accessibilityLabel={failed ? `${label}, ${t('gridPhotoMissing')}` : label}
     testID={`grid-${sign.id}`} style={[styles.tile, { width }, learned && styles.collectedTile]}>
     <View style={styles.photo} importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
       {!failed && <Image source={signImages[sign.id]} resizeMode="contain" resizeMethod="resize" style={[styles.image, !learned && styles.dimmed]} onError={() => setFailed(true)} />}
@@ -26,22 +29,32 @@ const GridItem = memo(function GridItem({ sign, index, width, learned, review }:
     </View>
     <Text style={styles.name}>{learned ? sign.nameKorean : t('uncollected')}</Text>
     <Text style={[styles.status, learned && styles.collectedText]}>{status}</Text>
-  </View>;
+  </Pressable>;
 });
 
-export function SignGridList({ width, learnedIds, reviewIds, header }: {
+export function SignGridList({ width, learnedIds, reviewIds, header, enabled, onSelect, ref }: {
   width: number; learnedIds: readonly SignId[]; reviewIds: readonly SignId[]; header: ReactElement;
+  enabled: boolean; onSelect(id: SignId): void; ref?: Ref<SignGridHandle>;
 }) {
   const { language } = useI18n();
   const learned = useMemo(() => new Set(learnedIds), [learnedIds]);
   const review = useMemo(() => new Set(reviewIds), [reviewIds]);
   const tileWidth = Math.max(0, (width - PADDING * 2 - GAP * (COLUMNS - 1)) / COLUMNS);
-  const extraData = useMemo(() => ({ learned, review, tileWidth, language }), [learned, review, tileWidth, language]);
+  const nodes = useRef(new Map<SignId, View>());
+  const registerNode = useCallback((id: SignId, node: View | null) => { if (node) nodes.current.set(id, node); else nodes.current.delete(id); }, []);
+  useImperativeHandle(ref, () => ({ focusItem(id) {
+    const node = nodes.current.get(id);
+    const handle = node ? findNodeHandle(node) : null;
+    if (!handle) return false;
+    AccessibilityInfo.setAccessibilityFocus(handle);
+    return true;
+  } }), []);
+  const extraData = useMemo(() => ({ learned, review, tileWidth, language, enabled, onSelect }), [learned, review, tileWidth, language, enabled, onSelect]);
   return <FlatList data={signs} numColumns={COLUMNS} keyExtractor={sign => sign.id} extraData={extraData}
     contentContainerStyle={styles.content} columnWrapperStyle={styles.row} ListHeaderComponent={header}
     initialNumToRender={9} maxToRenderPerBatch={9} windowSize={5}
     ItemSeparatorComponent={RowSpace}
-    renderItem={({ item, index }) => <GridItem sign={item} index={index} width={tileWidth} learned={learned.has(item.id)} review={review.has(item.id)} />} />;
+    renderItem={({ item, index }) => <GridItem sign={item} index={index} width={tileWidth} learned={learned.has(item.id)} review={review.has(item.id)} enabled={enabled} onSelect={onSelect} registerNode={registerNode} />} />;
 }
 function RowSpace() { return <View style={styles.rowSpace} />; }
 

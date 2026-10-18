@@ -66,7 +66,7 @@ export function summarize(signs: readonly SignItem[], missions: readonly Mission
     return { missionId: item.id, learned: completed, total: item.signIds.length, review: pendingReview, isQuizUnlocked: item.signIds.length > 0 && completed === item.signIds.length && pendingReview === 0 };
   });
   return { ...overall, streak: streak(progress, today), categories: category, missions: mission,
-    badges: { dining: category.restaurant.complete, safety: category.emergency.complete, all: overall.complete } };
+    badges: { beginner: true, dining: category.restaurant.complete, safety: category.emergency.complete, all: overall.complete } };
 }
 
 export function decodeSaved(progressRaw: string | null, settingsRaw: string | null, validIds: ReadonlySet<string>) {
