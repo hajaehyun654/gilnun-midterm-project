@@ -97,3 +97,4 @@ write('src/core/data/generated/content-manifest.json', JSON.stringify({ schemaVe
 console.log(`[content] Prepared ${signs.length} signs, ${missions.length} missions, ${inputs.length} static assets.`);
 console.log(`[content] Categories ${JSON.stringify(counts)}; tiers ${JSON.stringify(tiers)}.`);
 console.log(`[content] Image rights pending/replacement: ${ledger.filter(row => row.status !== 'approved').length}.`);
+require('./generate-sfx.cjs');

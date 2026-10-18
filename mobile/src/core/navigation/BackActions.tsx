@@ -3,6 +3,7 @@ import { BackHandler, ToastAndroid } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import type { RootTabParamList, TabName } from '../../app/routes';
+import { useI18n } from '../i18n/I18nProvider';
 
 type CloseOverlay = () => void;
 type BackActions = {
@@ -37,6 +38,7 @@ export function useBackActions() {
 }
 
 export function useAndroidBack(route: TabName, navigation: BottomTabNavigationProp<RootTabParamList>) {
+  const { t } = useI18n();
   const { closeTopOverlay } = useBackActions();
   const lastBack = useRef<number | null>(null);
   useFocusEffect(useCallback(() => {
@@ -51,10 +53,10 @@ export function useAndroidBack(route: TabName, navigation: BottomTabNavigationPr
       if (lastBack.current !== null && now - lastBack.current < 2000) BackHandler.exitApp();
       else {
         lastBack.current = now;
-        ToastAndroid.show('뒤로가기를 한 번 더 누르면 종료됩니다', ToastAndroid.SHORT);
+        ToastAndroid.show(t('exit'), ToastAndroid.SHORT);
       }
       return true;
     });
     return () => subscription.remove();
-  }, [route, navigation, closeTopOverlay]));
+  }, [route, navigation, closeTopOverlay, t]));
 }

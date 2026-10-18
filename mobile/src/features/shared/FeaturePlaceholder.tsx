@@ -6,9 +6,12 @@ import { tabDefinitions, type RootTabParamList } from '../../app/routes';
 import { useScreenActivity } from '../../core/lifecycle/AppLifecycle';
 import { useAndroidBack } from '../../core/navigation/BackActions';
 import { colors } from '../../core/ui/theme';
+import { useI18n } from '../../core/i18n/I18nProvider';
+import { LanguageButton } from '../../core/i18n/LanguageControls';
 
 export function FeaturePlaceholder({ route, navigation }: BottomTabScreenProps<RootTabParamList>) {
   const tab = tabDefinitions[route.name];
+  const { t } = useI18n();
   useScreenActivity(route.name);
   useAndroidBack(route.name, navigation);
   return (
@@ -16,16 +19,17 @@ export function FeaturePlaceholder({ route, navigation }: BottomTabScreenProps<R
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.header}>
           <Text style={styles.brand} accessibilityRole="header">길눈 <Text style={styles.roman}>Gilnun</Text></Text>
-          <Text style={styles.section}>{tab.label}</Text>
+          <LanguageButton />
+          <Text style={styles.section}>{t(tab.label)}</Text>
         </View>
         <View style={styles.hero}>
           <View style={styles.icon}><Ionicons name={tab.icon} size={46} color={colors.primary} accessible={false} /></View>
-          <Text style={styles.title} accessibilityRole="header">{tab.title}</Text>
-          <Text style={styles.description}>{tab.description}</Text>
+          <Text style={styles.title} accessibilityRole="header">{t(tab.title)}</Text>
+          <Text style={styles.description}>{t(tab.description)}</Text>
         </View>
         <View style={styles.notice}>
-          <Text style={styles.noticeTitle}>곧 만나요</Text>
-          <Text style={styles.noticeText}>{tab.next}</Text>
+          <Text style={styles.noticeTitle}>{t('soon')}</Text>
+          <Text style={styles.noticeText}>{t(tab.next)}</Text>
         </View>
       </ScrollView>
     </SafeAreaView>

@@ -9,13 +9,23 @@ import { colors } from '../core/ui/theme';
 import { FeaturePlaceholder } from '../features/shared/FeaturePlaceholder';
 import { ContentPreview } from '../features/study/ContentPreview';
 import { RootTabParamList, TabName, tabDefinitions } from './routes';
+import { I18nProvider, useI18n } from '../core/i18n/I18nProvider';
+import { LanguageDialog } from '../core/i18n/LanguageControls';
+import { AudioLifecycle } from '../core/audio/AudioLifecycle';
 
 const Tabs = createBottomTabNavigator<RootTabParamList>();
 
 export default function GilnunApp() {
+  return <SafeAreaProvider><I18nProvider><GilnunNavigation /></I18nProvider></SafeAreaProvider>;
+}
+
+function GilnunNavigation() {
+  const { t } = useI18n();
   return (
-    <SafeAreaProvider>
+    <>
       <StatusBar style="dark" />
+      <AudioLifecycle />
+      <LanguageDialog />
       <AppLifecycleProvider>
         <BackActionsProvider>
           <NavigationContainer>
@@ -28,14 +38,14 @@ export default function GilnunApp() {
               tabBarIcon: ({ color, size }) => <Ionicons name={tabDefinitions[route.name].icon} size={size} color={color} accessible={false} />,
               tabBarButtonTestID: `tab-${route.name.toLowerCase()}`,
             })}>
-              <Tabs.Screen name="Study" component={ContentPreview} options={{ title: tabDefinitions.Study.label, tabBarAccessibilityLabel: tabDefinitions.Study.label }} />
+              <Tabs.Screen name="Study" component={ContentPreview} options={{ title: t(tabDefinitions.Study.label), tabBarAccessibilityLabel: t(tabDefinitions.Study.label) }} />
               {(Object.keys(tabDefinitions) as TabName[]).filter(name => name !== 'Study').map(name => (
-                <Tabs.Screen key={name} name={name} component={FeaturePlaceholder} options={{ title: tabDefinitions[name].label, tabBarAccessibilityLabel: tabDefinitions[name].label }} />
+                <Tabs.Screen key={name} name={name} component={FeaturePlaceholder} options={{ title: t(tabDefinitions[name].label), tabBarAccessibilityLabel: t(tabDefinitions[name].label) }} />
               ))}
             </Tabs.Navigator>
           </NavigationContainer>
         </BackActionsProvider>
       </AppLifecycleProvider>
-    </SafeAreaProvider>
+    </>
   );
 }
