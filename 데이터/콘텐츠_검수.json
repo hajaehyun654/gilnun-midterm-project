@@ -1,0 +1,1446 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-19",
+  "reviewer": "Codex editorial first pass",
+  "reviewScope": "150개 텍스트의 4개 언어 편집 검토 및 150장 연락판 1차 육안 검토. 사진 의미/가독성의 최종 수용 판정이 아님.",
+  "nativeSpeakerReview": "pending",
+  "audioListeningReview": "pending",
+  "items": [
+    {
+      "signId": "res_001",
+      "recordSha256": "8d93e15bed66528113281adc80a1619f5e0c7f238c2c8f95a450a9b991439c8d",
+      "imageSha256": "cd80c64b90f8937fa93c209792e2a040b21cf6555c447cd45b5edadc797a694b",
+      "changedFields": [
+        "summary",
+        "description"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_002",
+      "recordSha256": "33a8bdb4ec35d3bd069a57a28fe41f4cf1ee1cdca52ebd254db990c007884bda",
+      "imageSha256": "f1c5f70480eb40c17fc9bacc75dd938afc4d19ad171cfdc40f4103cf8955b524",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_003",
+      "recordSha256": "1f9679f41796df81556b0bf2a30af0ddaefbe1f5fc17486b366a08f668cb35a5",
+      "imageSha256": "8603938b2bf369d0cacad5ba9361e572adab4d7e1a5f9fc9b7805143004e6f57",
+      "changedFields": [
+        "summary",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_004",
+      "recordSha256": "862b96e0fb2ce377ec5cc67b875f0888204b0b21077a8e1b08c4a8cd63017168",
+      "imageSha256": "388cba26a60c2ffc928f94f4e70f346ee366980bd1a99d7293b574795244447a",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_005",
+      "recordSha256": "29b063dfefcc33c5f2d142d1e1c598897fd9b1cbfa967de7508ad51133291846",
+      "imageSha256": "a0d3f19cf36c876004fb598ad625610893037e23eeccfe2b5c1fe84c28423829",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_001",
+      "recordSha256": "85d82c9b03288dfa435112954d77274770dc0b8286fd8048a5740b8cb0640c11",
+      "imageSha256": "be63895e2d1fba013fa7da304fa6f0a74ca3ca7b7f6274ee741f4c0e8017e263",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_002",
+      "recordSha256": "d2bf615a07a9a177ca81b68da08bba9c6b62a96a70ef6f9e52b3707fec232bed",
+      "imageSha256": "75c706f4a02805149b7e339015ef3d419f36f3075f4db5a7a71ec391d9e40916",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_003",
+      "recordSha256": "931e4b8412fdc1fb2712387020a5bba6e8a9bbdce415e962f3c3b537a25396e1",
+      "imageSha256": "dc0ef6c5b79497350acf4d5ee790d8bfbb0ad26cc17ae8f64e8cb311d2626811",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_001",
+      "recordSha256": "dd3c4bf517566791ca5db9eac5c0d1c61ebf98b7d99fd8c72b8cd793c0ec747b",
+      "imageSha256": "b48cd69e8bd2d03cd0cd34e9f478a8f68ed00c38844db0295ce172bec933dae8",
+      "changedFields": [
+        "pronunciationRoman",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_002",
+      "recordSha256": "e25941c2263a88558979ac26e5829fd7311d4812d1cec19b72c9ab5a60102aec",
+      "imageSha256": "927c88d5e9576ddbb658bc5753ca72e5355fd3802da5a984abff41860a98a064",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_003",
+      "recordSha256": "90e02fb7320c04ff3fb5162697258fd26012ea1dcb28059e62bdd168a013b9ca",
+      "imageSha256": "4e12bfdb9cb4bf39c722bb8a44154878b89eb98cb9af3496f294112f7e233db1",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_001",
+      "recordSha256": "d2dff26e9805c8b62cedf02152441a5aa81b20105481ec0f8e773dbbc3d6d421",
+      "imageSha256": "e0f70c142836fb02721b6cc80aa365aed827c66c88e69931f7b0c1976bb88262",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_002",
+      "recordSha256": "020055deb596266f3dc598700a276993cfb400a74ea91752296a61a18cd22b84",
+      "imageSha256": "6df455e6e5fa6dd378a39c99006ec0eb10839bbc2a2745aa9c4db4c588ef09b8",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_003",
+      "recordSha256": "bf53f133a2d53741ea51ccab31b86844dcfdf70cbfc0abfb40b4b65d1580c84f",
+      "imageSha256": "c16f6b21bf30d71fc01d5674a8c0a15feb634021cd5fa0c1051ac0325cc2b13e",
+      "changedFields": [
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_004",
+      "recordSha256": "d6368b1867ea28903c07e0ba4057b4e9192943a5aea0c31a1192ad2f77a4d2cf",
+      "imageSha256": "c81d9797d5b2f2625451a35916cd7951eab1880b2166660fe5a7a433ee1f1181",
+      "changedFields": [
+        "summary",
+        "description"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_006",
+      "recordSha256": "5bf405d8485e119fcf11d45b79b9e4d589c4ee66cae016784c6bd6ff7f19a6d7",
+      "imageSha256": "092244edc602117da22c15aac8e44fc03b4aadcec846f5060e2c1140e4f89857",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_007",
+      "recordSha256": "14febfd71c930cc1141588890a949a9730eebf3d407fbd6521f73399c7314605",
+      "imageSha256": "adc918b0ad810131e1613081e4b431d1244fc70795d1e6c197515eb2eb8df90a",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_008",
+      "recordSha256": "1b994495e5e3274fda5060b8c68991de4a452b7807d0329196ebce6b36c74c08",
+      "imageSha256": "4a279b50edb2e5faecf030cfb414589f3de16b622dd7359f5cfa2e74e2e3eb4a",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_009",
+      "recordSha256": "84cf38e08edffa9b6c3ddc9274c83b67474f2bced4d81c80bd8e844e6a2da1b3",
+      "imageSha256": "f08f4aadf4b13dd45dbd7a08b7faf92598ec0010ba99837810c8021933423e93",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_010",
+      "recordSha256": "bbccf9d51939985d48483d60d5ae9fec5b08bcea396ea10ab307b7fdc1067a44",
+      "imageSha256": "4c117e61f16cb2cea772fd0907b97b975f42c023535a72ac2846e144b3620003",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_011",
+      "recordSha256": "3020ed065080e6ebc72aff9a1800b04901a5a595cb8d6adb8a305a77bed3c576",
+      "imageSha256": "bf6d33ad40402cc3d0a8065499e325e6dbb5952103cae848b2756c258f14b1fc",
+      "changedFields": [
+        "pronunciationRoman",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_012",
+      "recordSha256": "01e27ab955451c68c1bdee82232813671f42b46b3a38241b570f8d07d114ff25",
+      "imageSha256": "8db00092d5d53a4cb9e724f8ec0f3e287a5cf9e52013ee88612cd14c4f26828c",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_013",
+      "recordSha256": "e1737e2ad05dd177b25944055ec0ba9381685df1591654c30cd09ebab0883771",
+      "imageSha256": "4ed6c731b7fbccf5795bb9b0205ae52382a9270e3067a00b253329401cfc7d83",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_014",
+      "recordSha256": "d410d52f965ed94edbf36a06356c0b8bc74fdf353debae6ff22d9804825d3d96",
+      "imageSha256": "f146645b886e3cd9aca5c4cee6cbe73106e17375ab5843e51874675e5d1c9709",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_015",
+      "recordSha256": "7d9bf257d9cac6ada094f8548728651756ddd5b94a8da3def374e188968ac500",
+      "imageSha256": "ca6a9b1c168e138c10fff8baa7cd71d6a7eb9f4097173a41f33afebce11a299f",
+      "changedFields": [],
+      "imageStatus": "needs-clearer-image",
+      "imageNote": "골목 전체에서 황소곱창 간판이 작게 보임. 카드의 중앙 4:5 크롭과 1.5초 퀴즈에서 목표 식별이 어려울 수 있어 단독 간판 사진 권장."
+    },
+    {
+      "signId": "res_016",
+      "recordSha256": "32cd5089608ccfc50da93fb98044b5d52719643dc98a7dd9abb22f9265dafeb4",
+      "imageSha256": "97d702ab57569281cde8543313f1315a64826f488035d33be2643e17a5a0bd38",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_017",
+      "recordSha256": "c4dd34c0b0a183fb08eec58e710dd87236b4a1cc9f1d51bbd49e9c3df6a09e05",
+      "imageSha256": "213fedb92b945c9c739f8113b92f0b9033c39f5381630cd6883a79f5baebdbde",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_018",
+      "recordSha256": "29f82f90d203d8a001c5853f7996add7a264aa0ae05aee7a31701461e1962121",
+      "imageSha256": "aebb0b96d4de8e07f4f774ad724cf6fd2933868bf797b030d0b25d4555b89916",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_004",
+      "recordSha256": "5e874c31b8368b845f9d200a878a9fb11a7cd6ce18dc7030ce811363f1dc021d",
+      "imageSha256": "dc482037da5ce77bd6a9612c8d45cae4ff444db6cfa83602d0ead434bb285d2a",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_005",
+      "recordSha256": "3f96283584ebe5fd1ac271fdf0b485b2b8e1cb8fff0d29c5905db581946f9e56",
+      "imageSha256": "0a01d28de0829cacc6be8379c273f80b15838121650fdc46553859701fe17c98",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_006",
+      "recordSha256": "a0af8c5124bb25e6756b5bbb7b21c12d2123e81db685ed426bccc103e69c9d9d",
+      "imageSha256": "9fda975f31fafd06a94f9c0f2fd772af474ed7dcbef5fc86660381f79dcf6b58",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_007",
+      "recordSha256": "49a57e5ec646e0ed4e051293c98017843ca767d057147e763d389c6b1b220038",
+      "imageSha256": "3bc454dd293d3d08d539b2a4999ae3079b7d44af5d1ac95ab098f08bc8a23a00",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_008",
+      "recordSha256": "e532a246ba3a0784fcf97b76f18288c276c9c90aee1c29c7f10ea74cf981228b",
+      "imageSha256": "ae41d55164d4576c601727246266db469fc23f3e7d81b36d8d2a6c4a43974c8a",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_009",
+      "recordSha256": "acef56eaa98526533fcf0a389f7f4c802d036cdfb8603181ebf8c233bc819d3a",
+      "imageSha256": "79aceff0d817df53b6af1fb3c86d168a3045fcf79b58fff01838477c89fb9f38",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_010",
+      "recordSha256": "02acf023c6b202fb89f6a1881ecb86063497be39de44001a6a93be5ea0adc1fa",
+      "imageSha256": "9028eaba4ad9063b6b41d9e76f6427d5ffcbf504f47a5f2141be0b342aa2dac6",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_004",
+      "recordSha256": "d80ffc3c373dbc7d854a928a5cca3e8fb39a38c71e83a7780cdae53bdf76ee22",
+      "imageSha256": "25a2ae87924f8ebf977efdd33a3227a3446f2a6eaf6bee0e00aa3a7a89f77359",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_005",
+      "recordSha256": "d3b59e3420e347c698ba4305a4af0cfe250c86e608c4702d4dade01b488b8110",
+      "imageSha256": "4ccfa1d5a1426eeb00ed782a2ac258b5102c04aabdae9dc335687aa26f3a7846",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_006",
+      "recordSha256": "70156595a0e46d97b146b69c5769cabeaf9d761197c84a3cffd7d49c9195b09f",
+      "imageSha256": "39c995974534856187365560ac185ffb34b860bf49e0ed2ab54accf6cf014b35",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_007",
+      "recordSha256": "31aa62cfcb14f2e106643a48e62ca1ab33b3dfc90e22c21b5f5f2feee2121909",
+      "imageSha256": "f488305ad2223a157ca712797f5824f06ff3ba93c7f3f888666a94e5d5fe16ef",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_008",
+      "recordSha256": "27f1b45c4dc344adc7d55ce26875f838db275c93705cf63f9a1d0dfdbf60acb2",
+      "imageSha256": "97383bc54b914959e9c1074f57eecfb072f4b44117aa362b0cf9ad49b5b5cdd3",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_009",
+      "recordSha256": "13e8cb25d6a907cf5142f074fe178712c573e75ba3d5d52fe3e4054de460ea31",
+      "imageSha256": "472295f1ccf962c9427f61f9cb29939e91c270c1f14b221ce9077a168500ba7d",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_010",
+      "recordSha256": "b71fb84b51cc1aaef8bb62755327ac1eff1052786956f929c9eefced5767f336",
+      "imageSha256": "af977329022546019dd62a977ecc98999905f2e5136d6ac867fa92ec1a2a50a1",
+      "changedFields": [
+        "summary"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_011",
+      "recordSha256": "d8ff32ec40d19c2b0832e4b51eba53d7b09b10cd36ca02399c2a0305ff389143",
+      "imageSha256": "5f7d694a21945ac6404e11b69f55abc31572ec0d7a10991af09126ed41634b58",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_005",
+      "recordSha256": "62cb83a4ae94e4b44dc920714716a3de23df35e7c879792b05a855d1cbbef947",
+      "imageSha256": "35fcb10ee164b6a3e604ac1398d4285d75e083c8dad31c5066f2c01b1626eee6",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_006",
+      "recordSha256": "423f6a69815b4a793e73c8e529fd8ee862b98bef0a2d14e142bfe152a2e2c3b0",
+      "imageSha256": "2504b8449226099e5976e2d73bd2e76f5f5cb3596e70b1a1097bb26030f249e3",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_007",
+      "recordSha256": "9e5077ceb9dcb7380939f6d41723866496228c18d564a7fb51c9cdc0c421ffdf",
+      "imageSha256": "36d5bc2aa4a30b12229ea83b66b2fa123b9b09df2001b6e5c7ceddd1d315821f",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_008",
+      "recordSha256": "6972a2d01abf54c240015b5b967547b1d41754e6b5502e21e1a2f5c36a40171c",
+      "imageSha256": "79d8c64d65021dec3e19fe89ff3114958913f700f3700b7e4ee03827e1440bc1",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_009",
+      "recordSha256": "b782cce79c579f403058b7db5a57835bbf8018850ea7e29c0d7e2279b95e9826",
+      "imageSha256": "a40f200e3679f6cdc51549f5983dd6897956200098de7862ab66153454d0d81d",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_010",
+      "recordSha256": "d3c939f387547954914e77fef6efbf5c992383d40d0dee61ec2a95800f4bad9f",
+      "imageSha256": "d456352fc827d0c622dd3e84c4042f4a769204258d338d730163dd7640c4ae3b",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_011",
+      "recordSha256": "4a5d9a22e0b7a39ec21b00dd90e27510689e5eac1db1196214ff4e7ab605937b",
+      "imageSha256": "650c678e75fba1da50f73e206517c4ed07f6e326a9f76d2aba5f645599465812",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_019",
+      "recordSha256": "9011a1abe1e8f417a9413fa0df2bb3c5475327fb515bf0f118cf8404deadb4f5",
+      "imageSha256": "7d543b84e77c509bac3ddc15de497522f2cea1435553d367b55f51f83f2214c8",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_020",
+      "recordSha256": "7a4239f00699312e802a0f01cc1421168658963c0d772f52b5d0bc105a161b94",
+      "imageSha256": "6f79e7900ea0d24cc06a861632f164482fc18d0acf23d0e9ba73cedec2a15f28",
+      "changedFields": [
+        "description"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_021",
+      "recordSha256": "edd53ab80ebbbaf11fc42136e7d558457721680a6afa02b11e137e17bf9f2d58",
+      "imageSha256": "df2bf1a6f6958a0dfff987e98f4346db930ec81ab816029f1be26633adb87906",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_022",
+      "recordSha256": "30188330eb2930f0a988c5790ea6c681393b56132e000c80dadcb20ec5f14824",
+      "imageSha256": "72fbffc58b47e7b081b09f1160101503dfceb2872f0a29bf515e67a680275502",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_023",
+      "recordSha256": "43113b74c0e58ea5aab32226824244a87e46fd228c976d8cfde741b70d891c74",
+      "imageSha256": "08cc4aa97cbeeda0adecc74645ff403fc913c72ad1dbe552b603b712cded5ed4",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_024",
+      "recordSha256": "e41ad2eaa154aa4da5dc4916a597c6d144e4c0f1926a4a0cd2c0a48f45b8f1a9",
+      "imageSha256": "f7b49de70011062e043953f5e43967980afc97d96a06380159347f9ef20ccf55",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_025",
+      "recordSha256": "962cb14630a4613fac12fa1047366061ab077448205f897ef71ca8c4e2057339",
+      "imageSha256": "0ca3b2e81f5ada5cd9d2a23176d6096a452d5c69a96423ebae6e33d49e9aed17",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_026",
+      "recordSha256": "b7d0f7920cb25bdd7b1f15ba873605b070a99e4c43a8373b723b2865281693de",
+      "imageSha256": "103fc7807bfe3323a7c847d22c2bde4f9c42f65f0f282da42541d150077c1055",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_027",
+      "recordSha256": "db26d5f9470fce78442c7dc885d0ef950839152069d8e597674cc078410d07de",
+      "imageSha256": "128d55cd19d6845312858f26474521151e438502ebcbbd3dd2014b71bce23bc4",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_028",
+      "recordSha256": "b5929ee3557a0abbe244286b0ab13da63097de99c0dc5574ff9f2c90e7744995",
+      "imageSha256": "9b1e6d1fb97f9b3169b053a4ff35396c171b0e8f698617ea4f1326690b3b9e03",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_029",
+      "recordSha256": "40c894357ad8b6140b683dfefe759aec1eb70167ec60e3b9d87fc35ff5e0d52b",
+      "imageSha256": "2a5fa1fd3d58da66b9aef8b047aabf06c7eb4c0cb2297a16ff5dd90f04ae6eb9",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_030",
+      "recordSha256": "18095535ab3dba58ed1533f689bdf20aff3bd1bfdd0bfb432364a18e80393435",
+      "imageSha256": "90abea3df16a895f650e23ebc28afc436d978db710af3f3a3e320500238d5501",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_031",
+      "recordSha256": "a9043335546f36d4610fe10e02790a90edfdba6e0f323e1e05896b177cb2717d",
+      "imageSha256": "9c29ad7c2aac4dd521f92605d9124d7747720b27680dd0c7712b06136b4981c6",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_032",
+      "recordSha256": "d8f5e90649cac88cd904fb7232343ea21eca66f464eea9b5201202fe5df8ecce",
+      "imageSha256": "994c7e1202ca649734dc8b21189070201c702d52f70d79267c028177652fbabf",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_033",
+      "recordSha256": "79c9af2180e0388e0dc294c8072d201b064846a4324db2a9d2f2a72323cd841b",
+      "imageSha256": "100c27010563d24f31f3c844f8dec5bb14d74e1c0a7da0767d20fcf2a558c258",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_034",
+      "recordSha256": "de5ef58b50fa20120655df5e1f9533bd98d10897f99cb3f05313d3b97f82fbdf",
+      "imageSha256": "39ffd5b61cde0e4ded23013422de2d19509952d3e8c4039d9c43a15559d3b663",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_011",
+      "recordSha256": "2efcbfd4588c71f939ad1257a21e63bca228ba0ffb183bb708c10f43ec3a7826",
+      "imageSha256": "b44d58b2428a6d72e976feab38c8ac08e700ab447d4dd5d87f5673774c25318b",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_012",
+      "recordSha256": "8f8b9eaec4ebc3ce50d224010bf4c9135bd5653db0f44af23d2fbb3ab872ec3a",
+      "imageSha256": "c8ca25eda29844ae9d9a5cda5052c9f097b39eeaf2ca379b70223d5c18f5c6c7",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_013",
+      "recordSha256": "6c8c394570f5bf5ea3f06388faf61968a56e727d217f6ac62fcef021657cc407",
+      "imageSha256": "b7b7edf370f628494ce223ce5e0ba72b012a3e24150dc0eecb56c67b4b977d71",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_014",
+      "recordSha256": "4f6ee113d250f7fb1111dac73dc9c4a8e9832f8493ab997c6105332a591b9c64",
+      "imageSha256": "85d365c101e1ef93a5e1285c7606e586e7bd5e34f9fa95aa110e0ef63f3a8000",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_015",
+      "recordSha256": "0ce4031ec4f787afc36a22e93128a7e3547b1ac371ba06318165f5ab10d57373",
+      "imageSha256": "40c8ad6005a81cac1c03e5f76010771c01450e774d99d349c1e694d90a67a097",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_016",
+      "recordSha256": "6ed22311c62adabd81b518f671d0f1a3ee8d6371ec8a484850b9740652cacdd8",
+      "imageSha256": "e93f66b385453758e89011bf5ca0c2627ae838a9f46031fb2e8cafea023e82d3",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_017",
+      "recordSha256": "3b58676a854eb42359be1733d6bf2006b97de0d006c9298208efdcd78e4c3162",
+      "imageSha256": "8d6b78205d6ab24ed72c972e81df8cb0c22d953ba71949974384e8485d99976b",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_018",
+      "recordSha256": "368f6a6f49c1385381c2bbb0cc864ac9a1709fb31903ddffaafa423f445d4796",
+      "imageSha256": "e3144011762f3f80a61d2b9359404c380ca405f9a0197a1db47fa22fb98eb567",
+      "changedFields": [
+        "pronunciationRoman"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_019",
+      "recordSha256": "25bba603de3cfca24a930be18a0fb0026f3393d4a81b60ee6bd806089f1bed91",
+      "imageSha256": "c2c2e297c61b9ee33b919a5da1f8f77ef7dc7435720fc31df870dca6156ade2b",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_020",
+      "recordSha256": "9cf510163afb7f962e70a008b210db87499c6707d046da248bc0fdb2d9397927",
+      "imageSha256": "6260048023d66746cc4390204c6e8cc348cb9f56cd8fdeca99827b7e4cf6a8d9",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_012",
+      "recordSha256": "7cc80fbaf8a3d208396a2a72d0d6df678fc87d348fcb9651d3ba9e73ea1d2c13",
+      "imageSha256": "c32c116782546750c9d0886596fbba8c3336272d06a7973be7f6606222b2030c",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_013",
+      "recordSha256": "cafe124448c3df1fe2a4a4e4d0f3531e336dc4ee763b5b761401053412d4c7b6",
+      "imageSha256": "c387c387681f29cbcb99158dc74bf14fc40bade3c14134ae1d08fa8bd999a174",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_014",
+      "recordSha256": "9027348c0bc17608446809776ace08edc8c750803e657277edaa60440bfc5a23",
+      "imageSha256": "f1cebd9a340a4fa741b9870ccd298aff2f710e71e5a6bea247dcdd956e190154",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_015",
+      "recordSha256": "8ce6e01c4cc51f127e71dbe607e7ffbfe4a027f344edb12023d87cdc500326ca",
+      "imageSha256": "89311986bd85b5d441c4ed24949d5c3913198c6be360d269a4b44f667d60bfc4",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_016",
+      "recordSha256": "506b3acbb906c74399a10039949f68b75d895ca756ddaa91d0084cfb39a265f1",
+      "imageSha256": "da1ad85a27164572ccbd85c8dbc363f31757b01e1811b306ba574e9eb7d98ba4",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "replace",
+      "imageNote": "음반가게 LP&CD 간판만 확인됨. K-POP 굿즈/아이돌 음반 전문 매장이라는 설명을 사진으로 입증하지 못함."
+    },
+    {
+      "signId": "shp_017",
+      "recordSha256": "8b24ace97ae976c32b8180f1fbae858977ff137643f6491db95859f94549378b",
+      "imageSha256": "ec7f5956fbb906ae6e1dbf26ddf8904d1f675f5e9da79b481047dd463fb2add3",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_018",
+      "recordSha256": "9f22f5436f6339ea028511f0f7dc71503915ccf96fa6f8b5a37e5811bd6e079b",
+      "imageSha256": "6439b47cc660852eac1ba4abe30f8ddc5359cf16911abd628a10d195392cb8df",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_019",
+      "recordSha256": "3eef5414855de2a68b956650c502031c6e58ac23f895ae3b14b026581df237b7",
+      "imageSha256": "2c4e04c208af0f775adf4774fc89d55a806a4b275b8d2b2171a25c15f13eeb93",
+      "changedFields": [
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_020",
+      "recordSha256": "4b984c7155bc04a62c9185e237749cb2ed540dd46152d00edd8fe769b9fdb219",
+      "imageSha256": "77abb47350211dba2781c06c466a16b29cb793e5cb2fad1e20442cb354d555d3",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_021",
+      "recordSha256": "ca03e12108465d0ba43a87d284e776ec91722a135bd3a070cfcf516465d01657",
+      "imageSha256": "ef6ffa993dcea8237d9e24e4e50bdc077a735aeb9b9a01ed629fde1de4aad130",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_022",
+      "recordSha256": "c63dd2def5e8bea660c6edd092f17cb5caa0bac5abf7a5c054f24d3782804231",
+      "imageSha256": "e4e8b095658b8544210ac4809c262170cd8d83da4ec5f0a882eb49813bb4bcc2",
+      "changedFields": [
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_023",
+      "recordSha256": "51e0166fc7dc347ad03c9aae154f00fe3c2e24310eb4f3a0fba4e812e491ae4f",
+      "imageSha256": "706c09bcadfcf2a79b5cc861d3feff8340923fcf0dd557d141dae2a3276579cd",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_012",
+      "recordSha256": "4c420ce7a3e99c3a67c641cd43dc885136b874074ad1b5ecbaff2110dac8a60f",
+      "imageSha256": "02f664e1373ad86cf6fe2f6cbe958e59c2ccc9738a56b8c66ee3e8de98fbca45",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_013",
+      "recordSha256": "72bbb749a914725d908a82782d03c297e6a2c15419e767c12a73c7a41032e30c",
+      "imageSha256": "7fb339121387702f388378f83d27a453adfa09aba78a4c2ee04ba5523b3f09c1",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_014",
+      "recordSha256": "b25073253f184dd64b61d3e37a7612c44bdbde38ff9e3d333098cce82ddb0323",
+      "imageSha256": "a4ebf2ae4e5e12f75c69bc433e95ce5ead1785a7aaa23ae33d005dc2f8592a8d",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_015",
+      "recordSha256": "b01ed0c3bf4018a93208a5974d49b06a3c6f31560ef0064bdb82a30ea5891596",
+      "imageSha256": "d2b2bbc89d430c2358819401d1219c42fa4e288cefcf4bd53315e5a98f056651",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_016",
+      "recordSha256": "73f47c83df474619c317556b991563c570dc67c7b6176116651ad30a254c3688",
+      "imageSha256": "2d8b9b1f25d026afc75d54de00d482b19e92f0466bcbb3954d7318b3eed42578",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_017",
+      "recordSha256": "5afd6b22c7c2cd0ab0d44319480f0d31d41a1e5c765aa3f47516dda5d2e9e535",
+      "imageSha256": "f56c5b08c25b79f9915257210a633acd07065f9380d3243eb5d70778727ac71d",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_018",
+      "recordSha256": "196808eb4055ff15bc5bb22c36cf9f5f69d3888ab5d9520e60b37fbcd468e658",
+      "imageSha256": "a0dc7114f1be0233abafa25b43a7c4935aeed5d8bb7a15c433371c1b65448f9d",
+      "changedFields": [
+        "pronunciationRoman",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_019",
+      "recordSha256": "3d1e9166fc0730083cca54673acb9ccb68b028ee6c653a0e4821448201540360",
+      "imageSha256": "2a30f30e3ab0e5c9686dd6bc3e5c5245f2c4ebb67dc3000aa85bd630045337c0",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_020",
+      "recordSha256": "fbd8c54063ea534d4c228fe62cae272714a8e5c8d34d892f85b0a57ff2446e5d",
+      "imageSha256": "615b66b53ec81497cafdb0a03547aa1dc5ede2ec559cbd0bf44712a569740d41",
+      "changedFields": [
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_021",
+      "recordSha256": "5ce6c902eae688a947e63421d18294b70bed44c5f175c98f44147be9aee67da3",
+      "imageSha256": "d6eff306c213b7a550b4819bc2445d5ea86cbb629d2ee8fbf3cbc57185bf47bd",
+      "changedFields": [
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_022",
+      "recordSha256": "a55582447dfae3f69be437a075a24b7d7895e2f25751560772456953bdb6702c",
+      "imageSha256": "6f64cb74a48a56023cb90f4ccace77b444f4c1842fcd5e2965bfc9578f819b99",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_023",
+      "recordSha256": "581c5cfcf5cbe015e98930dfaabd9830226f8eadad902a2e23872d5e235adb5a",
+      "imageSha256": "a561852dd1a0eeaa6a9410718c43f7fa01ba2e653b4a3be86e42c8d6d1fd89dc",
+      "changedFields": [
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_035",
+      "recordSha256": "c7446dff754ed139ca7ff9090a2204f28fa7c02164a24592c49f2a522e7ce277",
+      "imageSha256": "b1140f306197e1dca0de1960a9c8062645f889cc19dfdfa405d6df1ef4fb5cbb",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_036",
+      "recordSha256": "8c968146c6523de67014cb35df27b1b147a7353c7def78acbeeff4585549d339",
+      "imageSha256": "c62d0c3561c3c68830aff68864f0b110c4d8ecb5bbeea49223c31ebea3213c33",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_037",
+      "recordSha256": "dbdf742a46dd063686ad0c11100aaf887a60e039adb36b7e16d3a73bddb536bb",
+      "imageSha256": "6233f31c8dbcc197aa04dfca1140adeef8fa66f7c0328d381a0e52256860971c",
+      "changedFields": [
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_038",
+      "recordSha256": "3c1032f9d7be092dbda6e358af5a0cf3c4506e556b3bf7c0a413e5d13b0648d7",
+      "imageSha256": "a12773636cdb719095223372d55868c0d00c29ded65cbe32ce373717af04eeeb",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_039",
+      "recordSha256": "b62c49d6b36422a1ff12e6fde9102ced566e7c3266d39ccb466af73eea343c56",
+      "imageSha256": "2e3ce40b5f070de5db9c885221eda5bc710f78f9f61da0ccee7c99556ec41d9c",
+      "changedFields": [
+        "description"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_040",
+      "recordSha256": "367db57154de53a1288a5f721f37e714a59c21fe30deb818ecf84e9e4e548571",
+      "imageSha256": "5113076f66233d9ae50fbaa40d59ed48cf7f6d8b55162c1ed48b90c35fc87e69",
+      "changedFields": [
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_041",
+      "recordSha256": "844dad9fe26008a3cf189e3499cafd15fabe0d5c0061cb299b31fbd6bcbc33e4",
+      "imageSha256": "6870dc76ab02a5e37045f5dbfda4f14636d4d8290c8d608537237bc193d849bf",
+      "changedFields": [
+        "summary",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_042",
+      "recordSha256": "0c50363ef8d6ccabd0b4648c2eefa7f2b297d30ae45f97625aa2b6882400d2b2",
+      "imageSha256": "f22045d39224d499328fdf0a88134fd0bd9bb74fbef89507294024cd7754c300",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_043",
+      "recordSha256": "ac0e3c7daf2da22572bc9ba98d34bab86d99c2e3412ca259a9022af183bd9241",
+      "imageSha256": "cab2f749dca975d4ecfa2039ed6a3e3a1b176a469d7bf3455adbad3aa502dc8f",
+      "changedFields": [
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_044",
+      "recordSha256": "a7f1a8de724bed4c0c5aa969d9e0fd65e99738e9d59cdf56d592da09d2e55b31",
+      "imageSha256": "840fb43347f1d153cb95b0152ed2b2ed1c7816d1fd33c67d8d621481d8f6f0dd",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_045",
+      "recordSha256": "ac75b97410d36f1626f33b6708fa0856c0d8cf821f5a392e25389ef6c08c5d28",
+      "imageSha256": "7d73a0eb045b0309795beac78a1cfd10469d4e695088cddcdb4f1057aa6e5288",
+      "changedFields": [],
+      "imageStatus": "needs-clearer-image",
+      "imageNote": "현대옥 브랜드는 읽히지만 콩나물국밥이라는 학습 단어가 큰 글자로 나오지 않음. 메뉴/업종이 함께 보이는 사진 권장."
+    },
+    {
+      "signId": "res_046",
+      "recordSha256": "5b3c8d3b870a6bb9fb94db16d22a749140acdfe59be015bf369ba97105e52383",
+      "imageSha256": "975020bebac0c375c85c334ffb9cce739ae5fedd1b739f71636126392d10dcbc",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_047",
+      "recordSha256": "b53ebb00b30ecb6dd018a0af4ce561ab559548be16dfc677cc184aeaaf74e1ad",
+      "imageSha256": "995ab717246f916dc20a479d02663ea37f2cb6115f315492b8a0f851680a26f5",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_048",
+      "recordSha256": "8edbeb10fbf7ee3724e7bc4f2db6f2d48583d5855e88865dce01387db472eb31",
+      "imageSha256": "86fa8e05827cd2a3080991104ce4496c69aecd0b890ed199e5b482eebe3d53e5",
+      "changedFields": [
+        "summary"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_049",
+      "recordSha256": "98832f1543a846f91096a053d515159b6719081f2948d7c1c4f8f41c50c651da",
+      "imageSha256": "952ec0b5dd82b0efc69b32caaafefde035c93ace1a363d7dffba7dc43e072d2b",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "res_050",
+      "recordSha256": "078c1804935f38bae31d89f6c820eef503f883a99ff85910ea40c3a38d468d40",
+      "imageSha256": "8a02525112532f381a8a3a03a9d6c1a0c3a6349a9ff2d6c305ab092655592727",
+      "changedFields": [
+        "summary",
+        "description"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_021",
+      "recordSha256": "a2f20f010d815eeddb6be26aa1d46bf4da6a436755d00280bffc502a94830a86",
+      "imageSha256": "2cb46dda602dbc7d5160d9d4aba02e7d9cf827f63a3324b9455efa06da847044",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_022",
+      "recordSha256": "9cbe91e5e795994a8bf0aad9f913d504f8042a5c97003f26a0728de736d6c1f7",
+      "imageSha256": "8b382469b892f59872aac81d1a75ed46806cee0ef4b95aa8747a62ab8dc641d2",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_023",
+      "recordSha256": "5e75f225f073ac403e71394ed2feac9963331ba60739cf6dbc8d0847f1c44609",
+      "imageSha256": "c23e17f60624f0cbda194fe764a56b3e6088354eb82e932ae10d541f00ec4256",
+      "changedFields": [
+        "pronunciationRoman",
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_024",
+      "recordSha256": "469dff6925265185e79c6598a3183016faba39033fcb26d39442590d4513c419",
+      "imageSha256": "5817313cf54ffd9a4fb2817bcf28c36e945598c4cc17887c8de721bbe1d33580",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_025",
+      "recordSha256": "c8af5ef1a755a9a64ee4cc8e03f36980cdb2efe845f88b29888a4da6b4b7f720",
+      "imageSha256": "57ac07b4eceb47ff1cb218335e86183360f95dad6401ea1f2d27433d7b8439d7",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_026",
+      "recordSha256": "4d2b457962527788e4276d533e6b87ce7a45a259983cbe7bad3a9311794f82ba",
+      "imageSha256": "d4169c4720090e57992b8822d00356cdedc36906351767265b3f56a5ed77b6f4",
+      "changedFields": [
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_027",
+      "recordSha256": "3af83c6838c58c223a6427c5e7d50667fc4f260f47cb653df4d56579e2c6d53e",
+      "imageSha256": "7e1f5540d6c66f5a4fe0c23d0aba53fdd8d3c21feee008b91b22c87dc46b3563",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_028",
+      "recordSha256": "4fe7d9562b94fea9aa5754d2102d4b9e6832d3a9b144f93aa4d568d915c01ca7",
+      "imageSha256": "6afecda4448996b589ab6a8f108992d23c70789e952fb1956e910b07d3973156",
+      "changedFields": [
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_029",
+      "recordSha256": "33c2be9e44f12d34c6e9ec30f087ff2be313acee95cb331a4a996a1e460b85bb",
+      "imageSha256": "cf1db7fc7f134af094b322c66e46f3b102f04e6d5472b4ca5ac437225f0f476c",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "eme_030",
+      "recordSha256": "5d229a88ff4cfa7d346abf88fb711465faae6a9ce46a7823ce2c4edbc5eacfbb",
+      "imageSha256": "8777f2ee46f772feae319d378b6872eb4cd17ca29ad38c48ebc8d7b9ca1bb900",
+      "changedFields": [
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_024",
+      "recordSha256": "1b9b8c61e235bb8278c0e53fa05fffdb2231d5172e54a0ffbf550d645d0c4dfa",
+      "imageSha256": "690baacf987ba137d58be134ad62ace6409715e4c9f3bef3ebb27999074b3f0e",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_025",
+      "recordSha256": "33c737d9278920d74dc22f74a3b55e45b7a8474a349254923d55d48b3a2058b4",
+      "imageSha256": "31d7d8925e7eb64d95c46e466c96af160c98a9884d9da12416da0d2469cc9f23",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_026",
+      "recordSha256": "f07bd7c47448bb03f4e01a3f6da205cfbdb4b03fbf56cc2e2b0f6278bd5868fc",
+      "imageSha256": "e8e6198e6b487388b9a953d8ff335d3bf91df821d284517aeeb776aca53cb5f4",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_027",
+      "recordSha256": "aa9d0ec502074482cbeef29050b4112a3de775a08a8e5c97b243cb897b187708",
+      "imageSha256": "fa31088e5bd2dcce5fc64b31d96be10f774f34d1f44408616695905c0e75632b",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_028",
+      "recordSha256": "0a90e0e381ab90a32925698c27f77abe70b8e366932d30b3d84b2c1f44643a30",
+      "imageSha256": "baeec9e43b74d5acccd31116cb0f6ed29c4cb7524759276e9be16e5d7c680663",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_029",
+      "recordSha256": "ee2d665a74780c53082b65bf14ff213dc25045c87f5da71217208d1356f263a5",
+      "imageSha256": "3e92d089de799cf73bc5284fe2d9dd43a305aa53d35577b70dfaa42f715d5a68",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_030",
+      "recordSha256": "d56e7c744ed987165bf18c07975a682e7679009b4f9a38cae325353e7fd52087",
+      "imageSha256": "16cdf75226768e7f1130a042a3341bbeb7896272afcceeb010c09dc2ecfcc63b",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_031",
+      "recordSha256": "0456b36c9a8bfb0c65c0f95f5d820d6e7802dbc8110927ca6afa923e8c6e9c6b",
+      "imageSha256": "284f3ffa0b99b6cc9c96a383f6bee2411c53bf8d26ad2e129142bcb1028d9c4c",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_032",
+      "recordSha256": "fbb6261a3b6a085ee7e17a29588ea914277957f04cf1aa98555ae124a294ff07",
+      "imageSha256": "002f194e8b15cbfc5a0b20c53cd656878e61d4b334c8a389609a410834a7082c",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_033",
+      "recordSha256": "ac7017cfd05bb14860e6b1f07b9be3728bc0f46a7867df2b29023c107c31e5b9",
+      "imageSha256": "8c5f25884473a3106c7c448d5c39e73e34643f6303810dbd8b251074bf4e6bd2",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "replace",
+      "imageNote": "동화면세점(Duty Free) 사진으로, 사후면세/Tax Refund/즉시환급 학습 대상과 다름."
+    },
+    {
+      "signId": "shp_034",
+      "recordSha256": "daf3aca836663f8b515a37ba6bb45c3ffb0a8c02655bdc9762c316f46a38c0c1",
+      "imageSha256": "1e1f22604b1fd116cb23ef66b4d6293f47063a2bf9e8dcae791cc3b370c980b8",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "shp_035",
+      "recordSha256": "3c9d6189bfb511669c44a32d55e99e0d40ca96a3c94071689dce60f03865218d",
+      "imageSha256": "b2b407d47fe8c9cb2d9935c315916a3c9103d0a7ffa4efa2bc5130f2b573788b",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_024",
+      "recordSha256": "fea09193f94d471fb17ab3fd3d58a5f6249f8b60929954250cad76fb26f45a62",
+      "imageSha256": "6142a069a7857df1c4aa3c5c435e44ec951c5e75186fd4ff89d4e5f8d3ce1cff",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_025",
+      "recordSha256": "e4aa9e8eb385ec0f6206c969d8b1d4492c6382bdd875d05796fdd4a4ce27b97d",
+      "imageSha256": "1b2f652f3dc119cf1d58633732ac1ab72e12fd5555aaa7badb31a597d66c136c",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_026",
+      "recordSha256": "1500d3bd94be3b4ca0bfd0120d9cd50dfe135dcc9d0d047d28a2fbeeaf10c001",
+      "imageSha256": "060899ab05332a529a60e3c2cb4701a0cc0e42ebbbbbb2b11434e0f4266b69d2",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_027",
+      "recordSha256": "508f0d5c8b72868587ceb5e30961ffebed50b4974998c8ff2f25a647d2a03a65",
+      "imageSha256": "df77a38cbb106446861cc151c6635dc0d7208c06849a6f9d1a79d42568786f06",
+      "changedFields": [
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_028",
+      "recordSha256": "f98e0b18153413d3b50be741f1957581c5f497fbd2cd7c159fc1a60faef9c2bf",
+      "imageSha256": "7a3a9c01137f42401584f2684a7edd064d3c4e9907cca4f001ca8e7951c460f1",
+      "changedFields": [],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_029",
+      "recordSha256": "c51fb537256407325e7fc889321e636ca2c3623d1577e9aa2eb65f77878907c6",
+      "imageSha256": "1f956c49ebdda6889f54e60b2c209b0ea1b4551a619858fc0d4e98202f3515ee",
+      "changedFields": [
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_030",
+      "recordSha256": "67bac8320a107825fd1b7508a263ef9652054adf77b5a2b058342b7d202f34ee",
+      "imageSha256": "538d6b220624eac3c68cd5d1ef2c40c27657567042d6e98a8725adacf6f6db60",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_031",
+      "recordSha256": "1e6d3f5e0838df51f475ac453aa2db9c36364045e2f3bc02bcecd7e5423a3163",
+      "imageSha256": "c69566d419b4c20ac0f420199cc453d8edef34c3719dc67f38b6842c90b43cd9",
+      "changedFields": [
+        "description",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_032",
+      "recordSha256": "d920165ab7a64e64210ad5ee5f5c81dafbb72e482587784b9d662a36108459be",
+      "imageSha256": "ed036a1028424fa7c183c0402e1e968816a755aeefca0d4c8fec5e51a791f111",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_033",
+      "recordSha256": "5819ba08b13d4675da42ed5e8c798f7676395ef153d17e7ece5dc5fd607771e7",
+      "imageSha256": "c0a9a7bde0112d0b80f49770cb7cd83f8a78aa7c071489044a0bf4f547c43177",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_034",
+      "recordSha256": "16bf811509b3964d7689b081a03456ff7fafbc0d12a4855d91669659b59cea1b",
+      "imageSha256": "0478c03ab73def1445dfe613f8ef5c2506419ddad5617ffca63a388b7b77a80e",
+      "changedFields": [
+        "summary",
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    },
+    {
+      "signId": "lei_035",
+      "recordSha256": "c0644ba6c00840da2cec8bcd415caf9eacb975c8d4f62ba634de8ce7ae4a8c9c",
+      "imageSha256": "9e8ae3739c9c90231257edc3fe137db75557b71e6691dab113517efc38102a69",
+      "changedFields": [
+        "visitTips"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "연락판 1차 검토에서 즉시 수정할 불일치는 발견하지 못함. 앱 크롭 및 독립 사용자 식별 검증은 남아 있음."
+    }
+  ]
+}

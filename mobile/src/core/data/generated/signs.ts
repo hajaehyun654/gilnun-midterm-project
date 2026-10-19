@@ -8,14 +8,14 @@ export const signData: readonly SignItem[] = [
     "category": "restaurant",
     "imageUrl": "images/res_001.jpg",
     "summary": {
-      "ko": "가성비 분식 대중식당",
-      "en": "K-Snack (Bunsik) Fast Restaurant",
-      "zh": "韩国简餐(粉食)快餐店",
-      "ja": "韓国軽食(粉食)ファストフード店"
+      "ko": "김밥·라면 등을 파는 분식집",
+      "en": "Korean snack restaurant (bunsik)",
+      "zh": "韩式小吃店",
+      "ja": "キンパやラーメンを提供する軽食店"
     },
     "description": {
       "ko": "김밥, 라면, 떡볶이, 돈까스 등을 저렴하고 빠르게 먹을 수 있는 한국의 대표 분식집입니다.",
-      "en": "A legendary budget-friendly Korean diner selling gimbap, ramen, tteokbokki, and pork cutlet quickly.",
+      "en": "A casual Korean restaurant serving gimbap, ramyeon, tteokbokki and pork cutlets.",
       "zh": "一家平价实惠的韩国大众餐厅，提供紫菜包饭、拉面、炒年糕、炸猪排等快速简餐。",
       "ja": "キンパ、ラーメン、トッポッキ、トンカツなどを安く素早く食べられる韓国の定番大衆食堂です。"
     },
@@ -104,10 +104,10 @@ export const signData: readonly SignItem[] = [
     "category": "restaurant",
     "imageUrl": "images/res_003.jpg",
     "summary": {
-      "ko": "베이커리 & 카페 체인점",
-      "en": "Korean Bakery & Cafe Chain",
-      "zh": "韩国大型连锁烘焙咖啡店",
-      "ja": "韓国最大のベーカリーカフェチェーン"
+      "ko": "빵과 음료를 파는 베이커리 체인",
+      "en": "Bakery and café chain",
+      "zh": "连锁面包咖啡店",
+      "ja": "ベーカリー・カフェチェーン"
     },
     "description": {
       "ko": "한국 길거리 어디서나 볼 수 있는 대표 빵집으로, 신선한 빵과 케이크, 커피를 판매합니다.",
@@ -118,19 +118,19 @@ export const signData: readonly SignItem[] = [
     "visitTips": {
       "ko": [
         "입구에서 쟁반과 집게를 들고 빵을 골라 카운터에서 계산합니다",
-        "비닐봉투는 유상 판매(100원)됩니다"
+        "봉투가 필요하면 비용을 확인하거나 개인 가방을 사용하세요."
       ],
       "en": [
         "Grab a tray and tongs at the entrance, pick your breads, and pay at the counter",
-        "Plastic bags cost extra (bring your own or pay 100 KRW)"
+        "Check the bag charge or use your own bag."
       ],
       "zh": [
         "进门先取托盘和夹子，选好面包后到收银台结账",
-        "塑料袋需额外付费购买"
+        "需要购物袋时请确认费用，也可使用自备袋。"
       ],
       "ja": [
         "入口でトレイとトングを取り、好きなパンを乗せてレジで会計します",
-        "レジ袋は有料です"
+        "袋が必要な場合は料金を確認するか、マイバッグを使いましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -255,20 +255,20 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "약사에게 증상을 설명(또는 번역기 제시)하면 적절한 약을 지어줍니다",
-        "빨간 십자가 ✚ 기호나 큰 '약' 글자가 간판에 있습니다"
+        "증상과 복용 중인 약, 약물 알레르기를 약사에게 알려 주세요.",
+        "처방약은 의사의 처방전이 필요합니다. 일반의약품도 복용법을 확인하세요."
       ],
       "en": [
-        "Pharmacists can recommend medicine if you describe symptoms (or show translation)",
-        "Signs often feature a red cross ✚ or large '약' character"
+        "Tell the pharmacist your symptoms, medicines you take and any medicine allergies.",
+        "Prescription medicines require a doctor’s prescription. Ask how to take any medicine you buy."
       ],
       "zh": [
-        "向药剂师说明或展示翻译软件中的症状，药剂师会推荐相应药品",
-        "常有红十字✚标志或醒目的“약”字"
+        "向药师说明症状、正在使用的药物及药物过敏史。",
+        "购买处方药需要医生处方，非处方药也请确认使用方法。"
       ],
       "ja": [
-        "症状を伝えれば薬剤師が適切な市販薬を選んでくれます",
-        "赤い十字マーク✚や大きな「약(薬)」の文字が目印です"
+        "症状、服用中の薬、薬のアレルギーを薬剤師に伝えましょう。",
+        "処方薬には医師の処方箋が必要です。市販薬も使い方を確認しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -288,33 +288,33 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_002.jpg",
     "summary": {
-      "ko": "내과 의원 / 클리닉",
-      "en": "Internal Medicine Clinic",
+      "ko": "내과 진료소",
+      "en": "Internal medicine clinic",
       "zh": "内科诊所",
       "ja": "内科クリニック"
     },
     "description": {
-      "ko": "심한 감기, 발열, 배탈, 소화불량 등 몸 내부 질환을 진료받는 1차 병원입니다.",
-      "en": "Primary clinic to treat internal illnesses such as severe colds, fever, indigestion, or food poisoning.",
-      "zh": "诊治严重感冒、发烧、腹痛、消化不良、食物中毒等的内科诊所。",
-      "ja": "風邪、発熱、腹痛、消化不良、食中毒などの症状を診察する内科医院です。"
+      "ko": "발열이나 소화기 증상 등 몸 안의 질환을 상담하는 의료기관입니다.",
+      "en": "A clinic for medical concerns such as fever or digestive symptoms.",
+      "zh": "可咨询发热、消化不适等内科问题的医疗机构。",
+      "ja": "発熱や消化器の症状など、内科の病気を相談する医療機関です。"
     },
     "visitTips": {
       "ko": [
-        "외국인 접수를 위해 여권을 지참해야 합니다",
-        "진료비 결제 후 처방전을 받아 인근 약국에서 약을 구입합니다"
+        "여권 등 신분증과 복용 중인 약 정보를 준비하고, 필요한 언어 지원과 예약 여부를 미리 확인하세요.",
+        "검사·치료의 필요성과 비용, 보험 적용 여부를 의료진에게 확인하세요."
       ],
       "en": [
-        "Bring your passport for foreign patient registration",
-        "You pay the consultation fee at the clinic, then take the prescription to a nearby pharmacy"
+        "Bring identification such as your passport and a list of medicines you take. Check language support and appointments in advance.",
+        "Ask the clinician about recommended examinations or treatment, costs and insurance coverage."
       ],
       "zh": [
-        "登记挂号时需出示护照",
-        "在诊所结清诊疗费后，拿着处方单到附近的药店买药"
+        "准备护照等身份证件及正在使用的药物信息，提前确认语言支持和预约要求。",
+        "向医务人员确认检查或治疗的必要性、费用及保险适用情况。"
       ],
       "ja": [
-        "初診受付時にパスポートの提示が必要です",
-        "病院で診察代を支払った後、処方箋を持って近くの薬局で薬を受け取ります"
+        "パスポートなどの身分証と服用中の薬の情報を用意し、対応言語や予約の要否を事前に確認しましょう。",
+        "検査・治療の必要性、費用、保険の適用について医療スタッフに確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -376,7 +376,7 @@ export const signData: readonly SignItem[] = [
   {
     "id": "shp_001",
     "nameKorean": "편의점 (GS25 / CU / 세븐일레븐)",
-    "pronunciationRoman": "Pyeon-ui-jeom",
+    "pronunciationRoman": "Pyeonuijeom",
     "category": "shopping",
     "imageUrl": "images/shp_001.jpg",
     "summary": {
@@ -394,19 +394,19 @@ export const signData: readonly SignItem[] = [
     "visitTips": {
       "ko": [
         "'1+1'(하나 사면 하나 더), '2+1' 행사 가격표를 확인하세요",
-        "매장 내 온수기와 전자레인지를 무료로 이용할 수 있습니다"
+        "온수·전자레인지·취식 공간은 매장 안내에 따라 이용하세요."
       ],
       "en": [
         "Look for '1+1' (Buy 1 Get 1 Free) and '2+1' deal tags on shelves",
-        "Hot water, microwaves, and dining counters are available inside"
+        "Follow the store’s instructions for hot water, microwaves and eating areas."
       ],
       "zh": [
         "货架上标有“1+1”（买一送一）、“2+1”（买二送一）的商品非常划算",
-        "店内提供热水、微波炉及堂食台"
+        "热水、微波炉及用餐区请按照门店指引使用。"
       ],
       "ja": [
         "「1+1」(1個買うと1個無料)、「2+1」の割引札をチェックしましょう",
-        "店内でお湯や電子レンジ、イートインスペースを自由に利用できます"
+        "お湯・電子レンジ・飲食スペースは店の案内に従って利用しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -485,19 +485,19 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "여권을 지참하면 결제 시 현장에서 즉시 면세(Tax Free) 혜택을 받습니다",
+        "택스리펀드 참여 여부와 조건을 계산 전에 확인하고, 필요하면 여권을 준비하세요.",
         "테스터 제품을 피부에 자유롭게 발라볼 수 있습니다"
       ],
       "en": [
-        "Immediate tax refund (Tax Free) available at checkout with your passport",
+        "Before paying, ask whether the store offers tax refunds and what conditions apply. Have your passport ready if needed.",
         "Tester products are freely available for testing on skin"
       ],
       "zh": [
-        "结账时出示护照可直接享受现场即时退税(Tax Free)",
+        "付款前请确认店铺是否提供退税及适用条件，按需准备护照。",
         "店内设有丰富的试用装可自由体验"
       ],
       "ja": [
-        "パスポート持参でレジでの即時免税(Tax Free)が受けられます",
+        "会計前に税金還付の対象店か、適用条件は何かを確認し、必要に応じてパスポートを用意しましょう。",
         "テスターを使って自由に試すことができます"
       ]
     },
@@ -616,27 +616,27 @@ export const signData: readonly SignItem[] = [
       "ja": "人生4カット (セルフ写真館)"
     },
     "description": {
-      "ko": "재미있는 모자, 머리띠, 안경 소품을 착용하고 4컷 사진을 촬영하는 셀프 포토 스튜디오입니다.",
-      "en": "Unmanned self-photography studios where you dress up in quirky hats and glasses to snap 4-frame strip photos.",
-      "zh": "佩戴店内免费趣味发箍和道具，自助拍摄复古四格拍立得照片的无人家相馆。",
-      "ja": "カチューシャや小道具を自由に着けて4コマ写真を撮影する韓国大流行の無人フォトブースです。"
+      "ko": "인생네컷·포토이즘처럼 기계로 사진을 찍고 인화하는 셀프 사진관입니다. 소품과 디지털 파일 제공 방식은 매장마다 다릅니다.",
+      "en": "Self-service photo studios, such as Life4Cuts and Photoism, let you take and print photos using a booth. Props and digital downloads vary by store.",
+      "zh": "如人生四格、Photoism等通过自助设备拍摄并打印照片的照相馆，道具和数码文件提供方式因店而异。",
+      "ja": "人生4カットやPhotoismなど、機械で撮影・プリントするセルフ写真館です。小道具やデータ提供の方法は店により異なります。"
     },
     "visitTips": {
       "ko": [
-        "매장 내 머리띠, 소품, 고데기를 무료로 자유롭게 사용합니다",
-        "출력된 사진의 QR코드를 스마트폰으로 스캔하면 사진 파일과 영상을 다운로드할 수 있습니다"
+        "소품은 매장의 사용 안내를 확인한 뒤 이용하세요.",
+        "파일 다운로드를 제공한다면 QR 코드의 유효기간과 저장 방법을 확인하세요."
       ],
       "en": [
-        "Free hats, headbands, and hair straighteners inside the store",
-        "Scan the QR code printed on the final photo strip to download digital video & image files"
+        "Check the store’s instructions before using props.",
+        "If digital downloads are offered, check the QR code’s expiry and how to save the files."
       ],
       "zh": [
-        "店内发饰、墨镜及直发夹板均可免费自由借用",
-        "扫描打印出的相纸上的二维码即可下载高清数码底片与拍照过程短视频"
+        "使用道具前请查看店内指引。",
+        "如提供数码文件下载，请确认二维码有效期及保存方法。"
       ],
       "ja": [
-        "店内のかぶりもの、カチューシャ、ヘアアイロンを無料で自由に使えます",
-        "印刷された写真のQRコードをスマホで読み取ると動画と画像データを保存できます"
+        "小道具は店の利用案内を確認してから使いましょう。",
+        "データをダウンロードできる場合は、QRコードの有効期限と保存方法を確認しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -656,16 +656,16 @@ export const signData: readonly SignItem[] = [
     "category": "leisure",
     "imageUrl": "images/lei_004.jpg",
     "summary": {
-      "ko": "한국식 전통 사우나 & 온욕 쉼터",
-      "en": "Traditional Korean Bathhouse & Heated Sauna",
-      "zh": "汗蒸房 / 韩国传统汗蒸幕",
-      "ja": "チムジルバン (韓国式伝統サウナ・温浴施設)"
+      "ko": "목욕·찜질·휴식 시설",
+      "en": "Bathhouse and jjimjilbang sauna",
+      "zh": "公共浴池与汗蒸馆",
+      "ja": "大浴場・チムジルバン"
     },
     "description": {
-      "ko": "대욕탕과 온욕실, 온돌 휴게실, 매점을 갖추고 24시간 운영되는 복합 휴식 공간입니다.",
-      "en": "Large public bathhouse and heated sauna lounge open 24 hours with heated sleeping floors, salt rooms, and snack bars.",
-      "zh": "集大型浴室、多温度特色汗蒸窑洞、地暖休息大厅及特色小吃于一体的24小时综合汗蒸馆。",
-      "ja": "大浴場とお風呂、様々な温度のサウナ、休憩スペース、食堂を備えた24時間営業の複合温浴施設です。"
+      "ko": "대중목욕탕과 찜질·휴식 공간을 갖춘 시설입니다. 목욕 구역과 공용 구역의 이용 방법이 다르며, 영업시간·숙박 가능 여부를 확인하세요.",
+      "en": "A bathhouse with heated rooms and rest areas. Bathing and shared areas have different rules; check opening hours and overnight availability.",
+      "zh": "设有公共浴池、汗蒸及休息区的设施。浴池和公共区域的使用规则不同，请确认营业时间及能否过夜。",
+      "ja": "大浴場とチムジルバン・休憩スペースを備える施設です。浴場と共用エリアで利用方法が異なるため、営業時間や宿泊の可否を確認しましょう。"
     },
     "visitTips": {
       "ko": [
@@ -715,19 +715,19 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "어묵 꼬치 옆의 종이컵으로 따뜻한 어묵 국물을 무료로 떠마실 수 있습니다",
+        "어묵 국물을 마셔도 되는지 가게에 물어보고 뜨거운 국물에 주의하세요.",
         "주로 계좌이체나 현금 결제를 선호합니다"
       ],
       "en": [
-        "You can scoop hot fish cake broth for free using paper cups next to the pot",
+        "Ask before taking fish cake broth, and be careful as it can be hot.",
         "Cash or bank transfer is preferred over credit cards"
       ],
       "zh": [
-        "用鱼糕锅旁的纸杯可以免费盛热乎乎的鱼糕汤喝",
+        "取用鱼糕汤前请先询问店家，注意烫口。",
         "大部分小摊更偏好现金支付或转账"
       ],
       "ja": [
-        "おでん鍋の横にある紙コップで温かいスープを無料で飲めます",
+        "おでんのスープを取ってよいか店に確認し、熱さに注意しましょう。",
         "主に現金または口座送金が好まれます"
       ]
     },
@@ -928,7 +928,7 @@ export const signData: readonly SignItem[] = [
   {
     "id": "res_011",
     "nameKorean": "감자탕 / 뼈해장국",
-    "pronunciationRoman": "Gamjatang / Bpye-haejangguk",
+    "pronunciationRoman": "Gamjatang / Ppyeo-haejangguk",
     "category": "restaurant",
     "imageUrl": "images/res_011.jpg",
     "summary": {
@@ -949,7 +949,7 @@ export const signData: readonly SignItem[] = [
         "뼈에 붙은 살코기는 함께 제공되는 겨자 소스에 찍어 먹습니다"
       ],
       "en": [
-        "For solo dining, order 'Bpye-haejangguk' which is individual 1-portion gamjatang in an earthen bowl",
+        "For solo dining, order 'Ppyeo-haejangguk' which is individual 1-portion gamjatang in an earthen bowl",
         "Dip the meat pulled off the bone into the tangy yellow mustard sauce"
       ],
       "zh": [
@@ -1037,19 +1037,19 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "냉면에는 테이블 위의 식초와 겨자를 취향껏 두 바퀴씩 둘러 드세요",
+        "냉면의 식초와 겨자는 조금씩 넣어 맛을 조절하세요.",
         "칼국수 집은 매장에서 직접 담근 매콤한 겉절이 김치가 가장 중요한 맛의 포인트입니다"
       ],
       "en": [
-        "For naengmyeon, circle vinegar and yellow mustard twice over the bowl before eating",
+        "Add vinegar and mustard to naengmyeon a little at a time, to taste.",
         "For kalguksu, the freshly made spicy geotjeori kimchi is the star accompaniment"
       ],
       "zh": [
-        "吃水冷面时根据个人喜好在汤中沿碗边淋两圈白醋和芥末油更提味",
+        "冷面中的醋和芥末请少量添加，按口味调整。",
         "刀削面馆的灵魂在于每天现腌的新鲜爽脆浅腌辛辣白菜泡菜(겉절이)"
       ],
       "ja": [
-        "冷麺には卓上のお酢とからしをお好みで2回しほどかけて味を調えます",
+        "冷麺のお酢とからしは、味を見ながら少しずつ加えましょう。",
         "カルグクス店は毎日手作りされる浅漬け生キムチ(コッチョリ)の味が自慢です"
       ]
     },
@@ -1300,33 +1300,33 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_004.jpg",
     "summary": {
-      "ko": "충치 치료 & 치통 긴급 진료 치과의원",
-      "en": "Dental Clinic & Toothache Care",
-      "zh": "牙科诊所 / 补牙拔牙紧急牙痛治疗",
-      "ja": "歯科医院 (虫歯・歯痛の治療)"
+      "ko": "치과 진료소",
+      "en": "Dental clinic",
+      "zh": "牙科诊所",
+      "ja": "歯科クリニック"
     },
     "description": {
-      "ko": "갑작스러운 치통, 충치, 치아 깨짐 등을 치료하는 1차 치과 의원입니다.",
-      "en": "First-line dental clinic treating sudden toothaches, cavities, and chipped teeth.",
-      "zh": "接诊突发牙痛、龋齿修补、牙齿断裂等急性口腔问题的正规牙科诊所。",
-      "ja": "急な歯の痛み、虫歯、詰め物の脱落などを治療する一次歯科医院です。"
+      "ko": "치아와 잇몸의 상태를 진찰하는 의료기관입니다.",
+      "en": "A clinic that examines and treats teeth and gums.",
+      "zh": "检查、诊治牙齿及牙龈问题的医疗机构。",
+      "ja": "歯や歯ぐきの状態を診察する医療機関です。"
     },
     "visitTips": {
       "ko": [
-        "외국인 여행자도 여권 지참 시 비보험 일반 진료를 받을 수 있습니다",
-        "접수 시 아픈 부위를 가리키며 '이빨이 아파요'라고 말하면 됩니다"
+        "여권 등 신분증과 복용 중인 약 정보를 준비하고, 필요한 언어 지원과 예약 여부를 미리 확인하세요.",
+        "검사·치료의 필요성과 비용, 보험 적용 여부를 의료진에게 확인하세요."
       ],
       "en": [
-        "Foreign travelers can receive non-insured general treatment by presenting a passport",
-        "Say 'Ippal-i apayo' (My tooth hurts) while pointing to the sore spot during reception"
+        "Bring identification such as your passport and a list of medicines you take. Check language support and appointments in advance.",
+        "Ask the clinician about recommended examinations or treatment, costs and insurance coverage."
       ],
       "zh": [
-        "持护照即可在挂号台登记接受自费诊疗，无需韩国国民医保卡",
-        "登记时用手指着牙齿说'Ippal-i apayo(这里牙痛)'即可交流"
+        "准备护照等身份证件及正在使用的药物信息，提前确认语言支持和预约要求。",
+        "向医务人员确认检查或治疗的必要性、费用及保险适用情况。"
       ],
       "ja": [
-        "外国人旅行者もパスポートを持参すれば自由診療(保険外)で受診できます",
-        "受付で痛い歯を指差して「イッパリ アパヨ(歯が痛いです)」と伝えてください"
+        "パスポートなどの身分証と服用中の薬の情報を用意し、対応言語や予約の要否を事前に確認しましょう。",
+        "検査・治療の必要性、費用、保険の適用について医療スタッフに確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -1346,33 +1346,33 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_005.jpg",
     "summary": {
-      "ko": "귀·코·목 감기 전문 이비인후과의원",
-      "en": "Ear, Nose & Throat (ENT) Clinic",
-      "zh": "耳鼻喉科诊所 / 咽喉疼痛及重感冒专科",
-      "ja": "耳鼻咽喉科医院 (喉・鼻・耳の風邪専門)"
+      "ko": "귀·코·목을 진료하는 이비인후과",
+      "en": "Ear, nose and throat clinic (ENT)",
+      "zh": "耳鼻喉科诊所",
+      "ja": "耳鼻咽喉科クリニック"
     },
     "description": {
-      "ko": "목 통증, 인후염, 기침, 콧물, 중이염 등 호흡기 및 이비인후 질환을 전문 치료하는 동네 의원입니다.",
-      "en": "Specialty clinic treating sore throats, severe colds, cough, sinus congestion, and ear infections.",
-      "zh": "专门诊治喉咙肿痛咽喉炎、剧烈咳嗽流涕、中耳炎等呼吸道及五官感染的常见社区诊所。",
-      "ja": "喉の激痛、咳、鼻水、中耳炎など呼吸器や耳鼻科疾患を専門に診察する街の医院です。"
+      "ko": "귀·코·목의 불편함이나 질환을 진료하는 의료기관입니다.",
+      "en": "A clinic for conditions affecting the ears, nose or throat.",
+      "zh": "诊治耳、鼻、喉不适及相关疾病的医疗机构。",
+      "ja": "耳・鼻・喉の症状や病気を診察する医療機関です。"
     },
     "visitTips": {
       "ko": [
-        "진료 후 바로 처방전을 발급받아 1층의 약국에서 약을 조제받습니다",
-        "감기로 목이 심하게 부었을 때 내과보다 더 빠르게 호전될 수 있습니다"
+        "여권 등 신분증과 복용 중인 약 정보를 준비하고, 필요한 언어 지원과 예약 여부를 미리 확인하세요.",
+        "검사·치료의 필요성과 비용, 보험 적용 여부를 의료진에게 확인하세요."
       ],
       "en": [
-        "After consultation, take the paper prescription to the pharmacy on the 1st floor",
-        "Often relieves severe throat pain faster than general internal medicine with specialized spray treatments"
+        "Bring identification such as your passport and a list of medicines you take. Check language support and appointments in advance.",
+        "Ask the clinician about recommended examinations or treatment, costs and insurance coverage."
       ],
       "zh": [
-        "就诊结束后拿着医生开具的纸质处方单(처방전)，下楼到一楼药店买药",
-        "遇到喉咙肿痛发声困难的重感冒时，去耳鼻喉科雾化喷药见效比普通内科更快"
+        "准备护照等身份证件及正在使用的药物信息，提前确认语言支持和预约要求。",
+        "向医务人员确认检查或治疗的必要性、费用及保险适用情况。"
       ],
       "ja": [
-        "診察後は処方箋を受け取り、建物の1階にある薬局ですぐに薬を調剤してもらいます",
-        "風邪で喉が激しく腫れている時は内科よりも耳鼻科の方が処置が早く楽になります"
+        "パスポートなどの身分証と服用中の薬の情報を用意し、対応言語や予約の要否を事前に確認しましょう。",
+        "検査・治療の必要性、費用、保険の適用について医療スタッフに確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -1392,33 +1392,33 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_006.jpg",
     "summary": {
-      "ko": "눈 충혈 & 다래끼 전문 안과의원",
-      "en": "Ophthalmology Clinic & Eye Care",
-      "zh": "眼科诊所 / 眼睛充血肿痛红眼麦粒肿治疗",
-      "ja": "眼科医院 (目の充血・ものもらい治療)"
+      "ko": "눈을 진료하는 안과",
+      "en": "Eye clinic",
+      "zh": "眼科诊所",
+      "ja": "眼科クリニック"
     },
     "description": {
-      "ko": "눈 충혈, 결막염, 다래끼, 이물질 제거 등 안구 질환을 전문적으로 검사하고 안약을 처방하는 병원입니다.",
-      "en": "Eye doctor treating red eyes, conjunctivitis, styes, foreign object removal, and prescribing medicated eye drops.",
-      "zh": "检查治疗眼睛红肿充血、结膜炎、麦粒肿针眼及异物入眼，开具专用处方眼药水的眼科。",
-      "ja": "目の充血、結膜炎、ものもらい、異物除去などを診察し、治療用目薬を処方する眼科医院です。"
+      "ko": "눈의 증상과 시력 문제를 진료하는 의료기관입니다. 안경을 판매하는 안경점과 다릅니다.",
+      "en": "A medical clinic for eye symptoms and vision problems. It is different from an eyewear shop.",
+      "zh": "诊治眼部症状及视力问题的医疗机构，与销售眼镜的眼镜店不同。",
+      "ja": "目の症状や視力の問題を診察する医療機関です。眼鏡を販売するお店とは異なります。"
     },
     "visitTips": {
       "ko": [
-        "렌즈 착용 중 충혈이 심해지면 즉시 렌즈를 빼고 안과를 방문하세요",
-        "시력 검사 및 일회용 점안액 처방이 빠르게 진행됩니다"
+        "여권 등 신분증과 복용 중인 약 정보를 준비하고, 필요한 언어 지원과 예약 여부를 미리 확인하세요.",
+        "검사·치료의 필요성과 비용, 보험 적용 여부를 의료진에게 확인하세요."
       ],
       "en": [
-        "If your eyes turn red while wearing contact lenses, remove them immediately and visit an eye clinic",
-        "Vision tests and prescription antibacterial eye drops are provided swiftly"
+        "Bring identification such as your passport and a list of medicines you take. Check language support and appointments in advance.",
+        "Ask the clinician about recommended examinations or treatment, costs and insurance coverage."
       ],
       "zh": [
-        "佩戴隐形眼镜时若突发眼睛严重充血发红，请立即摘下镜片前往眼科",
-        "验光检查与处方消炎抗菌眼药水配药非常迅速高效"
+        "准备护照等身份证件及正在使用的药物信息，提前确认语言支持和预约要求。",
+        "向医务人员确认检查或治疗的必要性、费用及保险适用情况。"
       ],
       "ja": [
-        "コンタクト装用中に目が充血したら直ちに外し、眼科を受診してください",
-        "視力検査や医療用目薬の処方が非常にスピーディに行われます"
+        "パスポートなどの身分証と服用中の薬の情報を用意し、対応言語や予約の要否を事前に確認しましょう。",
+        "検査・治療の必要性、費用、保険の適用について医療スタッフに確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -1438,33 +1438,33 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_007.jpg",
     "summary": {
-      "ko": "발목 삠·골절 & 물리치료 정형외과의원",
-      "en": "Orthopedics & Physical Therapy Clinic",
-      "zh": "骨科诊所 / 扭伤骨折石膏及物理治疗",
-      "ja": "整形外科医院 (捻挫・骨折・リハビリ)"
+      "ko": "뼈·관절을 진료하는 정형외과",
+      "en": "Bone and joint clinic (orthopedics)",
+      "zh": "骨科诊所",
+      "ja": "整形外科クリニック"
     },
     "description": {
-      "ko": "발목을 삐거나 뼈를 다쳤을 때 엑스레이(X-ray) 촬영, 깁스 고정, 물리치료를 받을 수 있는 병원입니다.",
-      "en": "Specialty clinic for sprained ankles, joint pain, fractures, providing X-ray diagnostics, splints, and physical therapy.",
-      "zh": "旅行扭伤脚踝、关节肌肉挫伤、骨折时拍摄X光片、打石膏护具固定及进行红外微波理疗的专科医院。",
-      "ja": "足首の捻挫や骨の怪我の際にレントゲン撮影、ギプス固定、リハビリ電気治療を受ける専門医院です。"
+      "ko": "뼈·관절·근육의 통증이나 부상을 진료하는 의료기관입니다.",
+      "en": "A clinic for injuries or pain involving bones, joints and muscles.",
+      "zh": "诊治骨骼、关节、肌肉疼痛或损伤的医疗机构。",
+      "ja": "骨・関節・筋肉の痛みやけがを診察する医療機関です。"
     },
     "visitTips": {
       "ko": [
-        "여행 중 발목을 접질렸을 때 참지 말고 '엑스레이' 촬영을 요청하세요",
-        "진료 후 온찜질이나 전기 자극 등 물리치료실로 이동하여 치료를 받습니다"
+        "여권 등 신분증과 복용 중인 약 정보를 준비하고, 필요한 언어 지원과 예약 여부를 미리 확인하세요.",
+        "검사·치료의 필요성과 비용, 보험 적용 여부를 의료진에게 확인하세요."
       ],
       "en": [
-        "If you sprain your ankle while walking, don't walk through the pain; ask for an X-ray here",
-        "After the doctor examines you, you are guided to the physical therapy room for ice/heat therapy"
+        "Bring identification such as your passport and a list of medicines you take. Check language support and appointments in advance.",
+        "Ask the clinician about recommended examinations or treatment, costs and insurance coverage."
       ],
       "zh": [
-        "走路不慎崴脚严重肿胀时切勿硬撑，直接就诊告知需要拍X光片(엑스레이)",
-        "医生看诊后会引导至专门的物理治疗室做冰敷理疗消肿"
+        "准备护照等身份证件及正在使用的药物信息，提前确认语言支持和预约要求。",
+        "向医务人员确认检查或治疗的必要性、费用及保险适用情况。"
       ],
       "ja": [
-        "旅行中に足首をひねった時は我慢せず、レントゲン撮影を頼んでください",
-        "診察後は併設のリハビリ室に案内され、温熱治療や電気治療を受けます"
+        "パスポートなどの身分証と服用中の薬の情報を用意し、対応言語や予約の要否を事前に確認しましょう。",
+        "検査・治療の必要性、費用、保険の適用について医療スタッフに確認しましょう。"
       ]
     },
     "difficulty": "advanced",
@@ -1484,33 +1484,33 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_008.jpg",
     "summary": {
-      "ko": "피부 질환 & K-뷰티 레이저 스킨클리닉",
-      "en": "Dermatology & K-Beauty Skin Clinic",
-      "zh": "皮肤科诊所 / 过敏皮炎及轻医美水光激光",
-      "ja": "皮膚科医院 (皮膚トラブル・美肌レーザー)"
+      "ko": "피부 질환을 진료하는 피부과",
+      "en": "Skin clinic (dermatology)",
+      "zh": "皮肤科诊所",
+      "ja": "皮膚科クリニック"
     },
     "description": {
-      "ko": "알레르기, 두드러기, 벌레 물림 등 급성 피부 질환 치료뿐만 아니라 레이저 토닝 등 K-뷰티 시술을 겸하는 의원입니다.",
-      "en": "Clinics treating rashes, hives, and allergies, as well as renowned K-beauty laser toning and skincare treatments.",
-      "zh": "既治疗突发皮肤过敏、荨麻疹、水土不服湿疹，也提供韩国顶尖轻医美光子嫩肤注射护理的综合皮肤科。",
-      "ja": "アレルギー、蕁麻疹、虫刺されなどの治療から、レーザー施術などのK-Beauty美肌治療まで行う医院です。"
+      "ko": "발진 등 피부 질환을 진료하는 의료기관입니다. 미용 시술을 주로 제공하는 곳도 있어 진료 범위를 확인하세요.",
+      "en": "A clinic for skin conditions such as rashes. Some focus on cosmetic procedures, so check the services offered.",
+      "zh": "诊治皮疹等皮肤问题的医疗机构。有些机构以美容项目为主，请先确认诊疗范围。",
+      "ja": "発疹などの皮膚の病気を診察する医療機関です。美容施術が中心の施設もあるため、診療内容を確認しましょう。"
     },
     "visitTips": {
       "ko": [
-        "'질환 진료'를 하는 전통 피부과와 '미용 시술' 중심 클리닉이 있으니 간판의 세부 표기를 확인하세요",
-        "급성 두드러기는 먹는 항히스타민제를 처방받으면 1시간 내에 가라앉습니다"
+        "여권 등 신분증과 복용 중인 약 정보를 준비하고, 필요한 언어 지원과 예약 여부를 미리 확인하세요.",
+        "검사·치료의 필요성과 비용, 보험 적용 여부를 의료진에게 확인하세요."
       ],
       "en": [
-        "Check whether the sign says general medical clinic (피부과의원) or aesthetic cosmetic surgery center",
-        "Acute allergic hives subside within an hour with prescription oral antihistamines"
+        "Bring identification such as your passport and a list of medicines you take. Check language support and appointments in advance.",
+        "Ask the clinician about recommended examinations or treatment, costs and insurance coverage."
       ],
       "zh": [
-        "有些主要接待看病(질환 진료)，有些主要做面部美容护理，注意区分门头标识",
-        "水土不服急性荨麻疹风疹块口服医生开具的抗过敏药后1小时内即可迅速消退"
+        "准备护照等身份证件及正在使用的药物信息，提前确认语言支持和预约要求。",
+        "向医务人员确认检查或治疗的必要性、费用及保险适用情况。"
       ],
       "ja": [
-        "一般皮膚科(保険診療)と美容専門クリニックがあるので、看板の表記を確認してください",
-        "急性アレルギーによる蕁麻疹は内服薬を処方してもらうと1時間ほどで治まります"
+        "パスポートなどの身分証と服用中の薬の情報を用意し、対応言語や予約の要否を事前に確認しましょう。",
+        "検査・治療の必要性、費用、保険の適用について医療スタッフに確認しましょう。"
       ]
     },
     "difficulty": "advanced",
@@ -1530,33 +1530,33 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_009.jpg",
     "summary": {
-      "ko": "침·뜸·부항 한국 전통 한방 의원",
-      "en": "Traditional Korean Oriental Medicine Clinic",
-      "zh": "韩医院 / 针灸拔罐推拿传统韩医诊所",
-      "ja": "韓医院 (ハニウォン・韓国伝統鍼灸院)"
+      "ko": "한국 전통의학 진료소",
+      "en": "Traditional Korean medicine clinic",
+      "zh": "韩国传统医学诊所（韩医院）",
+      "ja": "韓国伝統医学のクリニック（韓医院）"
     },
     "description": {
-      "ko": "녹색 십자가나 한자 간판이 많으며, 손목이나 허리가 아플 때 침(鍼), 부항, 뜸, 첩약(한약)을 시술하는 전통 의료기관입니다.",
-      "en": "Traditional Korean medicine clinics using acupuncture, cupping, moxibustion, and herbal decoctions for pain relief.",
-      "zh": "挂有绿色十字标识的传统韩方诊所，运用针灸无痛细针、拔火罐、艾灸和中草药针对肌肉酸痛扭伤进行理疗。",
-      "ja": "緑の十字架が目印で、腰痛や関節痛の際に鍼(はり)、カッピング(吸い玉)、お灸を施術する伝統医療機関です。"
+      "ko": "한의사가 한국 전통의학으로 진료하는 의료기관입니다. 침·뜸·한약 등 제공하는 진료는 기관마다 다릅니다.",
+      "en": "A clinic run by a Korean medicine doctor. Services may include acupuncture, moxibustion or herbal medicine.",
+      "zh": "由韩医师提供韩国传统医学诊疗的医疗机构，具体项目可能包括针灸、艾灸或韩药。",
+      "ja": "韓医師が韓国伝統医学の診療を行う医療機関です。鍼・お灸・韓方薬など、診療内容は施設により異なります。"
     },
     "visitTips": {
       "ko": [
-        "오랜 도보 여행으로 종아리나 허리가 뭉쳤을 때 침과 부항 치료를 받으면 피로가 빠르게 풀립니다",
-        "외국인도 간편하게 접수 후 따뜻한 물리치료 침대에 누워 시술받습니다"
+        "여권 등 신분증과 복용 중인 약 정보를 준비하고, 필요한 언어 지원과 예약 여부를 미리 확인하세요.",
+        "검사·치료의 필요성과 비용, 보험 적용 여부를 의료진에게 확인하세요."
       ],
       "en": [
-        "Ideal for soothing heavy sore legs or back strain after long walking tours in Seoul",
-        "Lie down on the heated thermal examination bed while the licensed doctor applies sterile acupuncture"
+        "Bring identification such as your passport and a list of medicines you take. Check language support and appointments in advance.",
+        "Ask the clinician about recommended examinations or treatment, costs and insurance coverage."
       ],
       "zh": [
-        "长时间特种兵徒步旅行导致小腿胀痛腰酸背痛时，拔罐扎针消痛去湿气效果极佳",
-        "挂号后躺在温热的红外理疗床上接受专业正规医师施针拔罐"
+        "准备护照等身份证件及正在使用的药物信息，提前确认语言支持和预约要求。",
+        "向医务人员确认检查或治疗的必要性、费用及保险适用情况。"
       ],
       "ja": [
-        "長時間の徒歩旅行で足や腰が疲れた際、鍼やカッピングを受けると疲労回復に効果的です",
-        "温かい電気毛布付きベッドに横になり、リラックスして施術を受けられます"
+        "パスポートなどの身分証と服用中の薬の情報を用意し、対応言語や予約の要否を事前に確認しましょう。",
+        "検査・治療の必要性、費用、保険の適用について医療スタッフに確認しましょう。"
       ]
     },
     "difficulty": "advanced",
@@ -1576,33 +1576,33 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_010.jpg",
     "summary": {
-      "ko": "24시간 연중무휴 긴급 응급의료센터",
-      "en": "24-Hour Hospital Emergency Room (ER)",
-      "zh": "综合医院急诊室 / 24小时紧急救护中心",
-      "ja": "総合病院救急室 (24時間年中無休救急センター)"
+      "ko": "병원 응급실·응급의료센터",
+      "en": "Hospital emergency room (ER)",
+      "zh": "医院急诊室与急救中心",
+      "ja": "病院の救急外来・救急医療センター"
     },
     "description": {
-      "ko": "야간, 주말, 공휴일에 일반 병원이 문을 닫았을 때 고열, 급체, 부상 환자를 24시간 치료하는 대형 병원 응급실입니다.",
-      "en": "24/7 hospital emergency center treating sudden high fevers, severe injuries, and acute illnesses when regular clinics are closed.",
-      "zh": "夜间、周末及法定节假日普通门诊关门时，24小时接诊突发高烧、严重外伤和急性胃肠炎的急救中心。",
-      "ja": "夜間や休日に一般医院が閉まっている時、高熱や激しい腹痛、怪我を24時間治療する総合病院の救急外来です。"
+      "ko": "응급 환자를 진료하는 병원 시설입니다. 종합병원마다 응급실이 있는 것은 아니며, 접수 가능 여부는 달라질 수 있습니다.",
+      "en": "A hospital facility for urgent medical care. Not every general hospital has an emergency room, and availability can change.",
+      "zh": "为急症患者提供医疗服务的医院设施，并非所有综合医院都设有急诊室，接诊情况可能变化。",
+      "ja": "救急患者を診察する病院の施設です。すべての総合病院に救急外来があるわけではなく、受け入れ状況も変わります。"
     },
     "visitTips": {
       "ko": [
-        "빨간색 글씨로 '응급의료센터' 또는 '응급실'이라고 크게 적힌 출입구로 바로 들어가세요",
-        "여권과 해외여행자보험 증서를 챙겨가면 사후 보험금 청구 시 서류 발급이 용이합니다"
+        "위급한 상황에서는 서류를 찾느라 지체하지 말고 119에 전화해 도움을 요청하세요.",
+        "현재 위치와 환자 상태를 알려 주고 안내를 따르세요."
       ],
       "en": [
-        "Enter directly through the red-lit door marked '응급실' (Emergency Center)",
-        "Bring your passport and travel insurance policy to request an English medical certificate for reimbursement"
+        "In a medical emergency, call 119 for help. Do not delay to collect documents.",
+        "Give your location and describe the person’s condition, then follow the instructions."
       ],
       "zh": [
-        "认准写有醒目红色字样'응급의료센터(急救中心)'或'응급실'的专用夜间急诊通道进入",
-        "记得带上护照，就诊后索取英文诊断书以便回国向境外旅游保险理赔申请报销"
+        "遇到医疗紧急情况请拨打119求助，不要因寻找证件而耽误。",
+        "告知当前位置及患者情况，并按照指引行动。"
       ],
       "ja": [
-        "赤い文字で大きく「응급의료센터(救急医療センター)」と書かれた専用入口から入ります",
-        "パスポートを持参し、海外旅行保険請求用の英文診断書と領収書を発行してもらってください"
+        "医療の緊急時は119番に助けを求めましょう。書類を探すために通報を遅らせないでください。",
+        "現在地と患者の状態を伝え、指示に従ってください。"
       ]
     },
     "difficulty": "advanced",
@@ -1622,33 +1622,29 @@ export const signData: readonly SignItem[] = [
     "category": "shopping",
     "imageUrl": "images/shp_004.jpg",
     "summary": {
-      "ko": "당일 20분 즉석 시력검사 & 안경 맞춤",
-      "en": "Speedy 20-Minute Optical & Eyewear Store",
-      "zh": "眼镜配镜店 / 当日20分钟立等可取验光配镜",
-      "ja": "メガネ・コンタクトレンズ専門店"
+      "ko": "안경·렌즈를 판매하는 안경점",
+      "en": "Eyewear and contact lens shop",
+      "zh": "眼镜与隐形眼镜店",
+      "ja": "眼鏡・コンタクトレンズの店"
     },
     "description": {
-      "ko": "최첨단 정밀 검안 기계로 즉석 시력을 측정하고, 20분~30분 만에 안경과 선글라스를 저렴하고 빠르게 맞춰주는 전문점입니다.",
-      "en": "High-tech optical shops offering free precision eye exams and crafting custom prescription eyeglasses in just 20 minutes.",
-      "zh": "配备高精密全自动验光仪，免费测视力并可在20~30分钟内极速现配防蓝光眼镜、近视镜和隐形眼镜的专业店铺。",
-      "ja": "最新の検眼機器で無料測定し、わずか20〜30分で高品質なメガネを安く即日仕上げてくれる専門店です。"
+      "ko": "안경과 렌즈를 판매하고 안경 제작을 상담하는 가게입니다. 제작 시간과 검사·판매 범위는 매장마다 다릅니다.",
+      "en": "A shop selling glasses and contact lenses and offering eyewear services. Production times and available services vary.",
+      "zh": "销售眼镜和隐形眼镜并提供配镜咨询的店铺，制作时间及服务范围因店而异。",
+      "ja": "眼鏡やコンタクトレンズを販売し、眼鏡作りの相談を受ける店です。製作時間やサービスは店により異なります。"
     },
     "visitTips": {
       "ko": [
-        "기존에 쓰던 안경을 건네주면 렌즈 도수를 기계로 읽어 동일하게 바로 제작해 줍니다",
-        "일회용 컬러 렌즈나 브랜드 선글라스도 면세 혜택과 함께 저렴하게 구매할 수 있습니다"
+        "평소 쓰는 안경이나 처방 정보를 가져가고, 완성 시간과 비용을 확인하세요."
       ],
       "en": [
-        "Hand over your existing glasses and they scan your exact prescription in 10 seconds",
-        "Daily color contact lenses and trendy sunglasses are available duty-free at budget prices"
+        "Bring your usual glasses or prescription details, and ask about the cost and completion time."
       ],
       "zh": [
-        "将平时佩戴的旧眼镜递给店员，仪器几秒钟即可精准测出当前镜片度数并直接复刻",
-        "各种日抛美瞳隐形眼镜和潮流太阳镜种类极全且支持现场退税免税"
+        "带上常用眼镜或验光处方信息，确认费用及取镜时间。"
       ],
       "ja": [
-        "普段使っているメガネを渡すと、レンズ度数を瞬時に読み取って同じ度数で作ってくれます",
-        "使い捨てカラーコンタクトやサングラスも免税で格安に購入できます"
+        "普段の眼鏡や処方情報を持参し、費用と仕上がり時間を確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -1819,20 +1815,20 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "고객만족센터나 셀프 계산대에서 즉시 외국인 부가세 즉시환급(Tax Free) 혜택을 받을 수 있습니다",
-        "매월 둘째·넷째 주 일요일은 유통법에 따라 정기 휴무일인 곳이 많으니 요일을 확인하세요"
+        "택스리펀드 참여 여부와 조건을 계산 전에 확인하고, 필요하면 여권을 준비하세요.",
+        "정기 휴무일과 영업시간은 지역·지점마다 다르니 방문할 지점의 안내를 확인하세요."
       ],
       "en": [
-        "Get instant Tax-Refund discounts directly at the checkout register with your passport",
-        "Most hypermarkets close on the 2nd and 4th Sunday of every month due to regulations"
+        "Before paying, ask whether the store offers tax refunds and what conditions apply. Have your passport ready if needed.",
+        "Closing days and hours vary by location. Check the branch you plan to visit."
       ],
       "zh": [
-        "结账时出示护照原件即可在收银台直接享受即时退税(Tax Free)立减优惠",
-        "受韩国法律规定，多数大超市在每月第二、第四个周日统一公休歇业，请提前确认行程"
+        "付款前请确认店铺是否提供退税及适用条件，按需准备护照。",
+        "公休日和营业时间因地区及分店而异，请查看目标门店的公告。"
       ],
       "ja": [
-        "パスポートを提示するとレジでその場で即時免税(Tax Refund)割引が受けられます",
-        "毎月第2・第4日曜日は法律により定休日の店舗が多いので営業日をチェックしましょう"
+        "会計前に税金還付の対象店か、適用条件は何かを確認し、必要に応じてパスポートを用意しましょう。",
+        "定休日と営業時間は地域・店舗により異なるため、訪問する店舗の案内を確認しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -1898,10 +1894,10 @@ export const signData: readonly SignItem[] = [
     "category": "shopping",
     "imageUrl": "images/shp_010.jpg",
     "summary": {
-      "ko": "명품 패션·면세점 & 지하 미식 푸드코트",
-      "en": "Luxury Department Store & Gourmet Food Hall",
-      "zh": "精品百货商场 (乐天 / 现代 / 新世界 / 专门免税店)",
-      "ja": "デパート・百貨店 (ロッテ / 現代 / 新世界)"
+      "ko": "의류·생활용품 등을 파는 백화점",
+      "en": "Department store",
+      "zh": "百货商店",
+      "ja": "デパート・百貨店"
     },
     "description": {
       "ko": "신세계, 롯데, 현대백화점처럼 고급 명품 패션, K-패션 팝업, 지하 프리미엄 푸드코트와 면세점 쇼핑을 한 번에 즐기는 쇼핑몰입니다.",
@@ -2368,10 +2364,10 @@ export const signData: readonly SignItem[] = [
       "ja": "牛骨煮込みソルロンタン＆コムタン"
     },
     "description": {
-      "ko": "소 뼈와 양지를 하루 종일 푹 고아낸 뽀얗고 깊은 국물에 밥과 소면, 부드러운 수육을 말아먹는 전통 한식 탕입니다.",
-      "en": "A comforting traditional soup simmered for hours from beef bones, served milky-white with sliced brisket, noodles, and rice.",
-      "zh": "将牛骨和牛肉长时间熬煮至奶白色的温润骨汤，搭配牛肉片、面条和米饭同食的传统养胃韩餐。",
-      "ja": "牛骨をじっくり煮込んだコクのある白濁スープに、素麺、ご飯、柔らかな牛肉を入れて食べる伝統的なスープ料理です。"
+      "ko": "설렁탕은 주로 소뼈를 오래 끓인 뽀얀 국물이며, 곰탕은 고기와 부위·조리법에 따라 맑거나 뽀얀 국물이 납니다.",
+      "en": "Seolleongtang usually has a milky broth made by simmering beef bones. Gomtang can be clear or milky, depending on the meat and preparation.",
+      "zh": "雪浓汤通常是牛骨久煮的乳白色汤，牛肉汤的颜色则因部位和做法而异，可清澈也可乳白。",
+      "ja": "ソルロンタンは主に牛骨を長く煮込んだ白濁スープです。コムタンは肉の部位や作り方により、澄んだものも白濁したものもあります。"
     },
     "visitTips": {
       "ko": [
@@ -2408,33 +2404,33 @@ export const signData: readonly SignItem[] = [
     "category": "restaurant",
     "imageUrl": "images/res_021.jpg",
     "summary": {
-      "ko": "소고기 & 채소 즉석 냄비 온육수 식당",
-      "en": "Hot Pot Sliced Beef & Fresh Vegetables",
-      "zh": "即涮肥牛鲜蔬火锅专门店",
-      "ja": "しゃぶしゃぶ・新鮮野菜鍋レストラン"
+      "ko": "샤브샤브·훠궈를 파는 냄비 요리점",
+      "en": "Shabu-shabu or Chinese hot pot restaurant",
+      "zh": "涮涮锅或中式火锅店",
+      "ja": "しゃぶしゃぶ・中国火鍋の店"
     },
     "description": {
-      "ko": "맑은 채수나 얼큰한 육수에 얇게 썬 소고기와 신선한 채소를 살짝 익혀 특제 소스에 찍어 먹는 건강식 온식당입니다.",
-      "en": "A healthy dining spot where you gently cook thinly sliced beef and fresh greens in boiling broth and dip into savory sauces.",
-      "zh": "在清爽或微辣的高汤中轻涮薄切牛肉片和新鲜蔬菜，蘸取特制酱汁享用的健康火锅料理。",
-      "ja": "透き通っただし汁に薄切り牛肉と新鮮な野菜をくぐらせ、特製ポン酢やゴマだれにつけて食べる健康的なお鍋です。"
+      "ko": "샤브샤브는 얇은 고기와 채소를 국물에 익혀 먹는 요리입니다. 훠궈는 다양한 국물과 재료를 고르는 중국식 냄비 요리로, 두 요리의 주문 방식은 다를 수 있습니다.",
+      "en": "Shabu-shabu involves cooking thin slices of meat and vegetables in broth. Huoguo is Chinese hot pot with a choice of broths and ingredients; ordering methods can differ.",
+      "zh": "涮涮锅是在汤中涮煮薄肉片和蔬菜的料理；中式火锅可选择不同锅底和食材，两者的点餐方式可能不同。",
+      "ja": "しゃぶしゃぶは薄切り肉や野菜をだしで煮る料理です。中国火鍋はスープや具材を選ぶ鍋料理で、注文方法は店により異なります。"
     },
     "visitTips": {
       "ko": [
-        "고기와 채소를 다 먹은 후 칼국수 면과 계란 야채죽을 만들어 먹는 것이 필수 코스입니다",
-        "칠리소스와 땅콩소스, 와사비 간장을 취향껏 조합해 드세요"
+        "국물의 맵기와 고기·해산물 등 재료를 메뉴에서 확인하세요.",
+        "추가 면·죽·소스의 제공 여부와 비용은 가게마다 다릅니다."
       ],
       "en": [
-        "Finish the meal by cooking knife-cut noodles and whipping up egg porridge in the remaining rich broth",
-        "Mix sweet chili, peanut, and wasabi-soy sauces to find your favorite flavor"
+        "Check the broth’s spice level and ingredients such as meat or seafood.",
+        "Extra noodles, rice porridge and sauces may vary in availability and price."
       ],
       "zh": [
-        "吃完肉和蔬菜后，用浓郁底汤煮手擀面以及制作鸡蛋蔬菜粥是必经步骤",
-        "可根据喜好搭配甜辣酱、芝麻酱或芥末酱油"
+        "请查看锅底辣度，以及肉类、海鲜等食材。",
+        "加面、煮粥和蘸料的供应及费用因店而异。"
       ],
       "ja": [
-        "お肉と野菜を食べ終わったら、残ったスープでカルグクスと雑炊を作るのがお決まりです",
-        "チリソースやごまだれ、わさび醤油をお好みで合わせて楽しんでください"
+        "スープの辛さと肉・魚介類などの具材をメニューで確認しましょう。",
+        "追加の麺・雑炊・たれの有無や料金は店により異なります。"
       ]
     },
     "difficulty": "intermediate",
@@ -2789,19 +2785,19 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "주문 시 '설탕 묻혀드릴까요?'라고 물으면 '네'라고 하셔야 단짠의 진정한 맛을 느낄 수 있습니다",
+        "설탕 코팅은 선택 사항입니다. 원하지 않으면 빼 달라고 하세요.",
         "매장 앞 소스 바에서 스위트 칠리, 케첩, 체다치즈 소스를 자유롭게 뿌려 드세요"
       ],
       "en": [
-        "Always say 'Yes' when asked if you want it rolled in granulated sugar—it creates the signature sweet-savory punch",
+        "Sugar coating is optional. Ask for no sugar if you prefer.",
         "Use the self-serve condiment bar to drizzle sweet chili, ketchup, and cheddar cheese sauces"
       ],
       "zh": [
-        "店员问'要裹白糖吗？'时一定要答'是'，才能品尝到甜咸交织的灵魂美味",
+        "裹糖是可选项，不需要时可告知店员。",
         "可利用店门口的酱料台自由挤上甜辣酱、番茄酱和浓郁车达芝士酱"
       ],
       "ja": [
-        "「砂糖をまぶしますか？」と聞かれたら、ぜひ「はい」と答えて甘じょっぱい味を楽しんでください",
+        "砂糖のコーティングは好みで選べます。不要なら店員に伝えましょう。",
         "カウンター前のソースバーでケチャップやチェダーチーズソースを自由にかけて食べられます"
       ]
     },
@@ -3236,33 +3232,33 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_015.jpg",
     "summary": {
-      "ko": "상처 소독 & 열상 봉합 외상 전문 치료 의원",
-      "en": "General Surgery Clinic (Wound Dressing & Stitching)",
-      "zh": "外科诊所（创伤缝合与外伤清创消毒医务所）",
-      "ja": "外科医院（傷の手当て・縫合・外傷治療クリニック）"
+      "ko": "외과 진료소",
+      "en": "General surgery clinic",
+      "zh": "外科诊所",
+      "ja": "外科クリニック"
     },
     "description": {
-      "ko": "넘어져 찢어진 피부 열상 봉합(꿰맴), 찰과상 소독 드레싱, 화상 처치, 티눈 및 종기 제거 등 일상 속 피부 외상을 즉시 수술 처치하는 1차 의료기관입니다.",
-      "en": "Outpatient surgical clinic specializing in immediate wound care—including stitches for lacerations, sterile dressings, burn treatments, and minor cysts.",
-      "zh": "专门应对日常跌倒摔伤、皮肤裂口缝合、擦伤创面清创消炎、烫伤护理的就近基层外科门诊。",
-      "ja": "転倒による切り傷の縫合、擦り傷の消毒処置、やけどの応急手当てなど、日常のケガを迅速に治療してくれるクリニックです。"
+      "ko": "상처 처치 등 외과 진료를 하는 의료기관입니다. 가능한 처치와 진료시간은 기관마다 다릅니다.",
+      "en": "A clinic offering surgical consultations and services such as wound care. Available procedures and hours vary.",
+      "zh": "提供外科咨询及伤口处理等服务的医疗机构，具体项目和接诊时间因机构而异。",
+      "ja": "傷の処置など外科診療を行う医療機関です。対応できる処置や診療時間は施設により異なります。"
     },
     "visitTips": {
       "ko": [
-        "상처가 깊어 피가 멈추지 않을 경우 지체 없이 방문하여 파상풍 주사 및 봉합 치료를 받으세요",
-        "외국인 여행자 보험(Travel Insurance) 청구를 위해 진료비 영수증과 영문 진단서를 요청하세요"
+        "여권 등 신분증과 복용 중인 약 정보를 준비하고, 필요한 언어 지원과 예약 여부를 미리 확인하세요.",
+        "검사·치료의 필요성과 비용, 보험 적용 여부를 의료진에게 확인하세요."
       ],
       "en": [
-        "If a wound is deep or bleeding doesn't halt, visit immediately for stitches and tetanus shots",
-        "Ask the front desk for an itemized receipt and medical certificate in English to claim travel insurance"
+        "Bring identification such as your passport and a list of medicines you take. Check language support and appointments in advance.",
+        "Ask the clinician about recommended examinations or treatment, costs and insurance coverage."
       ],
       "zh": [
-        "若伤口较深出血不止，请务必立即前往进行缝合并按医嘱注射破伤风针",
-        "为便于回国报销旅游保险，就诊完毕后请向前台索取明细收据及英文诊断书"
+        "准备护照等身份证件及正在使用的药物信息，提前确认语言支持和预约要求。",
+        "向医务人员确认检查或治疗的必要性、费用及保险适用情况。"
       ],
       "ja": [
-        "傷口が深く出血が止まらない場合は、すぐに受診して破傷風の予防接種や縫合を受けてください",
-        "海外旅行保険の請求に備えて、受付で領収書と英語の診断書を発行してもらってください"
+        "パスポートなどの身分証と服用中の薬の情報を用意し、対応言語や予約の要否を事前に確認しましょう。",
+        "検査・治療の必要性、費用、保険の適用について医療スタッフに確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -3282,33 +3278,33 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_016.jpg",
     "summary": {
-      "ko": "영유아 & 어린이 감기·발열 전문 진료 의원",
-      "en": "Pediatric Clinic (Infant & Children Medical Care)",
-      "zh": "儿科诊所（婴幼儿与儿童感冒发烧专科门诊）",
-      "ja": "小児科・小児青少年科医院"
+      "ko": "어린이·청소년을 진료하는 소아청소년과",
+      "en": "Children and adolescents clinic (pediatrics)",
+      "zh": "儿科与青少年科诊所",
+      "ja": "小児・青少年科クリニック"
     },
     "description": {
-      "ko": "영유아부터 청소년기까지 아이들의 급성 고열, 감기, 중이염, 복통, 알레르기 및 예방접종을 부드럽고 세심하게 진료하는 아동 전문 의원입니다.",
-      "en": "Medical clinic dedicated to babies, toddlers, and teens, treating sudden high fevers, ear infections, upset stomachs, and pediatric allergies.",
-      "zh": "专为婴幼儿至青少年设立的儿童门诊，细致诊治突发高烧、支气管炎、急性腹痛和皮肤过敏等儿童常见病。",
-      "ja": "乳幼児から小児までの急な発熱、風邪、中耳炎、腹痛などを専門的に診察・処置してくれる小児科クリニックです。"
+      "ko": "영유아·어린이·청소년의 건강 문제를 진료하는 의료기관입니다.",
+      "en": "A medical clinic for babies, children and adolescents.",
+      "zh": "诊治婴幼儿、儿童及青少年健康问题的医疗机构。",
+      "ja": "乳幼児・子ども・青少年の健康問題を診察する医療機関です。"
     },
     "visitTips": {
       "ko": [
-        "소아과 대기실에는 아이들이 긴장하지 않도록 동화책과 키즈 놀이 공간이 마련되어 있습니다",
-        "한국에서는 모바일 앱(똑닥 등)으로 사전 예약 후 방문하는 부모님이 많아 현장 접수 시 대기가 길 수 있습니다"
+        "여권 등 신분증과 복용 중인 약 정보를 준비하고, 필요한 언어 지원과 예약 여부를 미리 확인하세요.",
+        "검사·치료의 필요성과 비용, 보험 적용 여부를 의료진에게 확인하세요."
       ],
       "en": [
-        "Waiting lounges typically feature picture books, toys, and cartoons to keep youngsters relaxed",
-        "Many local parents reserve visits via mobile apps, so expect a potential waiting time for walk-ins"
+        "Bring identification such as your passport and a list of medicines you take. Check language support and appointments in advance.",
+        "Ask the clinician about recommended examinations or treatment, costs and insurance coverage."
       ],
       "zh": [
-        "候诊室通常布置有儿童绘本和玩具活动角，以缓解小朋友看病的紧张恐惧感",
-        "因当地家长多习惯通过手机应用提前预约，现场直接挂号可能需要稍作等候"
+        "准备护照等身份证件及正在使用的药物信息，提前确认语言支持和预约要求。",
+        "向医务人员确认检查或治疗的必要性、费用及保险适用情况。"
       ],
       "ja": [
-        "待合室には子供がリラックスできるよう、絵本やアニメ、キッズスペースが備えられています",
-        "現地の親御さんはアプリで事前予約することが多いため、直接来院すると待ち時間が発生する場合があります"
+        "パスポートなどの身分証と服用中の薬の情報を用意し、対応言語や予約の要否を事前に確認しましょう。",
+        "検査・治療の必要性、費用、保険の適用について医療スタッフに確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -3328,33 +3324,33 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_017.jpg",
     "summary": {
-      "ko": "반려동물 진료 & 24시간 긴급 동물 메디컬센터",
-      "en": "Veterinary Clinic & 24-Hour Pet Animal Hospital",
-      "zh": "宠物医院（24小时夜间动物急救医疗中心）",
-      "ja": "動物病院（24時間ペット救急メディカルセンター）"
+      "ko": "동물병원·반려동물 진료소",
+      "en": "Veterinary clinic or animal hospital",
+      "zh": "动物医院与宠物诊所",
+      "ja": "動物病院・ペットの診療所"
     },
     "description": {
-      "ko": "강아지, 고양이 등 반려동물의 질병 진단, 외과 수술, 야간 응급 진료는 물론 동물용 의약품과 사료를 판매하는 수의사 전문 병원입니다.",
-      "en": "Full-service animal clinic staffed by licensed vets, offering surgical care, health checkups, prescription pet food, and round-the-clock emergency ER.",
-      "zh": "由专业兽医执业的宠物诊所，提供猫狗全科诊疗、外伤手术，并设有24小时夜间急诊及专用药品粮草配给。",
-      "ja": "犬や猫などペットの病気治療、手術、夜間救急診療を行うほか、療法食やペット専用医薬品を取り扱う動物病院です。"
+      "ko": "수의사가 반려동물의 건강을 진료하는 의료기관입니다. 24시 표기가 있는 곳도 야간 접수와 진료 가능 여부를 확인해야 합니다.",
+      "en": "A veterinary clinic for animal health. Even with a 24-hour sign, confirm overnight appointments and available care.",
+      "zh": "由兽医诊治动物健康问题的医疗机构。即使标有“24小时”，也请确认夜间接诊情况。",
+      "ja": "獣医師が動物の健康を診察する医療機関です。「24時」の表示があっても、夜間の受け付けと診療の可否を確認しましょう。"
     },
     "visitTips": {
       "ko": [
-        "간판에 '24시'가 표기된 병원은 심야 시간에도 수의사와 간호사가 상주하여 야간 진료가 가능합니다",
-        "외국에서 반려동물과 함께 입국한 여행자는 마이크로칩 등록 번호와 검역 서류를 지참하세요"
+        "방문 전 전화로 진료 가능한 동물 종류와 시간을 확인하세요.",
+        "반려동물의 복용약과 진료 기록을 준비하세요."
       ],
       "en": [
-        "Hospitals displaying '24시' (24-Hour) on their signboards have overnight veterinarians available on duty",
-        "If traveling with your pet, remember to carry international quarantine papers and microchip records"
+        "Call before visiting to check which animals are treated and when.",
+        "Bring your pet’s medical records and medicine details."
       ],
       "zh": [
-        "招牌上带有'24시'标识的医院在深夜时分也有兽医值班，可承接夜间突发急救",
-        "携宠入境的游客就诊时请务必备齐宠物芯片登记号及国际海关检疫通关证明"
+        "就诊前请电话确认接诊的动物种类及时间。",
+        "准备宠物的病历及用药信息。"
       ],
       "ja": [
-        "看板に「24시」と書かれた病院は夜間も獣医師が常駐し、深夜の緊急診療に対応しています",
-        "ペット同伴で入国している場合は、マイクロチップ番号や検疫証明書類を携帯してください"
+        "来院前に電話で対応する動物の種類と診療時間を確認しましょう。",
+        "ペットの診療記録と服用中の薬の情報を用意しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -3370,7 +3366,7 @@ export const signData: readonly SignItem[] = [
   {
     "id": "eme_018",
     "nameKorean": "출입국·외국인청",
-    "pronunciationRoman": "Chur-ipguk Oegugin-cheong",
+    "pronunciationRoman": "Churipguk / Oegugincheong",
     "category": "emergency",
     "imageUrl": "images/eme_018.jpg",
     "summary": {
@@ -3420,29 +3416,33 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_019.jpg",
     "summary": {
-      "ko": "밤늦은 시간(밤 10시~새벽 1시 이후)이나 휴일에도 전문 약사에게 의약품을 구입할 수 있는 심야 운영 약국입니다.",
-      "en": "Late-Night Public Pharmacy open past 10 PM (until 1 AM or 365 days) where you can buy medicine from a licensed pharmacist.",
-      "zh": "深夜时段（晚10点至凌晨1点以后）及节假日也能向专业药师购买药品的公共深夜药店。",
-      "ja": "夜間（夜10時〜深夜1時以降）や休日でも薬剤師から医薬品を購入できる公共深夜薬局・365日薬局です。"
+      "ko": "밤늦게 운영하는 약국",
+      "en": "Late-night pharmacy",
+      "zh": "深夜营业的药店",
+      "ja": "夜間に営業する薬局"
     },
     "description": {
-      "ko": "한국의 일반 약국은 보통 저녁 7~8시면 문을 닫지만, \"공공심야약국\"이나 \"365심야약국\" 간판이 달린 곳은 지자체 지정 등을 통해 밤 10시 이후부터 새벽 1시(곳에 따라 24시간)까지 연중무휴로 운영됩니다. 여행 중 밤늦게 갑작스러운 고열, 배탈, 알레르기, 두통 등이 발생해 편의점 상비약만으로 부족할 때 약사와 상담하여 약을 살 수 있는 필수 의료 거점입니다.",
-      "en": "While standard Korean pharmacies close around 7–8 PM, pharmacies with a \"공공심야약국\" (Public Late-Night Pharmacy) or \"365심야약국\" sign stay open until 1 AM or later, 365 days a year. They are lifesavers when travelers suffer sudden fever, stomachache, or allergies late at night and need stronger medication than convenience store remedies.",
-      "zh": "韩国普通药店通常晚7~8点关门，而挂有“공공심야약국（公共深夜药店）”或“365심야약국”招牌的药店营业至凌晨1点甚至更晚，全年无休。旅行途中若在深夜突发高烧、腹痛或过敏，可在此咨询药师购买专业药品。",
-      "ja": "韓国の一般薬局は夜7〜8時頃に閉まりますが、「공공심야약국（公共深夜薬局）」や「365심야약국」の看板がある薬局は深夜1時以降まで年中無休で営業しています。旅行中の夜間に急な発熱や腹痛、アレルギーが出た際、薬剤師に相談して薬を買える心強いスポットです。"
+      "ko": "공공심야약국 등 밤늦게 약사에게 상담하고 약을 살 수 있는 약국입니다. 운영 날짜와 시간은 약국마다 다르며 24시간 영업을 뜻하지 않습니다.",
+      "en": "A pharmacy where you can consult a pharmacist and buy medicine late at night. Days and hours vary; the sign does not mean it is open 24 hours.",
+      "zh": "可在夜间向药师咨询和购买药品的药店，营业日期及时间各不相同，并不代表24小时营业。",
+      "ja": "夜遅くに薬剤師へ相談し、薬を購入できる薬局です。営業日・時間は薬局により異なり、24時間営業という意味ではありません。"
     },
     "visitTips": {
       "ko": [
-        "증상을 한국어로 설명하기 어렵다면 번역 앱으로 증상과 복용 중인 약, 알레르기 유무를 보여주면 약사가 알맞은 약을 추천해 줍니다."
+        "방문 전 전화나 공식 운영 안내로 오늘의 영업시간을 확인하세요.",
+        "약사에게 증상·복용약·약물 알레르기를 알려 주세요."
       ],
       "en": [
-        "Show your symptoms and any drug allergies on a translation app so the pharmacist can recommend the right over-the-counter medicine."
+        "Check today’s opening hours by phone or through the official service listing.",
+        "Tell the pharmacist your symptoms, medicines and medicine allergies."
       ],
       "zh": [
-        "若难以用韩语描述症状，可使用翻译软件出示症状及药物过敏史，药师会为您推荐合适的非处方药。"
+        "前往前请通过电话或官方营业信息确认当天的营业时间。",
+        "向药师说明症状、用药情况及药物过敏史。"
       ],
       "ja": [
-        "症状を韓国語で伝えにくい場合は、翻訳アプリで症状やアレルギーの有無を見せれば薬剤師が適切な薬を選んでくれます。"
+        "訪問前に電話や公式の営業案内で当日の営業時間を確認しましょう。",
+        "症状・服用中の薬・薬のアレルギーを薬剤師に伝えましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -3569,19 +3569,19 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "무인 코인빨래방과 달리 옷을 맡겨두면 2~3일 뒤 깨끗하게 다림질되어 비닐 포장 상태로 찾아갈 수 있습니다",
+        "옷을 맡길 때 가격과 수령 날짜를 확인하고 여행 일정에 맞는지 살펴보세요.",
         "운동화를 맡기면 밑창까지 깨끗하게 살균 건조되어 새 신발처럼 수령할 수 있습니다"
       ],
       "en": [
-        "Unlike self-serve laundromats, staff press and package your garments in pristine garment bags within 2-3 days",
+        "When dropping off clothes, check the price and collection date against your travel plans.",
         "Dropped-off sneakers are sanitized, washed, and dried thoroughly like brand new"
       ],
       "zh": [
-        "不同于投币式自助洗衣房，这里将衣物交由师傅，2~3天后即可取回熨烫平整且套有防尘袋的干净衣物",
+        "送洗时请确认费用及取件日期是否符合行程。",
         "球鞋送洗后会经过深层去污和紫外线烘干除臭，取回时洁净如新"
       ],
       "ja": [
-        "コインランドリーとは異なり、預けておけば2〜3日後にアイロンがけされビニール包装で受け取れます",
+        "服を預ける際は料金と受取日を確認し、旅行の日程に合うか確かめましょう。",
         "スニーカーを預けるとソールまでしっかり殺菌洗浄・乾燥され、新品のように綺麗になります"
       ]
     },
@@ -3708,19 +3708,19 @@ export const signData: readonly SignItem[] = [
     "visitTips": {
       "ko": [
         "매장 내 전용 앨범 개봉 테이블에서 앨범을 뜯어 랜덤 포토카드를 바로 확인하는 문화가 있습니다",
-        "일정 금액 이상 구매 시 텍스 리펀(Tax Refund) 면세 혜택 영수증을 즉시 발급받으세요"
+        "택스리펀드 참여 여부와 조건을 계산 전에 확인하고, 필요하면 여권을 준비하세요."
       ],
       "en": [
         "Take advantage of the in-store 'unboxing table' to tear open shrink-wrap and check your mystery photo cards immediately",
-        "Present your foreign passport at the cash register to claim instant Tax Refund shopping savings"
+        "Before paying, ask whether the store offers tax refunds and what conditions apply. Have your passport ready if needed."
       ],
       "zh": [
         "店内设有专门的拆专桌，许多粉丝在结账后会当场拆开专辑查验抽中的随机成员小卡",
-        "凭外国护照购物满额可享受现场即时退税（Tax Refund）优惠"
+        "付款前请确认店铺是否提供退税及适用条件，按需准备护照。"
       ],
       "ja": [
         "店内の専用開封スペースで、購入後すぐにCDを開けてランダム封入トレカを確認するファンで賑わっています",
-        "パスポートを提示すればその場で即時免税（Tax Refund）手続きを受けられます"
+        "会計前に税金還付の対象店か、適用条件は何かを確認し、必要に応じてパスポートを用意しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -3753,19 +3753,19 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "한국의 신발 사이즈는 밀리미터(mm) 단위를 사용합니다 (예: 240mm = US 7 Women / 270mm = US 9 Men)",
+        "한국 신발 크기는 주로 밀리미터(mm)로 표시합니다. 브랜드의 크기표를 확인하고 신어 보세요.",
         "원하는 신발 박스 밑에 적힌 사이즈가 없으면 직원에게 '이 사이즈로 신어볼 수 있나요?'라고 요청하세요"
       ],
       "en": [
-        "Shoe sizes in Korea are measured precisely in millimeters (e.g. 240mm = US 7 Women / 270mm = US 9 Men)",
+        "Korean shoe sizes are usually in millimeters (mm). Check the brand’s size chart and try the shoes on.",
         "Ask a store clerk 'Can I try this size on?' if your exact size is not displayed on the open racks"
       ],
       "zh": [
-        "韩国鞋码统一采用毫米（mm）为单位计算（如240mm约为38码，270mm约为42.5码）",
+        "韩国鞋码通常以毫米（mm）标示，请查看品牌尺码表并试穿。",
         "如果在样品架旁没找到合适尺码，可以唤来店员出示鞋子并询问能否拿试穿码"
       ],
       "ja": [
-        "韓国の靴のサイズはミリメートル（mm）表記です（例：240mm = 約24cm）",
+        "韓国の靴のサイズは主にミリメートル（mm）表示です。ブランドのサイズ表を確認し、試着しましょう。",
         "店頭にサイズがない場合は、スタッフに声をかけると倉庫から在庫を持ってきてくれます"
       ]
     },
@@ -3838,27 +3838,27 @@ export const signData: readonly SignItem[] = [
       "ja": "携帯キャリアショップ（プリペイドSIM・eSIM相談）"
     },
     "description": {
-      "ko": "대한민국 3대 이동통신사(SK텔레콤, KT, LG유플러스) 매장으로, 최신 삼성 갤럭시 스마트폰 체험 및 외국인 관광객용 선불 USIM/eSIM 데이터 개통 상담을 진행합니다.",
-      "en": "Authorized telecom retailer representing major network providers, handling travel prepaid SIM/eSIM activations and Galaxy smartphone accessories.",
-      "zh": "韩国三大电信巨头官方授权门店，提供三星旗舰手机体验、以及外国旅客短期上网预付费SIM卡/eSIM开通业务。",
-      "ja": "韓国の3大通信キャリアの正規販売店で、最新のGalaxyスマートフォンの展示や、旅行者向けプリペイドSIM・eSIMの相談ができます。"
+      "ko": "통신사 상품과 휴대폰 가입 등을 상담하는 판매점입니다. 여행자용 선불 SIM·eSIM을 모든 지점에서 판매하는 것은 아닙니다.",
+      "en": "A retailer for mobile phones and network plans. Not every branch offers prepaid SIMs or eSIMs for travelers.",
+      "zh": "提供手机及通信套餐咨询的销售店，并非所有门店都销售游客用预付费SIM卡或eSIM。",
+      "ja": "携帯電話や通信プランを相談する販売店です。旅行者向けプリペイドSIM・eSIMは、すべての店舗で扱うわけではありません。"
     },
     "visitTips": {
       "ko": [
-        "선불 유심 구매나 본인 명의 개통 시 여권(Passport) 원본 지참이 필수입니다",
-        "공항에서 미처 데이터를 구매하지 못했다면 도심 대리점에서 충전식 유심 카드를 개통할 수 있습니다"
+        "여행자용 상품 취급 여부와 여권 등 필요한 서류를 미리 확인하세요.",
+        "사용 기간·데이터 용량·통화 가능 여부와 휴대폰 호환성을 확인하세요."
       ],
       "en": [
-        "You must present your physical foreign passport to legally register a local prepaid phone SIM",
-        "If you missed getting roaming at the airport, drop by to buy local prepaid data packages"
+        "Check whether traveler plans are available and which documents, such as a passport, are needed.",
+        "Check validity, data allowance, calling options and phone compatibility."
       ],
       "zh": [
-        "购买或办理预付费电话卡时，依照法律规定必须出示外国护照原件进行实名登记",
-        "如果在机场忘记办理移动网络，可以在市区的营业厅临时补办按日计费的流量电话卡"
+        "提前确认是否提供游客套餐及护照等所需材料。",
+        "请确认有效期、流量、通话功能及手机兼容性。"
       ],
       "ja": [
-        "プリペイドSIMカードの購入や開通には、必ずパスポート原本の提示が必要です",
-        "空港でSIMカードを買い忘れた場合でも、市内のキャリアショップでデータSIMの契約が可能です"
+        "旅行者向けプランの有無と、パスポートなどの必要書類を事前に確認しましょう。",
+        "利用期間・データ容量・通話の可否・端末の対応状況を確認しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -3976,26 +3976,26 @@ export const signData: readonly SignItem[] = [
       "ja": "公認両替所（マネーボックス・優遇レート両替所）"
     },
     "description": {
-      "ko": "명동, 홍대 등 주요 외국인 밀집 지역에 위치하여 공항이나 일반 은행보다 수수료가 저렴하고 우대 환율로 달러, 엔화, 위안화를 한국 원화로 즉시 바꿔주는 환전소입니다.",
-      "en": "Licensed street currency exchange located in tourist hubs like Myeongdong, offering far superior exchange rates than airports with zero commission fees.",
-      "zh": "集中设立在明洞、东大门及弘大商圈的合法外币兑换所，汇率通常远优于机场和商业银行，可直接将外币现钞兑换成韩元。",
-      "ja": "明洞や弘大などの繁華街にあり、空港や一般銀行よりも手数料が安く有利なレートで外貨を韓国ウォンに両替できる両替所です。"
+      "ko": "외화와 원화를 바꾸는 환전소입니다. 적용 환율·수수료·취급 통화가 다르므로 실제 받을 금액을 확인하세요.",
+      "en": "A currency exchange shop. Rates, fees and accepted currencies vary; check the final amount you will receive.",
+      "zh": "兑换外币与韩元的店铺，汇率、费用及支持币种各异，请确认实际可收到的金额。",
+      "ja": "外貨とウォンを交換する両替所です。レート・手数料・取扱通貨が異なるため、受取額を確認しましょう。"
     },
     "visitTips": {
       "ko": [
-        "합법적인 환전을 위해 외국인은 반드시 여권(Passport) 원본을 제시해야 합니다",
+        "신분증 준비물과 최종 수령액을 거래 전에 확인하세요.",
         "매장 앞 전광판에 실시간 적용 환율이 표시되어 있으므로 비교 후 거래하세요"
       ],
       "en": [
-        "You must present your physical passport for legal regulatory currency registration",
+        "Before exchanging money, check identification requirements and the final amount you will receive.",
         "Compare real-time rates displayed on the digital rate board before finalizing the transaction"
       ],
       "zh": [
-        "进行合法外币兑换时，必须向柜台出示外国护照原件配合实名登记",
+        "换汇前请确认所需证件及实际可收到的金额。",
         "店铺门前LED显示屏会实时跳动显示当前买入汇率，可货比三家后再作兑换"
       ],
       "ja": [
-        "法令に基づき正規の両替を行うため、必ずパスポート原本の提示が求められます",
+        "両替前に必要な身分証と受取総額を確認しましょう。",
         "店頭の電子掲示板に当日のリアルタイム適用レートが表示されているので確認して利用しましょう"
       ]
     },
@@ -4029,19 +4029,19 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "대부분 현금을 받지 않는 '신용카드 전용 주차장'이므로 해외 결제 신용카드를 준비하세요",
+        "카드 전용 주차장도 있습니다. 해외 카드 사용 가능 여부와 대체 결제 방법을 확인하세요.",
         "출차하기 전에 주차장 로비의 무인 사전정산기에서 차량 번호 4자리를 입력해 정산하면 바가 자동으로 열립니다"
       ],
       "en": [
-        "Most garages are 100% cashless—be sure to have an international credit or debit card ready",
+        "Some car parks are card-only. Check whether your foreign card is accepted and ask about alternatives.",
         "Input your 4-digit vehicle license plate number at the kiosk inside before heading to your car for quick gate exit"
       ],
       "zh": [
-        "大部分车场为'纯信用卡结算'无现金车场，请备好支持境外支付的信用卡",
+        "部分停车场仅支持刷卡，请确认境外卡是否可用及其他付款方式。",
         "取车前请先在电梯口处的无人事前缴费机上输入车牌后4位数字缴费，出口道闸将自动抬杆放行"
       ],
       "ja": [
-        "ほとんどの駐車場が現金不可の「カード専用」となっているため、クレジットカードをご用意ください",
+        "カード専用の駐車場もあります。海外発行カードの対応状況と代わりの支払い方法を確認しましょう。",
         "出庫する前にロビーの事前精算機で車のナンバー下4桁を入力して精算するとスムーズに出庫できます"
       ]
     },
@@ -4121,19 +4121,19 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "골프채, 골프 장갑, 골프화를 매장에서 무료로 대여해 주므로 맨몸으로 가도 즐길 수 있습니다",
+        "장비 대여 가능 여부와 요금을 예약 전에 확인하세요.",
         "룸 안에서 인터폰으로 음료, 피자, 치킨 등을 주문해 먹으면서 게임을 즐기는 것이 묘미입니다"
       ],
       "en": [
-        "Clubs, shoes, and gloves are loaned free of charge—no need to bring your own heavy gear",
+        "Check equipment rental availability and fees before booking.",
         "Order pizza, chicken, or cold beverages directly into your private game bay via the in-room intercom"
       ],
       "zh": [
-        "店内免费提供男女球杆、专用高尔夫手套和球鞋租赁，空手前往即可畅玩",
+        "预约前请确认装备租赁及费用。",
         "通过包厢内的分机电话可以直接叫点炸鸡、披萨和冰爽饮料，边吃边比杆趣味十足"
       ],
       "ja": [
-        "ゴルフクラブ、シューズ、グローブを無料で貸し出してくれるため、手ぶらで訪れても楽しめます",
+        "予約前に装備レンタルの有無と料金を確認しましょう。",
         "個室内の内線電話でピザやチキン、ドリンクを注文し、飲食しながらプレイするのが定番です"
       ]
     },
@@ -4167,19 +4167,19 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "여행자는 1회 운동이 가능한 '일일권(1 Day Pass)'을 구매하여 입장할 수 있습니다 (보통 1만~2만 원)",
+        "일일권 제공 여부와 가격을 방문할 헬스장에 확인하세요.",
         "헬스장 내에서는 실외에서 신지 않은 깨끗한 전용 실내 운동화를 착용해야 합니다"
       ],
       "en": [
-        "Travelers can purchase a '1-Day Pass (일일권)' for around 10,000 to 20,000 KRW without a long-term membership",
+        "Ask the gym whether day passes are available and how much they cost.",
         "You must bring an extra pair of clean, indoor-only sneakers to protect gym floors"
       ],
       "zh": [
-        "旅行者无需办理年卡，直接购买'单日体验票（일일권）'即可入场锻炼（通常1万~2万韩元）",
+        "请向目标健身房确认是否提供单日票及价格。",
         "入场必须自备一双从未在室外穿着过的干净室内运动鞋更换后方可锻炼"
       ],
       "ja": [
-        "旅行者は会員登録なしで利用できる「一日券（デイパス）」を購入して入場できます（通常1万〜2万ウォン）",
+        "訪問するジムに一日券の有無と料金を確認しましょう。",
         "館内では外履きとは別の、清潔な室内用スニーカーの着用が義務付けられています"
       ]
     },
@@ -4334,7 +4334,7 @@ export const signData: readonly SignItem[] = [
   {
     "id": "lei_018",
     "nameKorean": "서울자전거 따릉이 대여소",
-    "pronunciationRoman": "Seoul Ddareungi Bike Rental",
+    "pronunciationRoman": "Seoul Jajeongeo Ttareungi Daeyeoso",
     "category": "leisure",
     "imageUrl": "images/lei_018.jpg",
     "summary": {
@@ -4344,27 +4344,27 @@ export const signData: readonly SignItem[] = [
       "ja": "ソウル市公共自転車「タルンイ」貸出ステーション"
     },
     "description": {
-      "ko": "지하철역 출구와 한강 공원 곳곳에 설치된 초록색 공공 무인 자전거 거치대로, 스마트폰 앱을 통해 1시간 1,000원에 언제 어디서나 빌리고 자유롭게 반납할 수 있습니다.",
-      "en": "Iconic green municipal bike-sharing stations stationed near metro exits and Han River parks, rent-and-returnable via smartphone for just 1,000 KRW/hour.",
-      "zh": "遍布地铁口与汉江公园旁的浅绿色城市公共自行车站点，通过手机应用仅需1000韩元/小时即可随时随地取还车。",
-      "ja": "地下鉄の出口や漢江公園のあちこちにある緑色の無人レンタサイクルステーションで、スマホアプリから1時間1,000ウォンで手軽に利用できます。"
+      "ko": "서울 공공자전거 따릉이를 빌리거나 반납하는 곳입니다. 이용권 가격과 외국인 이용·결제 방법은 공식 안내에서 확인하세요.",
+      "en": "A station for renting and returning Seoul’s Ttareungi public bikes. Check the official guide for passes and payment options for visitors.",
+      "zh": "租借或归还首尔公共自行车“따릉이”的站点，使用券价格及游客的租借、支付方式请查看官方指引。",
+      "ja": "ソウルの公共自転車タルンイを借りたり返したりする場所です。利用券の料金と旅行者向けの利用・支払い方法は公式案内で確認しましょう。"
     },
     "visitTips": {
       "ko": [
-        "'따릉이' 앱에서 외국인 회원 가입 후 신용카드로 일일 이용권을 결제하고 자전거 안장 아래 QR코드를 스캔하여 잠금을 풉니다",
-        "한강 자전거 전용 도로를 따라 시원한 강바람을 맞으며 라이딩하는 코스를 추천합니다"
+        "공식 앱의 안내에 따라 이용권을 구매하고 자전거의 QR 코드를 스캔하세요.",
+        "출발 전 반납 위치와 이용권의 시간 조건을 확인하세요."
       ],
       "en": [
-        "Download the official 'Ddareungi' app, purchase a 1-day pass via credit card, and scan the QR code beneath the seat to unlock",
-        "Ride along the scenic Han River dedicated bicycle trails to soak in beautiful city skylines"
+        "Follow the official app instructions to buy a pass and scan the bike’s QR code.",
+        "Check return stations and the pass time limits before setting off."
       ],
       "zh": [
-        "下载'Ddareungi'客户端，使用境外信用卡购买单日使用券，扫一扫车座下方的QR二维码即可开锁",
-        "非常推荐沿着汉江专用水岸自行车道迎风骑行，两岸首尔城市天际线尽收眼底"
+        "按照官方应用指引购买使用券并扫描自行车二维码。",
+        "出发前请确认还车站点及使用券的时间限制。"
       ],
       "ja": [
-        "「タルンイ」アプリで外国人向け1日券を購入し、サドル下のQRコードをスキャンするとロックが解除されます",
-        "漢江沿いの自転車専用道路を風を感じながら走るサイクリングコースが爽快です"
+        "公式アプリの案内に従い、利用券を購入して自転車のQRコードを読み取りましょう。",
+        "出発前に返却場所と利用券の時間条件を確認しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -4398,19 +4398,19 @@ export const signData: readonly SignItem[] = [
     "visitTips": {
       "ko": [
         "택시 앞 유리창에 빨간색 '빈차' 불이 켜져 있는 차량을 탑승하세요 ('예약' 불빛은 카카오T 호출 차량입니다)",
-        "한국의 모든 택시는 티머니 교통카드 및 신용카드로 간편하게 결제할 수 있습니다"
+        "해외 카드·교통카드 사용 가능 여부를 탑승 전에 확인하세요."
       ],
       "en": [
         "Hail or board cabs with glowing red '빈차 (Vacant)' signs illuminated on their front dashboards",
-        "All taxis in Korea accept international credit cards and T-money transit cards"
+        "Ask whether your foreign card or transit card is accepted before boarding."
       ],
       "zh": [
         "请认准挡风玻璃右侧亮起红色'빈차（空车）'发光字样的车辆（若显示蓝色'예약'则为已被叫车的网约车）",
-        "全韩国所有出租车均支持T-money交通卡或国际信用卡刷卡付费"
+        "上车前请确认境外卡或交通卡是否可用。"
       ],
       "ja": [
         "フロントガラスに赤い「빈차（空車）」のランプが点灯しているタクシーに乗車してください",
-        "韓国のすべてのタクシーでT-money交通カードやクレジットカード決済が利用可能です"
+        "乗車前に海外発行カードや交通カードを使えるか確認しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -4436,26 +4436,26 @@ export const signData: readonly SignItem[] = [
       "ja": "鉄道駅（KTX・SRT韓国高速鉄道メガターミナル）"
     },
     "description": {
-      "ko": "서울에서 부산까지 2시간 15분 만에 주파하는 초고속 열차 KTX와 SRT를 탑승하는 국가 주요 철도역(서울역, 용산역 등)으로, 매표소와 푸드코트가 마련되어 있습니다.",
-      "en": "Major high-speed bullet train hub (e.g. Seoul Station) whisking passengers across the peninsula to Busan in just 2 hours and 15 minutes.",
-      "zh": "从首尔飞驰至釜山仅需2小时15分的最高时速300公里国家高铁KTX与SRT中心车站，内部设有换乘大厅及特色美食广场。",
-      "ja": "ソウルから釜山までわずか2時間15分で結ぶ最高時速300kmの高速鉄道KTX・SRTが発着する巨大ターミナル駅です。"
+      "ko": "기차를 타거나 내리는 역입니다. KTX와 SRT 등 열차별 출발역과 도착역, 운행시간이 다르므로 승차권을 확인하세요.",
+      "en": "A station for boarding and leaving trains. KTX and SRT services can use different stations and schedules; check your ticket.",
+      "zh": "乘坐火车的车站。KTX、SRT等列车的始发站、到达站及时间不同，请确认车票信息。",
+      "ja": "列車に乗り降りする駅です。KTX・SRTなど列車ごとに発着駅や時刻が異なるため、乗車券を確認しましょう。"
     },
     "visitTips": {
       "ko": [
-        "한국 기차역에는 별도의 개찰구 티켓 검표구가 없어 승차권에 적힌 타는 곳(트랙 번호)으로 바로 이동해 탑승합니다",
+        "승차권의 역·열차 번호·시간·좌석과 전광판의 승강장을 확인한 뒤 탑승하세요.",
         "기차 안에서 먹을 수 있는 옛날 도시락과 호두과자를 역사 내 매점에서 구매해 즐겨보세요"
       ],
       "en": [
-        "Korean train stations operate without ticket turnstiles—walk directly to your indicated track number and board",
+        "Check the station, train number, departure time and seat on your ticket, and the platform on the departure board.",
         "Buy freshly baked walnut cakes (hodu-gwaja) and lunchboxes from concourse snack stalls to enjoy on board"
       ],
       "zh": [
-        "韩国高铁站没有实体检票闸机，凭购票信息直接步行至对应站台号码（Track）直接登车即可",
+        "核对车票上的车站、车次、时间、座位，以及显示屏上的站台后再乘车。",
         "进站前推荐在站内买一盒热腾腾的新鲜核桃糕（호두과자）或铁路便当在车厢上品尝"
       ],
       "ja": [
-        "韓国の駅には改札口のゲートがなく、切符に記載されたホーム番号へそのまま向かって乗車する「信用乗車方式」です",
+        "乗車券の駅名・列車番号・時刻・座席と、電光掲示板のホームを確認して乗車しましょう。",
         "駅構内の売店で焼きたてのクルミ饅頭（ホドゥグァジャ）やお弁当を買って車内で食べるのが旅の醍醐味です"
       ]
     },
@@ -4482,27 +4482,27 @@ export const signData: readonly SignItem[] = [
       "ja": "地下鉄コインロッカー・手荷物預かり機（T-Locker）"
     },
     "description": {
-      "ko": "지하철 역사 내에 24시간 운영되는 무인 전자 보관함으로, 무거운 여행 캐리어와 쇼핑백을 터치스크린과 신용카드로 간편하게 보관하고 홀가분하게 여행할 수 있는 시설입니다.",
-      "en": "Touchscreen electronic luggage lockers scattered across Seoul metro stations accommodating everything from heavy rollaways to shopping bags.",
-      "zh": "遍布地铁站厅内、24小时运作的智能电子储物柜，支持手机扫码或刷卡存放厚重大号旅行箱与随身行李。",
-      "ja": "地下鉄駅構内に設置された24時間利用可能な無人電子ロッカーで、重いスーツケースやお土産を預けて手ぶらで観光できます。"
+      "ko": "짐을 잠시 보관하는 유료 보관함입니다. 크기·운영시간·잠금 해제 방식과 결제 수단은 설치 장소마다 다릅니다.",
+      "en": "Paid lockers for temporary luggage storage. Sizes, hours, unlocking methods and payment options vary by location.",
+      "zh": "临时寄存行李的收费储物柜，尺寸、开放时间、取件和付款方式因地点而异。",
+      "ja": "一時的に荷物を預ける有料ロッカーです。大きさ・利用時間・解錠方法・支払い方法は設置場所により異なります。"
     },
     "visitTips": {
       "ko": [
-        "중형 및 대형 보관함에는 28인치 대형 여행용 캐리어도 넉넉하게 들어갑니다",
-        "보관 시 화면에 설정한 비밀번호 6자리 또는 모바일 앱 영수증 QR코드를 잃어버리지 않도록 사진을 찍어두세요"
+        "결제 전 짐이 들어가는지와 회수 가능한 시간을 확인하세요.",
+        "보관함 번호와 영수증·비밀번호 등 회수에 필요한 정보를 보관하세요."
       ],
       "en": [
-        "Large-sized lockers comfortably accommodate even oversized 28-inch check-in suitcases",
-        "Snap a photo of your generated 6-digit passcode or QR receipt code so you never lose retrieval credentials"
+        "Before paying, check that your bag fits and when you can collect it.",
+        "Keep the locker number and any receipt, code or other details needed to retrieve your bag."
       ],
       "zh": [
-        "中号和大号存包柜足以轻松塞进28寸大号国际托运拉杆箱",
-        "存入时请务必用手机拍下屏幕显示的6位数取件密码或条形码存根以防遗忘"
+        "付款前请确认行李能否放入及可取件时间。",
+        "请保留柜号、收据、密码等取件所需信息。"
       ],
       "ja": [
-        "大型ロッカーは28インチの大型スーツケースもすっぽり収まるサイズ設計になっています",
-        "荷物を預けた際に画面に表示される6桁の暗証番号やQRコードの控えを写真に撮っておきましょう"
+        "支払い前に荷物が入るか、いつ取り出せるかを確認しましょう。",
+        "ロッカー番号と、レシート・暗証番号など取り出しに必要な情報を保管しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -4522,33 +4522,29 @@ export const signData: readonly SignItem[] = [
     "category": "leisure",
     "imageUrl": "images/lei_022.jpg",
     "summary": {
-      "ko": "실시간 버스 도착 LED 전광판 & 온열 의자 버스 정류소",
-      "en": "Bus Stop & Real-Time Arrival Information Display (BIT)",
-      "zh": "公交车站（配备实时到站LED显示屏与冬季温热长椅）",
-      "ja": "バス停留所（リアルタイム到着案内LED＆温熱ベンチ）"
+      "ko": "버스를 기다리는 정류장",
+      "en": "Bus stop and arrival information",
+      "zh": "公交车站与到站信息",
+      "ja": "バス停・到着案内"
     },
     "description": {
-      "ko": "노선 번호별 실시간 도착 잔여 시간(분)과 혼잡도를 알려주는 디지털 전광판, 겨울철 온열 의자와 여름철 쿨링 쉼터가 결합된 첨단 스마트 버스 승강장입니다.",
-      "en": "State-of-the-art bus shelter equipped with digital LED screens showing exact bus arrival minutes, alongside heated winter benches.",
-      "zh": "配备动态LED电子显示屏实时倒计时各路公交到站分钟数，冬季还备有暖心电发热坐凳的现代化智能候车亭。",
-      "ja": "各路線の到着予測時間（分）と混雑状況を知らせるLED電光掲示板や、冬の温熱ベンチを備えたハイテクバス停です。"
+      "ko": "버스를 기다리는 장소입니다. 노선 번호·진행 방향을 확인하고, 도착 안내기가 있다면 도착 예측 정보를 참고하세요.",
+      "en": "A place to wait for a bus. Check the route number and direction; if a display is available, use it to check estimated arrivals.",
+      "zh": "等候公交车的地方，请确认线路及方向；如有到站显示屏，可参考预计到站信息。",
+      "ja": "バスを待つ場所です。路線番号と進行方向を確認し、到着案内があれば予測時刻を参考にしましょう。"
     },
     "visitTips": {
       "ko": [
-        "탑승할 때와 하차할 때 모두 단말기에 교통카드(티머니)를 태그해야 환승 할인 혜택을 받습니다",
-        "겨울철 버스정류장 의자는 온열 기능이 켜져 있어 따뜻하게 앉아서 버스를 기다릴 수 있습니다"
+        "교통카드를 탈 때와 내릴 때 찍고, 지역별 환승 조건을 확인하세요."
       ],
       "en": [
-        "Tap your T-money card both when boarding AND disembarking to receive free subway/bus transfer discounts",
-        "During winter, benches are electrically heated so feel free to sit and stay warm"
+        "Tap your transit card when boarding and getting off, and check local transfer rules."
       ],
       "zh": [
-        "上下公交车时均需在刷卡机上各刷一次交通卡（T-money），才能享受30分钟内换乘免费折扣",
-        "韩国冬天的公交车站长椅大多具有自动通电加热保暖功能，候车时可安心暖和入座"
+        "上下车时均请刷交通卡，并确认当地换乘条件。"
       ],
       "ja": [
-        "乗り換え割引を受けるには、乗車時と降車時の両方で端末にT-moneyカードをタッチしてください",
-        "冬の間は停留所のベンチが電熱で温められているため、暖かく座ってバスを待つことができます"
+        "乗車時と降車時に交通カードをタッチし、地域の乗り換え条件を確認しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -4574,27 +4570,27 @@ export const signData: readonly SignItem[] = [
       "ja": "公衆トイレ（開放トイレ・清潔な無料トイレ）"
     },
     "description": {
-      "ko": "지하철역 내부, 시민 공원, 구청 빌딩 등에 설치되어 누구나 무료로 이용할 수 있는 위생적이고 안전한 비데 완비 공공 개방 화장실입니다.",
-      "en": "Spotless, safe, and free restrooms located inside subway stations, parks, and civic buildings, complete with heated bidet seats and soap dispensers.",
-      "zh": "遍布地铁站内、公园和公共建筑内部，配备恒温智能马桶盖、洗手液并免费向公众开放的高标准清洁洗手间。",
-      "ja": "地下鉄の駅構内や公園、商業施設にあり、誰でも無料で利用できる清潔で温水洗浄便座が整った公衆トイレです。"
+      "ko": "공중화장실은 공공 이용 화장실, 개방화장실은 건물의 화장실을 일반인에게 개방한 곳을 뜻합니다. 개방시간과 이용 안내를 확인하세요.",
+      "en": "Gongjung-hwajangsil means public restroom. Gaebang-hwajangsil is a building restroom opened to the public. Check access hours and instructions.",
+      "zh": "“공중화장실”指公共卫生间，“개방화장실”指向公众开放的建筑内卫生间，请确认开放时间及使用指引。",
+      "ja": "「公衆トイレ」は公共のトイレ、「開放トイレ」は建物のトイレを一般に開放したものです。利用時間と案内を確認しましょう。"
     },
     "visitTips": {
       "ko": [
-        "한국의 지하철역 화장실은 대부분 개찰구 안팎에 모두 위치하여 역무원 호출 없이도 편리하게 이용할 수 있습니다",
-        "사용한 화장지는 변기에 바로 넣고 물을 내려주세요 (쓰레기통 없는 화장실 문화)"
+        "지하철역에서는 개찰구 안팎의 위치를 먼저 확인하세요.",
+        "휴지 처리 방법 등 현장의 안내에 따라 이용하세요."
       ],
       "en": [
-        "Almost all metro stations have free public restrooms located near fare gates",
-        "Flush used toilet paper directly down the toilet bowl—Korea strictly practices a bin-free modern plumbing culture"
+        "At a subway station, check whether the restroom is inside or outside the fare gates.",
+        "Follow the posted instructions, including how to dispose of paper."
       ],
       "zh": [
-        "首尔各大地铁站均设有免刷卡进出的公厕，如在收费闸机内也可直接使用",
-        "请将使用过的卫生纸直接投入马桶内冲走（韩国普及'无垃圾桶洗手间'文明水循环）"
+        "在地铁站请先确认卫生间位于闸机内还是闸机外。",
+        "卫生纸处理等请遵照现场指引。"
       ],
       "ja": [
-        "韓国の地下鉄駅のトイレは改札口付近に必ず設置されており、誰でも気軽に利用できます",
-        "使用済みのトイレットペーパーはゴミ箱ではなく、直接便器に流してください（水洗化推進）"
+        "地下鉄駅では、トイレが改札の内側か外側かを先に確認しましょう。",
+        "紙の処理方法など、現地の案内に従って利用しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -4720,31 +4716,31 @@ export const signData: readonly SignItem[] = [
       "ja": "韓国式活魚刺し身（フェ）＆海鮮料理店"
     },
     "description": {
-      "ko": "가게 앞 파란 수조에 헤엄치는 광어, 우럭, 연어 등을 주문 즉시 잡아 썰어주며, 푸짐한 밑반찬(스끼다시)과 얼큰한 매운탕을 함께 즐기는 해산물 식당입니다.",
-      "en": "Easily spotted by blue fish tanks outside, these restaurants slice live flounder or rockfish to order, served with abundant side dishes and spicy fish stew.",
-      "zh": "门口摆放着蓝色水族箱的海鲜餐厅，现捞现切比目鱼、石斑鱼等活鱼刺身，并附赠丰盛小菜与鲜辣鱼汤。",
-      "ja": "店先の青い水槽が目印の海鮮食堂。ヒラメやクロソイなどを注文後にさばき、多彩な突き出しやピリ辛のアラ鍋（メウンタン）と一緒に楽しめます。"
+      "ko": "횟집은 생선회 등을 파는 식당입니다. 수산은 수산물을 뜻하므로 수산 간판만 보고 식사가 가능한 식당으로 단정하지 말고 확인하세요.",
+      "en": "Hoetjip means a raw-fish restaurant. Susan refers to fishery products, so a Susan sign alone does not confirm that meals are served.",
+      "zh": "“횟집”指生鱼片餐厅，“수산”指水产品，仅凭“水产”招牌不能判断是否提供堂食。",
+      "ja": "「횟집」は刺し身料理店です。「수산」は水産物を意味するため、その看板だけで食事ができる店とは判断せず確認しましょう。"
     },
     "visitTips": {
       "ko": [
         "초고추장, 와사비 간장, 쌈장 중 취향에 맞는 소스에 찍어 상추·깻잎에 싸 먹습니다",
         "회를 다 먹은 뒤 소액(약 5,000원)을 추가하면 생선 뼈로 끓인 얼큰한 매운탕이 나옵니다",
-        "간판에 'OO수산' 또는 'OO횟집'이라고 적혀 있으면 모두 횟집입니다"
+        "수산물 판매점은 회 손질비와 식당 이용료를 따로 받을 수 있어 주문 전 확인하세요."
       ],
       "en": [
         "Wrap raw fish slices in perilla or lettuce leaves with sweet-spicy chili paste (Chogochujang) or ssamjang",
         "After finishing the sashimi, ask for 'Maeuntang' (spicy fish bone stew) for a small extra fee",
-        "Signs ending in 'Susan' (수산 - Fisheries) or 'Hoetjip' (횟집) both indicate raw fish restaurants"
+        "A seafood shop may charge separately for preparation and dining. Ask before ordering."
       ],
       "zh": [
         "将生鱼片蘸取甜辣醋酱、芥末酱油或包饭酱，用苏子叶或生菜包裹食用",
         "吃完生鱼片后只需加几千韩元，就能点一锅用鱼骨现煮的鲜辣鱼汤（매운탕）",
-        "招牌上写着“OO水产（수산）”或“OO生鱼片店（횟집）”都代表活鱼刺身餐厅"
+        "水产店可能另收加工费和用餐费，请在点餐前确认。"
       ],
       "ja": [
         "チョコチュジャン（酢コチュジャン）やサムジャンをつけ、エゴマの葉やサンチュに包んで食べます",
         "お刺身の後に少額を追加すると、魚のアラで煮込んだピリ辛鍋「メウンタン」を注文できます",
-        "看板に「〇〇水産（수산）」や「〇〇フェッチプ（횟집）」とあれば刺し身専門店です"
+        "水産物の販売店では調理代や食事スペースの利用料が別の場合があるため、注文前に確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -4820,10 +4816,10 @@ export const signData: readonly SignItem[] = [
       "ja": "韓国式そば（マッククス）＆ざるそば専門店"
     },
     "description": {
-      "ko": "거칠고 구수한 메밀면에 매콤달콤한 양념장, 김가루, 깨소금을 얹고 살얼음 동동 띄운 동치미 육수를 부어 비벼 먹는 강원도식 전통 메밀국수 식당입니다.",
-      "en": "A refreshing noodle house specializing in rustic buckwheat noodles topped with spicy-sweet sauce, seaweed, and icy radish water broth (Dongchimi).",
-      "zh": "以醇香粗犷的荞麦面搭配秘制甜辣酱、海苔碎，再浇上冰镇水萝卜泡菜汤（동치미）拌食的传统荞麦面馆。",
-      "ja": "香り高いそば粉麺に甘辛いタレと海苔、ゴマをのせ、シャリシャリに凍った大根水キムチ（トンチミ）スープをかけて混ぜる韓国伝統のそば専門店です。"
+      "ko": "막국수는 메밀을 넣은 면을 국물이나 양념에 곁들여 먹는 한국 음식입니다. 메밀소바는 차가운 소스나 국물과 먹는 일본식 메밀국수를 가리킵니다.",
+      "en": "Makguksu is Korean buckwheat noodles served with broth or seasoning. Memil-soba refers to Japanese-style buckwheat noodles with a dipping sauce or broth.",
+      "zh": "荞麦拌面是搭配汤汁或调味酱的韩式荞麦面；“메밀소바”指配蘸汁或汤食用的日式荞麦面。",
+      "ja": "マッククスはスープやたれと食べる韓国式のそばです。「メミルソバ」は、つゆやだしと食べる日本式のそばを指します。"
     },
     "visitTips": {
       "ko": [
@@ -4870,29 +4866,29 @@ export const signData: readonly SignItem[] = [
       "ja": "ドジョウ汁（チュオタン）＆ピリ辛魚鍋専門店"
     },
     "description": {
-      "ko": "미꾸라지를 뼈째 곱게 갈아 시래기, 들깨가루와 함께 걸쭉하게 끓여낸 추어탕이나 민물고기 매운탕을 파는 전통 보양 식당입니다.",
-      "en": "A hearty traditional soup restaurant serving finely ground loach simmered with dried radish greens and perilla powder—rich in calcium and protein.",
-      "zh": "将泥鳅连骨精细研磨后，加入干萝卜叶和紫苏粉熬煮成浓郁醇厚汤品的韩国传统养生汤馆。",
-      "ja": "ドジョウを骨ごとすり潰し、大根の葉（シレギ）やエゴマ粉とじっくり煮込んだ栄養満点の韓国伝統スープ専門店です。"
+      "ko": "추어탕은 미꾸라지를 넣은 국물 요리입니다. 매운탕은 생선 등을 넣고 맵게 끓인 탕으로, 사용하는 생선과 조리법은 가게마다 다릅니다.",
+      "en": "Chueotang is a soup made with loach. Maeuntang is a spicy fish stew; the fish and preparation vary by restaurant.",
+      "zh": "泥鳅汤是以泥鳅烹制的汤；辣鱼汤则是用鱼等食材煮成的辣汤，鱼种及做法因店而异。",
+      "ja": "チュオタンはドジョウのスープです。メウンタンは魚などを辛く煮た鍋で、魚の種類や作り方は店により異なります。"
     },
     "visitTips": {
       "ko": [
-        "미꾸라지를 완전히 갈아서 끓이므로 생선 형태가 보이지 않아 부담 없이 먹을 수 있습니다",
+        "추어탕에는 미꾸라지를 갈아 넣거나 통째로 넣는 종류가 있으니 메뉴를 확인하세요.",
         "테이블에 놓인 산초가루(제피가루)는 향이 강하므로 소량만 넣어 드세요",
         "들깨가루와 다진 마늘, 부추를 듬뿍 넣으면 더욱 고소하고 진해집니다"
       ],
       "en": [
-        "Most restaurants blend the fish completely smooth ('Gali-chueotang'), so no whole fish is visible",
+        "Chueotang may use ground or whole loach. Check the menu before ordering.",
         "Be cautious with 'Sancho' (Korean pepper powder) on the table—it has a strong citrusy-numbing aroma",
         "Add generous scoops of fresh chives and perilla seed powder for extra nutty richness"
       ],
       "zh": [
-        "绝大多数店铺都会把泥鳅完全打碎熬汤，看不见鱼的形状，非常容易入口",
+        "泥鳅汤有磨碎和整条泥鳅等做法，请先确认菜单。",
         "桌上的花椒粉/山椒粉（산초가루）气味较重，建议先少量尝试",
         "加入满满的新鲜韭菜和紫苏籽粉会让汤头更加香浓"
       ],
       "ja": [
-        "ドジョウを完全にすり潰して煮込んでいるため、魚の形は見えずポタージュのように食べやすいです",
+        "チュオタンにはドジョウをすりつぶしたものと丸ごと入れたものがあるため、メニューを確認しましょう。",
         "卓上の山椒粉（サンチョ）は香りが強いので少しずつ入れてください",
         "ニラとエゴマ粉をたっぷり入れると、より香ばしく濃厚になります"
       ]
@@ -4914,10 +4910,10 @@ export const signData: readonly SignItem[] = [
     "category": "restaurant",
     "imageUrl": "images/res_041.jpg",
     "summary": {
-      "ko": "바삭하게 튀긴 순살 닭고기에 달콤매콤하고 끈적한 특제 양념 소스를 버무려 내는 한국식 치킨 간식 매장입니다.",
-      "en": "Sweet and crispy glazed boneless Korean fried chicken (\"Dakgangjeong\") shop, famous in markets and shopping streets.",
-      "zh": "将炸至酥脆的无骨鸡块裹上香甜微辣秘制浓稠酱汁的韩式炸鸡块（닭강정，辣炸鸡丁）专门店。",
-      "ja": "カリッと揚げた骨なしチキンに甘辛く濃厚な特製ダレを絡めた韓国風から揚げ「タッカンジョン（닭강정）」の専門店です。"
+      "ko": "달콤한 양념을 입힌 닭강정 가게",
+      "en": "Sweet glazed fried chicken shop",
+      "zh": "甜酱炸鸡块店",
+      "ja": "甘辛だれのタッカンジョン専門店"
     },
     "description": {
       "ko": "전통시장(광장시장, 망원시장, 남대문시장 등)이나 번화가 거리에서 흔히 만날 수 있는 \"닭강정\" 간판입니다. 일반 양념치킨과 달리 물엿과 조청을 넣어 졸인 소스로 코팅하기 때문에 식어도 바삭함이 오래 유지되며, 땅콩 분태나 떡 사리가 함께 들어 있어 호텔 야식이나 길거리 간식으로 외국인 여행객들에게 폭발적인 인기를 끌고 있습니다.",
@@ -4927,17 +4923,20 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "길거리에서 바로 먹을 수 있는 작은 \"컵(Cup)\" 사이즈부터 숙소에서 나눠 먹는 \"박스(중·대)\" 사이즈까지 선택할 수 있으며, 매운맛 단계(달콤한맛/매콤한맛)를 고를 수 있습니다."
+        "컵·상자 등 포장 크기와 맵기를 주문 전에 확인하세요.",
+        "땅콩 등 토핑과 뼈 유무는 메뉴마다 다릅니다."
       ],
       "en": [
-        "You can order a small \"Cup\" size to eat while walking or a \"Box\" size for your hotel room, and choose your spice level (Sweet/Mild vs",
-        "Spicy)"
+        "Check portion sizes and spice levels before ordering.",
+        "Toppings such as peanuts and the presence of bones vary by item."
       ],
       "zh": [
-        "提供适合边走边吃的“纸杯装（컵）”以及适合带回酒店分享的“盒装（박스）”，点单时还可选择甜味（不辣）或微辣口味。"
+        "点餐前请确认杯装、盒装等分量及辣度。",
+        "花生等配料及是否带骨因菜单而异。"
       ],
       "ja": [
-        "食べ歩きに便利な「カップ（컵）」サイズからホテルへの持ち帰り用の「ボックス（박스）」サイズまで選べ、辛さ（甘口・辛口など）も選択できます。"
+        "注文前にカップ・箱などの量と辛さを確認しましょう。",
+        "ピーナッツなどのトッピングや骨の有無はメニューにより異なります。"
       ]
     },
     "difficulty": "beginner",
@@ -5016,31 +5015,27 @@ export const signData: readonly SignItem[] = [
       "ja": "貝焼き（チョゲグイ）＆牡蠣焼き海鮮居酒屋"
     },
     "description": {
-      "ko": "가리비, 키조개, 전복 등 신선한 패류를 테이블 화로 위에서 버터, 모차렐라 치즈, 매콤한 초장과 함께 지글지글 구워 먹는 한국식 해산물 구이 전문점입니다.",
-      "en": "Lively seafood BBQ spots where fresh scallops, pen shells, and clams are grilled right at your table topped with melted mozzarella cheese, butter, and chili sauce.",
-      "zh": "在桌面炭火炉上将扇贝、江珧贝、鲍鱼搭配黄油、马苏里拉芝士与甜辣酱现烤现吃的韩式海鲜烧烤店。",
-      "ja": "ホタテやタイラギ貝、アワビなどの新鮮な貝類を、テーブルのコンロでバターやモッツァレラチーズと一緒に焼いて食べる韓国式海鮮BBQ店です。"
+      "ko": "조개구이는 조개류를, 굴구이는 굴을 익혀 먹는 음식입니다. 직접 굽는 방식인지 직원이 조리하는지 가게에 확인하세요.",
+      "en": "Jogae-gui is grilled shellfish; gul-gui is grilled oysters. Ask whether you cook at the table or staff prepare the food.",
+      "zh": "“조개구이”指烤贝类，“굴구이”指烤生蚝，请确认是自行烤制还是由店员料理。",
+      "ja": "チョゲグイは貝焼き、クルグイは牡蠣焼きです。自分で焼くか店員が調理するかを確認しましょう。"
     },
     "visitTips": {
       "ko": [
-        "조개껍데기가 뜨거우므로 반드시 비치된 면장갑을 끼고 집게로 구워야 합니다",
-        "키조개 관자와 채소, 초장, 치즈가 담긴 은박지 그릇에 불이 붙어 보글보글 끓으면 건져 드세요",
-        "마무리로 얼큰한 해물라면을 시키면 완벽한 코스가 됩니다"
+        "껍데기와 화로가 뜨거우니 가게의 조리 안내를 따르세요.",
+        "조개·굴 종류와 추가 메뉴 가격을 주문 전에 확인하세요."
       ],
       "en": [
-        "Always wear the provided thick cotton glove on one hand when holding hot shells with tongs",
-        "Dip cooked scallops into the bubbling foil tray of melted cheese and spicy tomato-chili sauce",
-        "Finish your meal by ordering a pot of spicy Seafood Ramen (Haemul-ramyeon)"
+        "Shells and grills can be very hot. Follow the restaurant’s cooking instructions.",
+        "Check which shellfish or oysters are served and the cost of extras before ordering."
       ],
       "zh": [
-        "贝壳受热后非常烫，请务必戴上店里提供的厚棉手套再用夹子操作",
-        "将烤熟的扇贝肉裹满锡纸碗里沸腾的拉丝芝士和甜辣酱一起吃",
-        "最后点一锅海鲜拉面（해물라면）收尾是绝佳选择"
+        "贝壳和烤炉温度较高，请遵照店内烹饪指引。",
+        "点餐前请确认贝类或生蚝品种及加点费用。"
       ],
       "ja": [
-        "貝殻が非常に熱くなるため、必ず備え付けの軍手をはめてトングで焼いてください",
-        "アルミ皿の溶けたチーズとピリ辛ソースにホタテを絡めて食べると絶品です",
-        "シメにピリ辛の海鮮ラーメン（ヘムルラーメン）を注文するのがおすすめです"
+        "貝殻やコンロは熱いため、店の調理案内に従いましょう。",
+        "注文前に貝・牡蠣の種類と追加メニューの料金を確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -5160,37 +5155,33 @@ export const signData: readonly SignItem[] = [
     "category": "restaurant",
     "imageUrl": "images/res_046.jpg",
     "summary": {
-      "ko": "선불 결제 후 매일 바뀌는 한식 반찬 무제한 뷔페",
-      "en": "All-You-Can-Eat Korean Home-Style Buffet & Driver's Diner",
-      "zh": "韩式家常菜自助餐与司机食堂",
-      "ja": "韓食ビュッフェ（食べ放題）＆ドライバーズ食堂"
+      "ko": "한식 뷔페 또는 기사식당",
+      "en": "Korean buffet or drivers’ diner",
+      "zh": "韩餐自助餐或司机食堂",
+      "ja": "韓食ビュッフェ・運転手向け食堂"
     },
     "description": {
-      "ko": "7,000~9,000원대의 저렴한 가격을 선불로 결제하면 제육볶음, 생선구이, 각종 나물과 국, 한강 라면까지 원하는 만큼 덜어 먹을 수 있는 초가성비 로컬 식당입니다.",
-      "en": "Ultra-value local cafeterias where paying ~$6-$7 upfront grants unlimited access to daily changing Korean home-style dishes, spicy pork, and soup.",
-      "zh": "只需提前支付7000~9000韩元左右的亲民价格，即可无限畅吃每日更换的辣炒猪肉、烤鱼、各式凉拌野菜与汤品的超值本土自助餐厅。",
-      "ja": "7,000〜9,000ウォン前後の前払いで、豚肉のピリ辛炒めや焼き魚、日替わりの韓国惣菜、スープなどを好きなだけ盛り付けて食べられるコスパ最強のローカル食堂です。"
+      "ko": "한식뷔페는 여러 반찬을 직접 담아 먹는 방식입니다. 기사식당은 운전기사들이 자주 찾는 식당을 뜻하며, 뷔페가 아닌 개별 메뉴 주문 방식일 수도 있습니다.",
+      "en": "A hansik buffet lets you serve yourself Korean dishes. Gisa-sikdang means a diner frequented by drivers; it may serve individual meals rather than a buffet.",
+      "zh": "韩餐自助餐是自行取用多种韩式菜肴的餐厅；司机食堂指司机常去的餐厅，也可能按份点餐，并非都是自助餐。",
+      "ja": "韓食ビュッフェは韓国料理を自分で取り分ける形式です。キサシクタンは運転手がよく利用する食堂を意味し、ビュッフェではなく個別注文の店もあります。"
     },
     "visitTips": {
       "ko": [
-        "입구 카운터나 키오스크에서 먼저 선불로 결제한 뒤 식판을 들고 음식을 담습니다",
-        "먹을 만큼만 여러 번 덜어 먹고, 식사가 끝나면 퇴식구에 직접 식기를 반납합니다",
-        "'기사식당'은 택시 기사님들이 즐겨 찾는 곳으로 맛과 가성비가 보장된 맛집이라는 뜻입니다"
+        "입구에서 가격과 선불·후불 여부, 뷔페인지 개별 주문인지 확인하세요.",
+        "셀프서비스 식당에서는 먹을 만큼 담고 식기 반납 안내를 따르세요."
       ],
       "en": [
-        "Pay upfront at the entrance counter or kiosk before grabbing a plate to serve yourself",
-        "Take as much as you can finish, and return your used dishes to the return rack ('Toesik-gu') after eating",
-        "'Gisa-sikdang' literally means 'Taxi Driver's Diner'—a guaranteed badge of fast, delicious, and cheap food!"
+        "Check the price, payment timing and whether meals are buffet-style or ordered separately.",
+        "At a self-service restaurant, take what you can finish and follow the dish-return instructions."
       ],
       "zh": [
-        "进门先在收银台或自助机结账，随后拿餐盘自助打菜",
-        "遵循勤拿少取原则，用餐完毕后需自行将餐盘送至餐具回收处（퇴식구）",
-        "“기사식당（司机食堂）”原是出租车司机常去的餐厅，在韩国代表着上菜快、味道好、性价比极高"
+        "入店时请确认价格、付款方式及自助或按份点餐的形式。",
+        "在自助餐厅请按需取餐，并按照指引归还餐具。"
       ],
       "ja": [
-        "入口のレジやキオスクで先に会計を済ませてから、お皿を取って料理を盛り付けます",
-        "食べ切れる分だけ取り、食後は返却口（退膳口・퇴식구）へ自分で食器を返却します",
-        "「キサシクタン（技士食堂）」はタクシー運転手御用達の店で、安くて美味しい名店の証です"
+        "入口で料金、前払いか後払いか、ビュッフェか個別注文かを確認しましょう。",
+        "セルフサービスの店では食べ切れる量を取り、食器返却の案内に従いましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -5225,22 +5216,22 @@ export const signData: readonly SignItem[] = [
       "ko": [
         "오전에 방문하면 막 쪄내어 따뜻하고 말랑말랑한 당일 생산 떡을 살 수 있습니다",
         "고소한 콩고물이 묻은 '인절미'와 달콤한 깨소금이 들어간 '꿀떡'이 외국인에게 가장 인기 있습니다",
-        "소포장 팩(2,000~4,000원) 단위로 팔아 호텔 간식이나 나들이 먹거리로 좋습니다"
+        "보관 방법과 소비기한을 가게나 포장 안내에서 확인하세요."
       ],
       "en": [
         "Visit in the morning to get freshly steamed, warm, and ultra-soft rice cakes",
         "First-timers love 'Injeolmi' (coated in nutty soybean powder) and 'Kkultteok' (bite-sized honey-sesame cakes)",
-        "Sold in handy small packs ($2-$3)—keep at room temperature and eat on the same day before they harden"
+        "Check storage instructions and the use-by date on the package or with the shop."
       ],
       "zh": [
         "上午光顾能买到刚出笼、温热软糯的当日现做年糕",
         "裹满香浓黄豆粉的“인절미（引绝味）”和爆浆芝麻糖馅的“꿀떡（蜜年糕）”最受外国游客欢迎",
-        "多按小盒包装出售（约2000~4000韩元），非常适合买回酒店当茶点，建议当天常温食用完"
+        "请查看包装或向店家确认保存方法及食用期限。"
       ],
       "ja": [
         "午前中に訪れると、蒸したてで温かく柔らかい出来立てのお餅が買えます",
         "香ばしいきな粉の「インジョルミ」や、甘いゴマ蜜入りの「クルトック」が外国人にも大人気です",
-        "小分けパック（2,000〜4,000ウォン程度）で売られており、ホテルでのおやつに最適です"
+        "保存方法と消費期限を包装や店で確認しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -5260,10 +5251,10 @@ export const signData: readonly SignItem[] = [
     "category": "restaurant",
     "imageUrl": "images/res_048.jpg",
     "summary": {
-      "ko": "달콤한 팥앙금과 고소한 호두가 들어간 호두과자, 통계란이 들어간 따뜻한 계란빵 등을 파는 한국 대표 간식 매장입니다.",
-      "en": "Popular Korean street snack shop selling warm walnut pastries filled with sweet red bean paste (Hodugwaja) and whole-egg bread (Gyeranppang).",
-      "zh": "销售内含香甜红豆沙与核桃仁的核桃菓子（호두과자）、以及加入整颗鸡蛋的鸡蛋面包（계란빵）的韩国代表性街头小吃店。",
-      "ja": "甘いあんことクルミが入った「くるみ饅頭（ホドゥグァジャ）」や、卵が丸ごと入った「ケランパン（卵パン）」などを販売する韓国の定番おやつ専門店です。"
+      "ko": "호두과자·계란빵 등 길거리 간식 가게",
+      "en": "Walnut pastry or egg bread shop",
+      "zh": "核桃糕或鸡蛋面包店",
+      "ja": "くるみ饅頭・卵パンなどのおやつ店"
     },
     "description": {
       "ko": "기차역, 고속버스터미널, 지하철역 근처나 명동·홍대 같은 관광지 거리에서 고소하고 달콤한 빵 굽는 냄새로 발길을 붙잡는 간식 매장입니다. 호두 모양 틀에 팥앙금이나 슈크림, 앙버터를 넣어 구운 \"호두과자\"와 달콤짭짤한 빵 반죽 위에 계란 하나를 통째로 올려 구운 \"계란빵\"은 외국인 여행객들에게 가장 사랑받는 한국 길거리 간식입니다.",
@@ -5359,16 +5350,16 @@ export const signData: readonly SignItem[] = [
     "category": "restaurant",
     "imageUrl": "images/res_050.jpg",
     "summary": {
-      "ko": "24시간 스마트 커피 머신으로 운영하는 셀프 무인 카페",
-      "en": "24-Hour Automated Self-Service Cafe",
-      "zh": "24小时全自助无人咖啡厅",
-      "ja": "24時間営業セルフ無人カフェ"
+      "ko": "직원이 상주하지 않는 셀프 카페",
+      "en": "Self-service café without on-site staff",
+      "zh": "无人自助咖啡店",
+      "ja": "スタッフが常駐しないセルフカフェ"
     },
     "description": {
-      "ko": "상주하는 직원 없이 고성능 전자동 에스프레소 머신과 키오스크만으로 24시간 운영되며, 1,500~2,500원의 저렴한 가격에 눈치 보지 않고 쉬어갈 수 있는 카페입니다.",
-      "en": "A 24/7 staff-free cafe equipped with high-tech robotic or touchscreen coffee machines, offering ~$1.50 espresso drinks and cozy seating day and night.",
-      "zh": "全天24小时无店员值守，通过智能触屏咖啡机现磨冲泡饮品（仅需1500~2500韩元），随时可进去歇脚充电的自助咖啡馆。",
-      "ja": "スタッフ不在で24時間営業しているスマート無人カフェ。タッチパネル式の高性能マシンで1,500〜2,500ウォンほどの手頃な価格でコーヒーを買い、気軽に休憩できます。"
+      "ko": "기계에서 음료를 주문하고 직접 받아 가는 카페입니다. 영업시간과 결제·제조 방식은 가게 안내를 확인하세요.",
+      "en": "A café where you order from a machine and collect your drink yourself. Check the posted hours, payment methods and preparation steps.",
+      "zh": "通过机器点单并自行取饮品的咖啡店，请查看营业时间、支付方式及制作指引。",
+      "ja": "機械で飲み物を注文し、自分で受け取るカフェです。営業時間・支払い方法・作り方は店の案内を確認しましょう。"
     },
     "visitTips": {
       "ko": [
@@ -5409,37 +5400,33 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_021.jpg",
     "summary": {
-      "ko": "임신·출산 및 여성 질환 전문 진료 클리닉",
-      "en": "OB/GYN & Women's Health Clinic",
-      "zh": "妇产科与女性专科医院",
-      "ja": "産婦人科・レディースクリニック"
+      "ko": "산부인과·여성 건강 진료소",
+      "en": "Obstetrics and gynecology clinic (OB/GYN)",
+      "zh": "妇产科诊所",
+      "ja": "産婦人科クリニック"
     },
     "description": {
-      "ko": "여성 건강 검진, 방광염, 생리통, 사후피임약 처방 및 임신·출산 관련 진료를 전문으로 보는 여성 전용 메디컬 의원입니다.",
-      "en": "A specialized medical clinic for women's health, gynecological care, cystitis treatment, emergency contraception prescriptions, and prenatal checkups.",
-      "zh": "专门提供女性妇科诊疗、膀胱炎治疗、紧急避孕药处方以及孕期产检服务的妇产科诊所。",
-      "ja": "婦人科検診、膀胱炎、生理痛、アフターピルの処方および妊娠・出産に関する診療を専門に行うレディースクリニックです。"
+      "ko": "임신 및 여성 생식 건강 등을 상담하는 의료기관입니다. 여성의원이라는 이름만으로 전문과목이나 여성 의사 여부를 알 수는 없습니다.",
+      "en": "A clinic for pregnancy and reproductive health. The name Yeoseong-uiwon (women’s clinic) alone does not confirm the specialty or the doctor’s gender.",
+      "zh": "可咨询孕期及女性生殖健康问题的医疗机构。仅凭“女性医院”这一名称，无法判断专科资质或医生性别。",
+      "ja": "妊娠や女性の生殖に関する健康問題を相談する医療機関です。「女性医院」という名称だけでは、専門科や医師の性別は判断できません。"
     },
     "visitTips": {
       "ko": [
-        "한국에서 사후피임약(응급피임약)은 약국에서 바로 살 수 없고 산부인과 의사의 처방전이 필수입니다",
-        "'여성의원'이라고 적힌 간판도 산부인과 전문의가 진료하는 동일한 클리닉입니다",
-        "여의사 진료를 원하면 간판이나 입구에 '여의사 진료' 문구가 있는지 확인하세요"
+        "여권 등 신분증과 복용 중인 약 정보를 준비하고, 필요한 언어 지원과 예약 여부를 미리 확인하세요.",
+        "검사·치료의 필요성과 비용, 보험 적용 여부를 의료진에게 확인하세요."
       ],
       "en": [
-        "In Korea, emergency contraception ('morning-after pill') requires a doctor's prescription from an OB/GYN or clinic",
-        "Signs reading 'Yeoseong-uiwon' (여성의원 - Women's Clinic) offer the exact same gynecological care",
-        "Look for '여의사 진료' on the signboard if you prefer to be seen by a female doctor"
+        "Bring identification such as your passport and a list of medicines you take. Check language support and appointments in advance.",
+        "Ask the clinician about recommended examinations or treatment, costs and insurance coverage."
       ],
       "zh": [
-        "在韩国购买紧急避孕药必须先去妇产科或诊所开具医生处方，无法直接在药店购买",
-        "招牌上写着“여성의원（女性医院）”的诊所同样是正规妇产科专科医院",
-        "若希望由女医生问诊，可留意招牌上是否标有“여의사 진료（女医师诊疗）”字样"
+        "准备护照等身份证件及正在使用的药物信息，提前确认语言支持和预约要求。",
+        "向医务人员确认检查或治疗的必要性、费用及保险适用情况。"
       ],
       "ja": [
-        "韓国ではアフターピル（緊急避妊薬）の購入に産婦人科などの医師の処方箋が必須です",
-        "「女性医院（여성의원）」と書かれた看板も産婦人科と同じレディースクリニックです",
-        "女性医師の診察を希望する場合は「여의사 진료（女医診療）」の表記を確認してください"
+        "パスポートなどの身分証と服用中の薬の情報を用意し、対応言語や予約の要否を事前に確認しましょう。",
+        "検査・治療の必要性、費用、保険の適用について医療スタッフに確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -5459,29 +5446,29 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_022.jpg",
     "summary": {
-      "ko": "외국인 관광객의 안전 보호, 통역 지원, 바가지요금·불법택시 신고 및 분실물 상담을 전담하는 대한민국 관광경찰 센터입니다.",
-      "en": "Korea Tourist Police Center providing multilingual assistance, scam/overcharging mediation, and safety support for foreign visitors.",
-      "zh": "专为外国游客提供安全保护、多语种翻译、宰客及非法出租车投诉受理与失物求助的韩国观光警察队（관광경찰대）。",
-      "ja": "外国人観光客の安全保護、多言語通訳、ぼったくり・違法タクシーの 신고、遺失物相談などを専担する韓国観光警察隊（관광경찰대）です。"
+      "ko": "외국인 여행자도 도움을 요청할 수 있는 관광경찰",
+      "en": "Tourist police assistance",
+      "zh": "旅游警察求助服务",
+      "ja": "観光警察の相談窓口"
     },
     "description": {
-      "ko": "명동, 홍대, 이태원, 동대문, 인사동 등 외국인 관광객이 집중되는 지역에 배치된 \"관광경찰(TOURIST POLICE)\" 센터 및 안내초소입니다. 영어·중국어·일본어 등 외국어에 능통한 경찰관들이 상주하며, 여행 중 여권·지갑 분실, 택시나 상점의 부당요금(바가지요금) 피해, 긴급 범죄 피해 등이 발생했을 때 가장 빠르고 정확하게 도움을 받을 수 있는 기관입니다.",
-      "en": "Stationed in major tourist hubs like Myeongdong, Hongdae, Itaewon, Dongdaemun, and Insadong, \"관광경찰\" (Tourist Police) officers wear distinctive uniforms and speak English, Chinese, and Japanese. They handle lost passports/wallets, taxi or merchant overcharging disputes, and emergency safety assistance for foreign travelers.",
-      "zh": "驻扎在明洞、弘大、梨泰院、东大门、仁寺洞等主要旅游区的“관광경찰（观光警察）”中心。警员精通中、英、日等外语，若在旅途中遇到护照钱包遗失、出租车或商家宰客纠纷及紧急安全问题，均可直接前往求助。",
-      "ja": "明洞、弘大、梨泰院、東大門、仁寺洞などの主要観光地に設置されている「관광경찰（観光警察）」センターです。日本語・英語・中国語が話せる警察官が常駐しており、パスポートの紛失や不当料金トラブル、緊急時の相談に親身に対応してくれます。"
+      "ko": "관광지에서 안전 문제나 분실·도난 등을 상담할 수 있는 경찰 안내 장소입니다. 운영 장소·시간과 대응 언어는 미리 확인하세요.",
+      "en": "A police contact point for safety concerns or lost and stolen items in tourist areas. Check locations, hours and available languages.",
+      "zh": "可咨询旅游地区安全问题及物品遗失、被盗等情况的警察服务点，请确认地点、时间和可用语言。",
+      "ja": "観光地で安全上の問題や紛失・盗難などを相談できる警察の案内場所です。所在地・時間・対応言語を確認しましょう。"
     },
     "visitTips": {
       "ko": [
-        "근처에 관광경찰 초소가 보이지 않을 때는 국번 없이 \"1330(관광통역안내전화)\" 또는 \"112(경찰)\"로 전화해 \"Tourist Police\"나 통역 연결을 요청하면 24시간 도움을 받을 수 있습니다."
+        "긴급한 경찰 도움이 필요하면 112, 일반 여행 정보는 1330으로 문의하세요."
       ],
       "en": [
-        "If you are not near a Tourist Police booth, dial 1330 (24/7 Korea Travel Helpline) or 112 (Police) and ask for \"Tourist Police\" or an interpreter."
+        "Call 112 for urgent police help. Contact 1330 for general travel information."
       ],
       "zh": [
-        "若附近没有观光警察岗亭，可随时拨打“1330（韩国旅游咨询热线）”或“112（报警电话）”请求连接观光警察或中文翻译服务。"
+        "紧急报警请拨打112，一般旅游咨询请联系1330。"
       ],
       "ja": [
-        "近くに観光警察のブースがない場合は、局番なしの「1330（観光通訳案内電話）」または「112（警察）」に電話すると24時間日本語通訳サービスを受けられます。"
+        "緊急に警察の助けが必要な場合は112番、一般の観光案内は1330番に問い合わせましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -5500,41 +5487,37 @@ export const signData: readonly SignItem[] = [
   {
     "id": "eme_023",
     "nameKorean": "신경외과 / 통증의학과",
-    "pronunciationRoman": "Singyeong-oegwa / Tong증-uihakgwa",
+    "pronunciationRoman": "Singyeong-oegwa / Tongjeung-uihakgwa",
     "category": "emergency",
     "imageUrl": "images/eme_023.jpg",
     "summary": {
-      "ko": "두통·어지럼증 및 허리·목 디스크 신경 통증 의원",
-      "en": "Neurosurgery & Pain Medicine Clinic",
-      "zh": "神经外科与疼痛医学科诊所",
-      "ja": "脳神経外科・ペインクリニック（痛症医学科）"
+      "ko": "신경외과·통증의학과 진료소",
+      "en": "Neurosurgery and pain medicine clinic",
+      "zh": "神经外科与疼痛科诊所",
+      "ja": "脳神経外科・ペインクリニック"
     },
     "description": {
-      "ko": "심한 편두통, 어지럼증, 손발 저림부터 무거운 캐리어를 들다 삐끗한 급성 허리 통증·목 디스크까지 신경계 및 근골격계 통증을 치료하는 의원입니다.",
-      "en": "Local clinics specializing in severe headaches, dizziness, pinched nerves, sciatica, and acute back or neck pain from lifting heavy luggage.",
-      "zh": "专门治疗严重偏头痛、眩晕、手脚麻木，以及旅途中搬运重箱子导致的急性腰扭伤、颈椎间盘疼痛的专科诊所。",
-      "ja": "激しい偏頭痛やめまい、手足のしびれから、重いスーツケースを持って痛めたぎっくり腰・首の痛みまでを専門に治療するクリニックです。"
+      "ko": "신경계 질환이나 통증을 진료하는 의료기관입니다. 간판에 적힌 진료과목과 기관의 진료 범위를 확인하세요.",
+      "en": "A clinic for neurological conditions or pain. Check the specialty on the sign and the clinic’s services.",
+      "zh": "诊治神经系统问题或疼痛的医疗机构，请确认招牌上的科室名称及具体诊疗范围。",
+      "ja": "神経系の病気や痛みを診察する医療機関です。看板の診療科と施設の診療内容を確認しましょう。"
     },
     "visitTips": {
       "ko": [
-        "동네 '신경외과'나 '마취통증의학과'는 뇌수술이 아니라 허리·목·관절 통증 주사 및 물리치료를 주로 합니다",
-        "여행 중 갑자기 허리를 삐끗했거나 담이 결렸을 때 방문하면 빠른 통증 완화 치료를 받을 수 있습니다",
-        "여권이나 외국인등록증을 지참하면 접수 후 엑스레이(X-ray) 촬영까지 20분 내에 진행됩니다"
+        "여권 등 신분증과 복용 중인 약 정보를 준비하고, 필요한 언어 지원과 예약 여부를 미리 확인하세요.",
+        "검사·치료의 필요성과 비용, 보험 적용 여부를 의료진에게 확인하세요."
       ],
       "en": [
-        "Neighborhood 'Singyeong-oegwa' clinics focus on non-surgical spine, neck, and joint pain relief rather than brain surgery",
-        "Great place to visit if you throw your back out or get a stiff neck during your trip",
-        "Bring your passport for quick registration; X-rays and physical therapy are fast and affordable"
+        "Bring identification such as your passport and a list of medicines you take. Check language support and appointments in advance.",
+        "Ask the clinician about recommended examinations or treatment, costs and insurance coverage."
       ],
       "zh": [
-        "韩国街头的“神经外科”或“麻醉疼痛医学科”主要治疗腰部、颈椎和关节疼痛，并非做大型脑部手术",
-        "旅行中若突然闪了腰或落枕，来这里打止痛针或做理疗见效非常快",
-        "携带护照即可挂号，拍X光片和物理治疗通常在半小时内就能完成"
+        "准备护照等身份证件及正在使用的药物信息，提前确认语言支持和预约要求。",
+        "向医务人员确认检查或治疗的必要性、费用及保险适用情况。"
       ],
       "ja": [
-        "街中の「神経外科」や「麻酔痛症医学科」は、主に腰痛・首の痛み・関節痛のブロック注射や理学療法を行うクリニックです",
-        "旅行中にぎっくり腰や寝違えになった際、素早く痛みを和らげる処置が受けられます",
-        "パスポートを持参すれば受付からレントゲン撮影、治療までスピーディーに進みます"
+        "パスポートなどの身分証と服用中の薬の情報を用意し、対応言語や予約の要否を事前に確認しましょう。",
+        "検査・治療の必要性、費用、保険の適用について医療スタッフに確認しましょう。"
       ]
     },
     "difficulty": "advanced",
@@ -5554,37 +5537,33 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_024.jpg",
     "summary": {
-      "ko": "불면증·시차 적응 수면장애 및 스트레스·불안 진료 의원",
-      "en": "Psychiatry & Mental Health / Sleep Clinic",
-      "zh": "精神健康医学科与睡眠心理诊所",
-      "ja": "精神健康医学科（心療内科・睡眠クリニック）"
+      "ko": "정신건강의학과 진료소",
+      "en": "Psychiatry and mental health clinic",
+      "zh": "精神科与心理健康诊所",
+      "ja": "精神科・メンタルクリニック"
     },
     "description": {
-      "ko": "극심한 시차 불면증, 공황장애, 불안, 우울감 등 마음의 어려움과 수면 장애를 전문의와의 상담 및 약물 처방으로 치료하는 클리닉입니다.",
-      "en": "A confidential medical clinic providing psychiatric consultations, panic attack care, and prescription sleep aids for severe jet lag or insomnia.",
-      "zh": "通过专科医生问诊与药物处方，治疗严重时差失眠、惊恐发作、焦虑及情绪压力的心理与睡眠专科诊所。",
-      "ja": "深刻な時差ボケによる不眠症、パニック発作、不安、ストレスなどを専門医の診察と処方薬でケアする心療内科・メンタルクリニックです。"
+      "ko": "불안·기분·수면 등 정신건강 문제를 의사와 상담하는 의료기관입니다. 비의료 심리상담소와는 다릅니다.",
+      "en": "A medical clinic for concerns about mood, anxiety or sleep. It is different from a non-medical counseling service.",
+      "zh": "可向医生咨询情绪、焦虑、睡眠等心理健康问题的医疗机构，与非医疗心理咨询机构不同。",
+      "ja": "気分・不安・睡眠などの問題を医師に相談する医療機関です。医療機関ではないカウンセリング施設とは異なります。"
     },
     "visitTips": {
       "ko": [
-        "한국에서는 '정신과' 대신 '정신건강의학과' 또는 '마음클리닉'이라는 부드러운 명칭을 사용합니다",
-        "초진 상담은 시간이 걸리므로 방문 전 전화나 네이버 예약으로 먼저 예약하는 것이 좋습니다",
-        "복용 중인 영문 처방전이나 약 봉투를 가져가면 동일한 성분의 약을 처방받기 쉽습니다"
+        "여권 등 신분증과 복용 중인 약 정보를 준비하고, 필요한 언어 지원과 예약 여부를 미리 확인하세요.",
+        "검사·치료의 필요성과 비용, 보험 적용 여부를 의료진에게 확인하세요."
       ],
       "en": [
-        "In Korea, psychiatry clinics use the friendly title 'Jeongsin-geongang-uihakgwa' (Mental Health Medicine)",
-        "First-time consultations require an appointment in advance via phone or Naver Booking",
-        "If you ran out of your regular medication while traveling, bring your English prescription or pill bottle"
+        "Bring identification such as your passport and a list of medicines you take. Check language support and appointments in advance.",
+        "Ask the clinician about recommended examinations or treatment, costs and insurance coverage."
       ],
       "zh": [
-        "韩国现代医疗统一使用温和的“精神健康医学科（정신건강의학과）”或“心灵诊所”名称",
-        "初诊问诊时间较长，建议提前通过电话或Naver预约挂号",
-        "若旅途中常用药物吃完，请携带英文处方或原装药盒以便医生对照开药"
+        "准备护照等身份证件及正在使用的药物信息，提前确认语言支持和预约要求。",
+        "向医务人员确认检查或治疗的必要性、费用及保险适用情况。"
       ],
       "ja": [
-        "韓国では「精神健康医学科（정신건강의학과）」という名称が使われており、心療内科に相当します",
-        "初診はカウンセリング時間を確保するため、事前の電話や予約サイトでの予約が推奨されます",
-        "普段服用している薬の英文処方箋やお薬手帳を持参すると同じ成分の薬を処方してもらいやすいです"
+        "パスポートなどの身分証と服用中の薬の情報を用意し、対応言語や予約の要否を事前に確認しましょう。",
+        "検査・治療の必要性、費用、保険の適用について医療スタッフに確認しましょう。"
       ]
     },
     "difficulty": "advanced",
@@ -5604,37 +5583,33 @@ export const signData: readonly SignItem[] = [
     "category": "emergency",
     "imageUrl": "images/eme_025.jpg",
     "summary": {
-      "ko": "물리치료·체형 교정 및 물리치료사 수기 도수치료 병원",
-      "en": "Rehabilitation Medicine & Physical Therapy Clinic",
-      "zh": "康复医学科与徒手物理治疗诊所",
-      "ja": "リハビリテーション医学科・徒手治療クリニック"
+      "ko": "재활의학과·물리치료 진료소",
+      "en": "Rehabilitation and physical therapy clinic",
+      "zh": "康复医学与物理治疗诊所",
+      "ja": "リハビリテーション科クリニック"
     },
     "description": {
-      "ko": "의사의 정밀 진단을 바탕으로 전문 물리치료사가 손으로 척추·관절 정렬을 맞춰주는 '도수치료'와 온열·전기 물리치료를 제공하는 재활 병원입니다.",
-      "en": "Medical clinics everywhere in Korea offering doctor-supervised physical therapy and 'Dosu-chiryo' (1-on-1 manual chiropractic/myofascial therapy by licensed therapists).",
-      "zh": "在专科医生诊断下，由专业物理治疗师提供一对一手法复位理疗（도수치료）以及热敷、电疗的康复医院。",
-      "ja": "医師の診断のもと、国家資格を持つ理学療法士が手技で骨格や筋肉の歪みを整える「徒手治療（トスチリョ）」や物理療法を提供するクリニックです。"
+      "ko": "신체 기능의 회복과 재활을 상담하는 의료기관입니다. 도수치료는 손을 이용하는 치료를 뜻하며 필요 여부와 방법은 진료 후 결정됩니다.",
+      "en": "A medical clinic for rehabilitation and physical function. Dosu-chiryo means manual therapy; a clinician decides whether it is appropriate.",
+      "zh": "提供身体功能康复咨询的医疗机构。“도수치료”指徒手治疗，是否适合需经医务人员评估。",
+      "ja": "身体機能の回復やリハビリを相談する医療機関です。「徒手治療」は手を使う治療で、必要性や方法は診察後に判断されます。"
     },
     "visitTips": {
       "ko": [
-        "간판에 흔히 보이는 '도수치료'는 일반 마사지샵이 아니라 병원에서 진행하는 의료 수기 치료입니다",
-        "기본 물리치료(찜질·전기치료)는 저렴하지만, 1:1 도수치료는 비급여 항목이라 비용(약 10~15만 원)이 높습니다",
-        "치료 전 반드시 도수치료 가격을 먼저 문의하고 선택하세요"
+        "여권 등 신분증과 복용 중인 약 정보를 준비하고, 필요한 언어 지원과 예약 여부를 미리 확인하세요.",
+        "검사·치료의 필요성과 비용, 보험 적용 여부를 의료진에게 확인하세요."
       ],
       "en": [
-        "'Dosu-chiryo' (도수치료) seen on many building signs is medical manual therapy inside a hospital, not a casual spa",
-        "Basic physical therapy (heat pack, TENS) is very cheap, whereas 1-on-1 manual therapy is non-insured (~$80-$120)",
-        "Always ask for the exact price before agreeing to manual therapy ('Dosu') sessions"
+        "Bring identification such as your passport and a list of medicines you take. Check language support and appointments in advance.",
+        "Ask the clinician about recommended examinations or treatment, costs and insurance coverage."
       ],
       "zh": [
-        "韩国街头随处可见的“도수치료（徒手治疗）”属于正规医院内的医疗康复手法，而非普通按摩店",
-        "基础理疗（热敷、电疗）非常便宜，但一对一徒手治疗属于自费项目（约10~15万韩元）",
-        "接受治疗前请务必先向导医台确认具体收费标准"
+        "准备护照等身份证件及正在使用的药物信息，提前确认语言支持和预约要求。",
+        "向医务人员确认检查或治疗的必要性、费用及保险适用情况。"
       ],
       "ja": [
-        "街の看板でよく見かける「徒手治療（도수치료）」は、リラクゼーション店ではなく病院内で行われる医療整体です",
-        "基本的な物理療法（温熱・電気）は安価ですが、1対1の徒手治療は自由診療のため10万〜15万ウォンほどかかります",
-        "受診前に料金を確認してからコースを選ぶのが安心です"
+        "パスポートなどの身分証と服用中の薬の情報を用意し、対応言語や予約の要否を事前に確認しましょう。",
+        "検査・治療の必要性、費用、保険の適用について医療スタッフに確認しましょう。"
       ]
     },
     "difficulty": "advanced",
@@ -5660,31 +5635,23 @@ export const signData: readonly SignItem[] = [
       "ja": "保健所（区立・市立公共医療機関）"
     },
     "description": {
-      "ko": "각 구청·시청 관할로 운영되는 정부 공공 의료기관으로, 예방접종, 감염병 검사, 건강진단서(보건증) 발급 및 기초 진료를 매우 저렴하게 제공합니다.",
-      "en": "A government-run district public health center offering vaccinations, infectious disease testing, health certificates for part-time work, and low-cost primary care.",
-      "zh": "由各区政府运营的公立医疗卫生机构，以极低廉的费用提供疫苗接种、传染病检测、打工健康证（보건증）办理及基础诊疗。",
-      "ja": "各自治体（区・市）が運営する公共の保健医療機関。予防接種や感染症検査、アルバイト用の健康診断書（保健証）発行などを格安で提供しています。"
+      "ko": "지역 보건 서비스를 제공하는 공공기관입니다. 예방접종·검사·증명서 발급 등의 이용 대상과 제공 여부는 보건소마다 다릅니다.",
+      "en": "A public institution providing local health services. Eligibility and services such as vaccinations, testing and certificates vary by center.",
+      "zh": "提供社区公共卫生服务的机构，疫苗接种、检测及证明开具等服务和适用对象因机构而异。",
+      "ja": "地域の保健サービスを提供する公的機関です。予防接種・検査・証明書発行などの対象者と対応内容は保健所により異なります。"
     },
     "visitTips": {
       "ko": [
-        "워킹홀리데이나 유학생이 한국 식당·카페 아르바이트를 할 때 필수인 '보건증(건강진단결과서)'을 가장 저렴하게(3,000원) 발급받는 곳입니다",
-        "평일 오전 9시~오후 6시에만 운영하며(점심시간 12~1시 휴무), 주말과 공휴일은 문을 닫습니다",
-        "방문 시 신분증(여권 또는 외국인등록증)을 반드시 지참하세요"
+        "방문 전 원하는 업무의 이용 대상·접수시간·비용·준비물을 확인하세요."
       ],
       "en": [
-        "Working Holiday or student visa holders can get their mandatory restaurant work health certificate ('Bogeon-jeung') here for just 3,000 KRW",
-        "Open weekdays 9:00 AM – 6:00 PM (closed 12:00 – 1:00 PM for lunch; closed on weekends)",
-        "Bring your passport or Alien Registration Card (ARC)"
+        "Before visiting, check eligibility, service hours, fees and required documents for your request."
       ],
       "zh": [
-        "留学生或打工度假者在韩国餐厅、咖啡厅兼职所需的“健康证（보건증）”可在此以3000韩元的最低价办理",
-        "仅在工作日09:00~18:00开放（12:00~13:00午休），周末及法定节假日休息",
-        "前往办理业务时请务必携带护照或外国人登录证"
+        "前往前请确认所需服务的适用对象、受理时间、费用和材料。"
       ],
       "ja": [
-        "ワーホリや留学生が飲食店バイトをする際に必須の「保健証（健康診断結果書）」を最安（3,000ウォン）で発行してもらえます",
-        "平日9:00〜18:00のみ開청（12:00〜13:00は昼休み、土日祝は休무）です",
-        "来소時はパスポートまたは外国人登録証（ARC）を必ず持参してください"
+        "訪問前に希望する手続きの対象者・受付時間・費用・必要書類を確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -5760,31 +5727,27 @@ export const signData: readonly SignItem[] = [
       "ja": "自動体外式除細動器（AED・救命ボックス）"
     },
     "description": {
-      "ko": "지하철 승강장, 기차역, 공항, 대형 건물 벽면에 설치된 빨간색·초록색 하트 번개 마크의 응급 장비함으로, 심정지 환자에게 전기 충격을 주어 생명을 구합니다.",
-      "en": "Wall-mounted emergency cabinets marked with a heart-and-lightning symbol in subway stations and public buildings, used to revive cardiac arrest patients.",
-      "zh": "安装在地铁站台、火车站、机场及大型建筑墙面上的红绿心电图标急救箱，用于对心脏骤停患者进行电击除颤抢救。",
-      "ja": "地下鉄のホームや駅、空港、公共施設の壁面に設置されているハートと稲妻マークの救命機器ボックス。心停止患者に電気ショックを与えて救命します。"
+      "ko": "심장과 번개 그림 또는 AED 글자로 표시하는 자동심장충격기 보관함입니다. 응급 상황에서 사용할 기기가 있는 위치를 알려 줍니다.",
+      "en": "A cabinet marked AED or with a heart-and-lightning symbol. It identifies where an automated external defibrillator is stored for emergencies.",
+      "zh": "标有AED文字或心形闪电图案的自动体外除颤器存放箱，用于指示急救设备的位置。",
+      "ja": "AEDの文字やハートと稲妻のマークがある保管箱です。緊急時に使う自動体外式除細動器の場所を示します。"
     },
     "visitTips": {
       "ko": [
-        "비상시 보관함 문을 열면 경보음이 울리며 주변 사람들에게 위급 상황을 즉시 알려줍니다",
-        "전원을 켜면 음성 안내가 나오며, 그림에 표시된 대로 패드 2장을 가슴에 붙이면 기계가 자동으로 심전도를 분석합니다",
-        "주변 사람에게 '119에 신고해 주세요'라고 외친 뒤 즉시 사용하세요"
+        "응급 상황에서는 119에 신고하고 주변 사람과 시설 직원에게 도움을 요청하세요.",
+        "기기를 사용할 때는 119 상담원과 기기의 음성·그림 안내를 따르세요."
       ],
       "en": [
-        "Opening the cabinet door triggers an audible alarm to alert nearby staff and bystanders of the emergency",
-        "Turn the device on and follow the visual pad placement diagrams on the chest; it analyzes heart rhythm automatically",
-        "Point to a bystander and ask them to call 119 ('Il-il-gu') immediately while you attach the pads"
+        "In an emergency, call 119 and ask bystanders and facility staff for help.",
+        "When using the device, follow the 119 operator and the device’s spoken and illustrated instructions."
       ],
       "zh": [
-        "紧急情况下拉开柜门会自动响起警报声，第一时间引起周围人员及站务员注意",
-        "按下电源键后按照电极片上的图示贴在患者胸口，仪器会自动分析心率并提示按键除颤",
-        "抢救同时请大声向周围人求助拨打“119”急救电话"
+        "发生紧急情况时请拨打119，并向周围的人和设施工作人员求助。",
+        "使用设备时，请按照119接线员以及设备的语音和图示指引操作。"
       ],
       "ja": [
-        "緊急時にボックスの扉を開けると警報ブザーが鳴り、周囲の人に緊急事態を知らせます",
-        "電源を入れると音声ガイドが流れ、パッドに描かれたイラスト通りに胸に貼るだけで自動解析されます",
-        "周囲の人に「119番（イルイルグ）に通報してください」と頼んでから使用してください"
+        "緊急時は119番に通報し、周囲の人や施設スタッフに助けを求めましょう。",
+        "使用時は119番の担当者と、機器の音声・図の案内に従ってください。"
       ]
     },
     "difficulty": "beginner",
@@ -5860,31 +5823,27 @@ export const signData: readonly SignItem[] = [
       "ja": "女性安心帰宅路・防犯ベル＆CCTV設置区域"
     },
     "description": {
-      "ko": "골목길 바닥에 노란색·파란색 로고젝터 조명이 비추고 전신주에 경찰청 직통 비상벨(SOS)과 고화질 CCTV가 촘촘히 설치된 야간 보행 안전 특화 거리입니다.",
-      "en": "Designated safe pedestrian streets marked by yellow/blue signs and ground projections, equipped with high-density CCTV cameras and direct Police 112 SOS intercom buttons.",
-      "zh": "地面投射着醒目安全标志、电线杆上密集安装高清监控与112警方直通SOS紧急呼叫按钮的夜间安全步行街区。",
-      "ja": "夜間の安全な歩行のため、路面にライトが投影され、電柱に警察（112番）直通のSOS非常ベルと防犯カメラが集中設置された安全強化エリアの標識です。"
+      "ko": "안전한 보행을 돕기 위한 안내 표지입니다. CCTV·비상벨 설치 여부와 위치는 구간마다 다르므로 주변 안내를 확인하세요.",
+      "en": "A sign for an area with pedestrian safety measures. CCTV and emergency bell locations vary, so check the local signs.",
+      "zh": "为加强行人安全设置的标志，监控和紧急呼叫铃的位置因路段而异，请查看现场指示。",
+      "ja": "歩行者の安全対策を知らせる標識です。防犯カメラや非常ベルの設置状況は区間により異なるため、現地の案内を確認しましょう。"
     },
     "visitTips": {
       "ko": [
-        "위급 상황 시 전신주나 기둥에 붙은 노란색 안내판 아래의 빨간 '비상벨' 버튼을 누르면 경찰 관제센터와 즉시 통화됩니다",
-        "성별이나 국적에 상관없이 야간에 누구나 비상벨과 안전 구역을 이용할 수 있습니다",
-        "표지판에 적힌 고유 위치 번호를 말하면 경찰이 정확한 골목 위치를 바로 파악합니다"
+        "긴급한 경찰 도움이 필요하면 112에 현재 위치를 알려 주세요.",
+        "비상벨이 있다면 표지의 사용 안내와 위치 번호를 확인하세요."
       ],
       "en": [
-        "Pressing the red SOS button on the pole connects you immediately via speakerphone to the 24/7 Police CCTV Control Center",
-        "Anyone (regardless of gender or nationality) can use these SOS bells in an emergency at night",
-        "Read the location code printed on the yellow pole sign if calling 112 so police know your exact alley"
+        "If you need urgent police help, call 112 and give your location.",
+        "If there is an emergency bell, check its instructions and location number."
       ],
       "zh": [
-        "遇到紧急情况时按下灯柱上的红色“비상벨（紧急铃）”按钮，即可通过免提对讲直接连线警方监控中心",
-        "无论男女或国籍，夜间遇到危险时任何人均可使用该报警设施",
-        "标牌上印有精确的位置编号，报警时报出该编号警方即可秒级定位"
+        "需要警察紧急帮助时，请拨打112并告知当前位置。",
+        "如有紧急呼叫铃，请查看使用指引和位置编号。"
       ],
       "ja": [
-        "緊急時に柱の赤い「非常ベル（비상벨）」ボタンを押すと、24時間体制の警察管制センターと即座にハンズフリー通話ができます",
-        "性別や国籍を問わず、夜間に危険を感じた際は誰でも利用可能です",
-        "標識に書かれた管理番号を伝えると、路地裏でも正確な現在地が警察に伝わります"
+        "緊急に警察の助けが必要な場合は112番に現在地を伝えましょう。",
+        "非常ベルがある場合は、使用案内と位置番号を確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -5904,37 +5863,33 @@ export const signData: readonly SignItem[] = [
     "category": "shopping",
     "imageUrl": "images/shp_024.jpg",
     "summary": {
-      "ko": "연중무휴 365일 현금 인출·송금이 가능한 은행 ATM 부스",
-      "en": "Bank & 24/7 ATM Booth ('365 Corner')",
-      "zh": "银行与365天全天候自助ATM取款厅",
-      "ja": "銀行・365日自動ATMコーナー"
+      "ko": "은행·자동화기기(ATM) 코너",
+      "en": "Bank and ATM area",
+      "zh": "银行与ATM自助区",
+      "ja": "銀行・ATMコーナー"
     },
     "description": {
-      "ko": "신한, KB국민, 우리, 하나은행 등의 지점 및 은행 영업시간 이후에도 365일 현금 인출이 가능한 '365코너(ATM 부스)' 간판입니다.",
-      "en": "Major Korean banks (Shinhan, KB Kookmin, Woori, Hana) and their '365 Automated Corners'—meaning ATM booths open 365 days a year even when bank tellers close.",
-      "zh": "新韩、KB国民、友利、韩亚等银行网点，以及标有“365코너（代表一年365天开放）”的自助ATM取款机房。",
-      "ja": "新韓・KB国民・ウリィ・ハナ銀行などの店舗と、窓口の営業時間外でも年中無休（365日）で現金引き出しができる「365コーナー（ATMブース）」の看板です。"
+      "ko": "은행 업무를 보거나 자동화기기로 입출금하는 곳입니다. 365 표기는 24시간 이용을 보장하지 않으며, 실제 운영시간을 확인해야 합니다.",
+      "en": "A place for banking or using ATMs. A 365 sign does not guarantee 24-hour access; check the posted hours.",
+      "zh": "办理银行业务或使用ATM的场所。“365”标志不保证24小时开放，请确认实际营业时间。",
+      "ja": "銀行手続きやATMを利用する場所です。「365」の表示は24時間利用を保証しないため、実際の営業時間を確認しましょう。"
     },
     "visitTips": {
       "ko": [
-        "간판의 '365'는 편의점 이름이 아니라 '1년 365일 연중무휴 운영되는 ATM 코너'라는 뜻입니다",
-        "해외 발행 카드(Visa, Mastercard, UnionPay)로 인출할 때는 기기 화면의 'Global ATM / Foreign Card' 버튼을 누르세요",
-        "은행 창구 업무는 평일 오전 9시~오후 4시까지만 운영됩니다"
+        "해외 카드라면 Global ATM 표시와 지원 카드·수수료를 확인하세요.",
+        "창구와 ATM의 운영시간은 서로 다를 수 있습니다."
       ],
       "en": [
-        "The number '365' on bank signs means the ATM booth runs 365 days a year!",
-        "When using an overseas Visa/Mastercard, look for an ATM labeled 'Global ATM' and tap the 'Foreign Language / Foreign Card' button",
-        "In-person bank teller counters close early at 4:00 PM on weekdays"
+        "With an overseas card, look for Global ATM and check supported cards and fees.",
+        "Bank counters and ATMs may have different opening hours."
       ],
       "zh": [
-        "招牌上的数字“365”代表该自助ATM区一年365天全年无休开放",
-        "使用银联、Visa或万事达境外卡取现时，请选择标有“Global ATM”的机器并点击外语菜单",
-        "银行人工柜台的营业时间为工作日09:00至16:00"
+        "使用境外卡时，请查看Global ATM标志、支持卡种及费用。",
+        "人工柜台和ATM的开放时间可能不同。"
       ],
       "ja": [
-        "看板の「365」は「1年365日年中無休で使えるATMコーナー」という意味です",
-        "海外発行カードで引き出す際は「Global ATM」表記のある機械で「Foreign Card / 日本語」ボタンを選択してください",
-        "銀行の有人窓口は平日9:00〜16:00までの営業です"
+        "海外発行カードではGlobal ATMの表示、対応カード、手数料を確認しましょう。",
+        "銀行窓口とATMは利用できる時間が異なる場合があります。"
       ]
     },
     "difficulty": "beginner",
@@ -6017,22 +5972,22 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "쇼핑몰에서 산 바지가 길다면 수선집에서 입고 핀으로 길이를 맞춘 뒤 20~30분 만에 수선(약 5,000원)할 수 있습니다",
+        "수선할 부분을 보여 주고 비용과 완성 시간을 먼저 확인하세요.",
         "소액 현금이나 계좌이체를 선호하는 작은 가게가 많으니 현금을 조금 챙기면 편리합니다",
         "구두 굽이나 가죽 가방을 수리하는 곳은 '구두수선 / 명품가방수선'이라고 적혀 있습니다"
       ],
       "en": [
-        "Bought pants that are too long? Put them on here—the tailor will pin the length and hem them in 20 minutes (~5,000 KRW)",
+        "Show what needs altering and ask about the cost and completion time first.",
         "Small alteration stalls often prefer cash, so carrying a few thousand-won bills is handy",
         "For shoes or leather bags, look for '구두수선' (Shoe Repair) or '가방수선' (Bag Repair)"
       ],
       "zh": [
-        "逛街买的裤子太长时，可来此试穿并由师傅别针定位，通常20分钟即可改好（约5000韩元）",
+        "说明需要修改的部分，先确认费用及完成时间。",
         "小型修补店大多偏好现金交易，建议备一点零钱",
         "若需修鞋或修皮包，可留意写有“구두수선（修鞋）”或“가방수선（修包）”的店铺"
       ],
       "ja": [
-        "ショッピングで買ったズボンの丈が長い場合、試着してピンで留めてもらい20〜30分ほどで裾上げ（約5,000ウォン）してくれます",
+        "直したい部分を見せ、先に費用と仕上がり時間を確認しましょう。",
         "小さな店舗では現金払いが好まれることがあるため、少額の現金があると便利です",
         "靴や革バッグの修理は「구두수선（靴修理）」「가방수선（鞄修理）」と書かれています"
       ]
@@ -6068,22 +6023,22 @@ export const signData: readonly SignItem[] = [
     "visitTips": {
       "ko": [
         "'금은방(금·은을 파는 방)'은 한국의 전통적인 보석·귀금속 가게를 부르는 이름입니다",
-        "여행 중 손목시계 건전지가 다 되었을 때 들어가서 '시계 약(배터리) 갈아주세요'라고 하면 5분 만에 교체해 줍니다",
+        "시계 수리는 취급 여부·비용·완료 시간을 가게에 문의하세요.",
         "종로3가 일대에 한국 최대 규모의 귀금속·주얼리 도매 상가가 형성되어 있습니다"
       ],
       "en": [
         "'Geumeunbang' literally means 'Gold & Silver Room'—the classic Korean name for a local jewelry store",
-        "If your watch stops working during your trip, most local Geumeunbang shops can replace the battery in 5 minutes",
+        "Ask whether the shop repairs your type of watch, and check the cost and completion time.",
         "Jongno 3-ga in Seoul is Korea's largest wholesale jewelry district with hundreds of these shops"
       ],
       "zh": [
         "“금은방（金银房）”是韩国对传统珠宝首饰店的称呼",
-        "旅途中如果手表没电了，走进街头的金银房通常5分钟内就能换好新电池",
+        "手表维修请先确认是否承接、费用及完成时间。",
         "首尔钟路三街一带聚集着全韩国规模最大的珠宝首饰批发街区"
       ],
       "ja": [
         "「クムンバン（金銀房）」とは、韓国の伝統的な街の宝石・貴金属店のことです",
-        "旅行中に腕時計の電池が切れた際、多くの金銀房で5分ほどで電池交換をしてくれます",
+        "時計の修理は対応の可否・費用・仕上がり時間を店に問い合わせましょう。",
         "ソウルの鍾路3街（チョンノサムガ）エリアには韓国最大級のジュエリー問屋街があります"
       ]
     },
@@ -6215,16 +6170,16 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "빈티지(구제) 상품 특성상 구매 후 단순 변심에 의한 교환·환불이 불가능한 매장이 대부분이므로, 결제 전에 오염이나 손상 여부, 사이즈를 꼼꼼히 확인하세요."
+        "구매 전 상태와 크기, 교환·환불 조건을 확인하고 영수증을 보관하세요."
       ],
       "en": [
-        "Because vintage items are pre-owned and one-of-a-kind, almost all shops have a strict \"No Exchange / No Refund\" policy—inspect sizing and condition carefully before buying."
+        "Before buying, check the condition, fit and exchange or refund terms. Keep your receipt."
       ],
       "zh": [
-        "由于二手复古商品的特殊性，绝大多数门店售出后不支持退换，结账前请务必仔细检查尺码及是否有污渍或破损。"
+        "购买前请确认状态、尺码及退换条件，并保留收据。"
       ],
       "ja": [
-        "古着商品の特性上、購入後の返品・交換が不可の店舗がほとんどですので、会計前にサイズや状態（汚れ・ダメージ）をしっかり確認しましょう。"
+        "購入前に状態・サイズ・交換や返品の条件を確認し、レシートを保管しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -6261,22 +6216,22 @@ export const signData: readonly SignItem[] = [
     "visitTips": {
       "ko": [
         "동대문(현대시티아울렛), 서울역(롯데아울렛), 가산디지털단지(마리오아울렛) 등 지하철역 바로 앞에 도심형 아울렛이 많습니다",
-        "여권을 지참하면 외국인 부가세 즉시환급(Tax Refund) 혜택을 추가로 받을 수 있습니다",
+        "택스리펀드 참여 여부와 조건을 계산 전에 확인하고, 필요하면 여권을 준비하세요.",
         "지하 층이나 꼭대기 층에 쾌적한 대형 식당가(푸드코트)와 물품보관함이 잘 갖춰져 있습니다"
       ],
       "en": [
         "You don't need to leave Seoul—urban outlets sit right at Dongdaemun, Seoul Station, and Gasan Digital Complex stations",
-        "Bring your passport to claim additional Tax Refund discounts on top of the outlet sale prices",
+        "Before paying, ask whether the store offers tax refunds and what conditions apply. Have your passport ready if needed.",
         "Most outlets feature spacious food courts, cafes, and luggage lockers in the basement"
       ],
       "zh": [
         "无需远赴郊区，首尔站、东大门、加山数码园区地铁口旁就有大型城市奥特莱斯",
-        "结账时出示护照可在折扣价基础上叠加办理外国人退税（Tax Refund）",
+        "付款前请确认店铺是否提供退税及适用条件，按需准备护照。",
         "商场地下层或顶层通常配有大型美食广场与行李寄存柜"
       ],
       "ja": [
         "ソウル駅や東大門、加山デジタル団地など、地下鉄駅の目の前にある都市型アウトレットがアクセス抜群です",
-        "パスポートを持参すれば、アウトレット割引価格からさらにタックスリファンド（免税）が受けられます",
+        "会計前に税金還付の対象店か、適用条件は何かを確認し、必要に応じてパスポートを用意しましょう。",
         "館内には清潔な大型フードコートやコインロッカーも完備されています"
       ]
     },
@@ -6310,24 +6265,20 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "만 원짜리(10,000원) 특가 티셔츠·니트 등 현금 결제 시에만 할인되는 상품이 많으니 현금을 준비하세요",
-        "할인 특가 의류는 탈의실 피팅이나 교환·환불이 안 되는 경우가 많으므로 구매 전 꼼꼼히 확인하세요",
-        "비 오는 날이나 한여름·한겨울에 날씨 걱정 없이 쾌적하게 쇼핑하기에 최고입니다"
+        "구매 전 최종 가격과 결제 수단을 확인하세요.",
+        "시착·교환·환불 조건은 가게에 확인하고 영수증을 보관하세요."
       ],
       "en": [
-        "Bring cash (10,000 KRW bills)—many 10,000 KRW bargain racks are cash-only or charge 10% extra for cards",
-        "Note that budget 지하상가 stalls usually do not have fitting rooms and do not allow returns on sale items",
-        "Perfect all-weather shopping spot on rainy, freezing, or scorching hot days!"
+        "Check the final price and accepted payment methods before buying.",
+        "Ask about fitting, exchange and refund conditions, and keep the receipt."
       ],
       "zh": [
-        "许多标价10,000韩元的特价美衣仅限现金购买（刷卡可能加收10%手续费），建议备好现金",
-        "地下街平价小店大多没有试衣间，且特价商品不支持退换，购买前请仔细检查尺码",
-        "无论刮风下雨还是酷暑严寒，在地下街都能舒适逛上一整天"
+        "购买前请确认最终价格及付款方式。",
+        "请确认试穿、换货及退款条件，并保留收据。"
       ],
       "ja": [
-        "10,000ウォン均一のセール服などは「現金払いのみ（カードは＋10％）」の店舗が多いため現金を用意しましょう",
-        "試着室がなく、セール品の返品・交換は不可の店が多いためサイズ感をよく確認して購入してください",
-        "雨の日や真夏・真冬でも天候を気にせず快適にショッピングが楽しめます"
+        "購入前に支払総額と利用できる支払い方法を確認しましょう。",
+        "試着・交換・返品の条件を店に確認し、レシートを保管しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -6347,29 +6298,33 @@ export const signData: readonly SignItem[] = [
     "category": "shopping",
     "imageUrl": "images/shp_033.jpg",
     "summary": {
-      "ko": "외국인 관광객이 물품 구매 시 부가세(VAT)를 즉시 할인받거나 공항에서 환급받을 수 있는 매장 표지입니다.",
-      "en": "Tax-Free / Tax Refund store sign indicating that foreign tourists can get instant VAT discounts or airport tax refunds.",
-      "zh": "外国游客购物时可当场享受增值税（VAT）减免或在机场办理退税的退税商店标志。",
-      "ja": "外国人観光客が買い物をする際、付加価値税（VAT）の即時割引や空港での還付を受けられる免税・タックスリファンド加盟店の標識です。"
+      "ko": "택스리펀드 참여 매장 표지",
+      "en": "Tax refund participating store sign",
+      "zh": "退税加盟店标志",
+      "ja": "税金還付の加盟店表示"
     },
     "description": {
-      "ko": "매장 입구나 계산대에 \"사후면세점(Tax Free)\" 또는 \"즉시환급(Immediate Tax Refund)\" 표지가 붙어 있다면 외국인 여행객이 건당 15,000원 이상 구매 시 세금 환급 혜택을 받을 수 있습니다. 즉시환급 매장은 계산할 때 여권을 제시하면 세금이 차감된 금액으로 바로 결제되며, 일반 사후면세점은 영수증(환급전표)을 받아 출국 시 공항 키오스크에서 환급받습니다.",
-      "en": "When you see a \"사후면세점\" (Tax-Free) or \"즉시환급\" (Immediate Refund) sign at a store entrance or cashier, foreign visitors spending 15,000 KRW or more qualify for VAT refunds. Present your physical passport at checkout for an instant discount, or collect a tax refund slip to claim at the airport kiosk before departure.",
-      "zh": "门店入口或收银台贴有“사후면세점（事后免税店）”或“즉시환급（即时退税）”标志时，外国游客单笔消费满15,000韩元即可享受退税。在即时退税店结账时出示护照可直接按免税价付款；普通退税店则提供退税单供在机场自助机办理。",
-      "ja": "店舗の入口やレジに「사후면세점（事後免税店）」や「즉시환급（即時還付）」の表示がある場合、1回15,000ウォン以上の購入で免税特典が受けられます。会計時にパスポートを提示するとその場で税金分が差し引かれるか、空港で払い戻し用の伝票を受け取れます。"
+      "ko": "Tax Refund·Tax Free·즉시환급 표시는 외국인 여행자 대상 세금 환급을 안내합니다. 면세점(Duty Free)과는 절차가 다르며, 대상자·구매 조건과 처리 방법을 확인해야 합니다.",
+      "en": "Tax Refund, Tax Free or Jeuksi-hwangeup signs indicate a tourist tax refund service. This differs from Duty Free shopping; check eligibility, purchase conditions and the procedure.",
+      "zh": "Tax Refund、Tax Free或“즉시환급”表示游客退税服务，与Duty Free免税购物的流程不同，需确认资格、购物条件及办理方法。",
+      "ja": "Tax Refund・Tax Free・「即時還付」の表示は旅行者向け税金還付の案内です。Duty Freeとは手続きが異なるため、対象者・購入条件・方法を確認しましょう。"
     },
     "visitTips": {
       "ko": [
-        "즉시환급 및 면세 전표 발급을 위해서는 반드시 실물 여권(또는 공식 모바일 여권 인증 앱)을 지참해야 합니다."
+        "택스리펀드 참여 여부와 조건을 계산 전에 확인하고, 필요하면 여권을 준비하세요.",
+        "환급 전표와 영수증을 보관하고, 추가 절차가 필요한지 확인하세요."
       ],
       "en": [
-        "Always carry your physical passport when shopping, as stores require passport scanning to process instant tax-free discounts or issue refund slips."
+        "Before paying, ask whether the store offers tax refunds and what conditions apply. Have your passport ready if needed.",
+        "Keep the refund slip and receipt, and ask whether any further steps are needed."
       ],
       "zh": [
-        "办理即时退税或开具退税单时必须出示实体护照，外出购物请务必随身携带护照。"
+        "付款前请确认店铺是否提供退税及适用条件，按需准备护照。",
+        "保留退税单及收据，并确认是否需要后续手续。"
       ],
       "ja": [
-        "即時還付や免税伝票の発行には必ず実物のパスポートが必要ですので、ショッピングの際は忘れずに携帯してください。"
+        "会計前に税金還付の対象店か、適用条件は何かを確認し、必要に応じてパスポートを用意しましょう。",
+        "還付用の伝票とレシートを保管し、追加の手続きが必要か確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -6392,32 +6347,33 @@ export const signData: readonly SignItem[] = [
     "category": "shopping",
     "imageUrl": "images/shp_034.jpg",
     "summary": {
-      "ko": "외국인 여행객이 외화를 원화로 즉시 환전하거나 선불 체크카드·교통카드(T-money)를 발급·충전할 수 있는 무인 키오스크입니다.",
-      "en": "Unmanned currency exchange & all-in-one prepaid/transit card kiosk (such as WOWPASS) for foreign travelers in Korea.",
-      "zh": "供外国游客将外币即时兑换为韩元，或办理、充值预付借记卡与交通卡（T-money）的自助服务机（如WOWPASS）。",
-      "ja": "外国人旅行者が外貨をウォンに即時両替したり、プリペイド決済・交通カード（WOWPASSなど）を発行・チャージできる無人キオスクです。"
+      "ko": "무인 환전·선불카드 키오스크",
+      "en": "Currency exchange and prepaid card kiosk",
+      "zh": "自助换汇与预付卡服务机",
+      "ja": "無人両替・プリペイドカードの端末"
     },
     "description": {
-      "ko": "주요 지하철역, 호텔 로비, 공항, 명동·홍대·성수 등 관광 상권에 설치된 외국인 전용 무인환전 및 올인원 선불카드 키오스크(대표적으로 주황색 \"와우패스 WOWPASS\", \"머니박스 무인환전\" 등)입니다. 달러·엔·위안·유로 등 외화 지폐를 넣으면 한국 어디서나 결제 가능한 선불 체크카드(교통카드 기능 포함)로 바로 충전하거나 원화 현금으로 출금할 수 있어 방한 외국인의 필수 수단으로 꼽힙니다.",
-      "en": "Installed in major subway stations, hotels, airports, and shopping districts, orange \"WOWPASS\" or \"무인환전\" (Unmanned Exchange) kiosks let foreign tourists insert foreign banknotes (USD, JPY, CNY, EUR, etc.) to issue and top up a Korean prepaid payment card (with built-in T-money transit card) or withdraw KRW cash on the spot.",
-      "zh": "遍布主要地铁站、酒店大堂、机场及明洞、弘大商圈的外国人专用自助换钱与预付卡终端机（如橙色的“와우패스 WOWPASS”）。支持直接投入外币纸币，即时充值可在全韩刷卡消费的预付卡（兼交通卡功能）或提取韩元现金。",
-      "ja": "主要な地下鉄駅やホテル、空港、明洞・弘大などに設置されている外国人専用の無人両替＆プリペイドカード機（オレンジ色の「와우패스 WOWPASS」など）です。日本円などの外貨紙幣を入れるだけで、韓国全土で決済できるプリペイドカード（T-money機能付）へのチャージやウォン現金の引き出しが可能です。"
+      "ko": "외화 환전이나 선불카드 발급·충전을 제공하는 기기입니다. WOWPASS의 결제 잔액과 Tmoney 교통 잔액은 별도로 관리되므로 교통 이용 전 따로 확인하세요.",
+      "en": "A kiosk for currency exchange or prepaid card services. WOWPASS payment and Tmoney transit balances are separate; check your transit balance before traveling.",
+      "zh": "提供换汇或预付卡服务的机器。WOWPASS支付余额与Tmoney交通余额分别管理，乘车前请单独确认交通余额。",
+      "ja": "両替やプリペイドカードのサービスを提供する端末です。WOWPASSの決済残高とTmoneyの交通残高は別なので、乗車前に交通残高を確認しましょう。"
     },
     "visitTips": {
       "ko": [
-        "신규 카드 발급 및 환전을 위해 반드시 실물 여권을 지참해야 하며, 키오스크 화면에서 한국어·영어·중국어·일본어 안내를 선택할 수 있습니다."
+        "이용 전 여권 등 준비물과 취급 통화·수수료를 화면에서 확인하세요.",
+        "Tmoney 충전은 WOWPASS 앱 또는 공식 안내의 지원 방식을 확인하세요."
       ],
       "en": [
-        "You must scan your physical passport to issue a card or exchange currency",
-        "The touchscreen supports English, Chinese, Japanese, and Korean"
+        "Check required identification, accepted currencies and fees on the screen.",
+        "Check the WOWPASS app or official guide for supported Tmoney top-up methods."
       ],
       "zh": [
-        "发卡与换汇时必须扫描实体护照，请随身携带护照",
-        "机器屏幕提供中、英、日、韩多语种向导"
+        "使用前请查看护照等所需证件、支持币种及费用。",
+        "Tmoney充值方式请查看WOWPASS应用或官方指引。"
       ],
       "ja": [
-        "カードの新規発行や両替には実物のパスポート読み取りが必要です",
-        "画面は日本語・英語・中国語・韓国語に対応しています"
+        "利用前にパスポートなどの必要書類、取扱通貨、手数料を画面で確認しましょう。",
+        "Tmoneyのチャージ方法はWOWPASSアプリや公式ガイドで確認しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -6440,29 +6396,29 @@ export const signData: readonly SignItem[] = [
     "category": "shopping",
     "imageUrl": "images/shp_035.jpg",
     "summary": {
-      "ko": "길거리 금연구역 안내 표지판 및 합법적으로 담배를 피울 수 있는 지정 흡연부스 안내 간판입니다.",
-      "en": "Designated Smoking Booth & No-Smoking Zone sign guiding where smoking is strictly prohibited or legally permitted.",
-      "zh": "街道禁烟区指示牌及允许合法吸烟的指定吸烟亭（흡연부스）标志。",
-      "ja": "路上の禁煙区域案内標識、および合法的に喫煙できる指定喫煙ブース（흡연부스）の看板です。"
+      "ko": "금연구역·지정 흡연구역 안내",
+      "en": "No-smoking and designated smoking area signs",
+      "zh": "禁烟区与指定吸烟区标志",
+      "ja": "禁煙区域・指定喫煙所の案内"
     },
     "description": {
-      "ko": "한국의 주요 번화가(강남대로, 명동, 홍대, 인사동 등), 지하철역 출입구 반경 10m 이내, 버스정류장 및 모든 실내 다중이용시설은 법적 금연구역(금연구역)입니다. 금연구역에서 흡연(전자담배 포함) 시 10만 원의 과태료가 부과되므로, 반드시 \"흡연부스\" 또는 \"흡연구역\"이라고 적힌 지정 부스 안에서만 흡연해야 합니다.",
-      "en": "Major streets in Korea (Myeongdong, Gangnam, Hongdae), areas within 10 meters of subway exits, bus stops, and all indoor public spaces are strict No-Smoking Zones (\"금연구역\"). Smoking or vaping in a No-Smoking Zone carries a 100,000 KRW fine, so always look for a designated \"흡연부스\" (Smoking Booth).",
-      "zh": "韩国主要商业街（明洞、江南、弘大等）、地铁口10米范围内、公交车站及所有室内公共场所均为法定禁烟区（금연구역）。在禁烟区吸烟（含电子烟）将被处以10万韩元罚款，请务必前往标有“흡연부스（吸烟亭）”的指定区域吸烟。",
-      "ja": "韓国の主要繁華街（明洞、江南、弘大など）、地下鉄出口から10m以内、バス停、およびすべての屋内施設は禁煙区域（금연구역）です。違反すると（電子タバコ含む）10万ウォンの過料が科されるため、必ず「흡연부스（喫煙ブース）」と記された指定場所を利用してください。"
+      "ko": "금연구역은 담배를 피울 수 없는 곳, 흡연구역은 지정된 흡연 공간을 뜻합니다. 범위와 과태료 등은 현장의 표지와 해당 지역 안내를 확인하세요.",
+      "en": "Geumyeon-guyeok means no-smoking area; heubyeon-guyeok means a designated smoking area. Check local signs for boundaries and penalties.",
+      "zh": "“금연구역”指禁烟区，“흡연구역”指指定吸烟区。具体范围和处罚请查看现场及当地公告。",
+      "ja": "「금연구역」は禁煙区域、「흡연구역」は指定喫煙所です。範囲や過料などは現地の標識と地域の案内を確認しましょう。"
     },
     "visitTips": {
       "ko": [
-        "일반 궐련 담배뿐만 아니라 아이코스·액상형 등 모든 전자담배도 금연구역 흡연 단속 및 과태료 부과 대상입니다."
+        "금연 표지가 있으면 피우지 말고 지정 흡연 장소 안내를 확인하세요."
       ],
       "en": [
-        "Both regular cigarettes and e-cigarettes/vapes are subject to the exact same 100,000 KRW fine in No-Smoking Zones."
+        "Do not smoke where no-smoking signs are posted. Look for a designated smoking area."
       ],
       "zh": [
-        "不仅普通香烟，加热不燃烧及液态电子烟在禁烟区同样属于违规并会被处以罚款。"
+        "看到禁烟标志请勿吸烟，并查看指定吸烟区指引。"
       ],
       "ja": [
-        "紙巻きたばこだけでなく、加熱式・液状タイプなどすべての電子タバコも禁煙区域での取締り・過料の対象となります。"
+        "禁煙の表示がある場所では吸わず、指定喫煙所の案内を確認しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -6535,33 +6491,33 @@ export const signData: readonly SignItem[] = [
     "category": "leisure",
     "imageUrl": "images/lei_025.jpg",
     "summary": {
-      "ko": "경복궁, 창덕궁, 덕수궁 등 한국의 전통 궁궐과 문화유산 입장권을 구매하거나 발권하는 매표소입니다.",
-      "en": "Ticket office (\"매표소\") at Korean royal palaces (Gyeongbokgung, Changdeokgung, etc.) and cultural heritage sites.",
-      "zh": "景福宫、昌德宫、德寿宫等韩国传统宫殿及文化遗产景区的售票处（매표소）。",
-      "ja": "景福宮、昌徳宮、徳寿宮などの韓国の伝統宮殿や文化遺産で入場券を購入・発券するチケット売り場（매표소）です。"
+      "ko": "궁궐·문화유산 등의 입장권 매표소",
+      "en": "Ticket office at a palace or heritage site",
+      "zh": "宫殿及文化遗产景点售票处",
+      "ja": "宮殿・文化遺産などの切符売り場"
     },
     "description": {
-      "ko": "한국의 주요 궁궐(경복궁, 창덕궁, 창경궁, 덕수궁)이나 왕릉, 유적지 입구에 있는 \"매표소(Ticket Office)\" 간판입니다. 많은 궁궐에서 내국인용과 외국인용 창구(또는 무인발권기)를 구분해 운영하며, 전통 한복을 착용한 관람객은 매표소에서 별도로 표를 살 필요 없이 무료로 바로 입장할 수 있습니다.",
-      "en": "Located at the entrance of major royal palaces and heritage sites, a \"매표소\" is where you buy admission tickets. Many palaces have dedicated ticket windows or kiosks for foreign visitors. If you are wearing a traditional Korean Hanbok, admission to Seoul's major royal palaces is completely free!",
-      "zh": "位于韩国主要宫殿（景福宫、昌德宫、德寿宫等）及古迹入口的“매표소（售票处）”招牌。许多宫殿设有外国人专用窗口或自助售票机；若身穿传统韩服，无需购票即可免费入场参观。",
-      "ja": "韓国の主要宮殿（景福宮、昌徳宮、徳寿宮など）や史跡の入口にある「매표소（切符売り場）」の看板です。外国人専用窓口や多言語券売機が設置されていることが多く、伝統衣装の韓服（ハンボク）を着用している場合は無料で入場できます。"
+      "ko": "매표소는 입장권을 사거나 발권하는 곳입니다. 궁궐뿐 아니라 사찰·박물관·관광지 등에서도 볼 수 있으며, 입장 조건은 장소마다 다릅니다.",
+      "en": "Maepyoso means ticket office. It appears at palaces, temples, museums and attractions; entry conditions vary by place.",
+      "zh": "“매표소”指购票或取票处，可见于宫殿、寺庙、博物馆及景区，入场条件因地点而异。",
+      "ja": "「매표소」は切符売り場です。宮殿だけでなく寺院・博物館・観光地にもあり、入場条件は場所により異なります。"
     },
     "visitTips": {
       "ko": [
-        "궁궐마다 정기 휴궁일(예: 경복궁은 화요일, 창덕궁·덕수궁은 월요일)이 다르니 방문 전 휴무일을 확인하세요",
-        "창덕궁 후원(비원)은 온라인 사전 예약이 필수입니다"
+        "방문 전 공식 안내에서 휴관일·입장시간·예약 조건을 확인하세요.",
+        "한복 무료 관람은 대상 시설과 복장 기준에 따라 적용되며, 별도 관람·행사 조건도 확인해야 합니다."
       ],
       "en": [
-        "Check closing days before visiting (e.g., Gyeongbokgung closes on Tuesdays; Changdeokgung and Deoksugung close on Mondays)",
-        "Changdeokgung's Secret Garden requires advance online booking"
+        "Check the official site for closing days, entry times and booking requirements.",
+        "Hanbok free admission depends on the site and clothing requirements. Check conditions for special tours and events separately."
       ],
       "zh": [
-        "各宫殿的定期闭馆日不同（如景福宫周二闭馆，昌德宫、德寿宫周一闭馆），出行前请先确认",
-        "昌德宫后苑需提前在网上预约"
+        "出发前请查看官方闭馆日、入场时间及预约要求。",
+        "韩服免费入场取决于景点及着装标准，特别参观和活动需另行确认。"
       ],
       "ja": [
-        "宮殿ごとに休궁日（例：景福宮は火曜、昌徳宮・徳寿宮は月曜）が異なるため事前確認が必要です",
-        "また昌徳宮の「後苑（秘苑）」は事前オンライン予約が必須です"
+        "訪問前に公式案内で休館日・入場時間・予約条件を確認しましょう。",
+        "韓服での無料入場は対象施設と服装の基準によります。特別観覧や行事の条件は別に確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -6597,24 +6553,20 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "남녀 모두 가는 '미용실(헤어샵)'과 달리 '바버샵'이나 '이용원'은 남성 커트와 면도 전용 매장입니다",
-        "트렌디한 바버샵은 100% 사전 예약제로 운영되는 곳이 많으니 네이버 예약으로 먼저 시간을 잡으세요",
-        "원하는 스타일 사진을 스마트폰으로 보여주면 언어 장벽 없이 정확한 시술을 받을 수 있습니다"
+        "방문 전 예약 여부와 제공하는 커트·면도 서비스를 확인하세요.",
+        "원하는 스타일 사진을 보여 주고 비용을 먼저 확인하세요."
       ],
       "en": [
-        "While 'Miyongsil' (미용실) serves all genders, 'Babeosyap' (바버샵) and 'Iyongwon' (이용원) specialize strictly in men's grooming and shaving",
-        "Modern barbershops usually require reservations via Naver Booking or Instagram DM",
-        "Show reference photos of your preferred fade height and top length on your phone"
+        "Check appointment requirements and available haircut or shaving services before visiting.",
+        "Show a photo of the style you want and confirm the price first."
       ],
       "zh": [
-        "不同于男女皆宜的“미용실（美容室）”，“바버샵”与“이용원”是专为男士提供理发与修面服务的场所",
-        "年轻时尚的Barber Shop大多采取预约制，建议提前在Naver上预约时段",
-        "直接用手机向理发师展示想要的效果照片，沟通最准确"
+        "到店前请确认是否需要预约及理发、修面项目。",
+        "出示理想发型的照片，先确认费用。"
       ],
       "ja": [
-        "男女兼用の「美容室（미용실）」とは異なり、「バーバーショップ」や「理容院（이용원）」は男性のカットと顔剃り専門です",
-        "人気のバーバーショップは予約制が多いため、事前予約がおすすめです",
-        "なりたいヘアスタイルの写真をスマホで見せると言葉の壁なくスムーズに伝わります"
+        "訪問前に予約の要否とカット・顔そりの内容を確認しましょう。",
+        "希望するスタイルの写真を見せ、先に料金を確認しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -6640,31 +6592,27 @@ export const signData: readonly SignItem[] = [
       "ja": "足つぼ・全身マッサージ＆韓国小顔コルギ・エステサロン"
     },
     "description": {
-      "ko": "하루에 2만 보씩 걷는 한국 여행의 다리 피로를 풀어주는 아로마·발 마사지샵(더풋샵 등)과, 한국 특유의 얼굴 윤곽 관리(골기/경락) 및 피부 보습을 제공하는 에스테틱 살롱입니다.",
-      "en": "Relaxing foot and aroma massage spas (like The Foot Shop) to soothe tired legs after walking 20,000 steps in Seoul, plus K-beauty facial contouring ('Kyung-rak' / 'Golgi') salons.",
-      "zh": "缓解在首尔日行两万步双腿酸痛的足疗SPA店（如The Foot Shop），以及提供韩式特色小颜骨气（골기/경락）护理与皮肤管理的美容沙龙。",
-      "ja": "韓国旅行で歩き疲れた足を癒やす足つぼ・アロママッサージ店や、韓国ならではの小顔コルギ（骨気）・経絡リンパケアが受けられるエステサロンです。"
+      "ko": "마사지·피부 관리 등을 제공하는 서비스 매장입니다. 메뉴와 가격을 먼저 확인하고, 의료 진료를 제공하는 곳과 구분하세요.",
+      "en": "A business offering massage or beauty care. Check services and prices first; this is different from a medical clinic.",
+      "zh": "提供按摩或美容护理服务的店铺，请先确认项目和价格，并与医疗机构区分。",
+      "ja": "マッサージや美容ケアなどを提供する店です。内容と料金を先に確認し、医療機関とは区別しましょう。"
     },
     "visitTips": {
       "ko": [
-        "관광객에게 친숙한 프랜차이즈 발 마사지샵(더풋샵, 구동명쾌유마사지, 약손명가 등)이나 건전 마사지샵을 이용하면 안전하고 쾌적합니다",
-        "커플이나 친구와 함께 받을 수 있는 2인실(커플룸)이 잘 갖춰져 있습니다",
-        "강도를 조절하고 싶을 때 '살살 해주세요(부드럽게)' 또는 '조금 더 세게 해주세요'라고 말해보세요"
+        "시작 전 원하는 관리와 총비용을 확인하세요.",
+        "강도 조절을 원하면 살살 해 주세요라고 말할 수 있습니다."
       ],
       "en": [
-        "Look for reputable chains like 'The Foot Shop' (더풋샵), 'Yakson Myungga' (약손명가), or brightness-lit family spa signs",
-        "Most shops offer warm herbal foot baths followed by 60-minute foot or full-body care in cozy couple/friend rooms",
-        "Useful phrase: Say 'Sal-sal hae-ju-se-yo' for softer pressure, or 'Se-ge hae-ju-se-yo' for stronger pressure"
+        "Confirm the service and total price before starting.",
+        "You can say “Salsal hae juseyo” to ask for gentler pressure."
       ],
       "zh": [
-        "推荐选择明亮正规的连锁品牌（如더풋샵 The Foot Shop、약손명가 药手名家等），环境舒适且价格透明",
-        "大多提供草本足浴加60分钟足底或全身按摩，设有适合朋友、情侣同享的双人间",
-        "实用韩语：觉得太痛可说“살살 해주세요（请轻一点）”，想要用力可说“세게 해주세요（请重一点）”"
+        "开始前请确认服务内容及总价。",
+        "想减轻力度时，可以说“살살 해 주세요”（请轻一点）。"
       ],
       "ja": [
-        "「더풋샵（ザ・フットショップ）」や「약손명가（薬手名家）」などの明るい有名チェーン店を選ぶと明朗会計で安心です",
-        "温かい足湯のあとに足つぼや全身ケアを受けられ、友達やカップルで入れるペアルームも充実しています",
-        "強さの調整は「サルサル ヘジュセヨ（弱めにお願いします）」「セゲ ヘジュセヨ（強めにお願いします）」と伝えましょう"
+        "始める前に希望するケアと総額を確認しましょう。",
+        "弱めにしてほしい時は「サルサル ヘ ジュセヨ（優しくしてください）」と伝えられます。"
       ]
     },
     "difficulty": "beginner",
@@ -6740,31 +6688,31 @@ export const signData: readonly SignItem[] = [
       "ja": "猫カフェ・ドッグカフェ（動物ふれあいカフェ）"
     },
     "description": {
-      "ko": "입장료(음료 1잔 포함)를 내고 들어가 수십 마리의 귀여운 반려묘나 반려견들과 함께 놀아주거나 간식을 주며 시간을 보내는 동물 교감 테마 카페입니다.",
-      "en": "Cozy animal theme cafes where an admission fee (usually including one drink) lets you relax and play with dozens of friendly resident cats or dogs.",
-      "zh": "支付包含一杯饮品的门票后，即可在温馨宽敞的空间里与数十只可爱的猫咪或狗狗互动、喂食的治愈系宠物主题咖啡厅。",
-      "ja": "ワンドリンク付きの入場料を払って入店し、たくさんの人懐っこい猫ちゃんやワンちゃんと触れ合ったりおやつをあげたりして癒やされる動物カフェです。"
+      "ko": "고양이·강아지와 교감하거나 반려동물을 동반하는 카페입니다. 상주 동물 유무와 입장·이용 규칙은 매장마다 다릅니다.",
+      "en": "A café for spending time with cats or dogs, or visiting with your own pet. Resident animals and entry rules vary by venue.",
+      "zh": "可与猫狗互动或携带宠物前往的咖啡店，是否有店内常驻动物及入场规则因店而异。",
+      "ja": "猫や犬と触れ合ったり、ペットと訪れたりするカフェです。常駐する動物の有無や入店ルールは店により異なります。"
     },
     "visitTips": {
       "ko": [
         "입장 전 신발을 실내화로 갈아 신고, 반드시 비치된 손 소독제로 손을 깨끗이 소독해야 합니다",
         "잠자고 있는 동물을 억지로 깨우거나 안아 올리지 말고, 카메라 플래시(Flash)는 꼭 꺼주세요",
-        "매장에서 판매하는 전용 간식(약 2,000~3,000원)을 사서 들면 동물들이 인기 스타처럼 몰려듭니다"
+        "동물에게 먹이를 주기 전 직원의 허락과 급여 방법을 확인하세요."
       ],
       "en": [
         "Sanitize your hands at the entrance and change into the provided indoor slippers before entering",
         "Never wake sleeping animals, force-hug them, or use camera flash when taking photos",
-        "Buy a small cup of pet treats (~3,000 KRW) at the counter to instantly become the most popular person in the room!"
+        "Ask staff before feeding animals and follow their instructions."
       ],
       "zh": [
         "入场前需换穿室内拖鞋，并务必使用消毒液清洁双手",
         "请勿强行抱起正在睡觉的小动物，拍照时请务必关闭手机闪光灯",
-        "在吧台买一小盒专用宠物零食（约2000~3000韩元），猫狗们就会热情地围过来"
+        "喂食前请征得工作人员同意，并遵照喂食指引。"
       ],
       "ja": [
         "入店時はスリッパに履き替え、備え付けの消毒液で必ず手指の消毒を行います",
         "寝ている動物を無理に起こしたり抱き上げたりせず、写真撮影時はフラッシュをオフにしてください",
-        "カウンターで専用おやつ（2,000〜3,000ウォン）を買うと、たくさんの動物たちが集まってきて大人気になれます"
+        "動物に餌を与える前にスタッフの許可を得て、案内に従いましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -6797,24 +6745,20 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "향수 공방이나 반지 공방(반지대학 등)은 완성품을 당일 바로 가져갈 수 있어 여행 기념품으로 최고입니다",
-        "도자기 공방은 가마에서 굽는 시간이 필요해 해외 배송 여부를 미리 확인해야 합니다",
-        "워크인(당일 방문)보다 네이버 예약이나 클룩(Klook) 등으로 사전 예약 후 방문하는 것이 좋습니다"
+        "예약 전에 수업 언어·소요시간·가격을 확인하세요.",
+        "작품을 당일 가져갈 수 있는지, 후속 제작이나 배송이 필요한지 확인하세요."
       ],
       "en": [
-        "Perfume studios and silver ring workshops let you take your finished creation home the very same day!",
-        "Pottery classes require kiln firing (2–3 weeks), so choose perfume, rings, or Korean mother-of-pearl ('Jagae') crafts for short trips",
-        "Book a time slot in advance via Instagram, Naver, or Klook/Creatrip"
+        "Check the class language, duration and price before booking.",
+        "Ask whether you can take your work home that day or whether finishing or shipping is needed."
       ],
       "zh": [
-        "调香工坊与银戒工坊（如반지대학戒指大学）做好后当天即可带走成品，是最具意义的旅行纪念品",
-        "陶艺课通常需要烧制2~3周，短期游客更推荐选择香水、银饰或韩式螺钿（자개）手作",
-        "大多采取预约制，建议提前通过线上平台或Instagram预约时段"
+        "预约前请确认授课语言、时长及价格。",
+        "请确认作品能否当天带走，或是否需要后续制作、寄送。"
       ],
       "ja": [
-        "香水工房やリング工房（パンジ大学など）は、作った作品をその日のうちに持ち帰れるため旅行の思い出に最適です",
-        "陶芸体験は焼き上がりに数週間かかるため、短期旅行なら香水やシルバーリング、螺鈿（チャゲ）工芸がおすすめです",
-        "事前予約制のスタジオが多いので、予約サイトやSNSから予約して訪問しましょう"
+        "予約前にレッスンの言語・所要時間・料金を確認しましょう。",
+        "作品を当日持ち帰れるか、後日の仕上げや配送が必要か確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -6840,31 +6784,27 @@ export const signData: readonly SignItem[] = [
       "ja": "クライミングジム・室内ボルダリングセンター"
     },
     "description": {
-      "ko": "최근 한국 2030 세대 사이에서 가장 핫한 실내 스포츠로, 로프 없이 두꺼운 안전 매트 위에서 색깔별 난이도로 표시된 인공 암벽(볼더링)을 오르는 클라이밍 짐입니다.",
-      "en": "One of Korea's hottest young fitness trends (like 'The Climb' or 'Peakers')—spacious indoor bouldering gyms with color-coded routes and phone tripods provided everywhere.",
-      "zh": "当下韩国年轻人中最火爆的室内运动场所（如The Climb），无需绳索，在厚重安全垫上方挑战按彩虹颜色区分难度的室内抱石攀岩。",
-      "ja": "韓国の若者の間で大ブームとなっている室内ボルダリングジム（ザ・クライムなど）。ロープなしで分厚いマットの上、色分けされたホールドを登るアクティブスポットです。"
+      "ko": "인공 벽의 홀드를 잡고 오르는 실내 운동 시설입니다. 볼더링 구역과 다른 등반 방식의 구역이 있을 수 있으니 이용 안내를 확인하세요.",
+      "en": "An indoor facility for climbing on artificial walls. It may have bouldering and other climbing areas; check the venue’s instructions.",
+      "zh": "利用人工岩壁攀爬的室内运动设施，可能设有抱石及其他攀登区域，请先查看使用指引。",
+      "ja": "人工の壁に付いたホールドを使って登る屋内運動施設です。ボルダリング以外のエリアもあるため、利用案内を確認しましょう。"
     },
     "visitTips": {
       "ko": [
-        "'일일 이용권(Day Pass)'과 '암벽화 대여'가 모두 가능해 운동복만 챙겨가면 외국인 여행객도 바로 즐길 수 있습니다",
-        "한국 암장은 무지개 순서(빨-주-노-초-파-남-보)로 난이도를 표시하는 곳이 많습니다",
-        "자신의 등반 영상을 찍을 수 있도록 매장 곳곳에 스마트폰 삼각대 거치대가 무료로 비치되어 있습니다"
+        "초보자 이용·강습 여부와 신발 대여·요금을 먼저 확인하세요.",
+        "난이도 색상과 안전 규칙은 시설마다 다르니 현장의 설명을 따르세요."
       ],
       "en": [
-        "Tourists can easily walk in and buy a '1-Day Pass + Climbing Shoe Rental' (~25,000 KRW total) with no membership needed!",
-        "Many Korean gyms grade difficulty by rainbow colors (Red = easiest -> Orange -> Yellow -> Green -> Blue -> Purple)",
-        "Free smartphone tripods are placed all around the mats so you can film your climbs!"
+        "Check beginner access, instruction, shoe rental and prices first.",
+        "Difficulty colors and safety rules vary by gym. Follow the local instructions."
       ],
       "zh": [
-        "游客无需办理会员，直接在现场购买“单日票+攀岩鞋租赁（约2.5万韩元）”即可轻松入场体验",
-        "韩国大多攀岩馆采用彩虹色系（红-橙-黄-绿-蓝-紫）代表从易到难的路线等级",
-        "场馆内随处备有免费手机三脚架，方便独自或结伴拍摄攀岩打卡视频"
+        "先确认新手入场、教学、攀岩鞋租赁及费用。",
+        "难度颜色及安全规则因场馆而异，请遵照现场说明。"
       ],
       "ja": [
-        "会員登録なしで「1日利用券（イルイルクォン）＋クライミングシューズレンタル」が利用でき、旅行者にも大人気です",
-        "韓国のジムは虹の色の順番（赤→橙→黄→緑→青→紫）で難易度が分かれている場所が多いです",
-        "自分の登る姿を撮影できるよう、フロア中にスマホ用三脚スタンドが無料で設置されています"
+        "初心者の利用・講習の有無と、シューズのレンタル・料金を先に確認しましょう。",
+        "難易度の色分けと安全ルールは施設により異なるため、現地の説明に従いましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -6897,24 +6837,20 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "실내양궁장은 입문자에게 보호장비 착용과 자세를 5분간 친절히 강습해 주어 처음 해보는 사람도 10점 과녁을 맞힐 수 있습니다",
-        "스크린야구장(스트라이크존, 리얼야구존 등)은 룸 안에서 치킨과 맥주를 시켜 먹으며 이닝별 시합을 즐길 수 있습니다",
-        "안전을 위해 운동화를 착용하거나 매장에 비치된 실내 운동화를 빌려 신으세요"
+        "이용 전 안전 교육과 장비 착용 안내를 따르세요.",
+        "운동화·장비 대여와 이용요금은 매장에 확인하세요."
       ],
       "en": [
-        "At indoor archery cafes, staff put arm guards on you and give a quick 5-minute lesson before you shoot 30 arrows",
-        "Screen baseball rooms (like 'Strikezon') provide helmets, gloves, bats, and let you order fried chicken and beer right to your room!",
-        "Free rental sneakers are usually available if you are wearing sandals or heels"
+        "Follow the safety briefing and equipment instructions before playing.",
+        "Ask the venue about shoe and equipment rental and admission prices."
       ],
       "zh": [
-        "室内射箭馆会提供护臂护指并由教练进行5分钟新手教学，零基础也能轻松射中十环靶心",
-        "屏幕棒球馆（如Strikezon）按独立包厢计费，可边喝啤酒吃炸鸡边与朋友进行九局棒球对决",
-        "为了运动安全，穿拖鞋或高跟鞋的顾客可免费借用店内的运动鞋"
+        "体验前请接受安全讲解，并遵照装备穿戴指引。",
+        "请向店家确认运动鞋、装备租赁及使用费用。"
       ],
       "ja": [
-        "室内アーチェリー場では防具を着けてスタッフが5分ほど基本姿勢を教えてくれるので、初心者でも楽しく的に当てられます",
-        "スクリーン野球場（ストライクゾーンなど）は個室でチキンやビールを注文しながら本格的なバッティング対戦が楽しめます",
-        "サンダルやヒールで訪れた場合も、店内で無料のレンタル運動靴を借りられます"
+        "利用前に安全説明と装備の着用案内に従いましょう。",
+        "運動靴・装備のレンタルと利用料金は店に確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -6947,22 +6883,22 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "입장료(약 12,000~15,000원)에 롤러스케이트화와 헬멧·무릎 보호대 대여료가 모두 포함되어 있습니다",
+        "입장료에 신발·보호 장비 대여가 포함되는지 확인하세요.",
         "발목 위까지 올라오는 양말이 필요하며, 없을 경우 매표소에서 구매할 수 있습니다",
         "트랙 중앙이나 옆 매점에서 컵라면과 구슬아이스크림을 사 먹는 재미가 쏠쏠합니다"
       ],
       "en": [
-        "Admission (~12,000–15,000 KRW) includes rental quad roller skates, a helmet, and knee/wrist guards",
+        "Check whether admission includes skate and protective gear rental.",
         "Bring crew-length socks to prevent blisters (socks are also sold at the counter for ~2,000 KRW)",
         "Snack bars inside serve cup ramen and Dippin' Dots ('Guseul Ice Cream') between skating sessions"
       ],
       "zh": [
-        "门票（约12000~15000韩元）通常已包含双排旱冰鞋、头盔及护膝护腕的全套租赁费用",
+        "请确认门票是否包含旱冰鞋及护具租赁。",
         "穿旱冰鞋需搭配长筒袜，若未携带可在前台购买",
         "滑累了可以在场内小卖部买一杯韩式泡面或彩虹珠珠冰淇淋补充能量"
       ],
       "ja": [
-        "入場料（約12,000〜15,000ウォン）にローラースケート靴とヘルメット・プロテクターのレンタル料が含まれています",
+        "入場料にスケート靴と防具のレンタルが含まれるか確認しましょう。",
         "くるぶしより上の靴下が必要ですが、持っていない場合は受付でも購入できます",
         "リンク横のスナックコーナーで食べるカップラーメンや粒アイス（クスルアイスクリーム）も定番の楽しみです"
       ]
@@ -6984,7 +6920,7 @@ export const signData: readonly SignItem[] = [
     "category": "leisure",
     "imageUrl": "images/lei_034.jpg",
     "summary": {
-      "ko": "고궁 무료입장 혜택! 전통·퓨전 한복 및 댕기머리 스타일링 대여점",
+      "ko": "한복과 장신구를 빌리는 대여점",
       "en": "Traditional Korean Hanbok Rental & Hair Styling Shop",
       "zh": "韩服租赁店（景福宫传统/改良韩服与编发造型）",
       "ja": "韓服（ハンボク・チマチョゴリ）レンタル＆ヘアセット専門店"
@@ -6997,24 +6933,24 @@ export const signData: readonly SignItem[] = [
     },
     "visitTips": {
       "ko": [
-        "한복을 입으면 경복궁, 창덕궁, 덕수궁, 창경궁 등 서울의 주요 고궁 입장료가 100% 무료이며 매표소 줄을 서지 않고 바로 입장합니다!",
+        "한복 무료 관람은 대상 시설의 복장 기준과 일반·특별 관람 조건을 확인하세요.",
         "치마가 풍성하고 예쁘게 퍼지도록 안에 입는 '속치마(페티코트)'를 꼭 함께 대여하세요",
-        "입고 갔던 평상복과 가방은 매장 내 무료 물품보관함에 안전하게 맡길 수 있습니다"
+        "짐 보관 가능 여부와 추가 요금·반납 시간을 대여점에 확인하세요."
       ],
       "en": [
-        "Wearing a Hanbok grants you 100% FREE admission to Seoul's Royal Palaces (Gyeongbokgung, Changdeokgung, etc.) and lets you skip the ticket line!",
+        "For free admission in hanbok, check the site’s clothing rules and conditions for regular and special visits.",
         "Be sure to add the hoop 'Sokchima' (petticoat underskirt) so the dress flares out gracefully in photos",
-        "Free lockers are provided inside the shop to store your regular clothes and backpack while you stroll"
+        "Ask the rental shop about luggage storage, extra charges and return times."
       ],
       "zh": [
-        "穿上韩服游览景福宫、昌德宫、德寿宫等首尔各大古宫可享受100%免门票优惠，且无需排队换票直接入场！",
+        "韩服免费入场需确认景点的着装要求及普通、特别参观条件。",
         "建议一定要加穿蓬蓬内衬裙（속치마），拍出来的韩服裙摆会更加饱满飘逸",
-        "换下的日常衣服与背包可免费寄存在店内的密码储物柜中"
+        "请向租赁店确认行李寄存、额外费用及归还时间。"
       ],
       "ja": [
-        "韓服を着ていると、景福宮・昌徳宮・徳寿宮などの古宮の入場料が100％無料になり、チケット売り場に並ばずそのまま入場できます！",
+        "韓服での無料入場は、施設の服装基準と一般・特別観覧の条件を確認しましょう。",
         "チマ（スカート）がふんわり綺麗に広がるよう、パニエ（ソクチマ・속치마）を中に着用するのがおすすめです",
-        "着替えた私服や荷物は店内の無料ロッカーに預けて手ぶらで散策できます"
+        "荷物預かりの可否、追加料金、返却時間をレンタル店に確認しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -7049,22 +6985,22 @@ export const signData: readonly SignItem[] = [
       "ko": [
         "간판이나 입구 전광판의 '숙박'은 1박 이상 자고 가는 것, '대실'은 낮에 3~5시간 동안 잠시 쉬어가는 요금을 뜻합니다",
         "야놀자(Yanolja)나 여기어때, 아고다 앱에서 내부 객실 사진과 평점을 미리 확인하고 예약하면 쾌적한 곳을 고를 수 있습니다",
-        "2024년부터 환경 보호 법규로 인해 일회용 칫솔과 치약이 무료 제공되지 않으니 개인 세면도구를 챙기세요"
+        "칫솔·치약 등 일회용품 제공 여부와 비용은 숙소마다 다르니 미리 확인하세요."
       ],
       "en": [
         "Key terms on the entrance sign: '숙박' (Sukbak) = Overnight stay; '대실' (Daesil) = 3–5 hour daytime rest block",
         "Use apps like Agoda, Booking.com, or Yanolja to check guest reviews and interior photos before booking",
-        "Note: Due to Korea's 2024 eco-law, hotels/motels no longer provide free disposable toothbrushes—bring your own or use the lobby vending machine"
+        "Ask the accommodation whether disposable toiletries are provided and whether there is a charge."
       ],
       "zh": [
         "门口灯牌术语：“숙박（宿泊）”代表过夜住宿，“대실（贷室）”代表白天3~5小时的钟点房休息",
         "预订前建议通过Agoda、携程或韩国本地App（Yanolja）查看真实房间照片与评分",
-        "自2024年起韩国施行环保法规，所有酒店旅馆不再免费提供一次性牙刷牙膏，请自备洗漱用品"
+        "一次性牙刷、牙膏等的供应和费用因住宿设施而异，请提前确认。"
       ],
       "ja": [
         "入口の表示にある「숙박（宿泊）」は1泊、「대실（貸室）」は日中の3〜5時間のデイユース（休憩）を意味します",
         "予約サイト（Agodaやヤノルジャなど）で最新の客室写真と口コミを確認してから選ぶと綺麗なお部屋に泊まれます",
-        "韓国の環境法規制により使い捨て歯ブラシ・歯磨き粉の無料提供が廃止されているため、持参するかロビーの自販機で購入してください"
+        "使い捨ての歯ブラシ・歯磨き粉などの提供と料金は宿泊施設により異なるため、事前に確認しましょう。"
       ]
     },
     "difficulty": "intermediate",

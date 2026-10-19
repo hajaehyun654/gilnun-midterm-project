@@ -40,7 +40,8 @@
     "test:audio": "node --test validation/audio-service.test.cjs",
     "test": "node --test validation/audio-service.test.cjs validation/app-regression.test.cjs",
     "test:regression": "node --test validation/app-regression.test.cjs",
-    "check:versions": "expo install --check"
+    "check:versions": "expo install --check",
+    "content:audit": "node ../scripts/verify_content_review.js"
   },
   "private": true
 }
