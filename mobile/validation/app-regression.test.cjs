@@ -63,7 +63,7 @@ test('storage recovery filters corrupt IDs/dates and prioritizes review; future 
   const ids = new Set(signs.map(s => s.id));
   const result = decodeSaved(JSON.stringify({ schemaVersion: 1, learnedSignIds: ['res_001', 'invalid', 'res_001'], reviewSignIds: ['res_001'], learningDates: ['2026-02-30', '2026-10-19', '2026-10-19'] }), '{bad', ids);
   assert.equal(result.value.progress.learnedSignIds.length, 0); assert.deepEqual(plain(result.value.progress.learningDates), ['2026-10-19']); assert.ok(result.issues.length >= 4);
-  assert.throws(() => decodeSaved('{"schemaVersion":2}', null, ids), /future/);
+  assert.throws(() => decodeSaved('{"schemaVersion":3}', null, ids), /future/);
 });
 test('deck scopes preserve mission/review order and tier priority', () => {
   const d = fixture().load('src/core/progress/LearningDomain.ts');

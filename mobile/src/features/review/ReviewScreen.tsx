@@ -15,6 +15,7 @@ import { colors } from '../../core/ui/theme';
 import { LearningAction, learningStyles as styles } from '../shared/LearningComponents';
 import { filterSigns, type SignCategoryFilter } from '../../core/data/searchSigns';
 import { SignSearchControls } from '../shared/SignSearchControls';
+import { SmartReviewCard } from './SmartReviewCard';
 
 function ReviewRow({ sign, disabled, open }: { sign: SignItem; disabled: boolean; open(): void }) {
   const { t, language } = useI18n();
@@ -51,6 +52,7 @@ export function ReviewScreen({ route, navigation }: BottomTabScreenProps<RootTab
         <Text style={styles.title} accessibilityRole="header">{t('reviewTitle')}</Text>
         <Text style={styles.body}>{t('reviewDescription')}</Text>
         <StorageStatus />
+        <SmartReviewCard active={active} />
         <Text style={styles.heading} accessibilityLiveRegion="polite">{t('reviewCount', { count: signs.length })}</Text>
         <SignSearchControls query={query} category={category} count={filtered.length} enabled={enabled}
           onQuery={setQuery} onCategory={setCategory} prefix="review" />

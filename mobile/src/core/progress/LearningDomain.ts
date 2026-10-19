@@ -1,27 +1,22 @@
 import { categories, type Category, type Language, type MissionDefinition, type SignId, type SignItem } from '../model/SignItem';
+import { isDateKey, localDateKey } from './LocalDate';
+import { decodeSmartReview, scheduleDecision, type SmartReviewState } from './SmartReviewDomain';
+export { isDateKey, localDateKey } from './LocalDate';
 
 export interface UserProgress {
-  readonly schemaVersion: 1;
+  readonly schemaVersion: 2;
   readonly learnedSignIds: readonly SignId[];
   readonly reviewSignIds: readonly SignId[];
   readonly learningDates: readonly string[];
+  readonly smartReview?: SmartReviewState;
 }
 export interface UserSettings { readonly schemaVersion: 1; readonly language?: Language }
 export interface SavedLearning { readonly progress: UserProgress; readonly settings: UserSettings }
 export type DeckSource = { readonly type: 'all' } | { readonly type: 'category'; readonly category: Category }
   | { readonly type: 'review' } | { readonly type: 'mission'; readonly missionId: string };
 export type Decision = 'learned' | 'review';
-export const emptyProgress = (): UserProgress => ({ schemaVersion: 1, learnedSignIds: [], reviewSignIds: [], learningDates: [] });
+export const emptyProgress = (): UserProgress => ({ schemaVersion: 2, learnedSignIds: [], reviewSignIds: [], learningDates: [] });
 
-export function localDateKey(date = new Date()): string {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-}
-export function isDateKey(value: unknown): value is string {
-  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const [year, month, day] = value.split('-').map(Number);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return year >= 1970 && date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
-}
 export function recordActivity(progress: UserProgress, date = new Date()): UserProgress {
   const key = localDateKey(date);
   return progress.learningDates.includes(key) ? progress : { ...progress, learningDates: [...progress.learningDates, key].sort() };
@@ -30,7 +25,8 @@ export function applyDecision(progress: UserProgress, id: SignId, decision: Deci
   const learned = progress.learnedSignIds.filter(item => item !== id);
   const review = progress.reviewSignIds.filter(item => item !== id);
   if (decision === 'learned') learned.push(id); else review.push(id);
-  return recordActivity({ ...progress, learnedSignIds: learned, reviewSignIds: review }, date);
+  return recordActivity({ ...progress, learnedSignIds: learned, reviewSignIds: review,
+    smartReview: scheduleDecision(progress.smartReview, id, decision === 'learned', date) }, date);
 }
 export function activeDeck(signs: readonly SignItem[], missions: readonly MissionDefinition[], progress: UserProgress, source: DeckSource): readonly SignItem[] {
   const learned = new Set(progress.learnedSignIds), review = new Set(progress.reviewSignIds);
@@ -71,17 +67,17 @@ export function summarize(signs: readonly SignItem[], missions: readonly Mission
 
 export function decodeSaved(progressRaw: string | null, settingsRaw: string | null, validIds: ReadonlySet<string>) {
   const issues: string[] = [];
-  const parse = (raw: string | null, label: string): Record<string, unknown> => {
+  const parse = (raw: string | null, label: string, maximum: number): Record<string, unknown> => {
     if (raw === null) return {};
     let value: unknown;
     try { value = JSON.parse(raw); } catch { issues.push(`${label}:json`); return {}; }
     if (!value || typeof value !== 'object' || Array.isArray(value)) { issues.push(`${label}:object`); return {}; }
     const object = value as Record<string, unknown>;
-    if (typeof object.schemaVersion === 'number' && object.schemaVersion > 1) throw new Error('Unsupported future storage version');
-    if (object.schemaVersion !== 1) issues.push(`${label}:version`);
+    if (typeof object.schemaVersion === 'number' && object.schemaVersion > maximum) throw new Error('Unsupported future storage version');
+    if (object.schemaVersion !== 1 && object.schemaVersion !== maximum) issues.push(`${label}:version`);
     return object;
   };
-  const rawProgress = parse(progressRaw, 'progress'), rawSettings = parse(settingsRaw, 'settings');
+  const rawProgress = parse(progressRaw, 'progress', 2), rawSettings = parse(settingsRaw, 'settings', 1);
   const ids = (field: string): SignId[] => {
     const value = rawProgress[field];
     if (!Array.isArray(value)) { if (progressRaw !== null) issues.push(field); return []; }
@@ -99,6 +95,7 @@ export function decodeSaved(progressRaw: string | null, settingsRaw: string | nu
   if (progressRaw !== null && (!Array.isArray(dateValues) || dateValues.length !== learningDates.length)) issues.push('learningDates');
   const language = ['ko', 'en', 'zh', 'ja'].includes(rawSettings.language as string) ? rawSettings.language as Language : undefined;
   if (rawSettings.language !== undefined && language === undefined) issues.push('language');
-  const value: SavedLearning = { progress: { schemaVersion: 1, learnedSignIds, reviewSignIds, learningDates }, settings: { schemaVersion: 1, language } };
-  return { value, issues };
+  const smartReview = decodeSmartReview(rawProgress.smartReview, validIds, issues);
+  const value: SavedLearning = { progress: { schemaVersion: 2, learnedSignIds, reviewSignIds, learningDates, smartReview }, settings: { schemaVersion: 1, language } };
+  return { value, issues, migrated: rawProgress.schemaVersion === 1 };
 }

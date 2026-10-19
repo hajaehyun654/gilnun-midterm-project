@@ -1,6 +1,7 @@
 import { deepFreeze, type Language, type MissionDefinition, type SignId, type SignItem } from '../model/SignItem';
 import { activeDeck, applyDecision, emptyProgress, isDateKey, localDateKey, recordActivity, summarize, type DeckSource, type Decision, type SavedLearning, type UserProgress } from './LearningDomain';
 import type { LearningRepositoryPort } from './LearningRepository';
+import { emptySmartReview, gradeDailyReview, seedSmartReview, smartReviewSummary, startDailyReview, type ReviewLimit, type ReviewOutcome } from './SmartReviewDomain';
 
 type UndoEntry = { readonly progress: UserProgress; readonly source: DeckSource; readonly signId: SignId; readonly decision: Decision };
 export interface LearningSnapshot {
@@ -39,8 +40,11 @@ export class LearningStore {
       try {
         if (this.signs.length !== 150 || this.ids.size !== 150 || !this.assetsReady() || this.missions.some(mission => mission.signIds.some(id => !this.ids.has(id)))) throw new Error('Invalid bundled catalog');
         const result = await this.repository.restore(this.ids);
+        const progress = seedSmartReview(result.value.progress);
+        const value = { ...result.value, progress };
+        if (progress !== result.value.progress) await this.repository.save(value);
         this.history = [];
-        this.publish({ status: 'ready', value: result.value, recovered: result.issues.length > 0, undoCount: 0, saveError: false });
+        this.publish({ status: 'ready', value, recovered: result.issues.length > 0, undoCount: 0, saveError: false });
       } catch { this.publish({ status: 'error' }); }
     }).finally(() => { this.restoring = undefined; });
     return this.restoring;
@@ -66,6 +70,33 @@ export class LearningStore {
   }
   getDeck = () => activeDeck(this.signs, this.missions, this.snapshot.value.progress, this.snapshot.source);
   getSummary = (date = new Date()) => summarize(this.signs, this.missions, this.snapshot.value.progress, date);
+  getSmartReview = (date = new Date()) => smartReviewSummary(this.snapshot.value.progress, date);
+  setSmartReviewLimit = (limit: ReviewLimit, date = new Date()) => {
+    if (!this.canAct() || ![5, 10].includes(limit) || !isDateKey(localDateKey(date)) || this.getSmartReview(date).day) return false;
+    const progress = this.snapshot.value.progress;
+    this.commit({ ...progress, smartReview: { ...(progress.smartReview ?? emptySmartReview()), limit } });
+    return true;
+  };
+  startSmartReview = (date = new Date()) => {
+    if (!this.canAct() || !isDateKey(localDateKey(date))) return false;
+    const progress = startDailyReview(this.snapshot.value.progress, date);
+    if (!progress) return false;
+    if (progress !== this.snapshot.value.progress) {
+      // A frozen set must not become unseen through an older study Undo.
+      this.history = [];
+      this.commit(progress);
+    }
+    return true;
+  };
+  answerSmartReview = (id: SignId, outcome: ReviewOutcome, expectedDay: string, date = new Date()) => {
+    if (!this.canAct() || !this.ids.has(id) || !isDateKey(localDateKey(date))) return false;
+    const progress = gradeDailyReview(this.snapshot.value.progress, id, outcome, expectedDay, date);
+    if (!progress) return false;
+    // A daily grade is final, like a quiz answer, so older card Undo cannot erase it.
+    this.history = [];
+    this.commit(progress, { focusSignId: undefined, deckVersion: this.snapshot.deckVersion + 1 });
+    return true;
+  };
   getUndoDecision = () => this.history.at(-1)?.decision;
   selectSource = (source: DeckSource, focusSignId?: SignId) => {
     if (!this.canAct() || !['all', 'category', 'review', 'mission'].includes(source.type)) return false;
@@ -93,13 +124,21 @@ export class LearningStore {
     if (!this.canAct()) return false;
     const previous = this.history.pop();
     if (!previous) return false;
-    this.commit({ ...previous.progress, learningDates: this.snapshot.value.progress.learningDates }, { source: previous.source, focusSignId: previous.signId, deckVersion: this.snapshot.deckVersion + 1 });
+    const current = this.snapshot.value.progress;
+    const smart = current.smartReview ?? emptySmartReview();
+    const cards = { ...smart.cards };
+    const schedule = previous.progress.smartReview?.cards[previous.signId];
+    if (schedule) cards[previous.signId] = schedule; else delete cards[previous.signId];
+    // Undo only this card's schedule; keep a daily set/limit created afterwards.
+    this.commit({ ...previous.progress, learningDates: current.learningDates, smartReview: { ...smart, cards } }, { source: previous.source, focusSignId: previous.signId, deckVersion: this.snapshot.deckVersion + 1 });
     return true;
   };
   restartAll = () => {
     if (!this.canAct()) return false;
     this.history = [];
-    this.commit({ ...this.snapshot.value.progress, learnedSignIds: [] }, { source: { type: 'all' }, focusSignId: undefined, deckVersion: this.snapshot.deckVersion + 1 });
+    const progress = this.snapshot.value.progress, smart = progress.smartReview ?? emptySmartReview();
+    const cards = Object.fromEntries(Object.entries(smart.cards).filter(([id]) => progress.reviewSignIds.includes(id as SignId)));
+    this.commit({ ...progress, learnedSignIds: [], smartReview: { ...smart, cards, day: undefined } }, { source: { type: 'all' }, focusSignId: undefined, deckVersion: this.snapshot.deckVersion + 1 });
     return true;
   };
   writeLanguage = async (language: Language): Promise<void> => {

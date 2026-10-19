@@ -16,8 +16,8 @@ export class AsyncLearningRepository implements LearningRepositoryPort {
     if (decoded.issues.length) {
       // Keep the last corrupt input before writing a normalized replacement.
       await AsyncStorage.setItem('@gilnun_recovery_last_v1', JSON.stringify({ capturedAt: new Date().toISOString(), progressRaw, settingsRaw, issues: decoded.issues }));
-      await this.save(decoded.value);
     }
+    if (decoded.issues.length || decoded.migrated) await this.save(decoded.value);
     return decoded;
   }
   async save(value: SavedLearning) {
