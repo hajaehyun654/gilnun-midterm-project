@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
-import { ActivityIndicator, Animated, Easing, Image, Pressable, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { Gesture, GestureDetector, type GestureType } from 'react-native-gesture-handler';
+import { ActivityIndicator, Animated, Easing, Image, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Gesture, GestureDetector, Pressable, type GestureType } from 'react-native-gesture-handler';
 import * as Haptics from 'expo-haptics';
 import { useMotionPreference } from '../../core/ui/useMotionPreference';
 import { signImages } from '../../core/data/generated/assets';
@@ -77,17 +77,17 @@ export function FlipCardItem({ sign, active, disabled, audio, onTransitionChange
   useImperativeHandle(ref, () => ({ toggle: () => turn(!back) }), [back, turn]);
   const scrollGesture = useMemo(() => Gesture.Native().simultaneousWithExternalGesture(...blockers), [blockers]);
   const blocked = !active || disabled || turning || moving;
-  const audioControls = (side: string) => <GestureControls blockers={blockers}><View style={styles.audio}>
-    <Pressable accessibilityRole="button" disabled={blocked} accessibilityState={{ disabled: blocked }} testID={`pronunciation-play-${side}`}
-      onPress={event => { event.stopPropagation(); void audio.speak(sign.nameKorean, sign.id); }} style={[styles.audioButton, blocked && styles.disabled]}>
+  const audioControls = (side: string) => <View style={styles.audio}>
+    <Pressable blocksExternalGesture={blockers} accessibilityRole="button" disabled={blocked} accessibilityState={{ disabled: blocked }} testID={`pronunciation-play-${side}`}
+      onPress={() => { void audio.speak(sign.nameKorean, sign.id); }} style={[styles.audioButton, blocked && styles.disabled]}>
       <Text style={styles.actionText}>🔊 {t('listen')}</Text>
     </Pressable>
-    {audioBusy && <Pressable accessibilityRole="button" testID={`pronunciation-stop-${side}`} onPress={event => { event.stopPropagation(); void audio.stop().catch(() => {}); }} style={styles.secondaryButton}><Text style={styles.link}>{t('stop')}</Text></Pressable>}
-  </View></GestureControls>;
-  const flipControl = (side: 'front' | 'back') => <GestureControls blockers={blockers}><Pressable accessibilityRole="button" disabled={blocked} accessibilityState={{ disabled: blocked }}
-    testID={`card-flip-${side}`} onPress={event => { event.stopPropagation(); turn(side === 'front'); }} style={styles.secondaryButton}>
+    {audioBusy && <Pressable blocksExternalGesture={blockers} accessibilityRole="button" testID={`pronunciation-stop-${side}`} onPress={() => { void audio.stop().catch(() => {}); }} style={styles.secondaryButton}><Text style={styles.link}>{t('stop')}</Text></Pressable>}
+  </View>;
+  const flipControl = (side: 'front' | 'back') => <Pressable blocksExternalGesture={blockers} accessibilityRole="button" disabled={blocked} accessibilityState={{ disabled: blocked }}
+    testID={`card-flip-${side}`} onPress={() => turn(side === 'front')} style={styles.secondaryButton}>
     <Text style={styles.link}>{t(side === 'front' ? 'showMeaning' : 'showPhoto')} ↻</Text>
-  </Pressable></GestureControls>;
+  </Pressable>;
 
   return <View style={styles.container}>
     <View style={[styles.card, { minHeight: Math.min(640, Math.max(460, height * 0.62)) }]} testID="learning-card">
@@ -129,12 +129,6 @@ export function FlipCardItem({ sign, active, disabled, audio, onTransitionChange
     <Text style={styles.sideStatus} accessibilityLiveRegion="polite">{t(back ? 'cardBack' : 'cardFront')}</Text>
     {audio.state.phase !== 'idle' && audio.state.source !== 'sfx' && <Text style={styles.body} accessibilityLiveRegion="polite">{t(audio.state.phase === 'loading' ? 'audioLoading' : audio.state.phase === 'playing' ? 'audioPlaying' : audio.state.phase === 'tts' ? 'audioTts' : audio.state.phase === 'unavailable' ? 'audioUnavailable' : 'audioError')}</Text>}
   </View>;
-}
-
-// Native controls win over the deck's tap/pan, including their touch area.
-function GestureControls({ blockers, children }: { blockers: GestureType[]; children: React.ReactNode }) {
-  const gesture = useMemo(() => Gesture.Native().shouldActivateOnStart(true).disallowInterruption(true).blocksExternalGesture(...blockers), [blockers]);
-  return <GestureDetector gesture={gesture}><View collapsable={false}>{children}</View></GestureDetector>;
 }
 
 const styles = StyleSheet.create({

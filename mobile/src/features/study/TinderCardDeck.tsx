@@ -103,7 +103,8 @@ export function TinderCardDeck(props: Props) {
     setTurning(busy);
     if (busy) phase.value = 4;
     else if (phase.value === 4) phase.value = 0;
-    latest.current.onBusyChange(busy || pending.current || phase.value !== 0);
+    // A completed flip unlocks the JS controls; UI-thread phase writes may lag.
+    latest.current.onBusyChange(busy || pending.current);
   }, [phase]);
 
   useEffect(() => {
@@ -174,7 +175,6 @@ export function TinderCardDeck(props: Props) {
   return <View style={styles.deck}>
     {nextSign && <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.nextCard}>
       <Image source={signImages[nextSign.id]} resizeMode="contain" style={styles.nextPhoto} />
-      <Text style={styles.nextName}>{nextSign.nameKorean}</Text>
     </View>}
     <GestureDetector gesture={gestures.composed}>
       <Animated.View style={cardStyle} collapsable={false}>
@@ -189,9 +189,8 @@ export function TinderCardDeck(props: Props) {
 
 const styles = StyleSheet.create({
   deck: { gap: 12 },
-  nextCard: { position: 'absolute', top: 12, left: 8, right: 8, bottom: 56, borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 24, padding: 16, backgroundColor: '#FFFFFF' },
+  nextCard: { position: 'absolute', top: 12, left: 8, right: 8, bottom: 56, overflow: 'hidden', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 24, padding: 16, backgroundColor: '#FFFFFF' },
   nextPhoto: { width: '100%', aspectRatio: 4 / 5 },
-  nextName: { color: '#0F172A', fontSize: 24, fontWeight: '700', paddingTop: 16 },
   stamp: { position: 'absolute', top: 32, maxWidth: '75%', borderWidth: 3, borderRadius: 12, padding: 14, backgroundColor: '#FFFFFFEE' },
   left: { right: 20, borderColor: '#C72F3D', transform: [{ rotate: '12deg' }] },
   right: { left: 20, borderColor: '#166534', transform: [{ rotate: '-12deg' }] },

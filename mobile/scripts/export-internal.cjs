@@ -69,7 +69,7 @@ try {
       debuggable: false },
     apk: { file: `gilnun-${config.version}-internal.apk`, bytes: bytes.length, sha256: digest },
     sourceMapMatchingFiles: sourceCount, permissions, certificate,
-    unresolvedImages, runtimeAcceptance: 'not performed in Phase 11 at user request',
+    unresolvedImages, runtimeAcceptance: 'This export validates the artifact only. Manual device checks and their limits are recorded separately.',
     publicReleaseRemaining: ['Image and audio distribution rights', 'Production signing and target-store artifact', 'Dependency security and least-privilege permission review', 'Galaxy runtime/accessibility/offline acceptance'],
   };
   const output = path.join(app, 'dist/internal', `${config.version}-${Date.now()}-${digest.slice(0, 8)}`);
