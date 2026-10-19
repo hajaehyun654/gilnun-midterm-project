@@ -15,7 +15,7 @@ import { useAndroidBack } from '../../core/navigation/BackActions';
 import { StorageStatus, useLearning } from '../../core/progress/LearningBootstrap';
 import { colors } from '../../core/ui/theme';
 import { LearningAction, learningStyles as common } from '../shared/LearningComponents';
-import { canStartQuiz, changeQuizMode, quizSession, startQuiz } from './QuizRuntime';
+import { canStartQuiz, changeQuizDifficulty, changeQuizMode, quizSession, startQuiz } from './QuizRuntime';
 import { ExposureGauge } from './ExposureGauge';
 
 export function QuizScreen({ route, navigation }: BottomTabScreenProps<RootTabParamList, 'Quiz'>) {
@@ -46,6 +46,18 @@ export function QuizScreen({ route, navigation }: BottomTabScreenProps<RootTabPa
       <Text style={common.brand} accessibilityRole="header">길눈 Gilnun</Text>
       <LanguageButton />
       <Text style={common.title} accessibilityRole="header">{t('quizTitle')}</Text>
+      {['selection', 'complete'].includes(state.phase) ? <>
+      <Text style={common.heading}>{t('quizDifficulty')}</Text>
+      <View style={styles.modes}>{(['beginner', 'intermediate', 'advanced'] as const).map(difficulty => <Pressable key={difficulty}
+        accessibilityRole="radio" accessibilityState={{ checked: state.difficulty === difficulty, disabled: !enabled || !['selection', 'complete'].includes(state.phase) }}
+        disabled={!enabled || !['selection', 'complete'].includes(state.phase)} testID={`quiz-difficulty-${difficulty}`}
+        onPress={() => changeQuizDifficulty(difficulty)} style={[styles.chip, state.difficulty === difficulty && styles.selected]}><Text style={styles.text}>{t(difficulty)}</Text></Pressable>)}</View>
+      <Text style={common.body}>{t(state.difficulty === 'advanced' ? 'quizAdvancedHint' : state.difficulty === 'intermediate' ? 'quizIntermediateHint' : 'quizBeginnerHint')}</Text>
+      </> : <View style={styles.modes}>
+        <Text style={common.body}>{t('quizDifficulty')}: {t(state.difficulty)}</Text>
+        <Pressable accessibilityRole="button" accessibilityState={{ disabled: !enabled }} disabled={!enabled} style={styles.chip}
+          onPress={() => { if (enabled) quizSession.reset(); }} testID="quiz-change-scope"><Text style={styles.text}>{t('quizChooseAnother')}</Text></Pressable>
+      </View>}
       <View style={styles.modes}>{(['normal', 'speed'] as const).map(mode => <Pressable key={mode} accessibilityRole="radio" accessibilityState={{ checked: state.mode === mode, disabled: !enabled }} disabled={!enabled}
         onPress={() => changeQuizMode(mode)} style={[styles.chip, state.mode === mode && styles.selected]}><Text style={styles.text}>{t(mode === 'normal' ? 'quizNormal' : 'quizSpeed')}</Text></Pressable>)}</View>
       <Text style={common.body}>{t('quizPickScope')}</Text>
@@ -83,8 +95,11 @@ export function QuizScreen({ route, navigation }: BottomTabScreenProps<RootTabPa
         {feedback && <View style={common.card}>
           <Text style={common.heading} accessibilityLiveRegion="polite">{t(state.selected === target.id ? 'quizCorrect' : 'quizWrong')}</Text>
           <Text style={common.body}>{t('quizCorrectAnswer', { answer: `${target.nameKorean} · ${target.summary[language]}` })}</Text>
+          {state.mode === 'normal' && <Text style={common.body}>{target.description[language]}</Text>}
           <LearningAction title={t('listen')} disabled={!visible || state.paused} onPress={() => { if (visible && !state.paused) void audio.speak(target.nameKorean, target.id); }} />
           {showAudio && <><Text style={common.body} accessibilityLiveRegion="polite">{t(audio.state.phase === 'loading' ? 'audioLoading' : audio.state.phase === 'playing' ? 'audioPlaying' : audio.state.phase === 'tts' ? 'audioTts' : audio.state.phase === 'unavailable' ? 'audioUnavailable' : 'audioError')}</Text><LearningAction title={t('stop')} disabled={!visible} onPress={() => { void audio.stop().catch(() => {}); }} /></>}
+          {state.mode === 'normal' && <LearningAction title={t(state.index + 1 === state.questions.length ? 'quizShowResults' : 'quizNextQuestion')} disabled={!enabled || state.paused}
+            onPress={quizSession.next} testID="quiz-next" />}
         </View>}
       </>}
       {state.phase === 'complete' && <View style={common.card}>

@@ -10,14 +10,14 @@ const COLUMNS = 3;
 const PADDING = 16;
 const GAP = 10;
 export interface SignGridHandle { focusItem(id: SignId): boolean }
-const GridItem = memo(function GridItem({ sign, index, width, learned, review, enabled, onSelect, registerNode }: {
-  sign: SignItem; index: number; width: number; learned: boolean; review: boolean;
+const GridItem = memo(function GridItem({ sign, index, total, width, learned, review, enabled, onSelect, registerNode }: {
+  sign: SignItem; index: number; total: number; width: number; learned: boolean; review: boolean;
   enabled: boolean; onSelect(id: SignId): void; registerNode(id: SignId, node: View | null): void;
 }) {
   const { t } = useI18n();
   const [failed, setFailed] = useState(false);
   const status = t(learned ? 'collected' : review ? 'reviewStatus' : 'uncollected');
-  const label = t('gridItemLabel', { name: sign.nameKorean, category: t(sign.category), status, current: index + 1, total: signs.length });
+  const label = t('gridItemLabel', { name: sign.nameKorean, category: t(sign.category), status, current: index + 1, total });
   return <Pressable ref={node => registerNode(sign.id, node)} onPress={() => onSelect(sign.id)} disabled={!enabled} accessibilityState={{ disabled: !enabled }}
     accessible accessibilityRole="button" accessibilityHint={t('openDetailHint')} accessibilityLabel={failed ? `${label}, ${t('gridPhotoMissing')}` : label}
     testID={`grid-${sign.id}`} style={[styles.tile, { width }, learned && styles.collectedTile]}>
@@ -27,16 +27,16 @@ const GridItem = memo(function GridItem({ sign, index, width, learned, review, e
       {!learned && <View style={styles.mask}><Text style={styles.question}>?</Text></View>}
       {learned && <View style={styles.check}><Text style={styles.checkText}>✓</Text></View>}
     </View>
-    <Text style={styles.name}>{learned ? sign.nameKorean : t('uncollected')}</Text>
+    <Text style={styles.name}>{sign.nameKorean}</Text>
     <Text style={[styles.status, learned && styles.collectedText]}>{status}</Text>
   </Pressable>;
 });
 
-export function SignGridList({ width, learnedIds, reviewIds, header, enabled, onSelect, ref }: {
+export function SignGridList({ width, learnedIds, reviewIds, header, enabled, onSelect, ref, items = signs }: {
   width: number; learnedIds: readonly SignId[]; reviewIds: readonly SignId[]; header: ReactElement;
-  enabled: boolean; onSelect(id: SignId): void; ref?: Ref<SignGridHandle>;
+  enabled: boolean; onSelect(id: SignId): void; ref?: Ref<SignGridHandle>; items?: readonly SignItem[];
 }) {
-  const { language } = useI18n();
+  const { language, t } = useI18n();
   const learned = useMemo(() => new Set(learnedIds), [learnedIds]);
   const review = useMemo(() => new Set(reviewIds), [reviewIds]);
   const tileWidth = Math.max(0, (width - PADDING * 2 - GAP * (COLUMNS - 1)) / COLUMNS);
@@ -50,11 +50,12 @@ export function SignGridList({ width, learnedIds, reviewIds, header, enabled, on
     return true;
   } }), []);
   const extraData = useMemo(() => ({ learned, review, tileWidth, language, enabled, onSelect }), [learned, review, tileWidth, language, enabled, onSelect]);
-  return <FlatList data={signs} numColumns={COLUMNS} keyExtractor={sign => sign.id} extraData={extraData}
+  return <FlatList data={items} numColumns={COLUMNS} keyExtractor={sign => sign.id} extraData={extraData} keyboardShouldPersistTaps="handled"
     contentContainerStyle={styles.content} columnWrapperStyle={styles.row} ListHeaderComponent={header}
     initialNumToRender={9} maxToRenderPerBatch={9} windowSize={5}
+    ListEmptyComponent={<Text style={styles.photoError}>{t('searchEmpty')}</Text>}
     ItemSeparatorComponent={RowSpace}
-    renderItem={({ item, index }) => <GridItem sign={item} index={index} width={tileWidth} learned={learned.has(item.id)} review={review.has(item.id)} enabled={enabled} onSelect={onSelect} registerNode={registerNode} />} />;
+    renderItem={({ item, index }) => <GridItem sign={item} index={index} total={items.length} width={tileWidth} learned={learned.has(item.id)} review={review.has(item.id)} enabled={enabled} onSelect={onSelect} registerNode={registerNode} />} />;
 }
 function RowSpace() { return <View style={styles.rowSpace} />; }
 

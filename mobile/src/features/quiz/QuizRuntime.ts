@@ -1,7 +1,7 @@
 import { audioService } from '../../core/audio/AudioService';
 import { missions, signs } from '../../core/data/signCatalog';
 import { learningStore } from '../../core/progress/LearningRuntime';
-import { buildQuestions, type QuizMode, type QuizScope } from './QuizDomain';
+import { buildQuestions, type QuizDifficulty, type QuizMode, type QuizScope } from './QuizDomain';
 import { QuizSession } from './QuizSession';
 let cancelFeedbackVoice: (() => void) | undefined;
 function feedback(correct: boolean) {
@@ -33,8 +33,13 @@ export function canStartQuiz(scope: QuizScope) {
 }
 export function startQuiz(scope: QuizScope, mode = quizSession.getSnapshot().mode): boolean {
   if (!canStartQuiz(scope)) return false;
-  const questions = buildQuestions(signs, missions, scope);
+  const questions = buildQuestions(signs, missions, scope, Math.random, quizSession.getSnapshot().difficulty);
   quizSession.start(mode, scope, questions); return true;
+}
+export function changeQuizDifficulty(difficulty: QuizDifficulty) {
+  const state = quizSession.getSnapshot();
+  if (!canStartQuiz({ type: 'all' }) || !['selection', 'complete'].includes(state.phase)) return;
+  quizSession.reset(state.mode, difficulty);
 }
 export function changeQuizMode(mode: QuizMode) {
   if (!canStartQuiz({ type: 'all' })) return;

@@ -1528,7 +1528,13 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
-  </style>
+  .sign-search-panel { padding:16px; display:grid; gap:12px; }
+    .sign-search-panel[hidden], #quiz-feedback[hidden] { display:none; }
+    .sign-search-panel input, .sign-search-panel select, #quiz-difficulty { min-height:48px; width:100%; border:1px solid #cbd5e1; border-radius:12px; padding:12px; font-size:16px; color:#0f172a; background:white; }
+    .review-search-row { width:100%; text-align:left; padding:12px; margin-top:8px; border:1px solid #cbd5e1; border-radius:12px; background:white; font-size:16px; }
+    .review-search-row img { width:60px; height:72px; object-fit:contain; vertical-align:middle; margin-right:12px; }
+    #quiz-feedback { padding:16px; display:grid; gap:12px; line-height:1.7; }
+    </style>
 </head>
 <body>
 
@@ -1625,6 +1631,11 @@
 
         <p class="learning-order-note" id="learning-order-note" aria-live="polite" hidden></p>
 
+<div class="sign-search-panel" id="review-search-panel" hidden>
+  <input id="review-search" type="search" autocomplete="off" />
+  <select id="review-category" aria-label="Category"><option value="all">전체</option><option value="restaurant">음식·카페</option><option value="emergency">안전·의료·공공서비스</option><option value="shopping">쇼핑·생활</option><option value="leisure">교통·관광·여가</option></select>
+  <button class="btn-secondary-cta" id="review-clear" type="button">검색어 지우기</button>
+  <p id="review-result-count" aria-live="polite"></p><div id="review-search-list"></div></div>
         <!-- 카드 덱 스택 영역 -->
         <div class="deck-container" id="deck-container">
           <!-- JS로 동적 생성된 틴더 스와이프 카드들이 여기에 마운트됨 -->
@@ -1689,6 +1700,11 @@
             <div class="badge-card" id="badge-all">🔒 서울 간판 대가</div>
           </div>
         </div>
+<div class="sign-search-panel" id="pokedex-search-panel" >
+  <input id="pokedex-search" type="search" autocomplete="off" />
+  <select id="pokedex-category" aria-label="Category"><option value="all">전체</option><option value="restaurant">음식·카페</option><option value="emergency">안전·의료·공공서비스</option><option value="shopping">쇼핑·생활</option><option value="leisure">교통·관광·여가</option></select>
+  <button class="btn-secondary-cta" id="pokedex-clear" type="button">검색어 지우기</button>
+  <p id="pokedex-result-count" aria-live="polite"></p></div>
         <div class="pokedex-grid" id="pokedex-grid">
           <!-- 도감 아이템들 동적 렌더링 -->
         </div>
@@ -1710,6 +1726,8 @@
             </button>
           </div>
 
+          <div class="sign-search-panel" id="quiz-difficulty-panel"><label for="quiz-difficulty" id="quiz-difficulty-label">문제 난이도</label><select id="quiz-difficulty"><option value="beginner">초급</option><option value="intermediate">중급</option><option value="advanced">고급</option></select><p id="quiz-difficulty-hint"></p></div>
+          <button class="btn-secondary-cta" id="quiz-choose-scope" type="button" hidden></button>
           <div class="quiz-category-picker" aria-labelledby="quiz-category-title">
             <p class="quiz-category-title" id="quiz-category-title">카테고리를 선택해 퀴즈를 시작하세요</p>
             <div class="quiz-category-options" id="quiz-category-options">
@@ -1753,6 +1771,7 @@
             <div class="quiz-question-title" id="quiz-question-title">이 간판이 있는 곳은 무엇을 하는 곳일까요?</div>
           </div>
 
+          <div id="quiz-feedback" hidden></div>
           <div class="quiz-options" id="quiz-options-container">
             <!-- 4개 선택지 버튼 동적 렌더링 -->
           </div>
@@ -9113,6 +9132,82 @@
       const deviceLanguage = (navigator.language || "en").split("-")[0].toLowerCase();
       return SUPPORTED_LANGS.includes(deviceLanguage) ? deviceLanguage : "en";
     }
+    const IMPROVEMENT_UI = {
+  "en": {
+    "searchSigns": "Search Korean, Roman spelling or meaning",
+    "searchClear": "Clear search",
+    "searchResultCount": "{count} results",
+    "searchEmpty": "No matching signs",
+    "searchEmptyHint": "Try another word or category.",
+    "quizDifficulty": "Question difficulty",
+    "quizBeginnerHint": "Beginner: choices include different categories.",
+    "quizIntermediateHint": "Intermediate: two other choices are from the same category.",
+    "quizAdvancedHint": "Advanced: all choices are from the same category.",
+    "quizNextQuestion": "Next question",
+    "quizShowResults": "Show results",
+    "levelBeginner": "Beginner",
+    "levelIntermediate": "Intermediate",
+    "levelAdvanced": "Advanced",
+    "feedbackListen": "Listen",
+    "searchStudy": "Study"
+  },
+  "ko": {
+    "searchSigns": "한글·로마자·뜻으로 검색",
+    "searchClear": "검색어 지우기",
+    "searchResultCount": "검색 결과 {count}개",
+    "searchEmpty": "검색 조건에 맞는 간판이 없어요",
+    "searchEmptyHint": "다른 검색어나 카테고리를 선택해 주세요.",
+    "quizDifficulty": "문제 난이도",
+    "quizBeginnerHint": "초급: 서로 다른 카테고리의 보기를 함께 제시해요.",
+    "quizIntermediateHint": "중급: 같은 카테고리의 오답 보기 2개를 제시해요.",
+    "quizAdvancedHint": "고급: 모든 보기를 같은 카테고리에서 제시해요.",
+    "quizNextQuestion": "다음 문제",
+    "quizShowResults": "결과 보기",
+    "levelBeginner": "초급",
+    "levelIntermediate": "중급",
+    "levelAdvanced": "고급",
+    "feedbackListen": "발음 듣기",
+    "searchStudy": "학습하기"
+  },
+  "zh": {
+    "searchSigns": "按韩文、罗马字或含义搜索",
+    "searchClear": "清除搜索词",
+    "searchResultCount": "{count} 个结果",
+    "searchEmpty": "没有匹配的招牌",
+    "searchEmptyHint": "请尝试其他关键词或类别。",
+    "quizDifficulty": "题目难度",
+    "quizBeginnerHint": "初级：选项包含不同类别。",
+    "quizIntermediateHint": "中级：两个错误选项来自相同类别。",
+    "quizAdvancedHint": "高级：全部选项来自相同类别。",
+    "quizNextQuestion": "下一题",
+    "quizShowResults": "查看结果",
+    "levelBeginner": "初级",
+    "levelIntermediate": "中级",
+    "levelAdvanced": "高级",
+    "feedbackListen": "听发音",
+    "searchStudy": "学习"
+  },
+  "ja": {
+    "searchSigns": "ハングル・ローマ字・意味で検索",
+    "searchClear": "検索語を消す",
+    "searchResultCount": "検索結果 {count} 件",
+    "searchEmpty": "条件に合う看板はありません",
+    "searchEmptyHint": "別のキーワードやカテゴリーを選んでください。",
+    "quizDifficulty": "問題の難易度",
+    "quizBeginnerHint": "初級：異なるカテゴリーの選択肢も出題します。",
+    "quizIntermediateHint": "中級：同じカテゴリーの不正解の選択肢が2つあります。",
+    "quizAdvancedHint": "上級：すべて同じカテゴリーから出題します。",
+    "quizNextQuestion": "次の問題",
+    "quizShowResults": "結果を見る",
+    "levelBeginner": "初級",
+    "levelIntermediate": "中級",
+    "levelAdvanced": "上級",
+    "feedbackListen": "発音を聞く",
+    "searchStudy": "学習する"
+  }
+};
+    for (const lang of Object.keys(IMPROVEMENT_UI)) Object.assign(I18N_UI[lang], IMPROVEMENT_UI[lang]);
+    let reviewFocusId = null;
     let currentLang = getInitialLanguage();
     let currentCategory = "all";
     let activeDeck = [];
@@ -9268,6 +9363,8 @@
       renderDeck();
       renderPokedex();
       setupQuiz();
+      setupSignSearch();
+      updateImprovementControls();
       updateClock();
       setInterval(updateClock, 10000);
     });
@@ -9735,6 +9832,8 @@
         button.textContent = categoryLabels[button.dataset.category];
       });
       renderMissions();
+      updateImprovementControls();
+      renderQuizFeedback();
     }
 
     // 6. 테마 필터 칩
@@ -9769,6 +9868,7 @@
 
     // 7. 틴더 카드 덱 렌더링 & 물리학 제스처
     function renderDeck() {
+      renderReviewSearch();
       const deckContainer = document.getElementById('deck-container');
       const emptyView = document.getElementById('deck-empty-view');
       const controls = document.getElementById('action-controls-bar');
@@ -9786,6 +9886,9 @@
       } else if (currentCategory === 'review') {
         const signMap = new Map(SIGNS_DATA.map(s => [s.id, s]));
         activeDeck = [...reviewIds].map(id => signMap.get(id)).filter(Boolean);
+        const focusIndex = activeDeck.findIndex(sign => sign.id === reviewFocusId);
+        if (focusIndex > 0) activeDeck = [...activeDeck.slice(focusIndex), ...activeDeck.slice(0, focusIndex)];
+        reviewFocusId = null;
       } else {
         activeDeck = SIGNS_DATA.filter(s => s.category === currentCategory && !learnedIds.has(s.id) && !reviewIds.has(s.id));
       }
@@ -10137,7 +10240,10 @@
         badgeAll.textContent = unlocked ? t.badgeAll.replace('🔒', '👑') : t.badgeAll;
       }
 
-      SIGNS_DATA.forEach(sign => {
+      const results = filterSearchSigns(SIGNS_DATA, 'pokedex');
+      document.getElementById('pokedex-result-count').textContent = t.searchResultCount.replace('{count}', results.length);
+      if (!results.length) { const empty = document.createElement('p'); empty.textContent = t.searchEmpty; grid.appendChild(empty); }
+      results.forEach(sign => {
         const isUnlocked = learnedIds.has(sign.id);
         const item = document.createElement('div');
         item.className = `pokedex-item ${isUnlocked ? '' : 'locked'}`;
@@ -10214,6 +10320,7 @@
     }
 
     // 10. 퀴즈 & 1.5초 스피드 캐치 엔진
+    let quizDifficulty = 'beginner';
     let quizMode = 'normal'; // 'normal' | 'speed'
     let speedScore = 0;
     let speedTimerTimeout = null;
@@ -10236,6 +10343,16 @@
     let quizAnswered = false;
 
     function setupQuiz() {
+      document.getElementById('quiz-choose-scope').addEventListener('click', () => {
+        pauseQuiz();
+        quizCategory = null; quizSignIds = null; quizAnswered = false; quizPaused = false;
+        prepareQuizCategorySelection();
+      });
+      document.getElementById('quiz-difficulty').addEventListener('change', event => {
+        if (!['selection','complete'].includes(quizPhase)) { event.target.value = quizDifficulty; return; }
+        quizDifficulty = event.target.value;
+        quizCategory = null; quizSignIds = null; prepareQuizCategorySelection(); updateImprovementControls();
+      });
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) pauseQuiz();
         else if (document.getElementById('screen-quiz').classList.contains('active')) resumeQuiz();
@@ -10337,7 +10454,7 @@
       }
       quizPaused = false;
       if (quizPhase === 'countdown') showSpeedStartNotice(quizRemaining);
-      else if (quizPhase === 'feedback') scheduleNextQuizQuestion(quizRemaining);
+      else if (quizPhase === 'feedback' && quizMode === 'speed') scheduleNextQuizQuestion(quizRemaining);
       else if (quizPhase === 'exposure') runSpeedExposure(quizRemaining);
       else if (quizPhase === 'complete') showQuizResults();
       else if (quizPhase === 'selection') prepareQuizCategorySelection();
@@ -10355,6 +10472,9 @@
 
     function scheduleNextQuizQuestion(duration) {
       quizPhase = 'feedback';
+      updateImprovementControls();
+      renderQuizFeedback();
+      if (quizMode === 'normal') { quizRemaining = 0; return; }
       quizDeadline = Date.now() + duration;
       quizNextTimeout = setTimeout(() => {
         if (quizQuestionCount >= quizTotalQuestions) showQuizResults();
@@ -10386,6 +10506,8 @@
       quizPaused = false;
       quizQuestion = null;
       document.getElementById('quiz-options-container').innerHTML = '';
+      renderQuizFeedback();
+      document.getElementById('quiz-difficulty').disabled = true;
       document.querySelectorAll('.quiz-category-btn').forEach(button => button.classList.toggle('active', !quizSignIds && button.dataset.category === quizCategory));
       quizQuestionCount = 1;
       quizCorrectAnswers = 0;
@@ -10410,6 +10532,8 @@
       clearSpeedTimers();
       quizPhase = 'selection';
       quizQuestion = null;
+      renderQuizFeedback();
+      updateImprovementControls();
       quizComplete = false;
       document.querySelector('.quiz-view').classList.add('awaiting-category');
     }
@@ -10418,6 +10542,8 @@
       quizComplete = true;
       quizPhase = 'complete';
       quizQuestion = null;
+      renderQuizFeedback();
+      updateImprovementControls();
       clearSpeedTimers();
       const labels = {
         ko: ['퀴즈 완료!', '정답', '다시 도전하기'],
@@ -10440,6 +10566,8 @@
       clearSpeedTimers();
       quizPhase = 'question';
       quizAnswered = false;
+      renderQuizFeedback();
+      updateImprovementControls();
       if (quizQuestionCount > quizTotalQuestions || quizQuestions.length === 0) {
         showQuizResults();
         return;
@@ -10469,7 +10597,8 @@
       const otherCategories = SIGNS_DATA.filter(s => s.category !== quizQuestion.category);
       shuffleArray(sameCategory);
       shuffleArray(otherCategories);
-      const wrongThree = [...sameCategory.slice(0, 1), ...otherCategories.slice(0, 2)];
+      const sameCount = quizDifficulty === 'advanced' ? 3 : quizDifficulty === 'intermediate' ? 2 : 1;
+      const wrongThree = [...sameCategory.slice(0, sameCount), ...otherCategories.slice(0, 3 - sameCount)];
 
       const allFour = [quizQuestion, ...wrongThree];
       shuffleArray(allFour);
@@ -10598,6 +10727,74 @@
       }
     }
 
+    function filterSearchSigns(items, prefix) {
+      const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s\-]+/g, '');
+      const tokens = String(document.getElementById(prefix + '-search').value || '').trim().split(/\s+/).map(normalize).filter(Boolean);
+      const category = document.getElementById(prefix + '-category').value || 'all';
+      return items.filter(sign => (category === 'all' || sign.category === category) && tokens.every(token => normalize([sign.nameKorean, sign.pronunciationRoman, sign.summary[currentLang], sign.description[currentLang]].join(' ')).includes(token)));
+    }
+    function setupSignSearch() {
+      for (const prefix of ['pokedex','review']) {
+        const render = prefix === 'pokedex' ? renderPokedex : renderReviewSearch;
+        document.getElementById(prefix + '-search').addEventListener('input', render);
+        document.getElementById(prefix + '-category').addEventListener('change', render);
+        document.getElementById(prefix + '-clear').addEventListener('click', () => { document.getElementById(prefix + '-search').value = ''; render(); });
+      }
+    }
+    function updateImprovementControls() {
+      const t = I18N_UI[currentLang];
+      const categoryLabels = [t.chipAll,t.chipRestaurant,t.chipEmergency,t.chipShopping,t.chipLeisure];
+      for (const prefix of ['pokedex','review']) {
+        const input = document.getElementById(prefix + '-search'); input.placeholder = t.searchSigns; input.setAttribute('aria-label', t.searchSigns);
+        document.getElementById(prefix + '-clear').textContent = t.searchClear;
+        document.getElementById(prefix + '-category').setAttribute('aria-label', t.quizCategoryPrompt);
+        [...document.getElementById(prefix + '-category').children].forEach((option,i) => option.textContent = categoryLabels[i]);
+      }
+      const select = document.getElementById('quiz-difficulty');
+      document.getElementById('quiz-difficulty-panel').hidden = !['selection','complete'].includes(quizPhase);
+      select.disabled = !['selection','complete'].includes(quizPhase); select.value = quizDifficulty;
+      [...select.children].forEach((option,i) => option.textContent = [t.levelBeginner,t.levelIntermediate,t.levelAdvanced][i]);
+      document.getElementById('quiz-difficulty-label').textContent = t.quizDifficulty;
+      document.getElementById('quiz-difficulty-hint').textContent = t[quizDifficulty === 'advanced' ? 'quizAdvancedHint' : quizDifficulty === 'intermediate' ? 'quizIntermediateHint' : 'quizBeginnerHint'];
+      const choose = document.getElementById('quiz-choose-scope');
+      choose.hidden = ['selection','complete'].includes(quizPhase);
+      choose.textContent = { ko: '다른 카테고리 고르기', en: 'Choose another category', zh: '选择其他类别', ja: '別のカテゴリーを選ぶ' }[currentLang];
+    }
+    function renderReviewSearch() {
+      const panel = document.getElementById('review-search-panel'); panel.hidden = currentCategory !== 'review';
+      const list = document.getElementById('review-search-list'); list.innerHTML = '';
+      const items = [...reviewIds].map(id => SIGNS_DATA.find(sign => sign.id === id)).filter(Boolean);
+      const results = filterSearchSigns(items, 'review'); const t = I18N_UI[currentLang];
+      document.getElementById('review-result-count').textContent = t.searchResultCount.replace('{count}', results.length);
+      if (!results.length) { const p = document.createElement('p'); p.textContent = items.length ? t.searchEmpty : { ko: '복습할 간판이 없어요', en: 'No signs to review', zh: '没有待复习的招牌', ja: '復習する看板はありません' }[currentLang]; list.appendChild(p); }
+      for (const sign of results) {
+        const button = document.createElement('button'); button.className = 'review-search-row';
+        const img = document.createElement('img'); img.src = sign.imageUrl; img.alt = sign.nameKorean; button.appendChild(img);
+        const text = document.createElement('span'); text.textContent = sign.nameKorean + ' · ' + sign.summary[currentLang] + ' · ' + t.searchStudy; button.appendChild(text);
+        button.addEventListener('click', () => { reviewFocusId = sign.id; renderDeck(); document.getElementById('deck-container').scrollIntoView?.({ block: 'start', behavior: 'smooth' }); }); list.appendChild(button);
+      }
+    }
+    function nextNormalQuizQuestion() {
+      if (quizMode !== 'normal' || quizPhase !== 'feedback' || quizPaused || !quizQuestion || !quizAnswered) return;
+      quizPhase = 'loading';
+      if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (quizQuestionCount >= quizTotalQuestions) showQuizResults();
+      else { quizQuestionCount++; startNewQuizQuestion(); }
+    }
+    function renderQuizFeedback() {
+      const panel = document.getElementById('quiz-feedback'); panel.innerHTML = '';
+      panel.hidden = quizPhase !== 'feedback' || quizMode !== 'normal' || !quizQuestion;
+      if (panel.hidden) return;
+      const t = I18N_UI[currentLang];
+      for (const value of [quizQuestion.nameKorean + ' · ' + quizQuestion.summary[currentLang], quizQuestion.description[currentLang]]) {
+        const p = document.createElement('p'); p.textContent = value; panel.appendChild(p);
+      }
+      const listen = document.createElement('button'); listen.className = 'btn-secondary-cta'; listen.textContent = t.feedbackListen;
+      listen.addEventListener('click', () => { if (!quizPaused && quizQuestion) speakKorean(quizQuestion.nameKorean, quizQuestion.id); }); panel.appendChild(listen);
+      const next = document.createElement('button'); next.id = 'quiz-next'; next.className = 'btn-primary-cta'; next.textContent = quizQuestionCount >= quizTotalQuestions ? t.quizShowResults : t.quizNextQuestion;
+      next.addEventListener('click', nextNormalQuizQuestion); panel.appendChild(next);
+    }
     function shuffleArray(array) {
       for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));

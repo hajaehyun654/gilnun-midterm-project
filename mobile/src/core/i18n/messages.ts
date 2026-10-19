@@ -1,9 +1,11 @@
 import { quizMessages } from './quizMessages';
 import { pokedexMessages } from './pokedexMessages';
 import { learningMessages } from './learningMessages';
+import { improvementMessages } from './improvementMessages';
 import type { Language } from '../model/SignItem';
 
 const en = {
+  ...improvementMessages.en,
   ...learningMessages.en,
     ...pokedexMessages.en,
     ...quizMessages.en,
@@ -30,6 +32,7 @@ type Messages = Record<TranslationKey, string>;
 export const messages: Record<Language, Messages> = {
   en,
   ko: {
+    ...improvementMessages.ko,
     ...learningMessages.ko,
     ...pokedexMessages.ko,
     ...quizMessages.ko,
@@ -52,6 +55,7 @@ export const messages: Record<Language, Messages> = {
     restartHint: '전체 학습 완료 표시와 되돌리기 기록을 초기화해요. 복습 목록, 언어, 학습 날짜는 유지해요.', cancel: '취소',
   },
   zh: {
+    ...improvementMessages.zh,
     ...learningMessages.zh,
     ...pokedexMessages.zh,
     ...quizMessages.zh,
@@ -74,6 +78,7 @@ export const messages: Record<Language, Messages> = {
     restartHint: '将清除全部已学标记和撤销记录，保留复习列表、语言和学习日期。', cancel: '取消',
   },
   ja: {
+    ...improvementMessages.ja,
     ...learningMessages.ja,
     ...pokedexMessages.ja,
     ...quizMessages.ja,

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
+<rect width="1000" height="1250" fill="#F3EEE5"/><path d="M0 1120h1000v130H0z" fill="#DED9CE"/>
+<rect x="80" y="100" width="840" height="1020" rx="20" fill="#E4DCCF"/><rect x="125" y="650" width="750" height="435" rx="12" fill="#174C78"/>
+<rect x="105" y="245" width="790" height="350" rx="20" fill="#174C78"/><rect x="125" y="265" width="750" height="310" rx="10" fill="none" stroke="#FFFFFF66" stroke-width="3"/>
+<g font-family="Malgun Gothic, Noto Sans CJK KR, sans-serif" text-anchor="middle"><text x="500" y="192" font-size="25" font-weight="700" fill="#686052">GILNUN · 예시 간판</text>
+<text x="500" y="375" font-size="78" font-weight="800" fill="white">TAX REFUND</text><text x="500" y="480" font-size="80" font-weight="800" fill="white">사후면세점</text>
+<text x="500" y="545" font-size="25" letter-spacing="2" fill="#FFFFFFDD">TAX REFUND AVAILABLE</text></g>
+<path d="M405 710h190v240l-25-17-23 17-24-17-23 17-24-17-24 17-24-17-23 17z" fill="#EDF6FD"/><path d="M440 770h120m-120 50h120m-120 50h80" stroke="#174C78" stroke-width="12"/><path d="M125 1025h750" stroke="#FFFFFF66" stroke-width="4"/>
+<rect x="20" y="1160" width="960" height="60" rx="15" fill="#FFFFFF"/>
+<text x="500" y="1198" text-anchor="middle" font-family="Malgun Gothic, Noto Sans CJK KR, sans-serif" font-size="22" font-weight="600" fill="#394452">학습용 예시 · Learning illustration · 学习示意图 · 学習用イラスト</text>
+</svg>

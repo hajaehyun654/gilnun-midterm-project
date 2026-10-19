@@ -516,7 +516,7 @@ const quizTab = mockDocument.querySelectorAll('.nav-tab-item').find(tab=>tab.dat
 const missionTab = mockDocument.querySelectorAll('.nav-tab-item').find(tab=>tab.dataset.target==='screen-missions');
 const answerCorrectly = () => run("handleQuizSelection(quizQuestion, [...document.getElementById('quiz-options-container').children].find(b=>b.dataset.id===quizQuestion.id), document.getElementById('quiz-options-container'))");
 
-console.log('[VERIFY 11] Feedback pause/resume preserves remaining time and avoids duplicate scoring...');
+console.log('[VERIFY 11] Normal feedback waits for manual next across pause/resume...');
 quizTab.click();
 run("quizCategory='all'; quizSignIds=null; quizMode='normal'; startQuizSession()");
 answerCorrectly();
@@ -527,7 +527,7 @@ if (run('quizQuestionCount') !== 1 || !run('quizPaused')) throw new Error('Quiz 
 quizTab.click();
 advanceTimers(799);
 if (run('quizQuestionCount') !== 1) throw new Error('Feedback remaining time was lost');
-advanceTimers(1);
+run('nextNormalQuizQuestion()');
 if (run('quizQuestionCount') !== 2 || run('quizCorrectAnswers') !== 1 || run('quizAnswered')) throw new Error('Quiz return stalled or repeated scoring');
 
 console.log('[VERIFY 12] Countdown, exposure, background resume and language stability...');
@@ -578,7 +578,7 @@ for (let i=0;i<15;i++) {
   seenQuestions.add(id);
   if (!run("document.getElementById('quiz-options-container').children.filter(b=>SIGNS_DATA.find(s=>s.id===b.dataset.id).category===quizQuestion.category).length===2")) throw new Error('Distractor category balance incorrect');
   answerCorrectly();
-  advanceTimers(1400);
+  run('nextNormalQuizQuestion()');
 }
 if (!run('quizComplete') || run('quizCorrectAnswers') !== 15) throw new Error('Normal quiz did not finish with correct score');
 for (const missionId of run('MISSIONS.map(m=>m.id)')) {
@@ -587,7 +587,7 @@ for (const missionId of run('MISSIONS.map(m=>m.id)')) {
   for (let i=0;i<total;i++) {
     if (!run('quizSignIds.includes(quizQuestion.id)')) throw new Error('Non-mission question was used');
     answerCorrectly();
-    advanceTimers(1400);
+    run('nextNormalQuizQuestion()');
   }
   if (!run('quizComplete') || run('quizCorrectAnswers') !== total) throw new Error('Mission session did not complete');
 }

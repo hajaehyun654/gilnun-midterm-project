@@ -13,6 +13,8 @@ import { useAndroidBack } from '../../core/navigation/BackActions';
 import { StorageStatus, useLearning } from '../../core/progress/LearningBootstrap';
 import { colors } from '../../core/ui/theme';
 import { LearningAction, learningStyles as styles } from '../shared/LearningComponents';
+import { filterSigns, type SignCategoryFilter } from '../../core/data/searchSigns';
+import { SignSearchControls } from '../shared/SignSearchControls';
 
 function ReviewRow({ sign, disabled, open }: { sign: SignItem; disabled: boolean; open(): void }) {
   const { t, language } = useI18n();
@@ -31,15 +33,18 @@ function ReviewRow({ sign, disabled, open }: { sign: SignItem; disabled: boolean
 export function ReviewScreen({ route, navigation }: BottomTabScreenProps<RootTabParamList, 'Review'>) {
   useAndroidBack(route.name, navigation);
   const active = useScreenActivity(route.name);
-  const { t, pickerOpen } = useI18n();
+  const { t, language, pickerOpen } = useI18n();
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<SignCategoryFilter>('all');
   const { snapshot, store, canAct } = useLearning();
   const enabled = active && canAct && !pickerOpen;
   const signs = snapshot.value.progress.reviewSignIds.flatMap(id => { const sign = getSignById(id); return sign ? [sign] : []; });
+  const filtered = filterSigns(signs, query, category, language);
   const start = (id?: SignId) => {
     if (enabled && store.selectSource({ type: 'review' }, id)) navigation.navigate('Study');
   };
   return <SafeAreaView edges={['top', 'left', 'right']} style={styles.screen}>
-    <FlatList data={signs} keyExtractor={item => item.id} contentContainerStyle={styles.content} initialNumToRender={6} windowSize={5}
+    <FlatList data={filtered} keyExtractor={item => item.id} contentContainerStyle={styles.content} initialNumToRender={6} windowSize={5} keyboardShouldPersistTaps="handled"
       ListHeaderComponent={<View style={styles.header}>
         <Text style={styles.brand} accessibilityRole="header">길눈 Gilnun</Text>
         <LanguageButton />
@@ -47,14 +52,16 @@ export function ReviewScreen({ route, navigation }: BottomTabScreenProps<RootTab
         <Text style={styles.body}>{t('reviewDescription')}</Text>
         <StorageStatus />
         <Text style={styles.heading} accessibilityLiveRegion="polite">{t('reviewCount', { count: signs.length })}</Text>
+        <SignSearchControls query={query} category={category} count={filtered.length} enabled={enabled}
+          onQuery={setQuery} onCategory={setCategory} prefix="review" />
         {signs.length > 0 && <>
           <Text style={styles.body}>{t('reviewQueueHint')}</Text>
           <LearningAction title={t('reviewStart')} disabled={!enabled} onPress={() => start()} testID="review-start" />
         </>}
       </View>}
       ListEmptyComponent={<View style={styles.card}>
-        <Text style={styles.heading} accessibilityRole="header">{t('reviewEmpty')}</Text>
-        <Text style={styles.body}>{t('reviewEmptyHint')}</Text>
+        <Text style={styles.heading} accessibilityRole="header">{t(signs.length ? 'searchEmpty' : 'reviewEmpty')}</Text>
+        <Text style={styles.body}>{t(signs.length ? 'searchEmptyHint' : 'reviewEmptyHint')}</Text>
         <LearningAction title={t('goStudy')} disabled={!enabled} onPress={() => { if (enabled && store.selectSource({ type: 'all' })) navigation.navigate('Study'); }} />
       </View>}
       renderItem={({ item }) => <ReviewRow sign={item} disabled={!enabled} open={() => start(item.id)} />} />

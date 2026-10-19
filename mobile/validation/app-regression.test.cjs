@@ -107,7 +107,7 @@ test('all quiz scopes have distinct targets and balanced, distinct options', () 
 test('normal quiz completes 15 questions with exactly one grade per question', () => {
   const f = quiz('normal', 15);
   for (const q of f.questions) {
-    f.session.photoReady(f.session.imageToken()); assert.equal(f.session.answer(q.target), true); assert.equal(f.session.answer(q.target), false); f.tick(1400);
+    f.session.photoReady(f.session.imageToken()); assert.equal(f.session.answer(q.target), true); assert.equal(f.session.answer(q.target), false); f.session.next();
   }
   assert.equal(f.session.getSnapshot().phase, 'complete'); assert.equal(f.recorded.length, 15); assert.equal(f.session.getSnapshot().correct, 15); assert.equal(f.timers.size, 0);
 });
@@ -216,6 +216,6 @@ test('mission wrong answers lock new attempts while preserving the ongoing sessi
   assert.equal(startQuiz(scope, 'normal'), true); session.photoReady(session.imageToken());
   const question = session.getSnapshot().questions[0]; session.answer(question.options.find(id => id !== question.target)); await store.flush();
   assert.equal(canStartQuiz(scope), false); assert.equal(startQuiz(scope), false); assert.equal(session.getSnapshot().phase, 'feedback');
-  f.tick(1600); assert.equal(session.getSnapshot().index, 1); assert.equal(session.getSnapshot().phase, 'loading');
+  session.next(); assert.equal(session.getSnapshot().index, 1); assert.equal(session.getSnapshot().phase, 'loading');
   session.photoReady(session.imageToken()); assert.equal(session.answer(session.getSnapshot().questions[1].target), true); await store.flush();
 });

@@ -1,8 +1,8 @@
 import { deepFreeze, type SignId } from '../../core/model/SignItem';
-import type { QuizMode, QuizQuestion, QuizScope } from './QuizDomain';
+import type { QuizDifficulty, QuizMode, QuizQuestion, QuizScope } from './QuizDomain';
 export type QuizPhase = 'selection' | 'countdown' | 'loading' | 'question' | 'exposure' | 'occluded' | 'feedback' | 'complete';
 export interface QuizSnapshot {
-  readonly session: number; readonly mode: QuizMode; readonly scope?: QuizScope;
+  readonly session: number; readonly mode: QuizMode; readonly difficulty: QuizDifficulty; readonly scope?: QuizScope;
   readonly questions: readonly QuizQuestion[]; readonly index: number; readonly phase: QuizPhase;
   readonly remaining: number; readonly correct: number; readonly score: number; readonly selected?: SignId;
   readonly paused: boolean; readonly imageReady: boolean; readonly imageError: boolean; readonly attempt: number;
@@ -10,7 +10,7 @@ export interface QuizSnapshot {
 interface QuizPorts { record(id: SignId, correct: boolean): boolean; feedback(correct: boolean): void; stopAudio(): void }
 const timed = (phase: QuizPhase) => ['countdown', 'exposure', 'feedback'].includes(phase);
 export class QuizSession {
-  private value: QuizSnapshot = deepFreeze({ session: 0, mode: 'normal', questions: [], index: 0, phase: 'selection', remaining: 0, correct: 0, score: 0, paused: true, imageReady: false, imageError: false, attempt: 0 });
+  private value: QuizSnapshot = deepFreeze({ session: 0, mode: 'normal', difficulty: 'beginner', questions: [], index: 0, phase: 'selection', remaining: 0, correct: 0, score: 0, paused: true, imageReady: false, imageError: false, attempt: 0 });
   private listeners = new Set<() => void>();
   private visible = false;
   private writable = false;
@@ -25,7 +25,7 @@ export class QuizSession {
   private clear() { this.generation++; if (this.timer !== undefined) clearTimeout(this.timer); this.timer = undefined; }
   private run() {
     this.clear();
-    if (this.value.paused || !timed(this.value.phase)) return;
+    if (this.value.paused || !timed(this.value.phase) || (this.value.phase === 'feedback' && this.value.mode === 'normal')) return;
     this.deadline = this.now() + this.value.remaining;
     const token = this.generation;
     const tick = () => {
@@ -45,12 +45,12 @@ export class QuizSession {
     this.visible = visible; this.writable = writable;
     this.clear(); this.publish({ remaining }); this.run();
   };
-  reset = (mode = this.value.mode) => {
+  reset = (mode = this.value.mode, difficulty = this.value.difficulty) => {
     this.clear(); this.ports.stopAudio();
-    this.publish({ session: this.value.session + 1, mode, scope: undefined, questions: [], index: 0, phase: 'selection', remaining: 0, correct: 0, score: 0, selected: undefined, imageReady: false, imageError: false, attempt: 0 });
+    this.publish({ session: this.value.session + 1, mode, difficulty, scope: undefined, questions: [], index: 0, phase: 'selection', remaining: 0, correct: 0, score: 0, selected: undefined, imageReady: false, imageError: false, attempt: 0 });
   };
-  start = (mode: QuizMode, scope: QuizScope, questions: readonly QuizQuestion[]) => {
-    this.reset(mode);
+  start = (mode: QuizMode, scope: QuizScope, questions: readonly QuizQuestion[], difficulty = this.value.difficulty) => {
+    this.reset(mode, difficulty);
     this.publish({ scope, questions, phase: mode === 'speed' ? 'countdown' : 'loading', remaining: mode === 'speed' ? 5000 : 0 }); this.run();
   };
   imageToken = () => `${this.value.session}:${this.value.index}:${this.value.attempt}`;
@@ -68,6 +68,10 @@ export class QuizSession {
   retryPhoto = () => { if (this.value.paused || !this.value.imageError) return; this.publish({ attempt: this.value.attempt + 1, imageError: false, imageReady: false }); };
   private reveal() { this.clear(); this.publish({ phase: this.value.mode === 'speed' ? 'exposure' : 'question', remaining: this.value.mode === 'speed' ? 1500 : 0 }); this.run(); }
   replay = () => { if (!this.value.paused && this.value.phase === 'occluded' && this.value.imageReady) this.reveal(); };
+  next = () => {
+    if (this.value.paused || this.answering || this.value.mode !== 'normal' || this.value.phase !== 'feedback') return;
+    this.advance();
+  };
   answer = (selected: SignId) => {
     const state = this.value, question = state.questions[state.index];
     if (state.paused || this.answering || !question || !['question', 'exposure', 'occluded'].includes(state.phase) || !state.imageReady || !question.options.includes(selected)) return false;
@@ -76,7 +80,7 @@ export class QuizSession {
       const correct = selected === question.target;
       if (!this.ports.record(question.target, correct)) return false;
       this.clear();
-      this.publish({ selected, phase: 'feedback', correct: state.correct + (correct ? 1 : 0), score: state.score + (correct && state.mode === 'speed' ? 100 : 0), remaining: correct ? 1400 : 1600 });
+      this.publish({ selected, phase: 'feedback', correct: state.correct + (correct ? 1 : 0), score: state.score + (correct && state.mode === 'speed' ? 100 : 0), remaining: state.mode === 'normal' ? 0 : correct ? 1400 : 1600 });
       this.ports.feedback(correct); this.run(); return true;
     } finally { this.answering = false; }
   };

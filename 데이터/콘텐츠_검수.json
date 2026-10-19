@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "reviewedAt": "2026-10-19",
   "reviewer": "Codex editorial first pass",
-  "reviewScope": "150개 텍스트의 4개 언어 편집 검토 및 150장 연락판 1차 육안 검토. 사진 의미/가독성의 최종 수용 판정이 아님.",
+  "reviewScope": "150개 텍스트의 4개 언어 편집 검토 및 150장 연락판 1차 육안 검토. 사진 의미/가독성의 최종 수용 판정이 아님. 2026-10-19 후속: 사용자 허용으로 사진 보완 4건을 원본 SVG 기반 학습용 예시로 교체.",
   "nativeSpeakerReview": "pending",
   "audioListeningReview": "pending",
   "items": [
@@ -231,10 +231,10 @@
     {
       "signId": "res_015",
       "recordSha256": "7d9bf257d9cac6ada094f8548728651756ddd5b94a8da3def374e188968ac500",
-      "imageSha256": "ca6a9b1c168e138c10fff8baa7cd71d6a7eb9f4097173a41f33afebce11a299f",
+      "imageSha256": "3e519470885156b9e8329a62ff2c0b68a84ba353ece32b964f6f0b8505272a40",
       "changedFields": [],
-      "imageStatus": "needs-clearer-image",
-      "imageNote": "골목 전체에서 황소곱창 간판이 작게 보임. 카드의 중앙 4:5 크롭과 1.5초 퀴즈에서 목표 식별이 어려울 수 있어 단독 간판 사진 권장."
+      "imageStatus": "screened",
+      "imageNote": "기존 사진의 불일치/가독성 문제를 직접 제작한 예시 간판 그래픽으로 교체. 큰 학습 단어와 4개 언어 예시 표기를 확인. 실제 매장 사진의 식별 검증과 구분."
     },
     {
       "signId": "res_016",
@@ -743,12 +743,12 @@
     {
       "signId": "shp_016",
       "recordSha256": "506b3acbb906c74399a10039949f68b75d895ca756ddaa91d0084cfb39a265f1",
-      "imageSha256": "da1ad85a27164572ccbd85c8dbc363f31757b01e1811b306ba574e9eb7d98ba4",
+      "imageSha256": "a0890af9935581b9127cbdd7d700ba16d8c7faf1795fba8555fe23c2877fb795",
       "changedFields": [
         "visitTips"
       ],
-      "imageStatus": "replace",
-      "imageNote": "음반가게 LP&CD 간판만 확인됨. K-POP 굿즈/아이돌 음반 전문 매장이라는 설명을 사진으로 입증하지 못함."
+      "imageStatus": "screened",
+      "imageNote": "기존 사진의 불일치/가독성 문제를 직접 제작한 예시 간판 그래픽으로 교체. 큰 학습 단어와 4개 언어 예시 표기를 확인. 실제 매장 사진의 식별 검증과 구분."
     },
     {
       "signId": "shp_017",
@@ -1032,10 +1032,10 @@
     {
       "signId": "res_045",
       "recordSha256": "ac75b97410d36f1626f33b6708fa0856c0d8cf821f5a392e25389ef6c08c5d28",
-      "imageSha256": "7d73a0eb045b0309795beac78a1cfd10469d4e695088cddcdb4f1057aa6e5288",
+      "imageSha256": "0071a1cf22050ec614ddb58105cbb0db4094e7f37c5244add28c01eb1e47e989",
       "changedFields": [],
-      "imageStatus": "needs-clearer-image",
-      "imageNote": "현대옥 브랜드는 읽히지만 콩나물국밥이라는 학습 단어가 큰 글자로 나오지 않음. 메뉴/업종이 함께 보이는 사진 권장."
+      "imageStatus": "screened",
+      "imageNote": "기존 사진의 불일치/가독성 문제를 직접 제작한 예시 간판 그래픽으로 교체. 큰 학습 단어와 4개 언어 예시 표기를 확인. 실제 매장 사진의 식별 검증과 구분."
     },
     {
       "signId": "res_046",
@@ -1287,14 +1287,14 @@
     {
       "signId": "shp_033",
       "recordSha256": "ac7017cfd05bb14860e6b1f07b9be3728bc0f46a7867df2b29023c107c31e5b9",
-      "imageSha256": "8c5f25884473a3106c7c448d5c39e73e34643f6303810dbd8b251074bf4e6bd2",
+      "imageSha256": "1b08eeae7c12adf836da86d908ddd032a9008d939d27e331bcbbd60e225aff25",
       "changedFields": [
         "summary",
         "description",
         "visitTips"
       ],
-      "imageStatus": "replace",
-      "imageNote": "동화면세점(Duty Free) 사진으로, 사후면세/Tax Refund/즉시환급 학습 대상과 다름."
+      "imageStatus": "screened",
+      "imageNote": "기존 사진의 불일치/가독성 문제를 직접 제작한 예시 간판 그래픽으로 교체. 큰 학습 단어와 4개 언어 예시 표기를 확인. 실제 매장 사진의 식별 검증과 구분."
     },
     {
       "signId": "shp_034",

@@ -15,11 +15,17 @@ import type { SignId } from '../../core/model/SignItem';
 import { BadgeScrollView } from './BadgeScrollView';
 import { SignDetailBottomSheet } from './SignDetailBottomSheet';
 import { colors } from '../../core/ui/theme';
+import { signs } from '../../core/data/signCatalog';
+import { filterSigns, type SignCategoryFilter } from '../../core/data/searchSigns';
+import { SignSearchControls } from '../shared/SignSearchControls';
 
 export function PokedexScreen({ route, navigation }: BottomTabScreenProps<RootTabParamList, 'Pokedex'>) {
   useAndroidBack(route.name, navigation);
   const active = useScreenActivity(route.name);
-  const { t, pickerOpen } = useI18n();
+  const { t, language, pickerOpen } = useI18n();
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<SignCategoryFilter>('all');
+  const filtered = filterSigns(signs, query, category, language);
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const [measuredWidth, setMeasuredWidth] = useState<number>();
@@ -49,7 +55,7 @@ export function PokedexScreen({ route, navigation }: BottomTabScreenProps<RootTa
   }, [active, pickerOpen, selectedId]);
   return <SafeAreaView edges={['top', 'left', 'right']} style={styles.screen}>
     <View style={{ flex: 1 }} accessibilityElementsHidden={visible} importantForAccessibility={visible ? 'no-hide-descendants' : 'auto'} onLayout={event => { if (event.nativeEvent.layout.width > 0) setMeasuredWidth(event.nativeEvent.layout.width); }}>
-      <SignGridList ref={grid} enabled={active && !pickerOpen && !visible} onSelect={select} width={measuredWidth ?? width - insets.left - insets.right} learnedIds={snapshot.value.progress.learnedSignIds} reviewIds={snapshot.value.progress.reviewSignIds}
+      <SignGridList ref={grid} items={filtered} enabled={active && !pickerOpen && !visible} onSelect={select} width={measuredWidth ?? width - insets.left - insets.right} learnedIds={snapshot.value.progress.learnedSignIds} reviewIds={snapshot.value.progress.reviewSignIds}
         header={<View style={styles.header}>
           <Text style={styles.brand} accessibilityRole="header">길눈 Gilnun</Text>
           <LanguageButton />
@@ -63,6 +69,8 @@ export function PokedexScreen({ route, navigation }: BottomTabScreenProps<RootTa
           </View>
           <Text style={styles.body}>{t('collectionStatuses', { learned: summary.learned, review: summary.review, remaining: summary.total - summary.learned - summary.review })}</Text>
           <BadgeScrollView summary={summary} />
+          <SignSearchControls query={query} category={category} count={filtered.length} enabled={active && !pickerOpen && !visible}
+            onQuery={setQuery} onCategory={setCategory} prefix="pokedex" />
         </View>} />
     </View>
     {visible && selected && <SignDetailBottomSheet key={selected.id} sign={selected} active={active} learned={snapshot.value.progress.learnedSignIds.includes(selected.id)} review={snapshot.value.progress.reviewSignIds.includes(selected.id)} onClosed={close} />}
