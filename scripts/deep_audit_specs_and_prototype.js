@@ -220,6 +220,11 @@ for (const prefix of rulePrefixes) {
     issues.push({ type: 'SHARED_RULE_MISMATCH', rule: prefix, files: rules });
   }
 }
+// The Android-only addition has its own declared contract; HTML remains a prior prototype.
+for (const prefix of ['- 위치: Android 복습 목록', '- 선정: 이미 학습하거나', '- 흐름: 사진으로', '- 일정: 일반 학습 완료는', '- 일관성: 기억나면', '- 저장: 진도 payload', '- 예외: 저장 중/실패에는', '- 범위: Android 앱과']) {
+  const rules = specFiles.map(file => ({ file, text: fs.readFileSync(path.join(specDir, file), 'utf8').split(/\r?\n/).find(line => line.startsWith(prefix)) }));
+  if (rules.some(rule => !rule.text || rule.text !== rules[0].text)) issues.push({ type: 'SHARED_RULE_MISMATCH', rule: prefix, files: rules });
+}
 if (!issues.some(issue => issue.type === 'SHARED_RULE_MISMATCH')) console.log('  PASS: declared state, quiz, storage and lifecycle rules match across all five documents.');
 
 console.log('\n================================================================');

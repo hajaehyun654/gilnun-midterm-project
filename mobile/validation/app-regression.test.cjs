@@ -25,6 +25,7 @@ function fixture(mocks = {}) {
     const source = fs.readFileSync(file, 'utf8');
     const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
     const localRequire = name => {
+      if (Object.hasOwn(mocks, name)) return mocks[name];
       if (name.startsWith('.')) return load(path.resolve(path.dirname(file), name + '.ts'));
       throw new Error(`Unexpected native dependency: ${name}`);
     };
@@ -57,6 +58,229 @@ test('learning decisions are exclusive; repeated review moves to the queue tail'
   p = applyDecision(p, 'res_001', 'review'); p = applyDecision(p, 'res_002', 'review'); p = applyDecision(p, 'res_001', 'review');
   assert.deepEqual(plain(p.reviewSignIds), ['res_002', 'res_001']); assert.equal(p.learnedSignIds.length, 0);
   p = applyDecision(p, 'res_001', 'learned'); assert.deepEqual(plain(p.reviewSignIds), ['res_002']);
+});
+
+// Smart review uses the actual domain/store/repository sources and a local disk port.
+const reviewDate = key => new Date(`${key}T12:00:00`);
+function smartFixture() {
+  const f = fixture();
+  return { ...f, d: f.load('src/core/progress/LearningDomain.ts'), s: f.load('src/core/progress/SmartReviewDomain.ts') };
+}
+function reviewProgress(d, ids, day = '2026-10-20') {
+  return ids.reduce((p, id) => d.applyDecision(p, id, 'review', reviewDate(day)), d.emptyProgress());
+}
+test('smart review migration preserves existing progress and seeds only missing schedules', () => {
+  const { d, s } = smartFixture(), ids = new Set(signs.map(x => x.id));
+  const decoded = d.decodeSaved(JSON.stringify({ schemaVersion: 1, learnedSignIds: ['res_001'], reviewSignIds: ['res_002'], learningDates: ['2026-10-19'] }), JSON.stringify({ schemaVersion: 1, language: 'ja' }), ids);
+  assert.equal(decoded.migrated, true); assert.equal(decoded.value.progress.schemaVersion, 2);
+  assert.equal(decoded.value.settings.language, 'ja'); assert.equal(decoded.issues.length, 0);
+  const p = s.seedSmartReview(decoded.value.progress, reviewDate('2026-10-20'));
+  assert.equal(p.smartReview.cards.res_001.dueOn, '2026-10-21'); assert.equal(p.smartReview.cards.res_002.dueOn, '2026-10-20');
+  assert.equal(p.smartReview.cards.res_001.lastReviewedOn, undefined); assert.equal(p.smartReview.cards.res_002.forgottenCount, 0);
+  assert.deepEqual(plain(p.learningDates), ['2026-10-19']); assert.equal(s.seedSmartReview(p, reviewDate('2026-10-21')), p);
+});
+test('smart review excludes unseen and future signs and respects priority and the daily cap', () => {
+  const { d, s } = smartFixture();
+  let p = reviewProgress(d, Array.from({ length: 12 }, (_, i) => `res_${String(i + 1).padStart(3, '0')}`));
+  p = { ...p, learnedSignIds: ['eme_001', 'eme_002'], smartReview: { ...p.smartReview, cards: { ...p.smartReview.cards,
+    res_002: { stage: 0, dueOn: '2026-10-19', forgottenCount: 0 },
+    res_003: { stage: 0, dueOn: '2026-10-19', forgottenCount: 2 },
+    eme_001: { stage: 1, dueOn: '2026-10-10', forgottenCount: 0 },
+    eme_002: { stage: 1, dueOn: '2026-10-21', forgottenCount: 0 },
+    shp_001: { stage: 0, dueOn: '2026-10-01', forgottenCount: 0 },
+  } } };
+  const summary = s.smartReviewSummary(p, reviewDate('2026-10-20'));
+  assert.equal(summary.available, 13); assert.deepEqual(plain(summary.candidates.slice(0, 3)), ['res_003', 'res_002', 'res_001']);
+  assert.ok(!summary.candidates.includes('eme_002')); assert.ok(!summary.candidates.includes('shp_001'));
+  assert.equal(s.startDailyReview(p, reviewDate('2026-10-20')).smartReview.day.ids.length, 5);
+  p = { ...p, smartReview: { ...p.smartReview, limit: 10 } };
+  assert.equal(s.startDailyReview(p, reviewDate('2026-10-20')).smartReview.day.ids.length, 10);
+});
+test('smart review handles empty and undersized sets without adding unseen signs', () => {
+  const { d, s } = smartFixture(), date = reviewDate('2026-10-20');
+  assert.equal(s.startDailyReview(d.emptyProgress(), date), undefined);
+  let p = d.applyDecision(d.emptyProgress(), 'res_001', 'learned', date);
+  assert.equal(s.startDailyReview(p, date), undefined);
+  p = s.startDailyReview(p, reviewDate('2026-10-21'));
+  assert.deepEqual(plain(p.smartReview.day.ids), ['res_001']); assert.equal(p.smartReview.day.limit, 5);
+});
+test('smart review freezes the set despite later ordinary study and resumes pending order after decode', () => {
+  const { d, s } = smartFixture(), date = reviewDate('2026-10-20');
+  let p = s.startDailyReview(reviewProgress(d, ['res_001', 'res_002']), date);
+  p = s.gradeDailyReview(p, 'res_001', 'remembered', '2026-10-20', date);
+  p = d.applyDecision(p, 'res_003', 'review', date);
+  const restored = d.decodeSaved(JSON.stringify(p), null, new Set(signs.map(x => x.id))).value.progress;
+  assert.equal(s.startDailyReview(restored, date), restored);
+  assert.deepEqual(plain(restored.smartReview.day.ids), ['res_001', 'res_002']);
+  assert.equal(s.smartReviewSummary(restored, date).currentId, 'res_002'); assert.equal(s.smartReviewSummary(restored, date).completed, 1);
+});
+test('smart remembered intervals advance 3/7/14/30 and remain capped at 30', () => {
+  const { d, s } = smartFixture(), { addCalendarDays } = fixture().load('src/core/progress/LocalDate.ts');
+  let day = '2026-10-20', p = reviewProgress(d, ['res_001']);
+  for (const interval of [3, 7, 14, 30, 30]) {
+    const date = reviewDate(day); p = s.startDailyReview(p, date);
+    p = s.gradeDailyReview(p, 'res_001', 'remembered', day, date);
+    const next = addCalendarDays(day, interval);
+    assert.equal(p.smartReview.cards.res_001.dueOn, next); assert.equal(p.reviewSignIds.length, 0);
+    assert.deepEqual(plain(p.learnedSignIds), ['res_001']); assert.equal(s.startDailyReview(p, date), p);
+    day = next;
+  }
+  assert.equal(p.smartReview.cards.res_001.stage, 4);
+});
+test('smart forgotten resets the stage and counts completion without replaying today', () => {
+  const { d, s } = smartFixture(), date = reviewDate('2026-10-20');
+  let p = reviewProgress(d, ['res_001']);
+  p = { ...p, learnedSignIds: ['res_001'], reviewSignIds: [], smartReview: { ...p.smartReview, cards: { res_001: { stage: 4, dueOn: '2026-10-20', forgottenCount: 2 } } } };
+  assert.equal(d.summarize(signs, missions, p, date).learned, 1);
+  p = s.gradeDailyReview(s.startDailyReview(p, date), 'res_001', 'forgotten', '2026-10-20', date);
+  const summary = s.smartReviewSummary(p, date);
+  assert.equal(summary.complete, true); assert.equal(summary.completed, 1); assert.equal(summary.forgotten, 1); assert.equal(summary.remembered, 0);
+  assert.equal(p.smartReview.cards.res_001.stage, 0); assert.equal(p.smartReview.cards.res_001.dueOn, '2026-10-21');
+  assert.equal(p.smartReview.cards.res_001.forgottenCount, 3); assert.equal(p.learnedSignIds.length, 0);
+  assert.deepEqual(plain(p.reviewSignIds), ['res_001']); assert.deepEqual(plain(p.learningDates), ['2026-10-20']);
+  assert.equal(s.gradeDailyReview(p, 'res_001', 'forgotten', '2026-10-20', date), undefined);
+});
+test('smart grades reject duplicates, stale dates, wrong order and invalid outcomes', () => {
+  const { d, s } = smartFixture(), date = reviewDate('2026-10-20');
+  const p = s.startDailyReview(reviewProgress(d, ['res_001', 'res_002']), date);
+  for (const args of [ ['res_002', 'remembered', '2026-10-20', date], ['res_001', 'other', '2026-10-20', date],
+    ['res_001', 'remembered', '2026-10-19', date], ['res_001', 'remembered', '2026-10-20', reviewDate('2026-10-21')] ]) {
+    assert.equal(s.gradeDailyReview(p, ...args), undefined);
+  }
+  assert.deepEqual(plain(s.startDailyReview(p, reviewDate('2026-10-21')).smartReview.day.ids), ['res_001', 'res_002']);
+  assert.equal(s.smartReviewSummary(p, reviewDate('2026-10-19')).day, undefined);
+});
+test('ordinary study cannot advance smart intervals or repeat a smart-graded sign today', () => {
+  const { d, s } = smartFixture(), date = reviewDate('2026-10-20');
+  let p = s.gradeDailyReview(s.startDailyReview(reviewProgress(d, ['res_001']), date), 'res_001', 'remembered', '2026-10-20', date);
+  p = d.applyDecision(p, 'res_001', 'learned', date); assert.equal(p.smartReview.cards.res_001.dueOn, '2026-10-23');
+  assert.equal(p.smartReview.cards.res_001.stage, 1);
+  p = d.applyDecision(p, 'res_001', 'review', date); assert.equal(p.smartReview.cards.res_001.dueOn, '2026-10-21');
+  assert.equal(p.smartReview.cards.res_001.forgottenCount, 0); assert.equal(s.smartReviewSummary(p, date).available, 0);
+});
+test('calendar scheduling handles leap years, year/month changes and DST calendar days', () => {
+  const { addCalendarDays, isDateKey } = fixture().load('src/core/progress/LocalDate.ts');
+  for (const [day, count, expected] of [['2028-02-28', 1, '2028-02-29'], ['2027-02-28', 1, '2027-03-01'], ['2026-12-31', 1, '2027-01-01'], ['2026-03-07', 3, '2026-03-10'], ['2026-10-31', 3, '2026-11-03']]) assert.equal(addCalendarDays(day, count), expected);
+  for (const invalid of ['2026-02-29', '2026-13-01', '2026-00-01', '2026-10-00', 'bad', null]) assert.equal(isDateKey(invalid), false);
+});
+test('smart storage recovery filters damaged fields and prevents replay of a recovered same-day result', () => {
+  const { s } = smartFixture(), issues = [], ids = new Set(signs.map(x => x.id));
+  const decoded = s.decodeSmartReview({ schemaVersion: 1, limit: 99, cards: {
+    res_001: { stage: 1, dueOn: '2026-10-23', lastReviewedOn: '2026-10-20', forgottenCount: 0 },
+    res_002: { stage: 9, dueOn: '2026-10-20', forgottenCount: 0 },
+    invalid: { stage: 0, dueOn: '2026-10-20', forgottenCount: 0 },
+  }, day: { date: '2026-10-20', limit: 5, ids: ['res_001', 'res_001', 'res_002', 'invalid'], outcomes: { res_001: 'broken', invalid: 'remembered' } } }, ids, issues);
+  assert.equal(decoded.limit, 5); assert.equal(decoded.cards.res_002, undefined); assert.equal(decoded.cards.invalid, undefined);
+  assert.deepEqual(plain(decoded.day.ids), ['res_001', 'res_002']); assert.equal(decoded.day.outcomes.res_001, 'remembered'); assert.ok(issues.length >= 5);
+  assert.throws(() => s.decodeSmartReview({ schemaVersion: 2 }, ids, []), /future/);
+});
+async function smartStore(progress, save = async () => {}) {
+  const f = smartFixture(), { LearningStore } = f.load('src/core/progress/LearningStore.ts');
+  const store = new LearningStore({ restore: async () => ({ value: { progress: progress ?? f.d.emptyProgress(), settings: { schemaVersion: 1, language: 'ja' } }, issues: [] }), save }, signs, missions);
+  await store.initialize(); return { ...f, store };
+}
+test('smart store locks the goal at start, clears older Undo and rejects actions until save settles', async () => {
+  const { d } = smartFixture(), date = reviewDate('2026-10-20');
+  const { store } = await smartStore(reviewProgress(d, ['res_001', 'res_002']));
+  assert.equal(store.decide('res_003', 'review', date), true); await store.flush(); assert.equal(store.getSnapshot().undoCount, 1);
+  assert.equal(store.setSmartReviewLimit(10, date), true); await store.flush();
+  assert.equal(store.startSmartReview(date), true); assert.equal(store.getSnapshot().undoCount, 0);
+  assert.equal(store.answerSmartReview('res_001', 'remembered', '2026-10-20', date), false); await store.flush();
+  assert.equal(store.setSmartReviewLimit(5, date), false); assert.equal(store.undo(), false);
+  assert.equal(store.answerSmartReview('res_001', 'remembered', '2026-10-20', date), true);
+  assert.equal(store.answerSmartReview('res_001', 'remembered', '2026-10-20', date), false); await store.flush();
+  assert.equal(store.getSmartReview(date).completed, 1);
+});
+test('smart store recovers a failed write without grading twice and restores pending progress after restart', async () => {
+  const { d } = smartFixture(), date = reviewDate('2026-10-20'); let reject = false, disk;
+  const { store } = await smartStore(reviewProgress(d, ['res_001', 'res_002']), async value => { if (reject) throw Error('disk full'); disk = plain(value); });
+  store.startSmartReview(date); await store.flush(); reject = true;
+  assert.equal(store.answerSmartReview('res_001', 'forgotten', '2026-10-20', date), true); await flush();
+  assert.equal(store.getSnapshot().saveError, true); assert.equal(store.answerSmartReview('res_002', 'remembered', '2026-10-20', date), false);
+  reject = false; await store.retrySave(); assert.equal(store.getSnapshot().saveError, false);
+  assert.equal(disk.progress.smartReview.cards.res_001.forgottenCount, 1);
+  const restored = await smartStore(disk.progress); assert.equal(restored.store.getSmartReview(date).currentId, 'res_002');
+  assert.equal(restored.store.getSmartReview(date).completed, 1); assert.equal(restored.store.getSnapshot().value.settings.language, 'ja');
+});
+test('smart initialization does not unlock input when schedule migration cannot be saved', async () => {
+  const { d } = smartFixture(); let reject = true;
+  const { store } = await smartStore({ ...d.emptyProgress(), learnedSignIds: ['res_001'] }, async () => { if (reject) throw Error('disk full'); });
+  assert.equal(store.getSnapshot().status, 'error'); assert.equal(store.startSmartReview(), false);
+  reject = false; await store.initialize(); assert.equal(store.getSnapshot().status, 'ready');
+});
+function repositoryFixture(raw, settings = JSON.stringify({ schemaVersion: 1, language: 'zh' })) {
+  const data = new Map([['@gilnun_user_progress_v1', raw], ['@gilnun_user_settings_v1', settings]]), writes = [];
+  let reject = false;
+  const storage = { multiGet: async keys => keys.map(key => [key, data.get(key) ?? null]),
+    multiSet: async values => { if (reject) throw Error('disk full'); for (const [key, value] of values) { writes.push(key); data.set(key, value); } },
+    setItem: async (key, value) => { if (reject) throw Error('disk full'); writes.push(key); data.set(key, value); } };
+  const f = fixture({ '@react-native-async-storage/async-storage': storage });
+  const { AsyncLearningRepository } = f.load('src/core/progress/LearningRepository.ts');
+  return { repository: new AsyncLearningRepository(), data, writes, reject: value => { reject = value; } };
+}
+test('repository migrates clean v1 under the existing key without marking it damaged', async () => {
+  const legacy = { schemaVersion: 1, learnedSignIds: ['res_001'], reviewSignIds: ['res_002'], learningDates: ['2026-10-19'] };
+  const f = repositoryFixture(JSON.stringify(legacy)), result = await f.repository.restore(new Set(signs.map(x => x.id)));
+  assert.equal(result.issues.length, 0); assert.equal(result.value.settings.language, 'zh');
+  assert.equal(JSON.parse(f.data.get('@gilnun_user_progress_v1')).schemaVersion, 2);
+  assert.deepEqual(JSON.parse(f.data.get('@gilnun_user_progress_v1')).learnedSignIds, legacy.learnedSignIds);
+  assert.ok(!f.data.has('@gilnun_recovery_last_v1'));
+});
+test('repository refuses future progress, settings and smart schema without overwriting them', async () => {
+  const progress = { schemaVersion: 2, learnedSignIds: [], reviewSignIds: [], learningDates: [] };
+  for (const [p, settings] of [[{ ...progress, schemaVersion: 3 }, undefined], [{ ...progress, smartReview: { schemaVersion: 2 } }, undefined], [progress, '{"schemaVersion":2}']]) {
+    const f = repositoryFixture(JSON.stringify(p), settings);
+    await assert.rejects(f.repository.restore(new Set(signs.map(x => x.id))), /future/); assert.equal(f.writes.length, 0);
+  }
+});
+test('repository backs up corrupt smart input before writing recovered progress', async () => {
+  const raw = JSON.stringify({ schemaVersion: 2, learnedSignIds: ['res_001'], reviewSignIds: [], learningDates: [], smartReview: { schemaVersion: 1, limit: 200, cards: {} } });
+  const f = repositoryFixture(raw), result = await f.repository.restore(new Set(signs.map(x => x.id)));
+  assert.ok(result.issues.length); assert.equal(f.writes[0], '@gilnun_recovery_last_v1');
+  assert.equal(JSON.parse(f.data.get('@gilnun_recovery_last_v1')).progressRaw, raw);
+  assert.equal(JSON.parse(f.data.get('@gilnun_user_progress_v1')).smartReview.limit, 5);
+});
+test('repository leaves original legacy data untouched if its migration write fails', async () => {
+  const raw = JSON.stringify({ schemaVersion: 1, learnedSignIds: ['res_001'], reviewSignIds: [], learningDates: [] });
+  const f = repositoryFixture(raw); f.reject(true);
+  await assert.rejects(f.repository.restore(new Set(signs.map(x => x.id))), /disk full/); assert.equal(f.data.get('@gilnun_user_progress_v1'), raw);
+});
+test('ordinary Undo preserves today smart set and goal, but restores only the affected schedule', async () => {
+  const { d } = smartFixture(), date = reviewDate('2026-10-20');
+  const { store } = await smartStore(reviewProgress(d, ['res_001', 'res_002']));
+  store.startSmartReview(date); await store.flush();
+  const day = plain(store.getSnapshot().value.progress.smartReview.day);
+  store.decide('res_003', 'learned', date); await store.flush(); assert.equal(store.undo(), true); await store.flush();
+  assert.equal(store.getSnapshot().value.progress.smartReview.cards.res_003, undefined);
+  assert.deepEqual(plain(store.getSnapshot().value.progress.smartReview.day), day);
+  assert.equal(store.getSnapshot().value.progress.smartReview.cards.res_001.dueOn, '2026-10-20');
+});
+test('reset keeps review schedules, goal, language and dates without replaying already graded signs', async () => {
+  const { d } = smartFixture(), date = reviewDate('2026-10-20');
+  const { store } = await smartStore(reviewProgress(d, ['res_001', 'res_002']));
+  store.setSmartReviewLimit(10, date); await store.flush(); store.startSmartReview(date); await store.flush();
+  store.answerSmartReview('res_001', 'forgotten', '2026-10-20', date); await store.flush();
+  store.answerSmartReview('res_002', 'remembered', '2026-10-20', date); await store.flush();
+  assert.equal(store.restartAll(), true); await store.flush(); const p = store.getSnapshot().value.progress;
+  assert.equal(p.learnedSignIds.length, 0); assert.equal(p.smartReview.day, undefined); assert.equal(p.smartReview.limit, 10);
+  assert.equal(p.smartReview.cards.res_002, undefined); assert.equal(p.smartReview.cards.res_001.lastReviewedOn, '2026-10-20');
+  assert.equal(store.startSmartReview(date), false); assert.deepEqual(plain(p.learningDates), ['2026-10-20']);
+});
+test('all difficulty levels build distinct options in every quiz scope', () => {
+  const { buildQuestions } = fixture().load('src/features/quiz/QuizDomain.ts'), byId = new Map(signs.map(s => [s.id, s]));
+  const scopes = [{ type: 'all' }, ...['restaurant', 'emergency', 'shopping', 'leisure'].map(category => ({ type: 'category', category })), ...missions.map(m => ({ type: 'mission', missionId: m.id }))];
+  for (const [difficulty, count] of [['beginner', 2], ['intermediate', 3], ['advanced', 4]]) for (const scope of scopes) {
+    const questions = buildQuestions(signs, missions, scope, () => 0.4, difficulty);
+    for (const q of questions) { assert.equal(new Set(q.options).size, 4); assert.ok(q.options.includes(q.target)); assert.equal(q.options.filter(id => byId.get(id).category === byId.get(q.target).category).length, count); }
+  }
+});
+test('search matches Korean, Roman and selected-language content without mutating review order', () => {
+  const { filterSigns } = fixture().load('src/core/data/searchSigns.ts'), before = plain(signs);
+  for (const language of ['ko', 'en', 'zh', 'ja']) for (const sign of signs) {
+    for (const query of [sign.nameKorean, sign.pronunciationRoman.toUpperCase(), sign.summary[language]]) assert.ok(filterSigns(signs, query, 'all', language).some(x => x.id === sign.id));
+    assert.ok(filterSigns(signs, sign.nameKorean, sign.category, language).some(x => x.id === sign.id));
+  }
+  assert.equal(filterSigns(signs, 'impossible-sign-query-12345', 'all', 'en').length, 0); assert.deepEqual(plain(signs), before);
 });
 test('storage recovery filters corrupt IDs/dates and prioritizes review; future schema is refused', () => {
   const { decodeSaved } = fixture().load('src/core/progress/LearningDomain.ts');

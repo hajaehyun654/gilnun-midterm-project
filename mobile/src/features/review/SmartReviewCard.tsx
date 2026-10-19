@@ -21,8 +21,10 @@ function ReviewQuestion({ sign, enabled, days, answer }: { sign: SignItem; enabl
   const voiceStatus = audio.state.phase !== 'idle' && audio.state.source !== 'sfx';
   return <View style={common.card}>
     <Text style={common.heading}>{t('smartRecallPrompt')}</Text>
-    {image !== 'error' && <Image key={attempt} source={signImages[sign.id]} resizeMode="contain" style={styles.photo}
-      accessibilityLabel={t('smartImage')} onLoad={() => setImage('ready')} onError={() => setImage('error')} />}
+    {image !== 'error' && <View style={styles.photoFrame}>
+      <Image key={attempt} source={signImages[sign.id]} resizeMode="contain" style={styles.photo}
+        accessibilityLabel={t('smartImage')} onLoad={() => setImage('ready')} onError={() => setImage('error')} />
+    </View>}
     {image === 'loading' && <Text style={common.body}>{t('photoLoading')}</Text>}
     {image === 'error' && <>
       <Text style={common.body} accessibilityRole="alert">{t('quizPhotoError')}</Text>
@@ -101,5 +103,6 @@ const styles = StyleSheet.create({
   limits: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   limit: { minHeight: 48, padding: 12, borderWidth: 1, borderColor: colors.border, borderRadius: 12, justifyContent: 'center' },
   selected: { borderColor: colors.primaryText, backgroundColor: colors.accentSurface },
-  photo: { width: '100%', aspectRatio: 4 / 5, borderRadius: 14, backgroundColor: colors.background },
+  photoFrame: { alignSelf: 'stretch', aspectRatio: 4 / 5, borderRadius: 14, overflow: 'hidden', backgroundColor: colors.background },
+  photo: { width: '100%', height: '100%' },
 });
