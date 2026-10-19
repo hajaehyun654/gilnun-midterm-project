@@ -38,6 +38,8 @@
     "typecheck": "tsc --noEmit",
     "artifact:internal": "node scripts/export-internal.cjs",
     "test:audio": "node --test validation/audio-service.test.cjs",
+    "test": "node --test validation/audio-service.test.cjs validation/app-regression.test.cjs",
+    "test:regression": "node --test validation/app-regression.test.cjs",
     "check:versions": "expo install --check"
   },
   "private": true

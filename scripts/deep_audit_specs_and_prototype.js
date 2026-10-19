@@ -18,7 +18,7 @@ specFiles.forEach(file => {
   const lines = content.split('\n');
   lines.forEach((l, idx) => {
     // The current dataset has 150 signs; historical 15-sign references are obsolete.
-    if (/(?<!\d)15\s*(개|종|장)/.test(l)) {
+    if (/(?<!\d)15\s*(?:개|종|장)(?!\s*(?:문제|문항|정답\s*ID))/.test(l)) {
       // Exclude legitimate cases like 15px, 15pt, 15:00 time, and historical v0.9 changelog
       if (!l.includes('15:00') && !l.includes('15:30') && !l.includes('50%') && !l.includes('v0.9')) {
         issues.push({

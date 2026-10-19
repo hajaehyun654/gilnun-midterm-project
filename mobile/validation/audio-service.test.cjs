@@ -51,6 +51,8 @@ test('MP3 load/play/finish releases player and returns idle', async () => {
   assert.equal(f.service.getSnapshot().phase, 'playing'); assert.equal(f.players[0].plays, 1);
   f.players[0].emit({ didJustFinish: true });
   assert.equal(f.service.getSnapshot().phase, 'idle'); assert.equal(f.players[0].removed, true);
+  assert.equal(f.service.getSnapshot().finished, true);
+  await f.service.stop(); assert.equal(f.service.getSnapshot().finished, false);
   assert.equal(f.timers.size, 0);
 });
 test('actual player error path chooses Korean TTS and releases MP3', async () => {
@@ -58,7 +60,7 @@ test('actual player error path chooses Korean TTS and releases MP3', async () =>
   f.players[0].emit({ error: 'File missing' }); await flush();
   assert.equal(f.players[0].removed, true); assert.equal(f.service.getSnapshot().phase, 'tts');
   assert.equal(f.speeches[0].options.language, 'ko-KR');
-  f.speeches[0].options.onDone(); assert.equal(f.service.getSnapshot().phase, 'idle');
+  f.speeches[0].options.onDone(); assert.equal(f.service.getSnapshot().phase, 'idle'); assert.equal(f.service.getSnapshot().finished, true);
 });
 test('no Korean voice does not speak in another language', async () => {
   const f = fixture({ getVoices: async () => [{ identifier: 'en', language: 'en-US' }] });

@@ -33,7 +33,8 @@ export class QuizSession {
       const remaining = Math.max(0, this.deadline - this.now());
       if (!remaining) { this.advance(); return; }
       this.publish({ remaining });
-      this.timer = setTimeout(tick, Math.min(50, remaining));
+      // Subscribers can synchronously pause/reset the session while publishing.
+      if (token === this.generation && !this.value.paused) this.timer = setTimeout(tick, Math.min(50, remaining));
     };
     this.timer = setTimeout(tick, Math.min(50, this.value.remaining));
   }

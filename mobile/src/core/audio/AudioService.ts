@@ -4,7 +4,7 @@ import { signAudio } from '../data/generated/assets';
 import type { SignId } from '../model/SignItem';
 
 export type AudioPhase = 'idle' | 'loading' | 'playing' | 'tts' | 'unavailable' | 'error';
-export type AudioSnapshot = Readonly<{ phase: AudioPhase; source: 'mp3' | 'tts' | 'sfx' | null }>;
+export type AudioSnapshot = Readonly<{ phase: AudioPhase; source: 'mp3' | 'tts' | 'sfx' | null; finished: boolean }>;
 export interface AudioServicePort {
   speakKorean(text: string, signId?: SignId): Promise<void>;
   isKoreanVoiceAvailable(): Promise<boolean>;
@@ -36,7 +36,7 @@ export class AudioService implements AudioServicePort {
   private readonly runtime: AudioRuntime;
   constructor(overrides: Partial<AudioRuntime> = {}) { this.runtime = { ...nativeRuntime, ...overrides }; }
   private generation = 0;
-  private snapshot: AudioSnapshot = { phase: 'idle', source: null };
+  private snapshot: AudioSnapshot = { phase: 'idle', source: null, finished: false };
   private listeners = new Set<() => void>();
   private disposePlayback?: () => void;
   private stopQueue: Promise<void> = Promise.resolve();
@@ -45,8 +45,8 @@ export class AudioService implements AudioServicePort {
 
   getSnapshot = () => this.snapshot;
   subscribe = (listener: () => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener); }; };
-  private publish(phase: AudioPhase, source: AudioSnapshot['source'] = null) {
-    this.snapshot = { phase, source };
+  private publish(phase: AudioPhase, source: AudioSnapshot['source'] = null, finished = false) {
+    this.snapshot = { phase, source, finished };
     if (__DEV__) console.info('[Gilnun audio]', phase, source);
     this.listeners.forEach(listener => listener());
   }
@@ -89,11 +89,11 @@ export class AudioService implements AudioServicePort {
       let timeout: ReturnType<typeof setTimeout> | undefined;
       let finished = false;
       this.disposePlayback = () => { if (timeout) clearTimeout(timeout); };
-      const finish = (phase: AudioPhase) => {
+      const finish = (phase: AudioPhase, completed = false) => {
         if (finished || !this.current(token)) return;
         finished = true;
         this.disposePlayback?.(); this.disposePlayback = undefined;
-        this.publish(phase);
+        this.publish(phase, null, completed);
       };
       // A broken/offline TTS engine must not leave the UI busy forever.
       timeout = setTimeout(() => {
@@ -103,7 +103,7 @@ export class AudioService implements AudioServicePort {
       }, 15000);
       this.publish('tts', 'tts');
       this.runtime.speak(text, { language: 'ko-KR', voice: voice.identifier, rate: 0.9,
-        onDone: () => finish('idle'), onStopped: () => finish('idle'), onError: () => finish('error') });
+        onDone: () => finish('idle', true), onStopped: () => finish('idle'), onError: () => finish('error') });
     } catch {
       if (this.current(token)) { this.disposePlayback?.(); this.disposePlayback = undefined; this.publish('error'); }
     }
@@ -144,7 +144,7 @@ export class AudioService implements AudioServicePort {
       subscription = player.addListener('playbackStatusUpdate', status => {
         if (!this.current(token) || failed) return;
         if (status.error) { failure(); return; }
-        if (status.didJustFinish) { release(); this.disposePlayback = undefined; this.publish('idle'); return; }
+        if (status.didJustFinish) { release(); this.disposePlayback = undefined; this.publish('idle', null, true); return; }
         if (status.isLoaded && !started) {
           started = true;
           if (timeout) clearTimeout(timeout);

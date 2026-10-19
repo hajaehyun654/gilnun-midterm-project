@@ -15,7 +15,7 @@ function feedback(correct: boolean) {
         unsubscribe(); cancelFeedbackVoice = undefined;
         const state = quizSession.getSnapshot();
         const sign = signs.find(item => item.id === state.questions[state.index]?.target);
-        if (audio.phase === 'idle' && state.phase === 'feedback' && sign) void audioService.speakKorean(sign.nameKorean, sign.id).catch(() => {});
+        if (audio.phase === 'idle' && audio.finished && state.phase === 'feedback' && sign) void audioService.speakKorean(sign.nameKorean, sign.id).catch(() => {});
       }
     });
     cancelFeedbackVoice = unsubscribe;
