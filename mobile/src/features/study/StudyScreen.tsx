@@ -60,7 +60,7 @@ export function StudyScreen({ route, navigation }: BottomTabScreenProps<RootTabP
     setEntrance(0);
     resetCard(value => value + 1);
     setIndex(source.type === 'review' ? 0 : Math.min(safeIndex, Math.max(0, store.getDeck().length - 1)));
-    scroll.current?.scrollTo({ y: 0, animated: false });
+    // Keep the reading position when a decision replaces only the current card.
     return true;
   };
   const undo = () => {
@@ -92,7 +92,6 @@ export function StudyScreen({ route, navigation }: BottomTabScreenProps<RootTabP
         <Text style={styles.title} accessibilityRole="header">{t('studyTitle')}</Text>
         <Text style={styles.description} accessibilityLiveRegion="polite">{t('sourceLabel', { name: sourceName })}</Text>
         {missionProgress && <LearningProgress learned={missionProgress.learned} total={missionProgress.total} />}
-        <LearningAction title={t('viewMissions')} disabled={!canInteract} onPress={() => navigation.navigate('Missions')} />
         <StorageStatus />
         <Text style={styles.description} accessibilityLiveRegion="polite">{t('progressSummary', { learned: summary.learned, review: summary.review, streak: summary.streak })}</Text>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters}>

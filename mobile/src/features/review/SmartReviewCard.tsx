@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { usePronunciation } from '../../core/audio/AudioLifecycle';
 import { signImages } from '../../core/data/generated/assets';
@@ -10,6 +10,7 @@ import type { SignItem } from '../../core/model/SignItem';
 import { StorageStatus, useLearning } from '../../core/progress/LearningBootstrap';
 import { REVIEW_INTERVALS, type ReviewOutcome } from '../../core/progress/SmartReviewDomain';
 import { colors } from '../../core/ui/theme';
+import { LightModal } from '../../core/ui/LightModal';
 import { LearningAction, learningStyles as common } from '../shared/LearningComponents';
 
 function ReviewQuestion({ sign, enabled, days, answer }: { sign: SignItem; enabled: boolean; days: number; answer(outcome: ReviewOutcome): void }) {
@@ -74,7 +75,7 @@ export function SmartReviewCard({ active }: { active: boolean }) {
       : <Text style={common.body}>{t('smartEmpty')}</Text>}
     {summary.total > 0 && <LearningAction title={t(summary.complete ? 'smartViewResults' : summary.day ? 'smartContinue' : 'smartStart')}
       disabled={!enabled} onPress={start} testID="smart-start" />}
-    <Modal visible={visible} animationType="slide" onRequestClose={() => setOpened(false)}>
+    <LightModal visible={visible} animationType="slide" onRequestClose={() => setOpened(false)}>
       <SafeAreaView style={common.screen}>
         <ScrollView key={`${summary.today}:${summary.currentId ?? 'complete'}`} contentContainerStyle={common.content}>
           <LearningAction title={t('smartBack')} disabled={false} onPress={() => setOpened(false)} testID="smart-close" />
@@ -96,7 +97,7 @@ export function SmartReviewCard({ active }: { active: boolean }) {
           </> : null}
         </ScrollView>
       </SafeAreaView>
-    </Modal>
+    </LightModal>
   </View>;
 }
 const styles = StyleSheet.create({

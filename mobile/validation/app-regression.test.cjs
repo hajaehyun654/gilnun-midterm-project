@@ -23,7 +23,7 @@ function fixture(mocks = {}) {
     if (cache.has(file)) return cache.get(file).exports;
     const module = { exports: {} }; cache.set(file, module);
     const source = fs.readFileSync(file, 'utf8');
-    const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+    const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText;
     const localRequire = name => {
       if (Object.hasOwn(mocks, name)) return mocks[name];
       if (name.startsWith('.')) return load(path.resolve(path.dirname(file), name + '.ts'));
@@ -58,6 +58,58 @@ test('learning decisions are exclusive; repeated review moves to the queue tail'
   p = applyDecision(p, 'res_001', 'review'); p = applyDecision(p, 'res_002', 'review'); p = applyDecision(p, 'res_001', 'review');
   assert.deepEqual(plain(p.reviewSignIds), ['res_002', 'res_001']); assert.equal(p.learnedSignIds.length, 0);
   p = applyDecision(p, 'res_001', 'learned'); assert.deepEqual(plain(p.reviewSignIds), ['res_002']);
+});
+
+test('light modal applies dark status icons when the native window opens and preserves callbacks', () => {
+  const calls = [], closed = () => {}, event = { nativeEvent: {} };
+  const f = fixture({ 'react-native': { Modal: 'NativeModal', StatusBar: { setBarStyle: (...args) => calls.push(args) } },
+    'react/jsx-runtime': { jsx: (type, props) => ({ type, props }) } });
+  const { LightModal } = f.load('src/core/ui/LightModal.tsx');
+  const rendered = LightModal({ visible: true, animationType: 'slide', onRequestClose: closed, onShow: value => calls.push(['shown', value]), children: 'content' });
+  assert.equal(calls.length, 0); assert.equal(rendered.props.visible, true); assert.equal(rendered.props.children, 'content');
+  assert.equal(rendered.props.onRequestClose, closed); rendered.props.onShow(event);
+  assert.deepEqual(calls[0], ['dark-content', false]); assert.equal(calls[1][1], event); assert.equal(calls.length, 2);
+});
+test('light modal without an onShow callback can be reopened and reapplies the bar style', () => {
+  let calls = 0;
+  const f = fixture({ 'react-native': { Modal: 'NativeModal', StatusBar: { setBarStyle: () => calls++ } },
+    'react/jsx-runtime': { jsx: (type, props) => ({ type, props }) } });
+  const { LightModal } = f.load('src/core/ui/LightModal.tsx');
+  const rendered = LightModal({ visible: false }); assert.equal(calls, 0);
+  rendered.props.onShow({}); rendered.props.onShow({}); assert.equal(calls, 2);
+});
+test('tab bar reserves space for enlarged labels and safe area without capping font scale', () => {
+  const { tabBarHeight } = fixture().load('src/core/ui/navigationLayout.ts');
+  assert.equal(tabBarHeight(1, 24), 80); assert.equal(tabBarHeight(1.5, 24), 102); assert.equal(tabBarHeight(2, 24), 124);
+  assert.ok(tabBarHeight(3, 24) > tabBarHeight(2, 24)); assert.equal(tabBarHeight(NaN, -1), 56);
+});
+test('review guidance names the actual localized choices and English count labels work with one sign', () => {
+  const { messages } = fixture().load('src/core/i18n/messages.ts');
+  for (const language of ['en', 'ko', 'zh', 'ja']) {
+    const pack = messages[language];
+    assert.ok(pack.smartJudgeHint.includes(pack.smartForgotten), language);
+    assert.ok(pack.smartJudgeHint.includes(pack.smartRemembered), language);
+  }
+  assert.match(messages.en.smartJudgeHint, /before revealing/);
+  assert.equal(messages.en.smartPlanHint.replace('{count}', '1'), 'Signs to revisit today: 1.');
+  assert.equal(messages.en.reviewCount.replace('{count}', '1'), 'Signs to review: 1');
+});
+test('large-text tabs preserve selection, translated labels and cancellable navigation events', () => {
+  let prevented = false; const events = [], navigated = [];
+  const f = fixture({ 'react-native': { Pressable: 'Pressable', Text: 'Text', View: 'View', StyleSheet: { create: x => x } },
+    'react-native-safe-area-context': { SafeAreaView: 'SafeAreaView' },
+    'react/jsx-runtime': { jsx: (type, props) => ({ type, props }), jsxs: (type, props) => ({ type, props }) } });
+  const { LargeTextTabBar } = f.load('src/core/navigation/LargeTextTabBar.tsx');
+  const state = { index: 0, routes: [{ key: 'learn', name: 'Study' }, { key: 'review', name: 'Review' }] };
+  const descriptors = { learn: { options: { title: 'Learn', tabBarButtonTestID: 'tab-study' } }, review: { options: { title: 'Review', tabBarAccessibilityLabel: 'Review list', tabBarButtonTestID: 'tab-review' } } };
+  const rendered = LargeTextTabBar({ state, descriptors, navigation: { emit: event => { events.push(event); return { defaultPrevented: prevented }; }, navigate: (...args) => navigated.push(args) } });
+  const buttons = rendered.props.children.props.children;
+  assert.equal(buttons.length, 2); assert.equal(buttons[0].props.accessibilityState.selected, true);
+  assert.equal(buttons[1].props.accessibilityLabel, 'Review list'); assert.equal(buttons[1].props.testID, 'tab-review');
+  buttons[0].props.onPress(); assert.equal(navigated.length, 0);
+  prevented = true; buttons[1].props.onPress(); assert.equal(navigated.length, 0);
+  prevented = false; buttons[1].props.onPress(); assert.equal(navigated[0][0], 'Review');
+  buttons[1].props.onLongPress(); assert.equal(events.at(-1).type, 'tabLongPress');
 });
 
 // Smart review uses the actual domain/store/repository sources and a local disk port.

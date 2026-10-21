@@ -25,7 +25,7 @@ const en = {
   audioUnavailable: 'No Korean voice is available. Install a Korean voice in your device’s text-to-speech settings.', audioError: 'Audio could not be played. Please try again.',
   exit: 'Press back again to exit', position: '{current} / {total}',
   storageLoading: 'Restoring your progress…', storageLoadError: 'Your progress could not be restored. Try again to continue.', storageSaving: 'Saving…', storageSaveError: 'Changes have not been saved. Retry before continuing.', storageRecovered: 'Some saved entries were repaired. Your valid progress was preserved.', retry: 'Retry',
-  progressSummary: 'Learned {learned} · Review {review} · Streak {streak} days', learnedAction: 'I know it', reviewAction: 'Review later', undo: 'Undo', restart: 'Study all again', noCards: 'There are no new signs in this list.', reviewPending: '{count} signs still need review.',
+  progressSummary: 'Learned: {learned} · Review: {review} · Days in a row: {streak}', learnedAction: 'I know it', reviewAction: 'Review later', undo: 'Undo', restart: 'Study all again', noCards: 'There are no new signs in this list.', reviewPending: 'Signs still needing review: {count}',
   swipeHint: '← Review later · I know it →', showMeaning: 'Tap to see the meaning', showPhoto: 'Back to the photo', cardFront: 'Photo side', cardBack: 'Meaning side · Scroll for more', aboutPlace: 'What is this place?', visitTips: 'Tips for your visit', beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced', photoLoading: 'Loading photo…',
   restartHint: 'This clears learned marks, their schedules, today’s smart set, and Undo history. Your review list and its schedules, daily goal, language, and activity dates are kept.', cancel: 'Cancel',
 };

@@ -2,12 +2,15 @@ import { PokedexScreen } from '../features/pokedex/PokedexScreen';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { NavigationContainer } from '@react-navigation/native';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { BottomTabBar, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { StatusBar } from 'expo-status-bar';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Text, useWindowDimensions } from 'react-native';
 import { AppLifecycleProvider } from '../core/lifecycle/AppLifecycle';
 import { BackActionsProvider } from '../core/navigation/BackActions';
 import { colors } from '../core/ui/theme';
+import { tabBarHeight } from '../core/ui/navigationLayout';
+import { LargeTextTabBar } from '../core/navigation/LargeTextTabBar';
 import { QuizScreen } from '../features/quiz/QuizScreen';
 import { MissionsScreen } from '../features/missions/MissionsScreen';
 import { ReviewScreen } from '../features/review/ReviewScreen';
@@ -26,6 +29,8 @@ export default function GilnunApp() {
 
 function GilnunNavigation() {
   const { t } = useI18n();
+  const { fontScale } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
   return (
     <>
       <StatusBar style="dark" />
@@ -34,11 +39,12 @@ function GilnunNavigation() {
       <AppLifecycleProvider>
         <BackActionsProvider>
           <NavigationContainer>
-            <Tabs.Navigator initialRouteName="Study" backBehavior="initialRoute" screenOptions={({ route }) => ({
+            <Tabs.Navigator initialRouteName="Study" backBehavior="initialRoute" tabBar={props => fontScale > 1.3 ? <LargeTextTabBar {...props} /> : <BottomTabBar {...props} />} screenOptions={({ route }) => ({
               headerShown: false,
               tabBarActiveTintColor: colors.primaryText,
               tabBarInactiveTintColor: colors.muted,
-              tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border },
+              tabBarStyle: { height: tabBarHeight(fontScale, insets.bottom), backgroundColor: colors.surface, borderTopColor: colors.border },
+              tabBarLabel: ({ color, children }) => <Text accessible={false} style={{ color, fontSize: 12, lineHeight: 16, fontWeight: '600', textAlign: 'center', width: '100%', paddingHorizontal: 2 }}>{children}</Text>,
               tabBarLabelStyle: { fontSize: 12, fontWeight: '600' },
               tabBarIcon: ({ color, size }) => <Ionicons name={tabDefinitions[route.name].icon} size={size} color={color} accessible={false} />,
               tabBarButtonTestID: `tab-${route.name.toLowerCase()}`,

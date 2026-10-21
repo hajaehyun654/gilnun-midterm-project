@@ -4,7 +4,7 @@ const en = {
   missionTransitTitle: 'Get around', missionTransitDesc: 'Find transport and useful places along your route.',
   missionShoppingTitle: 'Go shopping', missionShoppingDesc: 'Recognize shops and services you may need.',
   missionStart: 'Start mission', missionContinue: 'Continue mission', learnedCount: '{learned} / {total} learned',
-  remainingCount: '{count} new signs', reviewCount: '{count} signs to review', missionComplete: 'Mission complete!',
+  remainingCount: 'New signs: {count}', reviewCount: 'Signs to review: {count}', missionComplete: 'Mission complete!',
   missionNeedsReview: 'Review the remaining signs to complete this mission.', missionQuizReady: 'You have learned every sign in this mission.', missionQuizSoon: 'The mission quiz is coming soon.',
   openReview: 'Open review list', backToMissions: 'Choose another mission', reviewStart: 'Study saved signs', reviewOpenSign: 'Study {name}',
   reviewEmpty: 'No signs to review', reviewEmptyHint: 'Tap Review later or swipe left while learning to save unfamiliar signs here.',

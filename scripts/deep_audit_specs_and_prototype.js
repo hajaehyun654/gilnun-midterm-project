@@ -221,7 +221,7 @@ for (const prefix of rulePrefixes) {
   }
 }
 // The Android-only addition has its own declared contract; HTML remains a prior prototype.
-for (const prefix of ['- 위치: Android 복습 목록', '- 선정: 이미 학습하거나', '- 흐름: 사진으로', '- 일정: 일반 학습 완료는', '- 일관성: 기억나면', '- 저장: 진도 payload', '- 예외: 저장 중/실패에는', '- 범위: Android 앱과']) {
+for (const prefix of ['- 위치: Android 복습 목록', '- 선정: 이미 학습하거나', '- 흐름: 사진으로', '- 일정: 일반 학습 완료는', '- 일관성: 기억나면', '- 저장: 진도 payload', '- 예외: 저장 중/실패에는', '- 범위: Android 앱과', '- Android 전체 화면 언어창/스마트 복습은', '- 시스템 글자 크기를 제한하지 않는다.', '- 스마트 복습 소개는 수동 복습 목록과', '- 검증은 에뮬레이터에서 수행한 상태바/']) {
   const rules = specFiles.map(file => ({ file, text: fs.readFileSync(path.join(specDir, file), 'utf8').split(/\r?\n/).find(line => line.startsWith(prefix)) }));
   if (rules.some(rule => !rule.text || rule.text !== rules[0].text)) issues.push({ type: 'SHARED_RULE_MISMATCH', rule: prefix, files: rules });
 }
