@@ -1,4 +1,5 @@
 import { startQuiz } from '../quiz/QuizRuntime';
+import { useRef } from 'react';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,6 +12,7 @@ import { useScreenActivity } from '../../core/lifecycle/AppLifecycle';
 import { useAndroidBack } from '../../core/navigation/BackActions';
 import { StorageStatus, useLearning } from '../../core/progress/LearningBootstrap';
 import { LearningAction, LearningProgress, learningStyles as styles } from '../shared/LearningComponents';
+import { LearningGoals } from './LearningGoals';
 
 export function MissionsScreen({ route, navigation }: BottomTabScreenProps<RootTabParamList, 'Missions'>) {
   useAndroidBack(route.name, navigation);
@@ -19,13 +21,19 @@ export function MissionsScreen({ route, navigation }: BottomTabScreenProps<RootT
   const { store, canAct } = useLearning();
   const summary = store.getSummary();
   const enabled = active && canAct && !pickerOpen;
+  const scroll = useRef<ScrollView>(null);
+  const situationsY = useRef(0);
   return <SafeAreaView edges={['top', 'left', 'right']} style={styles.screen}>
-    <ScrollView contentContainerStyle={styles.content}>
+    <ScrollView ref={scroll} contentContainerStyle={styles.content}>
       <Text style={styles.brand} accessibilityRole="header">길눈 Gilnun</Text>
       <LanguageButton />
       <Text style={styles.title} accessibilityRole="header">{t('missionsTitle')}</Text>
       <Text style={styles.body}>{t('missionsDescription')}</Text>
       <StorageStatus />
+      <LearningGoals enabled={enabled} openReview={() => navigation.navigate('Review')}
+        openStudy={() => { if (enabled && store.selectSource({ type: 'all' })) navigation.navigate('Study'); }}
+        openMissions={() => scroll.current?.scrollTo({ y: situationsY.current, animated: true })} />
+      <Text style={styles.heading} accessibilityRole="header" onLayout={event => { situationsY.current = event.nativeEvent.layout.y; }}>{t('goalSituations')}</Text>
       {missions.map(mission => {
         const keys = getMissionTextKeys(mission.id);
         const progress = summary.missions.find(item => item.missionId === mission.id)!;

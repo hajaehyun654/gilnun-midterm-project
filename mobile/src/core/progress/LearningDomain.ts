@@ -1,21 +1,23 @@
 import { categories, type Category, type Language, type MissionDefinition, type SignId, type SignItem } from '../model/SignItem';
 import { isDateKey, localDateKey } from './LocalDate';
 import { decodeSmartReview, scheduleDecision, type SmartReviewState } from './SmartReviewDomain';
+import { decodeGoals, type GoalState } from './GoalDomain';
 export { isDateKey, localDateKey } from './LocalDate';
 
 export interface UserProgress {
-  readonly schemaVersion: 2;
+  readonly schemaVersion: 3;
   readonly learnedSignIds: readonly SignId[];
   readonly reviewSignIds: readonly SignId[];
   readonly learningDates: readonly string[];
   readonly smartReview?: SmartReviewState;
+  readonly goals?: GoalState;
 }
 export interface UserSettings { readonly schemaVersion: 1; readonly language?: Language }
 export interface SavedLearning { readonly progress: UserProgress; readonly settings: UserSettings }
 export type DeckSource = { readonly type: 'all' } | { readonly type: 'category'; readonly category: Category }
   | { readonly type: 'review' } | { readonly type: 'mission'; readonly missionId: string };
 export type Decision = 'learned' | 'review';
-export const emptyProgress = (): UserProgress => ({ schemaVersion: 2, learnedSignIds: [], reviewSignIds: [], learningDates: [] });
+export const emptyProgress = (): UserProgress => ({ schemaVersion: 3, learnedSignIds: [], reviewSignIds: [], learningDates: [] });
 
 export function recordActivity(progress: UserProgress, date = new Date()): UserProgress {
   const key = localDateKey(date);
@@ -74,10 +76,10 @@ export function decodeSaved(progressRaw: string | null, settingsRaw: string | nu
     if (!value || typeof value !== 'object' || Array.isArray(value)) { issues.push(`${label}:object`); return {}; }
     const object = value as Record<string, unknown>;
     if (typeof object.schemaVersion === 'number' && object.schemaVersion > maximum) throw new Error('Unsupported future storage version');
-    if (object.schemaVersion !== 1 && object.schemaVersion !== maximum) issues.push(`${label}:version`);
+    if (!Number.isInteger(object.schemaVersion) || Number(object.schemaVersion) < 1 || Number(object.schemaVersion) > maximum) issues.push(`${label}:version`);
     return object;
   };
-  const rawProgress = parse(progressRaw, 'progress', 2), rawSettings = parse(settingsRaw, 'settings', 1);
+  const rawProgress = parse(progressRaw, 'progress', 3), rawSettings = parse(settingsRaw, 'settings', 1);
   const ids = (field: string): SignId[] => {
     const value = rawProgress[field];
     if (!Array.isArray(value)) { if (progressRaw !== null) issues.push(field); return []; }
@@ -96,6 +98,7 @@ export function decodeSaved(progressRaw: string | null, settingsRaw: string | nu
   const language = ['ko', 'en', 'zh', 'ja'].includes(rawSettings.language as string) ? rawSettings.language as Language : undefined;
   if (rawSettings.language !== undefined && language === undefined) issues.push('language');
   const smartReview = decodeSmartReview(rawProgress.smartReview, validIds, issues);
-  const value: SavedLearning = { progress: { schemaVersion: 2, learnedSignIds, reviewSignIds, learningDates, smartReview }, settings: { schemaVersion: 1, language } };
-  return { value, issues, migrated: rawProgress.schemaVersion === 1 };
+  const goals = decodeGoals(rawProgress.goals, validIds, issues);
+  const value: SavedLearning = { progress: { schemaVersion: 3, learnedSignIds, reviewSignIds, learningDates, smartReview, goals }, settings: { schemaVersion: 1, language } };
+  return { value, issues, migrated: rawProgress.schemaVersion === 1 || rawProgress.schemaVersion === 2 };
 }

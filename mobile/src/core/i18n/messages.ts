@@ -3,9 +3,11 @@ import { pokedexMessages } from './pokedexMessages';
 import { learningMessages } from './learningMessages';
 import { improvementMessages } from './improvementMessages';
 import { smartReviewMessages } from './smartReviewMessages';
+import { goalMessages } from './goalMessages';
 import type { Language } from '../model/SignItem';
 
 const en = {
+  ...goalMessages.en,
   ...smartReviewMessages.en,
   ...improvementMessages.en,
   ...learningMessages.en,
@@ -13,7 +15,7 @@ const en = {
     ...quizMessages.en,
   study: 'Learn', missions: 'Missions', pokedex: 'Guide', quiz: 'Quiz', review: 'Review',
   studyTitle: 'Start with one sign', studyDescription: 'Get to know the signs you see on Korean streets.', studyNext: 'Sign learning cards are coming soon.',
-  missionsTitle: 'Learn for your trip', missionsDescription: 'Restaurants, shopping, transport, and finding help.', missionsNext: 'Travel missions are coming soon.',
+  missionsTitle: 'Missions', missionsDescription: 'Build a learning habit and prepare for your trip.', missionsNext: 'Travel missions are coming soon.',
   pokedexTitle: 'Explore Korean signs', pokedexDescription: 'Revisit signs and learn how to use each place.', pokedexNext: 'Your sign guide is coming soon.',
   quizTitle: 'How much do you know?', quizDescription: 'Look at a sign and recall what the place is.', quizNext: 'Sign quizzes are coming soon.',
   reviewTitle: 'Revisit unfamiliar signs', reviewDescription: 'Collect unfamiliar signs and learn at your own pace.', reviewNext: 'Signs you save for review will appear here.',
@@ -34,6 +36,7 @@ type Messages = Record<TranslationKey, string>;
 export const messages: Record<Language, Messages> = {
   en,
   ko: {
+    ...goalMessages.ko,
     ...smartReviewMessages.ko,
     ...improvementMessages.ko,
     ...learningMessages.ko,
@@ -41,7 +44,7 @@ export const messages: Record<Language, Messages> = {
     ...quizMessages.ko,
     study: '학습', missions: '미션', pokedex: '도감', quiz: '퀴즈', review: '복습 목록',
     studyTitle: '간판 한 장으로 시작해요', studyDescription: '한국의 거리에서 만나는 간판을 하나씩 알아가요.', studyNext: '간판 카드 학습을 준비하고 있어요.',
-    missionsTitle: '여행 상황에 맞춰 배워요', missionsDescription: '식당, 쇼핑, 대중교통, 도움이 필요한 순간까지.', missionsNext: '상황별 미션을 준비하고 있어요.',
+    missionsTitle: '미션', missionsDescription: '학습 습관을 만들고 여행 상황을 준비해요.', missionsNext: '상황별 미션을 준비하고 있어요.',
     pokedexTitle: '한국의 간판을 모아봐요', pokedexDescription: '배운 간판을 다시 보고 장소와 이용 방법을 익혀요.', pokedexNext: '간판 도감을 준비하고 있어요.',
     quizTitle: '얼마나 알고 있는지 확인해요?', quizDescription: '간판을 보고 어떤 곳인지 떠올려 보세요.', quizNext: '간판 퀴즈를 준비하고 있어요.',
     reviewTitle: '헷갈렸던 간판을 다시 봐요', reviewDescription: '모르는 간판을 모아 내 속도로 반복해서 배워요.', reviewNext: '저장한 복습 간판이 여기에 표시돼요.',
@@ -58,6 +61,7 @@ export const messages: Record<Language, Messages> = {
     restartHint: '학습 완료 표시와 해당 복습 일정, 오늘의 스마트 복습 묶음, 되돌리기 기록을 초기화해요. 복습 목록과 해당 일정, 하루 목표, 언어, 학습 날짜는 유지해요.', cancel: '취소',
   },
   zh: {
+    ...goalMessages.zh,
     ...smartReviewMessages.zh,
     ...improvementMessages.zh,
     ...learningMessages.zh,
@@ -65,7 +69,7 @@ export const messages: Record<Language, Messages> = {
     ...quizMessages.zh,
     study: '学习', missions: '任务', pokedex: '图鉴', quiz: '测验', review: '复习列表',
     studyTitle: '从一个招牌开始', studyDescription: '逐个认识韩国街头的招牌。', studyNext: '招牌学习卡片即将推出。',
-    missionsTitle: '为旅行做好准备', missionsDescription: '餐厅、购物、交通以及需要帮助的时刻。', missionsNext: '旅行情境任务即将推出。',
+    missionsTitle: '任务', missionsDescription: '养成学习习惯，为旅行情境做好准备。', missionsNext: '旅行情境任务即将推出。',
     pokedexTitle: '探索韩国招牌', pokedexDescription: '重温学过的招牌，了解各个场所的使用方法。', pokedexNext: '招牌图鉴即将推出。',
     quizTitle: '你认识多少招牌？', quizDescription: '看招牌，回想这是什么地方。', quizNext: '招牌测验即将推出。',
     reviewTitle: '重温不熟悉的招牌', reviewDescription: '收集不熟悉的招牌，按自己的节奏反复学习。', reviewNext: '保存的复习招牌会显示在这里。',
@@ -82,6 +86,7 @@ export const messages: Record<Language, Messages> = {
     restartHint: '将清除已学标记及其复习计划、今日智能复习组和撤销记录。保留复习列表及其计划、每日目标、语言和学习日期。', cancel: '取消',
   },
   ja: {
+    ...goalMessages.ja,
     ...smartReviewMessages.ja,
     ...improvementMessages.ja,
     ...learningMessages.ja,
@@ -89,7 +94,7 @@ export const messages: Record<Language, Messages> = {
     ...quizMessages.ja,
     study: '学習', missions: 'ミッション', pokedex: '図鑑', quiz: 'クイズ', review: '復習リスト',
     studyTitle: '一枚の看板から始めよう', studyDescription: '韓国の街で出会う看板を一つずつ学びましょう。', studyNext: '看板の学習カードを準備しています。',
-    missionsTitle: '旅の場面に合わせて学ぼう', missionsDescription: '飲食店、買い物、交通、助けが必要な場面まで。', missionsNext: '旅行のミッションを準備しています。',
+    missionsTitle: 'ミッション', missionsDescription: '学習習慣をつけて、旅の場面に備えましょう。', missionsNext: '旅行のミッションを準備しています。',
     pokedexTitle: '韓国の看板を見てみよう', pokedexDescription: '学んだ看板を見直し、場所の使い方を覚えましょう。', pokedexNext: '看板図鑑を準備しています。',
     quizTitle: 'どのくらい覚えた？', quizDescription: '看板を見て、どんな場所か思い出しましょう。', quizNext: '看板クイズを準備しています。',
     reviewTitle: '迷った看板をもう一度', reviewDescription: '知らない看板を集めて、自分のペースで復習しましょう。', reviewNext: '保存した復習用の看板がここに表示されます。',

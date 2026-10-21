@@ -7,7 +7,7 @@ export interface QuizSnapshot {
   readonly remaining: number; readonly correct: number; readonly score: number; readonly selected?: SignId;
   readonly paused: boolean; readonly imageReady: boolean; readonly imageError: boolean; readonly attempt: number;
 }
-interface QuizPorts { record(id: SignId, correct: boolean): boolean; feedback(correct: boolean): void; stopAudio(): void }
+interface QuizPorts { record(id: SignId, correct: boolean, context?: { scope?: QuizScope; final: boolean }): boolean; feedback(correct: boolean): void; stopAudio(): void }
 const timed = (phase: QuizPhase) => ['countdown', 'exposure', 'feedback'].includes(phase);
 export class QuizSession {
   private value: QuizSnapshot = deepFreeze({ session: 0, mode: 'normal', difficulty: 'beginner', questions: [], index: 0, phase: 'selection', remaining: 0, correct: 0, score: 0, paused: true, imageReady: false, imageError: false, attempt: 0 });
@@ -78,7 +78,7 @@ export class QuizSession {
     this.answering = true;
     try {
       const correct = selected === question.target;
-      if (!this.ports.record(question.target, correct)) return false;
+      if (!this.ports.record(question.target, correct, { scope: state.scope, final: state.index + 1 === state.questions.length })) return false;
       this.clear();
       this.publish({ selected, phase: 'feedback', correct: state.correct + (correct ? 1 : 0), score: state.score + (correct && state.mode === 'speed' ? 100 : 0), remaining: state.mode === 'normal' ? 0 : correct ? 1400 : 1600 });
       this.ports.feedback(correct); this.run(); return true;

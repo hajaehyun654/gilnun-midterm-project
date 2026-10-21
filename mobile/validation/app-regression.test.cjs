@@ -52,6 +52,154 @@ function quiz(mode = 'normal', count = 2) {
   session.setEnvironment(true, true); session.start(mode, { type: 'all' }, questions);
   return { ...f, session, recorded, effects, questions };
 }
+
+function goalsFixture() {
+  const f = fixture();
+  return { ...f, g: f.load('src/core/progress/GoalDomain.ts'), d: f.load('src/core/progress/LearningDomain.ts'), s: f.load('src/core/progress/SmartReviewDomain.ts') };
+}
+test('daily new-sign goals freeze their pool, count unique learning, and survive review then learning', () => {
+  const { g, d } = goalsFixture(), date = reviewDate('2026-10-22');
+  let p = g.advanceGoals(d.emptyProgress(), d.emptyProgress(), signs, date);
+  assert.equal(p.goals.daily.kind, 'new'); assert.equal(p.goals.daily.target, 5);
+  const apply = (id, decision) => { p = g.advanceGoals(p, d.applyDecision(p, id, decision, date), signs, date); };
+  apply('res_001', 'review'); assert.equal(g.goalSummary(p, signs, date).daily.current, 0);
+  apply('res_001', 'learned'); apply('res_001', 'review'); apply('res_001', 'learned');
+  assert.equal(g.goalSummary(p, signs, date).daily.current, 1);
+  for (let i = 2; i <= 5; i++) apply(`res_00${i}`, 'learned');
+  assert.equal(g.goalSummary(p, signs, date).daily.complete, true);
+  apply('res_002', 'review'); assert.equal(p.goals.dailyDates.length, 1);
+  assert.equal(g.goalSummary(p, signs, date).daily.complete, true);
+});
+test('daily goals prefer smart review and either recall outcome counts toward completion', () => {
+  const { g, d, s } = goalsFixture(), date = reviewDate('2026-10-22');
+  let p = s.seedSmartReview({ ...d.emptyProgress(), reviewSignIds: ['res_001', 'res_002'] }, date);
+  p = g.advanceGoals(p, p, signs, date); assert.equal(p.goals.daily.kind, 'review');
+  p = s.startDailyReview(p, date);
+  const first = s.gradeDailyReview(p, 'res_001', 'forgotten', '2026-10-22', date);
+  p = g.advanceGoals(p, first, signs, date); assert.equal(g.goalSummary(p, signs, date).daily.current, 1);
+  p = g.advanceGoals(p, s.gradeDailyReview(p, 'res_002', 'remembered', '2026-10-22', date), signs, date);
+  assert.equal(p.goals.daily.complete, true); assert.deepEqual(plain(p.goals.dailyDates), ['2026-10-22']);
+});
+test('daily review total follows the frozen smart set when its limit is changed before starting', () => {
+  const { g, d, s } = goalsFixture(), date = reviewDate('2026-10-22');
+  let p = s.seedSmartReview({ ...d.emptyProgress(), reviewSignIds: signs.slice(0, 10).map(x => x.id) }, date);
+  p = g.advanceGoals(p, p, signs, date);
+  p = { ...p, smartReview: { ...p.smartReview, limit: 10 } }; p = s.startDailyReview(p, date);
+  assert.equal(g.goalSummary(p, signs, date).daily.total, 10);
+});
+test('daily goals use fewer remaining new signs and rest does not award an unearned badge', () => {
+  const { g, d, s } = goalsFixture(), date = reviewDate('2026-10-22');
+  let p = s.seedSmartReview({ ...d.emptyProgress(), learnedSignIds: signs.slice(2).map(x => x.id) }, date);
+  p = g.advanceGoals(p, p, signs, date); assert.equal(p.goals.daily.target, 2);
+  let all = s.seedSmartReview({ ...d.emptyProgress(), learnedSignIds: signs.map(x => x.id) }, date);
+  all = g.advanceGoals(all, all, signs, date);
+  assert.equal(all.goals.daily.kind, 'rest'); assert.equal(all.goals.daily.complete, true); assert.equal(all.goals.dailyDates.length, 0);
+});
+test('weekly goals use Monday calendar boundaries and distinct actual activity dates', () => {
+  const { g, d } = goalsFixture(), date = reviewDate('2026-10-25');
+  let p = { ...d.emptyProgress(), learningDates: ['2026-10-18', '2026-10-19', '2026-10-19', '2026-10-21', '2026-10-25', '2026-10-26'] };
+  p = g.advanceGoals(p, p, signs, date);
+  assert.equal(g.weekStart(date), '2026-10-19'); assert.equal(g.goalSummary(p, signs, date).weekly.current, 3);
+  assert.equal(g.goalSummary(p, signs, date).weekly.complete, true);
+  const monday = reviewDate('2026-10-26'), next = g.advanceGoals(p, p, signs, monday);
+  assert.equal(g.goalSummary(next, signs, monday).weekly.complete, false); assert.equal(g.goalSummary(next, signs, monday).weekly.current, 1);
+  assert.equal(next.goals.weeklyStarts.length, 1);
+});
+test('month rollover preserves learning and awards while resetting the monthly objective', () => {
+  const { g, d } = goalsFixture(); let p = d.applyDecision(d.emptyProgress(), 'res_001', 'learned', reviewDate('2026-12-31'));
+  p = g.advanceGoals(p, p, signs, reviewDate('2026-12-31'), 'transit');
+  assert.equal(g.goalSummary(p, signs, reviewDate('2026-12-31')).monthly.complete, true);
+  const next = g.advanceGoals(p, p, signs, reviewDate('2027-01-01'));
+  assert.equal(g.goalSummary(next, signs, reviewDate('2027-01-01')).monthly.complete, false);
+  assert.deepEqual(plain(next.learnedSignIds), ['res_001']); assert.equal(Object.keys(next.goals.monthly).length, 1);
+  assert.equal(g.weekStart(reviewDate('2027-01-01')), '2026-12-28');
+});
+test('monthly awards accept known missions once per month and ignore invalid IDs', () => {
+  const { g, d } = goalsFixture(), date = reviewDate('2026-10-22');
+  let p = g.advanceGoals(d.emptyProgress(), d.emptyProgress(), signs, date, 'invalid'); assert.equal(Object.keys(p.goals.monthly).length, 0);
+  p = g.advanceGoals(p, p, signs, date, missions[0].id); p = g.advanceGoals(p, p, signs, date, missions[1].id);
+  assert.equal(p.goals.monthly['2026-10'].missionId, missions[0].id); assert.equal(Object.keys(p.goals.monthly).length, 1);
+  assert.deepEqual(plain(g.travelMissionIds), missions.map(x => x.id));
+});
+test('v2 migration preserves smart schedules, daily set, language and original progress', async () => {
+  const { d, s } = goalsFixture(), date = reviewDate('2026-10-22');
+  const p = s.startDailyReview(s.seedSmartReview({ ...d.emptyProgress(), reviewSignIds: ['res_001'], learningDates: ['2026-10-19'] }, date), date);
+  const raw = { ...plain(p), schemaVersion: 2 }, f = repositoryFixture(JSON.stringify(raw));
+  const result = await f.repository.restore(new Set(signs.map(x => x.id)));
+  assert.equal(result.issues.length, 0); assert.equal(result.value.progress.schemaVersion, 3); assert.equal(result.value.settings.language, 'zh');
+  assert.deepEqual(plain(result.value.progress.smartReview), raw.smartReview);
+  assert.deepEqual(plain(result.value.progress.reviewSignIds), raw.reviewSignIds); assert.deepEqual(plain(result.value.progress.learningDates), raw.learningDates);
+});
+test('goal decoder filters corrupt records and refuses future versions', () => {
+  const { g } = goalsFixture(), issues = [];
+  const result = g.decodeGoals({ schemaVersion: 1, dailyDates: ['2026-10-22', 'bad', '2026-10-22'], weeklyStarts: ['2026-10-19', '2026-10-20'],
+    monthly: { '2026-10': { missionId: 'transit', completedOn: '2026-10-22' }, '2026-11': { missionId: 'invalid', completedOn: '2026-11-01' } },
+    daily: { date: '2026-10-22', kind: 'new', target: 99, learnedIds: [], eligibleIds: [], complete: false } }, new Set(signs.map(x => x.id)), issues);
+  assert.equal(result.daily, undefined); assert.equal(result.dailyDates.length, 1); assert.equal(result.weeklyStarts.length, 1); assert.equal(Object.keys(result.monthly).length, 1);
+  assert.ok(issues.length >= 4); assert.throws(() => g.decodeGoals({ schemaVersion: 2 }, new Set(), []), /future/);
+});
+test('goal state round trips without duplicate achievements or damaged input warnings', () => {
+  const { g, d } = goalsFixture(), date = reviewDate('2026-10-22'); let p = g.advanceGoals(d.emptyProgress(), d.emptyProgress(), signs, date);
+  for (const sign of signs.slice(0, 5)) p = g.advanceGoals(p, d.applyDecision(p, sign.id, 'learned', date), signs, date);
+  const decoded = d.decodeSaved(JSON.stringify(p), '{"schemaVersion":1,"language":"ko"}', new Set(signs.map(x => x.id)));
+  assert.equal(decoded.issues.length, 0); assert.deepEqual(plain(decoded.value.progress.goals), plain(p.goals));
+  assert.equal(g.advanceGoals(decoded.value.progress, decoded.value.progress, signs, date).goals.dailyDates.length, 1);
+});
+test('store persists goal progress with learning, preserves it across Undo, and retries failed writes', async () => {
+  const { d } = goalsFixture(); let fail = false, disk;
+  const { store } = await smartStore(d.emptyProgress(), async value => { if (fail) throw Error('full'); disk = plain(value); });
+  const date = new Date(); assert.equal(store.decide('res_001', 'learned', date), true); await store.flush();
+  assert.equal(disk.progress.goals.daily.learnedIds.length, 1);
+  assert.equal(store.undo(), true); await store.flush(); assert.equal(store.getGoals(date).daily.current, 1);
+  assert.equal(store.decide('res_001', 'learned', date), true); await store.flush(); assert.equal(store.getGoals(date).daily.current, 1);
+  fail = true; assert.equal(store.decide('res_002', 'learned', date), true); await flush();
+  assert.equal(store.getSnapshot().saveError, true); assert.equal(store.decide('res_003', 'learned', date), false);
+  fail = false; await store.retrySave(); assert.equal(disk.progress.goals.daily.learnedIds.length, 2);
+});
+test('mission quiz awards share the accepted last-answer save, even when the final answer is wrong', async () => {
+  const { d } = goalsFixture(), mission = missions[0], date = new Date(); let disk;
+  const { store } = await smartStore({ ...d.emptyProgress(), learnedSignIds: mission.signIds }, async value => { disk = plain(value); });
+  assert.equal(store.recordQuizAnswer(mission.signIds[0], false, date), true); await store.flush(); assert.equal(store.getGoals(date).monthly.complete, false);
+  assert.equal(store.recordQuizAnswer(mission.signIds.at(-1), false, date, mission.id), true); await store.flush();
+  assert.equal(store.getGoals(date).monthly.complete, true); assert.equal(disk.progress.goals.monthly[d.localDateKey(date).slice(0, 7)].missionId, mission.id);
+  assert.equal(store.recordQuizAnswer('res_001', true, date, 'invalid'), false);
+  const restored = await smartStore(disk.progress); assert.equal(restored.store.getGoals(date).monthly.complete, true);
+});
+test('quiz passes final-answer mission context once and partial or paused quizzes cannot complete goals', () => {
+  const f = fixture(), records = [], { QuizSession } = f.load('src/features/quiz/QuizSession.ts');
+  const q = new QuizSession({ record: (...args) => { records.push(args); return true; }, feedback() {}, stopAudio() {} });
+  q.setEnvironment(true, true); q.start('normal', { type: 'mission', missionId: 'transit' }, signs.slice(0, 2).map(x => ({ target: x.id, options: [x.id, 'eme_001', 'shp_001', 'lei_001'] })));
+  q.photoReady(q.imageToken()); q.answer('res_001'); assert.equal(records[0][2].final, false); q.next();
+  q.photoReady(q.imageToken()); q.setEnvironment(false, true); assert.equal(q.answer('res_002'), false);
+  q.setEnvironment(true, true); assert.equal(q.answer('res_002'), true); assert.equal(q.answer('res_002'), false);
+  assert.equal(records.length, 2); assert.equal(records[1][2].scope.missionId, 'transit'); assert.equal(records[1][2].final, true);
+});
+test('all four goal language packs have matching keys and parameters', () => {
+  const { goalMessages } = fixture().load('src/core/i18n/goalMessages.ts');
+  for (const language of ['ko', 'zh', 'ja']) {
+    assert.deepEqual(Object.keys(goalMessages[language]).sort(), Object.keys(goalMessages.en).sort());
+    for (const key of Object.keys(goalMessages.en)) assert.deepEqual(goalMessages[language][key].match(/\{\w+\}/g)?.sort(), goalMessages.en[key].match(/\{\w+\}/g)?.sort());
+  }
+});
+test('explicit restart replans an unfinished review goal and preserves earned awards', async () => {
+  const { d, s } = goalsFixture(), date = new Date(), today = d.localDateKey(date);
+  let p = s.seedSmartReview({ ...d.emptyProgress(), learnedSignIds: signs.map(x => x.id) }, date);
+  p = { ...p, smartReview: { ...p.smartReview, cards: { ...p.smartReview.cards, res_001: { stage: 0, dueOn: today, forgottenCount: 0 } } } };
+  const { store } = await smartStore(p); assert.equal(store.getGoals().daily.kind, 'review');
+  assert.equal(store.restartAll(), true); await store.flush();
+  assert.equal(store.getGoals().daily.kind, 'new'); assert.equal(store.getGoals().daily.total, 5);
+  for (const sign of signs.slice(0, 5)) { assert.equal(store.decide(sign.id, 'learned'), true); await store.flush(); }
+  assert.equal(store.getGoals().badges.daily, 1);
+  assert.equal(store.restartAll(), true); await store.flush(); assert.equal(store.getGoals().daily.complete, true); assert.equal(store.getGoals().badges.daily, 1);
+});
+test('monthly final-answer failure blocks input and retry saves the award only once', async () => {
+  const { d } = goalsFixture(), date = new Date(), mission = missions[0]; let fail = false, disk;
+  const { store } = await smartStore({ ...d.emptyProgress(), learnedSignIds: mission.signIds }, async value => { if (fail) throw Error('full'); disk = plain(value); });
+  fail = true; assert.equal(store.recordQuizAnswer(mission.signIds.at(-1), true, date, mission.id), true); await flush();
+  assert.equal(store.getSnapshot().saveError, true); assert.equal(store.recordQuizAnswer(mission.signIds.at(-1), true, date, mission.id), false);
+  fail = false; await store.retrySave(); assert.equal(Object.keys(disk.progress.goals.monthly).length, 1);
+  assert.equal(store.getGoals().badges.monthly, 1);
+});
 test('learning decisions are exclusive; repeated review moves to the queue tail', () => {
   const { emptyProgress, applyDecision } = fixture().load('src/core/progress/LearningDomain.ts');
   let p = applyDecision(emptyProgress(), 'res_001', 'learned');
@@ -124,7 +272,7 @@ function reviewProgress(d, ids, day = '2026-10-20') {
 test('smart review migration preserves existing progress and seeds only missing schedules', () => {
   const { d, s } = smartFixture(), ids = new Set(signs.map(x => x.id));
   const decoded = d.decodeSaved(JSON.stringify({ schemaVersion: 1, learnedSignIds: ['res_001'], reviewSignIds: ['res_002'], learningDates: ['2026-10-19'] }), JSON.stringify({ schemaVersion: 1, language: 'ja' }), ids);
-  assert.equal(decoded.migrated, true); assert.equal(decoded.value.progress.schemaVersion, 2);
+  assert.equal(decoded.migrated, true); assert.equal(decoded.value.progress.schemaVersion, 3);
   assert.equal(decoded.value.settings.language, 'ja'); assert.equal(decoded.issues.length, 0);
   const p = s.seedSmartReview(decoded.value.progress, reviewDate('2026-10-20'));
   assert.equal(p.smartReview.cards.res_001.dueOn, '2026-10-21'); assert.equal(p.smartReview.cards.res_002.dueOn, '2026-10-20');
@@ -274,13 +422,13 @@ test('repository migrates clean v1 under the existing key without marking it dam
   const legacy = { schemaVersion: 1, learnedSignIds: ['res_001'], reviewSignIds: ['res_002'], learningDates: ['2026-10-19'] };
   const f = repositoryFixture(JSON.stringify(legacy)), result = await f.repository.restore(new Set(signs.map(x => x.id)));
   assert.equal(result.issues.length, 0); assert.equal(result.value.settings.language, 'zh');
-  assert.equal(JSON.parse(f.data.get('@gilnun_user_progress_v1')).schemaVersion, 2);
+  assert.equal(JSON.parse(f.data.get('@gilnun_user_progress_v1')).schemaVersion, 3);
   assert.deepEqual(JSON.parse(f.data.get('@gilnun_user_progress_v1')).learnedSignIds, legacy.learnedSignIds);
   assert.ok(!f.data.has('@gilnun_recovery_last_v1'));
 });
 test('repository refuses future progress, settings and smart schema without overwriting them', async () => {
   const progress = { schemaVersion: 2, learnedSignIds: [], reviewSignIds: [], learningDates: [] };
-  for (const [p, settings] of [[{ ...progress, schemaVersion: 3 }, undefined], [{ ...progress, smartReview: { schemaVersion: 2 } }, undefined], [progress, '{"schemaVersion":2}']]) {
+  for (const [p, settings] of [[{ ...progress, schemaVersion: 4 }, undefined], [{ ...progress, smartReview: { schemaVersion: 2 } }, undefined], [progress, '{"schemaVersion":2}'], [{ ...progress, goals: { schemaVersion: 2 } }, undefined]]) {
     const f = repositoryFixture(JSON.stringify(p), settings);
     await assert.rejects(f.repository.restore(new Set(signs.map(x => x.id))), /future/); assert.equal(f.writes.length, 0);
   }
@@ -339,7 +487,7 @@ test('storage recovery filters corrupt IDs/dates and prioritizes review; future 
   const ids = new Set(signs.map(s => s.id));
   const result = decodeSaved(JSON.stringify({ schemaVersion: 1, learnedSignIds: ['res_001', 'invalid', 'res_001'], reviewSignIds: ['res_001'], learningDates: ['2026-02-30', '2026-10-19', '2026-10-19'] }), '{bad', ids);
   assert.equal(result.value.progress.learnedSignIds.length, 0); assert.deepEqual(plain(result.value.progress.learningDates), ['2026-10-19']); assert.ok(result.issues.length >= 4);
-  assert.throws(() => decodeSaved('{"schemaVersion":3}', null, ids), /future/);
+  assert.throws(() => decodeSaved('{"schemaVersion":4}', null, ids), /future/);
 });
 test('deck scopes preserve mission/review order and tier priority', () => {
   const d = fixture().load('src/core/progress/LearningDomain.ts');

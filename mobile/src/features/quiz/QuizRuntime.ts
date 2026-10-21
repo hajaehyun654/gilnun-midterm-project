@@ -23,7 +23,8 @@ function feedback(correct: boolean) {
   void (correct ? audioService.playQuizSuccessDing() : audioService.playQuizWrongBuzzer()).catch(() => {});
 }
 export const quizSession = new QuizSession({
-  record: learningStore.recordQuizAnswer,
+  record: (id, correct, context) => learningStore.recordQuizAnswer(id, correct, new Date(),
+    context?.final && context.scope?.type === 'mission' ? context.scope.missionId : undefined),
   feedback,
   stopAudio: () => { cancelFeedbackVoice?.(); cancelFeedbackVoice = undefined; void audioService.stop().catch(() => {}); },
 });
