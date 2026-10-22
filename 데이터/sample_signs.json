@@ -190,7 +190,7 @@
   {
     "id": "res_005",
     "nameKorean": "치킨호프",
-    "pronunciationRoman": "Chicken Hof",
+    "pronunciationRoman": "Chikin-hopeu",
     "category": "restaurant",
     "imageUrl": "images/res_005.jpg",
     "summary": {
@@ -216,7 +216,7 @@
       ],
       "zh": [
         "推荐点“半半(Ban-ban)”，可同时品尝原味和甜辣酱料炸鸡",
-        "生啤酒韩语称为“生啤酒(Saeng-maekju)”"
+        "生啤酒的韩语是“생맥주”（saengmaekju），点单时可以使用这个词。"
       ],
       "ja": [
         "「パンバン(半々)」でフライドとヤンニョムを両方楽しむのがおすすめ",
@@ -427,7 +427,7 @@
       "ko": "균일가 생활잡화 메가스토어",
       "en": "Ultra-Budget Household Goods Variety Store",
       "zh": "大创 (超平价生活百货大卖场)",
-      "ja": "ダイソー (均一均質生活雑貨メガストア)"
+      "ja": "手頃な価格の生活雑貨店（ダイソー）"
     },
     "description": {
       "ko": "화장품, 여행용품, 문구류, 기념품 등을 1,000~5,000원대의 초가성비로 판매하는 대형 매장입니다.",
@@ -512,7 +512,7 @@
   {
     "id": "lei_001",
     "nameKorean": "코인노래연습장 (코노)",
-    "pronunciationRoman": "Coin Noraebang (Kono)",
+    "pronunciationRoman": "Koin noraeyeonseupjang (Kono)",
     "category": "leisure",
     "imageUrl": "images/lei_001.jpg",
     "summary": {
@@ -558,7 +558,7 @@
   {
     "id": "lei_002",
     "nameKorean": "PC방",
-    "pronunciationRoman": "PC-bang",
+    "pronunciationRoman": "Pisi-bang",
     "category": "leisure",
     "imageUrl": "images/lei_002.jpg",
     "summary": {
@@ -604,7 +604,7 @@
   {
     "id": "lei_003",
     "nameKorean": "인생네컷 / 포토이즘",
-    "pronunciationRoman": "Insaeng-nekot",
+    "pronunciationRoman": "Insaeng-nekeot",
     "category": "leisure",
     "imageUrl": "images/lei_003.jpg",
     "summary": {
@@ -798,7 +798,7 @@
       "ja": "韓国伝統のお粥専門店"
     },
     "description": {
-      "ko": "전복죽, 소고기야채죽, 호박죽, 낙지김치죽 등 정갈하고 소화가 잘되는 따뜻한 죽을 정갈한 반찬과 함께 제공합니다.",
+      "ko": "전복죽, 소고기야채죽, 호박죽, 낙지김치죽 등 따뜻한 죽을 정갈한 반찬과 함께 제공하는 죽 전문점입니다.",
       "en": "Specialty chain serving comforting hot Korean porridges like abalone porridge, beef vegetable porridge, and sweet pumpkin porridge.",
       "zh": "提供鲍鱼粥、牛肉蔬菜粥、南瓜甜粥及辣章鱼泡菜粥等温润养胃的韩国传统粥品专门店。",
       "ja": "アワビ粥、牛肉野菜粥、かぼちゃ粥など、胃に優しく栄養たっぷりの温かいお粥を上品なおかずと共に提供する専門店です。"
@@ -880,7 +880,7 @@
   {
     "id": "res_010",
     "nameKorean": "한우 / 숯불갈비",
-    "pronunciationRoman": "Hanwoo / Sutbul-galbi",
+    "pronunciationRoman": "Hanu / Sutbul-galbi",
     "category": "restaurant",
     "imageUrl": "images/res_010.jpg",
     "summary": {
@@ -1024,13 +1024,13 @@
     "summary": {
       "ko": "시원한 물냉면 & 쫄깃한 손칼국수",
       "en": "Cold Buckwheat & Handmade Knife Noodles",
-      "zh": "冰镇水冷面 & 手工热刀削汤面",
+      "zh": "冷面与韩式刀切面",
       "ja": "冷麺 (ネンミョン) ＆ カルグクス (韓国手打ち麺)"
     },
     "description": {
       "ko": "살얼음 동동 띄운 시원한 메밀 면요리(냉면)와 멸치/바지락 육수에 손으로 썬 따뜻한 면요리(칼국수) 전문점입니다.",
       "en": "Noodle specialty shops serving icy cold buckwheat noodles (naengmyeon) and steaming hot handmade knife-cut noodles (kalguksu).",
-      "zh": "夏日清凉带薄冰的高汤荞麦水冷面，与以浓郁海鲜蛤蜊高汤为底的手工手切刀削面专门餐厅。",
+      "zh": "提供韩式冷面，以及用擀薄后切成的面条搭配热汤烹制的韩式刀切面（칼국수）的面馆。",
       "ja": "シャリシャリの氷が浮かぶ冷たいそば粉麺(冷麺)と、アサリや煮干しダシの温かい手打ちうどん風麺(カルグクス)の専門店です。"
     },
     "visitTips": {
@@ -1044,7 +1044,7 @@
       ],
       "zh": [
         "冷面中的醋和芥末请少量添加，按口味调整。",
-        "刀削面馆的灵魂在于每天现腌的新鲜爽脆浅腌辛辣白菜泡菜(겉절이)"
+        "韩式刀切面常搭配新鲜腌制的辣白菜泡菜（겉절이）。"
       ],
       "ja": [
         "冷麺のお酢とからしは、味を見ながら少しずつ加えましょう。",
@@ -1658,7 +1658,7 @@
   {
     "id": "shp_005",
     "nameKorean": "무인 아이스크림 할인점",
-    "pronunciationRoman": "Muin Ice Cream",
+    "pronunciationRoman": "Muin aiseukeurim harinjeom",
     "category": "shopping",
     "imageUrl": "images/shp_005.jpg",
     "summary": {
@@ -1704,7 +1704,7 @@
   {
     "id": "shp_006",
     "nameKorean": "문구팬시점 (아트박스 / 모닝글로리)",
-    "pronunciationRoman": "Artbox",
+    "pronunciationRoman": "Mungu paensijeom (Artbox)",
     "category": "shopping",
     "imageUrl": "images/shp_006.jpg",
     "summary": {
@@ -1796,7 +1796,7 @@
   {
     "id": "shp_008",
     "nameKorean": "대형마트 (이마트 / 롯데마트 / 하나로마트)",
-    "pronunciationRoman": "Daehyeong Mart",
+    "pronunciationRoman": "Daehyeong mateu",
     "category": "shopping",
     "imageUrl": "images/shp_008.jpg",
     "summary": {
@@ -1842,7 +1842,7 @@
   {
     "id": "shp_009",
     "nameKorean": "코인빨래방",
-    "pronunciationRoman": "Coin Laundry",
+    "pronunciationRoman": "Koin ppallaebang",
     "category": "shopping",
     "imageUrl": "images/shp_009.jpg",
     "summary": {
@@ -1906,19 +1906,19 @@
     "visitTips": {
       "ko": [
         "지하 1층(B1) 식품관에는 한국의 유명 디저트와 맛집들이 모여 있어 실내 식사하기에 최고입니다",
-        "상층부의 텍스리펀드 데스크에서 여권을 제시하고 공항 세금 환급 도장을 받으세요"
+        "택스리펀드 데스크 위치는 점포 안내도를 확인하세요. 환급 방식과 필요한 서류를 직원에게 문의하고, 공항 세관 확인이 필요한 경우 출국 시 안내에 따라 진행하세요."
       ],
       "en": [
         "The Basement 1 (B1) Food Hall is the ultimate indoor foodie heaven gathering popular trendy desserts",
-        "Visit the Tax-Refund Desk on upper floors with your passport for seamless customs paperwork"
+        "Check the store directory for the tax-refund desk. Ask which refund method and documents apply; complete any required customs checks when departing."
       ],
       "zh": [
         "地下一层(B1)的美食馆汇集了全韩最火爆的排队网红甜品与老字号餐厅，是室内避雨吹冷气聚餐最佳去处",
-        "顶楼通常设有外国人专属退税服务中心(Tax Refund Lounge)，出示护照可办理预退税"
+        "请查看商场导览确认退税柜台的位置，并咨询适用的退税方式和所需材料；如需海关出境确认，请在离境时按指引办理。"
       ],
       "ja": [
         "地下1階(B1)の「食品館(デパ地下)」には韓国中の有名スイーツや名店が集結しており、雨の日ランチに最高です",
-        "上層階のタックスリファンドカウンターでパスポートを提示して免税手続きを行いましょう"
+        "タックスリファンド窓口の場所は館内案内で確認してください。対象となる還付方法と必要書類を係員に確認し、出国時の税関確認が必要な場合は案内に従ってください。"
       ]
     },
     "difficulty": "beginner",
@@ -1946,7 +1946,7 @@
     "description": {
       "ko": "역 이름(한글/영문/한자), 노선 고유 색상 번호, 그리고 주변 약속 장소의 기준이 되는 출구 번호가 노란색 사각형으로 크게 적힌 기둥입니다.",
       "en": "Color-coded station signposts showing station names in 4 languages, line numbers, and yellow rectangular exit numbers.",
-      "zh": "高耸在街道边的标志性立柱，标明站点四语名称、清晰地铁线路线路色块与硕大的黄色方形出口数字编号(1~12号)。",
+      "zh": "街道边的地铁站出入口标牌，标明站名、线路颜色标识和出口编号。",
       "ja": "駅名(4カ国語表記)、路線カラーと番号、待ち合わせの目印となる黄色い出口番号が記された駅の出入口ポールです。"
     },
     "visitTips": {
@@ -1980,7 +1980,7 @@
   {
     "id": "lei_005",
     "nameKorean": "방탈출카페",
-    "pronunciationRoman": "Bangtalchul Cafe",
+    "pronunciationRoman": "Bangtalchul-kape",
     "category": "leisure",
     "imageUrl": "images/lei_005.jpg",
     "summary": {
@@ -2026,7 +2026,7 @@
   {
     "id": "lei_006",
     "nameKorean": "보드게임카페",
-    "pronunciationRoman": "Board Game Cafe",
+    "pronunciationRoman": "Bodeugeim-kape",
     "category": "leisure",
     "imageUrl": "images/lei_006.jpg",
     "summary": {
@@ -2118,7 +2118,7 @@
   {
     "id": "lei_008",
     "nameKorean": "볼링장 / 락볼링장",
-    "pronunciationRoman": "Bowling / Rock Bowling",
+    "pronunciationRoman": "Bollingjang / Rakbollingjang",
     "category": "leisure",
     "imageUrl": "images/lei_008.jpg",
     "summary": {
@@ -2164,17 +2164,17 @@
   {
     "id": "lei_009",
     "nameKorean": "오락실 / 짱오락실",
-    "pronunciationRoman": "Arcade",
+    "pronunciationRoman": "Oraksil",
     "category": "leisure",
     "imageUrl": "images/lei_009.jpg",
     "summary": {
-      "ko": "인형뽑기 & 펌프(DDR) 아케이드 오락실",
+      "ko": "인형뽑기·리듬게임 등을 즐기는 오락실",
       "en": "Multi-Floor Arcade & Claw Game Center",
       "zh": "大型游乐街机游戏厅 (抓娃娃机 / 劲乐跳舞机)",
       "ja": "ゲームセンター (アーケード・UFOキャッチャー・ポンプ)"
     },
     "description": {
-      "ko": "홍대나 명동 중심가에 수층 규모로 위치하며, 최신 인형뽑기 크레인, 코나미 펌프 잇 업(발판 리듬게임), 레이싱, 에어하키를 즐기는 오락실입니다.",
+      "ko": "인형뽑기, 펌프 잇 업 같은 발판 리듬게임, 레이싱, 에어하키 등을 즐기는 오락실입니다.",
       "en": "Multi-story game centers packed with claw machines, rhythm dance pads (Pump It Up), driving simulators, and air hockey.",
       "zh": "多层大型街机游戏厅，整层排列着正版毛绒玩偶娃娃机、韩国原创PUMP踩踏跳舞机、双人赛车、太鼓达人与投篮机。",
       "ja": "弘大や明洞などにビル全体で展開する巨大ゲームセンターで、クレーンゲーム、ダンスゲーム、レースゲームなどが集まる場所です。"
@@ -2210,7 +2210,7 @@
   {
     "id": "lei_010",
     "nameKorean": "만화카페 (벌툰 / 놀숲)",
-    "pronunciationRoman": "Manhwa Cafe",
+    "pronunciationRoman": "Manhwa-kape",
     "category": "leisure",
     "imageUrl": "images/lei_010.jpg",
     "summary": {
@@ -2398,7 +2398,7 @@
   {
     "id": "res_021",
     "nameKorean": "샤브샤브 / 훠궈",
-    "pronunciationRoman": "Shabu-shabu / Huoguo",
+    "pronunciationRoman": "Syabeusyabeu / Hwogwo",
     "category": "restaurant",
     "imageUrl": "images/res_021.jpg",
     "summary": {
@@ -2536,7 +2536,7 @@
   {
     "id": "res_024",
     "nameKorean": "탕후루",
-    "pronunciationRoman": "Tanghulu",
+    "pronunciationRoman": "Tanghuru",
     "category": "restaurant",
     "imageUrl": "images/res_024.jpg",
     "summary": {
@@ -2766,7 +2766,7 @@
   {
     "id": "res_029",
     "nameKorean": "K-핫도그 전문점 (명랑핫도그)",
-    "pronunciationRoman": "K-Hotdog (Myeongrang Hotdog)",
+    "pronunciationRoman": "Kei-hatdogeu jeonmunjeom (Myeongrang Hotdog)",
     "category": "restaurant",
     "imageUrl": "images/res_029.jpg",
     "summary": {
@@ -2812,7 +2812,7 @@
   {
     "id": "res_030",
     "nameKorean": "와플 & 크로플 디저트 카페 (와플대학)",
-    "pronunciationRoman": "Waffle & Croffle Cafe",
+    "pronunciationRoman": "Wapeul / Keuropeul dijeoteu kape",
     "category": "restaurant",
     "imageUrl": "images/res_030.jpg",
     "summary": {
@@ -2858,7 +2858,7 @@
   {
     "id": "res_031",
     "nameKorean": "수제맥주 펍 (크래프트 비어)",
-    "pronunciationRoman": "Suje-maekju Pub (Craft Beer)",
+    "pronunciationRoman": "Suje-maekju peop (Keuraepeuteu bieo)",
     "category": "restaurant",
     "imageUrl": "images/res_031.jpg",
     "summary": {
@@ -2926,7 +2926,7 @@
       ],
       "en": [
         "Order half 'Salt Grilled' and half 'Soy-Glazed' to experience both authentic savory and sweet profiles",
-        "Pair every bite with shredded pickled ginger and pickled perilla leaves to balance the rich richness"
+        "Try the eel with sliced ginger and pickled perilla leaves to balance its rich flavor."
       ],
       "zh": [
         "建议点'盐烤'和'调味烤'各半份，既能尝到原汁原味的鲜香，又能感受秘制酱汁的浓郁",
@@ -3042,7 +3042,7 @@
   {
     "id": "eme_011",
     "nameKorean": "소방서 (119 안전센터)",
-    "pronunciationRoman": "Sobangseo (119 Anjeon Center)",
+    "pronunciationRoman": "Sobangseo (119 Anjeon senteo)",
     "category": "emergency",
     "imageUrl": "images/eme_011.jpg",
     "summary": {
@@ -3088,7 +3088,7 @@
   {
     "id": "eme_012",
     "nameKorean": "주민센터 (행정복지센터)",
-    "pronunciationRoman": "Jumin Center (Haengjeong Bokji Center)",
+    "pronunciationRoman": "Jumin senteo (Haengjeong bokji senteo)",
     "category": "emergency",
     "imageUrl": "images/eme_012.jpg",
     "summary": {
@@ -3134,7 +3134,7 @@
   {
     "id": "eme_013",
     "nameKorean": "우체국 (우정사업본부)",
-    "pronunciationRoman": "Ucheguk (Post Office)",
+    "pronunciationRoman": "Ucheguk",
     "category": "emergency",
     "imageUrl": "images/eme_013.jpg",
     "summary": {
@@ -3603,7 +3603,7 @@
       "ko": "귀여운 캐릭터 문구류, 엽서, 키링, 인테리어 소품 등을 판매하는 감성 디자인 편집샵입니다.",
       "en": "Trendy Korean design & indie gift shop selling cute stationery, postcards, keyrings, and lifestyle goods.",
       "zh": "销售可爱角色文具、明信片、钥匙扣及室内装饰小物的感性设计杂货店。",
-      "ja": "かわいいキャラクター文具やポストカード、キー링、インテリア雑貨などを販売する韓国雑貨ショップです。"
+      "ja": "韓国デザインの雑貨・ギフトショップ"
     },
     "description": {
       "ko": "홍대, 연남동, 성수동, 망원동 등 젊은 층이 모이는 골목마다 자리 잡은 감성 소품 편집샵입니다. 한국 일러스트레이터들이 직접 제작한 스티커(다꾸 용품), 귀여운 인형 키링, 엽서, 머그컵 등 특별하고 아기자기한 한국 여행 기념품을 구매하기에 가장 좋은 장소입니다.",
@@ -3642,7 +3642,7 @@
   {
     "id": "shp_015",
     "nameKorean": "꽃집 (플라워샵)",
-    "pronunciationRoman": "Kkot-jip (Flower Shop)",
+    "pronunciationRoman": "Kkotjip (Peullawosyap)",
     "category": "shopping",
     "imageUrl": "images/shp_015.jpg",
     "summary": {
@@ -3688,7 +3688,7 @@
   {
     "id": "shp_016",
     "nameKorean": "K-POP 굿즈 & 음반 매장 (위드뮤 / K타운4U)",
-    "pronunciationRoman": "K-POP Goods & Record Store",
+    "pronunciationRoman": "Keipap gutjeu / Eumban maejang",
     "category": "shopping",
     "imageUrl": "images/shp_016.jpg",
     "summary": {
@@ -3780,7 +3780,7 @@
   {
     "id": "shp_018",
     "nameKorean": "네일샵 (네일아트)",
-    "pronunciationRoman": "Nail Shop (Nail Art)",
+    "pronunciationRoman": "Neilsyap (Neilateu)",
     "category": "shopping",
     "imageUrl": "images/shp_018.jpg",
     "summary": {
@@ -3872,7 +3872,7 @@
   {
     "id": "shp_020",
     "nameKorean": "대형서점 (교보문고 / 영풍문고)",
-    "pronunciationRoman": "Daehyeong Seo-jeom (Kyobo / YP Books)",
+    "pronunciationRoman": "Daehyeong seojeom (Kyobo / YP Books)",
     "category": "shopping",
     "imageUrl": "images/shp_020.jpg",
     "summary": {
@@ -3964,7 +3964,7 @@
   {
     "id": "shp_022",
     "nameKorean": "사설 환전소 (머니박스 등)",
-    "pronunciationRoman": "Saseol Hwanjeonso (Currency Exchange)",
+    "pronunciationRoman": "Saseol hwanjeonso",
     "category": "shopping",
     "imageUrl": "images/shp_022.jpg",
     "summary": {
@@ -4028,19 +4028,19 @@
     "visitTips": {
       "ko": [
         "카드 전용 주차장도 있습니다. 해외 카드 사용 가능 여부와 대체 결제 방법을 확인하세요.",
-        "출차하기 전에 주차장 로비의 무인 사전정산기에서 차량 번호 4자리를 입력해 정산하면 바가 자동으로 열립니다"
+        "출차 전에 사전정산기에서 차량 번호 끝 4자리를 입력해 정산하세요. 정산기 위치와 출차 방법은 주차장 안내를 확인하세요."
       ],
       "en": [
         "Some car parks are card-only. Check whether your foreign card is accepted and ask about alternatives.",
-        "Input your 4-digit vehicle license plate number at the kiosk inside before heading to your car for quick gate exit"
+        "Enter the last four digits of your vehicle’s license plate number at the payment kiosk before returning to your car. Follow the car park’s signs for kiosk locations and exit procedures."
       ],
       "zh": [
         "部分停车场仅支持刷卡，请确认境外卡是否可用及其他付款方式。",
-        "取车前请先在电梯口处的无人事前缴费机上输入车牌后4位数字缴费，出口道闸将自动抬杆放行"
+        "取车前，请在自助缴费机输入车牌后4位数字缴费。缴费机位置和出场流程请以停车场指引为准。"
       ],
       "ja": [
         "カード専用の駐車場もあります。海外発行カードの対応状況と代わりの支払い方法を確認しましょう。",
-        "出庫する前にロビーの事前精算機で車のナンバー下4桁を入力して精算するとスムーズに出庫できます"
+        "車に戻る前に事前精算機でナンバーの下4桁を入力し、精算しましょう。精算機の場所や出庫方法は駐車場の案内を確認してください。"
       ]
     },
     "difficulty": "beginner",
@@ -4056,7 +4056,7 @@
   {
     "id": "lei_012",
     "nameKorean": "영화관 (CGV / 롯데시네마 / 메가박스)",
-    "pronunciationRoman": "Yeonghwagwan (Cinema / CGV)",
+    "pronunciationRoman": "Yeonghwagwan (CGV)",
     "category": "leisure",
     "imageUrl": "images/lei_012.jpg",
     "summary": {
@@ -4102,7 +4102,7 @@
   {
     "id": "lei_013",
     "nameKorean": "스크린골프장 (골프존)",
-    "pronunciationRoman": "Screen Golf (Golfzon)",
+    "pronunciationRoman": "Seukeurin golpeujang (Golfzon)",
     "category": "leisure",
     "imageUrl": "images/lei_013.jpg",
     "summary": {
@@ -4148,7 +4148,7 @@
   {
     "id": "lei_014",
     "nameKorean": "헬스장 / 피트니스 (헬스 & PT)",
-    "pronunciationRoman": "Hel-seu-jang (Fitness & Gym)",
+    "pronunciationRoman": "Helseujang / Piteuniseu",
     "category": "leisure",
     "imageUrl": "images/lei_014.jpg",
     "summary": {
@@ -4194,7 +4194,7 @@
   {
     "id": "lei_015",
     "nameKorean": "기구 필라테스 / 요가원",
-    "pronunciationRoman": "Pilates / Yoga Studio",
+    "pronunciationRoman": "Gigu pillateseu / Yogawon",
     "category": "leisure",
     "imageUrl": "images/lei_015.jpg",
     "summary": {
@@ -4240,13 +4240,13 @@
   {
     "id": "lei_016",
     "nameKorean": "VR 체험존 / 메타버스 게임장",
-    "pronunciationRoman": "VR Experience Zone",
+    "pronunciationRoman": "Beuial cheheomjon / Metabeoseu geimjang",
     "category": "leisure",
     "imageUrl": "images/lei_016.jpg",
     "summary": {
       "ko": "VR 헤드셋 착용 롤러코스터 & 인터랙티브 슈팅 게임장",
       "en": "Virtual Reality (VR) Theme Park & Arcade",
-      "zh": "VR虚拟现实互动体验馆与沉浸式射击射击乐园",
+      "zh": "VR互动体验馆与沉浸式射击乐园",
       "ja": "VR体験ゾーン（バーチャルコースター・VRシューティング）"
     },
     "description": {
@@ -4286,7 +4286,7 @@
   {
     "id": "lei_017",
     "nameKorean": "고속버스터미널 / 시외버스터미널",
-    "pronunciationRoman": "Gosok Bus Terminal",
+    "pronunciationRoman": "Gosok beoseu teomineol / Sioe beoseu teomineol",
     "category": "leisure",
     "imageUrl": "images/lei_017.jpg",
     "summary": {
@@ -4378,7 +4378,7 @@
   {
     "id": "lei_019",
     "nameKorean": "택시 승강장 (TAXI STAND)",
-    "pronunciationRoman": "Taxi Seung-gangjang",
+    "pronunciationRoman": "Taeksi seunggangjang",
     "category": "leisure",
     "imageUrl": "images/lei_019.jpg",
     "summary": {
@@ -4424,7 +4424,7 @@
   {
     "id": "lei_020",
     "nameKorean": "기차역 (KTX / SRT 철도역)",
-    "pronunciationRoman": "Gichayeok (KTX Train Station)",
+    "pronunciationRoman": "Gichayeok (KTX / SRT)",
     "category": "leisure",
     "imageUrl": "images/lei_020.jpg",
     "summary": {
@@ -4516,7 +4516,7 @@
   {
     "id": "lei_022",
     "nameKorean": "버스정류장 (BIT 버스도착안내기)",
-    "pronunciationRoman": "Beoseu Jeongnyujang (Bus Stop)",
+    "pronunciationRoman": "Beoseu jeongnyujang",
     "category": "leisure",
     "imageUrl": "images/lei_022.jpg",
     "summary": {
@@ -6196,7 +6196,7 @@
   {
     "id": "shp_031",
     "nameKorean": "아울렛 (현대/신세계/롯데 아울렛)",
-    "pronunciationRoman": "Aullet (Outlet)",
+    "pronunciationRoman": "Aullet",
     "category": "shopping",
     "imageUrl": "images/shp_031.jpg",
     "summary": {

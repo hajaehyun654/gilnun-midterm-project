@@ -8,7 +8,7 @@ import { messages, type TranslationKey } from './messages';
 export const languageNames: Record<Language, string> = { ko: '한국어', en: 'English', zh: '简体中文', ja: '日本語' };
 const defaultSettings = persistentLanguageSettings;
 type Translate = (key: TranslationKey, params?: Record<string, string | number>) => string;
-type I18n = { language: Language; ready: boolean; pickerOpen: boolean; t: Translate; openPicker(): void; closePicker(): void; chooseLanguage(language: Language): void };
+type I18n = { language: Language; ready: boolean; pickerOpen: boolean; firstSelection: boolean; t: Translate; openPicker(): void; closePicker(): void; chooseLanguage(language: Language): void };
 const Context = createContext<I18n | null>(null);
 
 export function I18nProvider({ children, settings = defaultSettings }: PropsWithChildren<{ settings?: LanguageSettingsPort }>) {
@@ -24,14 +24,17 @@ export function I18nProvider({ children, settings = defaultSettings }: PropsWith
   });
   const [ready, setReady] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [firstSelection, setFirstSelection] = useState(false);
   useEffect(() => {
     let mounted = true;
     settings.readLanguage().then(saved => {
       if (!mounted) return;
-      if (saved && Object.hasOwn(languageNames, saved)) setLanguage(saved);
+      const hasSavedLanguage = Boolean(saved && Object.hasOwn(languageNames, saved));
+      setFirstSelection(!hasSavedLanguage);
+      if (saved && hasSavedLanguage) setLanguage(saved);
       else setPickerOpen(true);
       setReady(true);
-    }).catch(() => { if (mounted) { setPickerOpen(true); setReady(true); } });
+    }).catch(() => { if (mounted) { setFirstSelection(true); setPickerOpen(true); setReady(true); } });
     return () => { mounted = false; };
   }, [settings]);
   const t = useCallback<Translate>((key, params) => messages[language][key].replace(/\{(\w+)\}/g, (match, name: string) => String(params?.[name] ?? match)), [language]);
@@ -41,7 +44,7 @@ export function I18nProvider({ children, settings = defaultSettings }: PropsWith
     // The persistent store exposes save errors and a retry action to the UI.
     void settings.writeLanguage(next).catch(() => {});
   };
-  return <Context.Provider value={{ language, ready, pickerOpen, t, chooseLanguage, openPicker: () => setPickerOpen(true), closePicker: () => { chooseLanguage(language); setPickerOpen(false); } }}>{children}</Context.Provider>;
+  return <Context.Provider value={{ language, ready, pickerOpen, firstSelection, t, chooseLanguage, openPicker: () => setPickerOpen(true), closePicker: () => { chooseLanguage(language); setFirstSelection(false); setPickerOpen(false); } }}>{children}</Context.Provider>;
 }
 
 export function useI18n() {

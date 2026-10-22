@@ -215,6 +215,7 @@ console.log('\n[AUDIT 9] Checking shared state and lifecycle rules across five s
 if (specFiles.length !== 5) issues.push({ type: 'SPEC_COUNT', actual: specFiles.length });
 const rulePrefixes = ['- 학습 상태:', '- 덱 출처:', '- 미션:', '- 퀴즈:', '- 이탈과 복귀:', '- 학습일:', '- 저장소:'];
 rulePrefixes.push('- 목표 위치:', '- 일간 목표:', '- 주간 목표:', '- 목표 보존:', '- 목표 저장:', '- 목표 범위:');
+rulePrefixes.push('- 복습 목표 연동:', '- 초기화 안내:', '- 스피드 퀴즈 사진 노출:', '- UI 현지화:', '- 콘텐츠 현지화:', '- 수정 검증:');
 for (const prefix of rulePrefixes) {
   const rules = specFiles.map(file => ({ file, text: fs.readFileSync(path.join(specDir, file), 'utf8').split(/\r?\n/).find(line => line.startsWith(prefix)) }));
   if (rules.some(rule => !rule.text || rule.text !== rules[0].text)) {

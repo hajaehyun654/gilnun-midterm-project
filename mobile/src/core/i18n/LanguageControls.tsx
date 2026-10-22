@@ -16,7 +16,7 @@ export function LanguageButton() {
 }
 
 export function LanguageDialog() {
-  const { t, language, ready, pickerOpen, chooseLanguage, closePicker } = useI18n();
+  const { t, language, ready, pickerOpen, firstSelection, chooseLanguage, closePicker } = useI18n();
   const { canAct } = useLearning();
   return <LightModal visible={ready && pickerOpen} animationType="none" onRequestClose={closePicker}>
     <SafeAreaView style={styles.screen}><ScrollView contentContainerStyle={styles.content}>
@@ -24,7 +24,7 @@ export function LanguageDialog() {
       <Text style={styles.text}>{t('languageHint')}</Text>
       {(Object.keys(languageNames) as Language[]).map(code => <Pressable key={code} testID={`language-${code}`} accessibilityRole="radio" accessibilityState={{ checked: code === language, disabled: !canAct }}
         disabled={!canAct} onPress={() => chooseLanguage(code)} style={[styles.button, code === language && styles.selected]}><Text style={styles.text}>{languageNames[code]} {code === language ? '✓' : ''}</Text></Pressable>)}
-      <Pressable accessibilityRole="button" testID="language-confirm" onPress={closePicker} style={[styles.button, styles.selected]}><Text style={styles.text}>{t('confirm')}</Text></Pressable>
+      <Pressable accessibilityRole="button" testID="language-confirm" onPress={closePicker} style={[styles.button, styles.selected]}><Text style={styles.text}>{t(firstSelection ? 'confirm' : 'languageDone')}</Text></Pressable>
     </ScrollView></SafeAreaView>
   </LightModal>;
 }

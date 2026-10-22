@@ -46,7 +46,15 @@ export function advanceGoals(before: UserProgress, after: UserProgress, signs: r
       const fresh = after.learnedSignIds.filter(id => daily!.eligibleIds.includes(id));
       const learnedIds = [...new Set([...daily.learnedIds, ...fresh])].slice(0, daily.target);
       daily = { ...daily, learnedIds, complete: learnedIds.length >= daily.target };
-    } else daily = { ...daily, complete: daily.kind === 'rest' || smartReviewSummary(after, date).complete };
+    } else if (daily.kind === 'review') {
+      const review = smartReviewSummary(after, date);
+      // Until a set starts, the goal follows the same pending workload as Smart
+      // review. Ordinary study/quiz may clear that work before a set is created.
+      // A started set still requires its own recall answers, even if its cards
+      // have since been learned elsewhere. Keep the completed target afterwards.
+      daily = { ...daily, target: review.total || daily.target,
+        complete: review.complete || (!review.day && review.available === 0) };
+    } else daily = { ...daily, complete: true };
   }
   const dailyDates = daily.complete && daily.kind !== 'rest' ? [...new Set([...state.dailyDates, today])].sort() : state.dailyDates;
   const start = weekStart(date);
@@ -62,7 +70,7 @@ export function goalSummary(progress: UserProgress, signs: readonly SignItem[], 
   const seeded = advanceGoals(progress, progress, signs, date), state = seeded.goals!;
   const daily = state.daily!, review = smartReviewSummary(progress, date);
   const today = localDateKey(date), week = weekStart(date), month = today.slice(0, 7);
-  const dailyTotal = daily.kind === 'review' ? (review.day?.ids.length ?? daily.target) : daily.target;
+  const dailyTotal = daily.target;
   const dailyCurrent = daily.complete ? dailyTotal : daily.kind === 'review' ? review.completed : daily.learnedIds.length;
   return { today, week, month, daily: { ...daily, current: dailyCurrent, total: dailyTotal },
     weekly: { current: Math.min(3, distinctDays(progress, date)), total: 3, complete: state.weeklyStarts.includes(week) },

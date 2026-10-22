@@ -1,5 +1,5 @@
 const en = {
-  searchSigns: 'Search Korean, Roman spelling or meaning', searchClear: 'Clear search', searchResultCount: '{count} results',
+  searchSigns: 'Search by Korean name, romanization, or meaning', searchClear: 'Clear search', searchResultCount: '{count} results',
   searchEmpty: 'No matching signs', searchEmptyHint: 'Try another word or category.',
   quizDifficulty: 'Question difficulty', quizBeginnerHint: 'Beginner: choices include different categories.',
   quizIntermediateHint: 'Intermediate: two other choices are from the same category.',

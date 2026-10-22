@@ -50,6 +50,7 @@ function quiz(mode = 'normal', count = 2) {
   const session = new QuizSession({ record: (id, correct) => { recorded.push({ id, correct }); return true; }, feedback: correct => effects.push(correct), stopAudio() {} });
   const questions = signs.slice(0, count).map(sign => ({ target: sign.id, options: [sign.id, 'eme_001', 'shp_001', 'lei_001'] }));
   session.setEnvironment(true, true); session.start(mode, { type: 'all' }, questions);
+  session.setPhotoVisible(session.imageToken(), true);
   return { ...f, session, recorded, effects, questions };
 }
 
@@ -86,6 +87,75 @@ test('daily review total follows the frozen smart set when its limit is changed 
   p = g.advanceGoals(p, p, signs, date);
   p = { ...p, smartReview: { ...p.smartReview, limit: 10 } }; p = s.startDailyReview(p, date);
   assert.equal(g.goalSummary(p, signs, date).daily.total, 10);
+});
+test('QA-018: unstarted review goal totals follow both limit changes and smaller due pools', async () => {
+  const { d, s } = goalsFixture(), date = new Date();
+  for (const count of [3, 6, 12]) {
+    const p = s.seedSmartReview({ ...d.emptyProgress(), reviewSignIds: signs.slice(0, count).map(x => x.id) }, date);
+    const { store } = await smartStore(p);
+    for (const limit of [10, 5, 10]) {
+      assert.equal(store.setSmartReviewLimit(limit, date), true); await store.flush();
+      assert.equal(store.getGoals(date).daily.total, Math.min(limit, count));
+      assert.equal(store.getGoals(date).daily.total, store.getSmartReview(date).total);
+    }
+  }
+});
+test('QA-018: started and completed review goal totals stay fixed through reset and limit changes', async () => {
+  const { d, s } = goalsFixture(), date = new Date(), today = d.localDateKey(date), ids = signs.slice(0, 6).map(x => x.id);
+  const { store } = await smartStore(s.seedSmartReview({ ...d.emptyProgress(), reviewSignIds: ids }, date));
+  store.setSmartReviewLimit(10, date); await store.flush(); store.startSmartReview(date); await store.flush();
+  assert.equal(store.setSmartReviewLimit(5, date), false); assert.equal(store.getGoals(date).daily.total, 6);
+  for (const id of ids) { store.answerSmartReview(id, 'remembered', today, date); await store.flush(); }
+  assert.equal(store.getGoals(date).daily.complete, true);
+  store.restartAll(); await store.flush(); store.setSmartReviewLimit(5, date); await store.flush();
+  assert.equal(store.getGoals(date).daily.total, 6); assert.equal(store.getGoals(date).daily.current, 6);
+  assert.equal(store.getGoals(date).badges.daily, 1);
+});
+test('QA-019: ordinary review can finish an unstarted daily review goal and survives save, restore and Undo', async () => {
+  const { d, s } = goalsFixture(), date = new Date(), ids = signs.slice(0, 6).map(x => x.id); let disk;
+  const { store } = await smartStore(s.seedSmartReview({ ...d.emptyProgress(), reviewSignIds: ids }, date), async value => { disk = plain(value); });
+  store.selectSource({ type: 'review' });
+  for (const id of ids) { assert.equal(store.decide(id, 'learned', date), true); await store.flush(); }
+  assert.equal(store.getSmartReview(date).available, 0); assert.equal(store.getSmartReview(date).day, undefined);
+  assert.equal(store.getGoals(date).daily.complete, true); assert.equal(store.getGoals(date).badges.daily, 1);
+  const restored = await smartStore(disk.progress); assert.equal(restored.store.getGoals(date).daily.complete, true);
+  assert.equal(store.undo(), true); await store.flush();
+  assert.equal(store.getSmartReview(date).available, 1); assert.equal(store.getGoals(date).daily.complete, true);
+  assert.equal(store.getGoals(date).badges.daily, 1);
+});
+test('QA-019: partial ordinary review updates the pending target and leaves a completable smart set', async () => {
+  const { d, s } = goalsFixture(), date = new Date(), today = d.localDateKey(date), ids = signs.slice(0, 6).map(x => x.id);
+  const { store } = await smartStore(s.seedSmartReview({ ...d.emptyProgress(), reviewSignIds: ids }, date));
+  store.selectSource({ type: 'review' });
+  for (const id of ids.slice(0, 2)) { store.decide(id, 'learned', date); await store.flush(); }
+  assert.equal(store.getGoals(date).daily.complete, false); assert.equal(store.getGoals(date).daily.total, 4);
+  assert.equal(store.startSmartReview(date), true); await store.flush();
+  for (const id of ids.slice(2)) { store.answerSmartReview(id, 'forgotten', today, date); await store.flush(); }
+  assert.equal(store.getGoals(date).daily.current, 4); assert.equal(store.getGoals(date).daily.total, 4);
+  assert.equal(store.getGoals(date).daily.complete, true); assert.equal(store.getGoals(date).badges.daily, 1);
+});
+test('QA-019: ordinary quiz correct answers also finish the unstarted goal, while wrong answers do not', async () => {
+  const { d, s } = goalsFixture(), date = new Date(), ids = signs.slice(0, 6).map(x => x.id); let disk;
+  const { store } = await smartStore(s.seedSmartReview({ ...d.emptyProgress(), reviewSignIds: ids }, date), async value => { disk = plain(value); });
+  for (const id of ids) { store.recordQuizAnswer(id, false, date); await store.flush(); }
+  assert.equal(store.getGoals(date).daily.complete, false);
+  for (const id of ids) { store.recordQuizAnswer(id, true, date); await store.flush(); }
+  assert.equal(store.getGoals(date).daily.complete, true); assert.equal(store.getGoals(date).badges.daily, 1);
+  const restored = await smartStore(disk.progress); assert.equal(restored.store.getGoals(date).daily.complete, true);
+});
+test('QA-019: a previously stuck saved goal recovers on load, but started sets still require every recall answer', async () => {
+  const { g, d, s } = goalsFixture(), date = new Date(), today = d.localDateKey(date), ids = signs.slice(0, 2).map(x => x.id);
+  let p = s.seedSmartReview({ ...d.emptyProgress(), reviewSignIds: ids }, date); p = g.advanceGoals(p, p, signs, date);
+  for (const id of ids) p = d.applyDecision(p, id, 'learned', date);
+  assert.equal(p.goals.daily.complete, false);
+  const restored = await smartStore(p); assert.equal(restored.store.getGoals(date).daily.complete, true);
+  const { store } = await smartStore(s.seedSmartReview({ ...d.emptyProgress(), reviewSignIds: ids }, date));
+  store.startSmartReview(date); await store.flush();
+  for (const id of ids) { store.recordQuizAnswer(id, true, date); await store.flush(); }
+  assert.equal(store.getSmartReview(date).available, 0); assert.equal(store.getGoals(date).daily.complete, false);
+  assert.equal(store.getGoals(date).daily.total, 2);
+  for (const id of ids) { store.answerSmartReview(id, 'forgotten', today, date); await store.flush(); }
+  assert.equal(store.getGoals(date).daily.complete, true); assert.equal(store.getGoals(date).badges.daily, 1);
 });
 test('daily goals use fewer remaining new signs and rest does not award an unearned badge', () => {
   const { g, d, s } = goalsFixture(), date = reviewDate('2026-10-22');
@@ -554,7 +624,7 @@ test('image errors and stale callbacks never grade or reveal a different questio
   const f = quiz('speed'); const old = f.session.imageToken(); f.session.photoFailed(old); f.tick(5000);
   assert.equal(f.session.getSnapshot().phase, 'loading'); assert.equal(f.session.answer(f.questions[0].target), false);
   f.session.retryPhoto(); f.session.photoReady(old); assert.equal(f.session.getSnapshot().imageReady, false);
-  f.session.photoReady(f.session.imageToken()); assert.equal(f.session.getSnapshot().remaining, 1500); assert.equal(f.recorded.length, 0);
+  f.session.setPhotoVisible(f.session.imageToken(), true); f.session.photoReady(f.session.imageToken()); assert.equal(f.session.getSnapshot().remaining, 1500); assert.equal(f.recorded.length, 0);
 });
 test('a reentrant pause during a timer notification leaves no stale timer', () => {
   const f = quiz('speed'); f.session.photoReady(f.session.imageToken()); f.tick(5000);
@@ -608,9 +678,10 @@ for (const mission of missions) test(`mission ${mission.id} completes its entire
   const f = quiz('speed');
   const questions = f.load('src/features/quiz/QuizDomain.ts').buildQuestions(signs, missions, { type: 'mission', missionId: mission.id });
   f.session.start('speed', { type: 'mission', missionId: mission.id }, questions);
+  f.session.setPhotoVisible(f.session.imageToken(), true);
   f.session.photoReady(f.session.imageToken()); f.tick(5000);
   for (const question of questions) {
-    f.session.photoReady(f.session.imageToken()); f.tick(1500); assert.equal(f.session.getSnapshot().phase, 'occluded');
+    f.session.setPhotoVisible(f.session.imageToken(), true); f.session.photoReady(f.session.imageToken()); f.tick(1500); assert.equal(f.session.getSnapshot().phase, 'occluded');
     assert.equal(f.session.answer(question.target), true); f.tick(1400);
   }
   assert.equal(f.session.getSnapshot().phase, 'complete'); assert.equal(f.session.getSnapshot().score, questions.length * 100); assert.equal(f.recorded.length, mission.signIds.length);
