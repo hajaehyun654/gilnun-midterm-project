@@ -28,7 +28,7 @@ const en = {
   exit: 'Press back again to exit', position: '{current} / {total}',
   storageLoading: 'Restoring your progress…', storageLoadError: 'Your progress could not be restored. Try again to continue.', storageSaving: 'Saving…', storageSaveError: 'Changes have not been saved. Retry before continuing.', storageRecovered: 'Some saved entries were repaired. Your valid progress was preserved.', retry: 'Retry',
   progressSummary: 'Learned: {learned} · Review: {review} · Days in a row: {streak}', learnedAction: 'I know it', reviewAction: 'Review later', undo: 'Undo', restart: 'Study all again', noCards: 'There are no new signs in this list.', reviewPending: 'Signs still needing review: {count}',
-  swipeHint: '← Review later · I know it →', showMeaning: 'Tap to see the meaning', showPhoto: 'Back to the photo', cardFront: 'Photo side', cardBack: 'Meaning side · Scroll for more', aboutPlace: 'What is this place?', visitTips: 'Tips for your visit', beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced', photoLoading: 'Loading photo…',
+  swipeHint: "← I don't know · I know it →", showMeaning: 'Tap to see the meaning', showPhoto: 'Back to the photo', cardFront: 'Photo side', cardBack: 'Meaning side · Scroll for more', aboutPlace: 'What is this place?', visitTips: 'Tips for your visit', beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced', photoLoading: 'Loading photo…',
   restartHint: 'This clears learned marks, their review schedules, today’s smart review set and Undo history. An unfinished daily goal will be reset. Completed goals and earned badges, your review list and its schedules, language and activity dates are kept.', cancel: 'Cancel',
 };
 export type TranslationKey = keyof typeof en;
@@ -57,7 +57,7 @@ export const messages: Record<Language, Messages> = {
     exit: '뒤로가기를 한 번 더 누르면 종료됩니다', position: '{current} / {total}',
     storageLoading: '학습 기록을 불러오고 있어요…', storageLoadError: '학습 기록을 불러오지 못했어요. 다시 시도해 주세요.', storageSaving: '저장하고 있어요…', storageSaveError: '변경 내용을 저장하지 못했어요. 다시 저장한 뒤 계속해 주세요.', storageRecovered: '일부 저장 항목을 복구했어요. 유효한 학습 기록은 유지했어요.', retry: '다시 시도',
     progressSummary: '학습 완료 {learned} · 복습 {review} · 연속 {streak}일', learnedAction: '알아요', reviewAction: '복습', undo: '되돌리기', restart: '전체 다시보기', noCards: '이 목록에서 새로 볼 간판이 없어요.', reviewPending: '복습할 간판이 {count}개 남아 있어요.',
-    swipeHint: '← 복습 · 알아요 →', showMeaning: '터치하여 뜻 확인', showPhoto: '간판 사진으로 돌아가기', cardFront: '간판 사진', cardBack: '뜻과 이용 팁 · 스크롤하여 더 보기', aboutPlace: '어떤 곳인가요?', visitTips: '방문할 때 알아두세요', beginner: '초급', intermediate: '중급', advanced: '고급', photoLoading: '사진을 불러오고 있어요…',
+    swipeHint: '← 몰라요 · 알아요 →', showMeaning: '터치하여 뜻 확인', showPhoto: '간판 사진으로 돌아가기', cardFront: '간판 사진', cardBack: '뜻과 이용 팁 · 스크롤하여 더 보기', aboutPlace: '어떤 곳인가요?', visitTips: '방문할 때 알아두세요', beginner: '초급', intermediate: '중급', advanced: '고급', photoLoading: '사진을 불러오고 있어요…',
     restartHint: '학습 완료 표시와 해당 복습 일정, 오늘의 스마트 복습 묶음, 되돌리기 기록을 초기화해요. 아직 달성하지 않은 일간 목표도 다시 설정해요. 달성한 목표와 받은 배지, 복습 목록과 해당 일정, 언어, 학습 날짜는 유지해요.', cancel: '취소',
   },
   zh: {
@@ -82,7 +82,7 @@ export const messages: Record<Language, Messages> = {
     exit: '再按一次返回键退出', position: '{current} / {total}',
     storageLoading: '正在恢复学习记录…', storageLoadError: '无法恢复学习记录，请重试。', storageSaving: '正在保存…', storageSaveError: '更改尚未保存，请重新保存后继续。', storageRecovered: '已修复部分保存项，并保留有效的学习记录。', retry: '重试',
     progressSummary: '已学 {learned} · 待复习 {review} · 连续 {streak} 天', learnedAction: '我认识', reviewAction: '稍后复习', undo: '撤销', restart: '重新学习全部', noCards: '这个列表中没有新的招牌。', reviewPending: '还有 {count} 个招牌需要复习。',
-    swipeHint: '← 稍后复习 · 我认识 →', showMeaning: '点击查看含义', showPhoto: '返回招牌照片', cardFront: '招牌照片', cardBack: '含义与使用提示 · 滚动查看更多', aboutPlace: '这是什么地方？', visitTips: '到访提示', beginner: '初级', intermediate: '中级', advanced: '高级', photoLoading: '正在加载照片…',
+    swipeHint: '← 不认识 · 我认识 →', showMeaning: '点击查看含义', showPhoto: '返回招牌照片', cardFront: '招牌照片', cardBack: '含义与使用提示 · 滚动查看更多', aboutPlace: '这是什么地方？', visitTips: '到访提示', beginner: '初级', intermediate: '中级', advanced: '高级', photoLoading: '正在加载照片…',
     restartHint: '将清除已学标记及其复习计划、今日智能复习组和撤销记录，并重新设置尚未达成的每日目标。已达成的目标、已获得的徽章、复习列表及其计划、语言和学习日期会保留。', cancel: '取消',
   },
   ja: {
@@ -107,7 +107,7 @@ export const messages: Record<Language, Messages> = {
     exit: 'もう一度戻るを押すと終了します', position: '{current} / {total}',
     storageLoading: '学習記録を読み込んでいます…', storageLoadError: '学習記録を読み込めませんでした。再試行してください。', storageSaving: '保存しています…', storageSaveError: '変更を保存できませんでした。保存を再試行してから続けてください。', storageRecovered: '一部の保存項目を修復し、有効な学習記録を保持しました。', retry: '再試行',
     progressSummary: '学習済み {learned} · 復習 {review} · 連続 {streak} 日', learnedAction: 'わかる', reviewAction: '後で復習', undo: '元に戻す', restart: 'すべて学び直す', noCards: 'このリストに新しい看板はありません。', reviewPending: '復習が必要な看板が {count} 件あります。',
-    swipeHint: '← 後で復習 · わかる →', showMeaning: 'タップして意味を見る', showPhoto: '看板の写真に戻る', cardFront: '看板の写真', cardBack: '意味と利用のヒント · スクロールで続きを読む', aboutPlace: 'どんな場所？', visitTips: '訪問するときのヒント', beginner: '初級', intermediate: '中級', advanced: '上級', photoLoading: '写真を読み込んでいます…',
+    swipeHint: '← わからない · わかる →', showMeaning: 'タップして意味を見る', showPhoto: '看板の写真に戻る', cardFront: '看板の写真', cardBack: '意味と利用のヒント · スクロールで続きを読む', aboutPlace: 'どんな場所？', visitTips: '訪問するときのヒント', beginner: '初級', intermediate: '中級', advanced: '上級', photoLoading: '写真を読み込んでいます…',
     restartHint: '学習済みマークとその復習予定、今日のスマート復習セット、取り消し履歴を消去し、未達成の毎日の目標を設定し直します。達成済みの目標、獲得したバッジ、復習リストとその予定、言語、学習日は保持します。', cancel: 'キャンセル',
   },
 };

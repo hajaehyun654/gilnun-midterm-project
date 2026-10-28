@@ -1,0 +1,142 @@
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-10-23 21:35:05.492
+  package: com.gilnun.app
+    Historical Process Exit for uid=10192
+        ApplicationExitInfo #0:
+          timestamp=2026-10-23 21:48:30.779 pid=1614 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=131MB rss=225MB description=stop com.gilnun.app due to from pid 2519 state=empty trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-10-23 20:29:53.493 pid=18299 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 18455 state=empty trace=null
+        ApplicationExitInfo #2:
+          timestamp=2026-10-23 20:14:04.228 pid=17210 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=127MB rss=226MB description=stop com.gilnun.app due to from pid 18201 state=empty trace=null
+        ApplicationExitInfo #3:
+          timestamp=2026-10-23 11:09:01.995 pid=30723 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=136MB rss=232MB description=stop com.gilnun.app due to from pid 31132 state=empty trace=null
+        ApplicationExitInfo #4:
+          timestamp=2026-10-23 10:34:22.012 pid=29389 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 30588 state=empty trace=null
+        ApplicationExitInfo #5:
+          timestamp=2026-10-23 04:27:32.842 pid=25775 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=236MB rss=341MB description=stop com.gilnun.app due to from pid 26003 state=empty trace=null
+        ApplicationExitInfo #6:
+          timestamp=2026-10-23 04:18:03.378 pid=25240 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=256MB rss=361MB description=stop com.gilnun.app due to installPackageLI state=empty trace=null
+        ApplicationExitInfo #7:
+          timestamp=2026-10-23 03:27:26.868 pid=24374 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=135MB rss=232MB description=stop com.gilnun.app due to installPackageLI state=empty trace=null
+        ApplicationExitInfo #8:
+          timestamp=2026-10-22 13:42:07.596 pid=22987 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=160MB rss=261MB description=stop com.gilnun.app due to installPackageLI state=empty trace=null
+        ApplicationExitInfo #9:
+          timestamp=2026-10-22 10:29:27.627 pid=22006 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 22847 state=empty trace=null
+        ApplicationExitInfo #10:
+          timestamp=2026-10-21 15:29:34.212 pid=13863 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 14095 state=empty trace=null
+        ApplicationExitInfo #11:
+          timestamp=2026-10-21 15:20:52.262 pid=13715 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 13835 state=empty trace=null
+        ApplicationExitInfo #12:
+          timestamp=2026-10-21 15:20:42.348 pid=12590 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=132MB rss=209MB description=stop com.gilnun.app due to from pid 13695 state=empty trace=null
+        ApplicationExitInfo #13:
+          timestamp=2026-10-21 15:17:57.634 pid=11121 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=183MB rss=286MB description=stop com.gilnun.app due to from pid 12573 state=empty trace=null
+        ApplicationExitInfo #14:
+          timestamp=2026-10-21 15:14:18.661 pid=10638 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=127MB rss=226MB description=stop com.gilnun.app due to from pid 11101 state=empty trace=null
+        ApplicationExitInfo #15:
+          timestamp=2026-10-21 15:12:30.922 pid=10506 realUid=10192 packageUid=10192 definingUid=10192 user=0
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 10622 state=empty trace=null
+    Historical Process Exit for uid=1010192
+        ApplicationExitInfo #0:
+          timestamp=2026-10-21 15:07:34.130 pid=26796 realUid=1010192 packageUid=1010192 definingUid=1010192 user=10
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=400 pss=235MB rss=133MB description=stop com.gilnun.app due to from pid 9491 state=empty trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-10-21 12:58:53.806 pid=6568 realUid=1010192 packageUid=1010192 definingUid=1010192 user=10
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=271MB rss=351MB description=stop com.gilnun.app due to from pid 26781 state=empty trace=null
+    Historical Process Exit for uid=1510192
+        ApplicationExitInfo #0:
+          timestamp=2026-10-23 21:58:56.185 pid=12861 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=5 (APP CRASH(NATIVE)) subreason=0 (UNKNOWN) status=11
+          importance=100 pss=0.00 rss=0.00 description=crash state=empty trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-10-23 21:58:50.574 pid=12773 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 12845 state=empty trace=null
+        ApplicationExitInfo #2:
+          timestamp=2026-10-23 21:58:37.751 pid=12661 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 12746 state=empty trace=null
+        ApplicationExitInfo #3:
+          timestamp=2026-10-23 21:58:27.511 pid=12590 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 12644 state=empty trace=null
+        ApplicationExitInfo #4:
+          timestamp=2026-10-23 21:58:17.320 pid=12506 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 12574 state=empty trace=null
+        ApplicationExitInfo #5:
+          timestamp=2026-10-23 21:58:06.918 pid=12385 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 12485 state=empty trace=null
+        ApplicationExitInfo #6:
+          timestamp=2026-10-23 21:57:56.850 pid=12261 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 12369 state=empty trace=null
+        ApplicationExitInfo #7:
+          timestamp=2026-10-23 21:57:44.823 pid=11947 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 12230 state=empty trace=null
+        ApplicationExitInfo #8:
+          timestamp=2026-10-23 21:57:21.885 pid=11775 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 11905 state=empty trace=null
+        ApplicationExitInfo #9:
+          timestamp=2026-10-23 21:57:09.150 pid=11634 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 11745 state=empty trace=null
+        ApplicationExitInfo #10:
+          timestamp=2026-10-23 21:56:55.374 pid=11443 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=53MB rss=115MB description=stop com.gilnun.app due to from pid 11613 state=empty trace=null
+        ApplicationExitInfo #11:
+          timestamp=2026-10-23 21:56:39.203 pid=11310 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 11428 state=empty trace=null
+        ApplicationExitInfo #12:
+          timestamp=2026-10-23 21:56:24.589 pid=11197 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 11293 state=empty trace=null
+        ApplicationExitInfo #13:
+          timestamp=2026-10-23 21:56:11.750 pid=11059 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 11172 state=empty trace=null
+        ApplicationExitInfo #14:
+          timestamp=2026-10-23 21:55:57.534 pid=10807 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.gilnun.app due to from pid 11041 state=empty trace=null
+        ApplicationExitInfo #15:
+          timestamp=2026-10-23 21:55:43.023 pid=10378 realUid=1510192 packageUid=1510192 definingUid=1510192 user=15
+          process=com.gilnun.app reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=124MB rss=221MB description=stop com.gilnun.app due to from pid 10788 state=empty trace=null

@@ -1,0 +1,14 @@
+{
+  "engine": "Hermes",
+  "upstreamVersion": "250829098.0.17",
+  "mavenVersion": "250829098.0.17-gilnun-serial-7ad39a61f186",
+  "stackExecutor": "SerialExecutor",
+  "manifestSha256": "92c64f48f3169b81b4f3b96897fd4520cb300c080ff30fc8159d093b11e70a24",
+  "variant": "release",
+  "libraries": {
+    "arm64-v8a": "38e9d6b118d8dfff0c0eae02fa386769943d97c4aee606f24520887b3f947c39",
+    "armeabi-v7a": "3fcff8714dfd22fa9ccadd571fa077f21fb29cb99cc4034d8b85e983f80ccce9",
+    "x86": "93a812d18db21355a9d41afb8cea7918bac4c12fa4ad7867163ac549cb228792",
+    "x86_64": "a66b55addf0a0d683c52fb9eccdfb62bb7ad3e8d3a64c4bf588255a3b04edc6b"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "date": "2026-10-23",
+  "tool": "built-in image_gen",
+  "activated": true,
+  "items": [
+    {
+      "id": "res_022",
+      "mode": "edit",
+      "previousImageSha256": "9517ea50b18e58c1655ef0ce6eb64eae38691658d718f92f9ad73b92528ae1b0",
+      "previousMasterSha256": "226a75868c00ea98b9f32deaa89df2af57ef2da2a7712023912d10064ae4a49c",
+      "status": "reviewed",
+      "generatedPath": "디자인/간판_정합성보완_2026-10-23/sources/res_022.png",
+      "generatedSha256": "57855e4d3c63f4c5d4d310db854aed87093bad736536c846b083743cb244535e",
+      "reviewNote": "미용실 잔여 문구를 백반 전문으로 교체. 주 간판·세 기둥의 업종 일치 확인.",
+      "activeSha256": "825b8cb4b6cb3764a2e85200c0c315a9decc8ddda917d44e4f5eb6d8220b44b3"
+    },
+    {
+      "id": "eme_016",
+      "mode": "edit",
+      "previousImageSha256": "37876cb61e8d681f975eab507408262365a3efd55548014344a2969e38467801",
+      "previousMasterSha256": "f0c309fdbff2c1b517de4fc03e87fd8c067e72f8353b132ecdbaa440dc09d86b",
+      "status": "reviewed",
+      "generatedPath": "디자인/간판_정합성보완_2026-10-23/sources/eme_016.png",
+      "generatedSha256": "64ef9159c89fbe300c9b3d87446ef7430f8f2ee10ee65ab2f1480c2071b36d63",
+      "reviewNote": "LeShop 표기를 모두 제거하고 소아청소년과·진료 안내가 보이는 병원 출입구로 보완.",
+      "activeSha256": "474515b535e2d955b308fcd0237fe5bced7fda30f5f308c99438daa3e9968486"
+    },
+    {
+      "id": "eme_027",
+      "mode": "edit",
+      "previousImageSha256": "02877bc7bd1dc0f9b9a2977349bc489b7cb5ac8b884612d37768a8952d825cca",
+      "previousMasterSha256": "9417cb7f98c494245b76ec0d0ca8aa0bebde7b0d053378135c8af3dffb561f36",
+      "status": "reviewed",
+      "generatedPath": "디자인/간판_정합성보완_2026-10-23/sources/eme_027.png",
+      "generatedSha256": "bcf61bc1b3a7490ca2bcff3912d47e421d135754ab3c40ecd6d60c087186edd7",
+      "reviewNote": "오른쪽 방향을 유지한 초록 화살표, 비상구 글자와 피난 그림 색상 일치 확인.",
+      "activeSha256": "6f39a59ce6d5737ebd42b78d90ae0f770713b59f451e4cbb695d0f59f5a5e8a7"
+    },
+    {
+      "id": "eme_028",
+      "mode": "edit",
+      "previousImageSha256": "cc7bba315a7801992b275c21fa6685a7a1c9c59ba476e9e968c8278559cbcfda",
+      "previousMasterSha256": "389c389b38e142f2d1a13cb2dfd734b7d5b91ee8a5223f60043677d16a31da6d",
+      "status": "reviewed",
+      "generatedPath": "디자인/간판_정합성보완_2026-10-23/sources/eme_028.png",
+      "generatedSha256": "245d089a102fc4c5efcbb17fac55578e2a7488708e76ed9b3d089628daea7251",
+      "reviewNote": "보관함 안의 AED 장비·운반 손잡이·표시가 명확히 보이며 자동심장충격기 문구 일치 확인.",
+      "activeSha256": "90900bf943c4c453865e4e3fc63a54bc005fd79f4e615292850d3f3e12cd5410"
+    },
+    {
+      "id": "shp_031",
+      "mode": "generate",
+      "previousImageSha256": "26ca77bcbb1ac233d75aeac3a8ae2b9293ca9242c3f4ee9d53e251a722d10acb",
+      "previousMasterSha256": "b6141173c88dbf3d8b065bdbb2c3c2e7f7fac4d084b94d2e459e4e2fc50366d9",
+      "status": "reviewed",
+      "generatedPath": "디자인/간판_정합성보완_2026-10-23/sources/shp_031.png",
+      "generatedSha256": "faa54e9b873ed7bc1554b5261a7a905c87ec7a9655134cf105931c8d66afdef8",
+      "reviewNote": "IKEA 잔여 간판 없이 패션 매장 진열과 아울렛 대형 간판이 보이는 새 외관 확인.",
+      "activeSha256": "9455f64df6605c70b4f8d8a63f79a682b4e23488bb9e17c582f52218fc913441"
+    },
+    {
+      "id": "lei_022",
+      "mode": "generate",
+      "previousImageSha256": "ef60c28c616016e3ead282a9377a6bbc98fce1634a10750fd77eff1fef4ec0f5",
+      "previousMasterSha256": "a70bb1eb7c653e19957a0465b7cb69bca563aa2346d736d2685af58ba574227e",
+      "status": "reviewed",
+      "generatedPath": "디자인/간판_정합성보완_2026-10-23/sources/lei_022.png",
+      "generatedSha256": "b6f55da7a1352e9e69dfeb31870f6c07b1aef5c07df221bf11879477a60c7f1e",
+      "reviewNote": "도로변 고정 표지·대기 쉼터·버스 맥락 일치. 버스정류장 글자와 101·202만 남긴 간결한 노선판 확인.",
+      "activeSha256": "b6a2e0f33408d43a789838898d117d04ab140e3d972f2004acf7b5e4052030d2"
+    },
+    {
+      "id": "shp_008",
+      "mode": "generate",
+      "previousImageSha256": "9c10825d1405f041c4803dfa7d6e6d4758912228b6da539bfc83b7e2d773b2cc",
+      "previousMasterSha256": "7dd80c154a0bd9da3256afbcea4f2985f0e6618ea65ebf1b09268a92b0f0a90e",
+      "status": "reviewed",
+      "generatedPath": "디자인/간판_정합성보완_2026-10-23/sources/shp_008.png",
+      "generatedSha256": "77e53ab0a2db1856e30fc596d2f1cc9bba1b666859cce01c844e8ed33d75ffd0",
+      "reviewNote": "대형 건물·넓은 출입구·카트·식품 매대가 함께 보여 대형마트 설명과 일치.",
+      "activeSha256": "4c457176ae96b0d2f81668bce4890c91724acc1576dd29065c3dbc12cc9d7526"
+    },
+    {
+      "id": "shp_035",
+      "mode": "generate",
+      "previousImageSha256": "8a5a766966bb3db272a300ee3bf9d87f27d77ff819b0b491b95203ca3978c115",
+      "previousMasterSha256": "3b64f365fe4804fce33da1422fd6cb1cdc727f3927cb16a1fcc57079fbb3b330",
+      "status": "reviewed",
+      "generatedPath": "디자인/간판_정합성보완_2026-10-23/sources/shp_035.png",
+      "generatedSha256": "f5e776a110a1dfcf69789336218ecee20d17e6106f78251d0ada74563d154ebf",
+      "reviewNote": "서로 다른 두 장소를 흰 경계로 분리. 왼쪽 흡연부스·흡연 가능, 오른쪽 금연구역·흡연 금지의 글자와 아이콘 의미 일치.",
+      "activeSha256": "d5684c72f41a4770b6ed057458a378c50344dbdad4c48937c4812496545d8fac"
+    },
+    {
+      "id": "lei_006",
+      "mode": "edit",
+      "previousImageSha256": "cea3333f9a4d07a4e9300aa1d6d6d8dea48f55acac3c1941023e41778be09db5",
+      "previousMasterSha256": "64b5896e08632ef89e8b2247a8bc63c02dd1fabccd772b6aefe0fcb771fdbd08",
+      "status": "reviewed",
+      "generatedPath": "디자인/간판_정합성보완_2026-10-23/sources/lei_006.png",
+      "generatedSha256": "e4fd64bc044a09c1235b8fdce6b18a599bf2d9a63cd62b8db7916cb1759ddef1",
+      "reviewNote": "보드게임카페 글자와 주사위·게임 말이 크게 보이는 가까운 구도로 가독성 보완.",
+      "activeSha256": "d1e2a676d374a82f6a5df0efcb5ad225cb0089c4979ecc7980c87394376d8ee2"
+    },
+    {
+      "id": "lei_017",
+      "mode": "edit",
+      "previousImageSha256": "1f369edbe5f9e19b7eab9999e7ea2f0164b2979c9451281e4a1ead89286b6495",
+      "previousMasterSha256": "5a77cdc453dc6c6bae83f6ae3e01be802e1f3d412472ed88d4464768b73415c7",
+      "status": "reviewed",
+      "generatedPath": "디자인/간판_정합성보완_2026-10-23/sources/lei_017.png",
+      "generatedSha256": "0ca1314dd652c0446316930323691b6d928aa967e1b3e1a20fc70acf1e3fa434",
+      "reviewNote": "고속버스터미널 간판·버스 그림 확대, 실제 버스와 출입구 맥락 확인.",
+      "activeSha256": "c60611b07b25bff16a43995602bd3c2ea36a5f85a89d65d00f2a894da2c420b3"
+    },
+    {
+      "id": "lei_021",
+      "mode": "edit",
+      "previousImageSha256": "25e92b447f0a2c67eac79df56740d76043215c30f65eb9498f0db1ba3cf150f3",
+      "previousMasterSha256": "d70ed1e22e75daf9504e17fabbca90fc9ea982f23f74ebec481f6a1f3336696c",
+      "status": "reviewed",
+      "generatedPath": "디자인/간판_정합성보완_2026-10-23/sources/lei_021.png",
+      "generatedSha256": "90658b16cd3b302d9111b2161e2f7008dd6d96b2f9a494c0cc04165a1e60dcb8",
+      "reviewNote": "물품보관함 주 문구 확대. 안내 문구를 정확한 네 줄로 단순화하고 임의 요금·전화번호·깨진 작은 글자 제거.",
+      "activeSha256": "e0d13c23e43952775143f6c5afb6d89e24ab1ac1d368df0e5123ffbef7d402dc"
+    },
+    {
+      "id": "shp_025",
+      "mode": "edit",
+      "previousImageSha256": "46896be7e3cb7b4a1ea4c9fb02261fb00a56c85c529bb96bedf04509f646e63c",
+      "previousMasterSha256": "f44b91c17ef82f21c48646ed3d3f72bcb250599f110fa0690e700dcffa80a31d",
+      "status": "reviewed",
+      "generatedPath": "디자인/간판_정합성보완_2026-10-23/sources/shp_025.png",
+      "generatedSha256": "9c2d43fb6c4101fc1e0f4f3d04711c12d13d42d56f7669e030c6b07f40eb80e1",
+      "reviewNote": "공인중개사사무소 간판과 매매·임대 안내 중심 구도. 다른 업체명·전선 정리.",
+      "activeSha256": "b1f183be0214f94838255f02228a850ff46b1b775de39bfd9ee13c93abb5df99"
+    },
+    {
+      "id": "shp_032",
+      "mode": "generate",
+      "previousImageSha256": "78c193485b5d92cc889636e52481cce7a00e83a898fc3a273cbd2667fc5a4765",
+      "previousMasterSha256": "c877084771c84db61d410c5e1b2269792ad23ab8319efd4be18e072dfaf43749",
+      "status": "reviewed",
+      "generatedPath": "디자인/간판_정합성보완_2026-10-23/sources/shp_032.png",
+      "generatedSha256": "58b3229ec05213c188dbb00f305c28a10cd170a1691db91dd06b820a901012c7",
+      "reviewNote": "지하상가 간판과 내려가는 출입구·점포 통로가 연결되는 새 장면 확인.",
+      "activeSha256": "34d491a223465092202ffad6dab32147cca4c69f76a53c6b12e0f59c71c4f49b"
+    },
+    {
+      "id": "res_010",
+      "mode": "generate",
+      "previousImageSha256": "e1f8dc7740f7eaac44daeba000ad524312b3066aa69d87d8b57a8d447ac1c883",
+      "previousMasterSha256": "49dbe58052da5713da40d1409a28c34ee4a4198e2541eef02a9e146859d1e270",
+      "status": "reviewed",
+      "generatedPath": "디자인/간판_정합성보완_2026-10-23/sources/res_010.png",
+      "generatedSha256": "22a72cd9d9686cfb37c834cde9120be9fae97aca52c10e7a77e4a951af7a5c63",
+      "reviewNote": "기존 사진을 편집하지 않은 새 생성 외관. 한우·숯불갈비 간판·구이 아이콘·식당 내부 일치, 기관 로고 없음.",
+      "activeSha256": "1f54c8dc652ba0ed5f9194b9a77a8528c498c5869a520f029de53c4c9c8ffc27"
+    }
+  ]
+}

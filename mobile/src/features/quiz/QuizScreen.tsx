@@ -14,6 +14,7 @@ import { categories } from '../../core/model/SignItem';
 import { useAndroidBack } from '../../core/navigation/BackActions';
 import { StorageStatus, useLearning } from '../../core/progress/LearningBootstrap';
 import { colors } from '../../core/ui/theme';
+import { SignImageNotice } from '../../core/ui/SignImageNotice';
 import { LearningAction, learningStyles as common } from '../shared/LearningComponents';
 import { canStartQuiz, changeQuizDifficulty, changeQuizMode, quizSession, startQuiz } from './QuizRuntime';
 import { ExposureGauge } from './ExposureGauge';
@@ -85,6 +86,7 @@ export function QuizScreen({ route, navigation }: BottomTabScreenProps<RootTabPa
           {state.imageError && <Text style={common.body} accessibilityRole="alert">{t('quizPhotoError')}</Text>}
         </View>
         <Text style={common.heading} accessibilityRole="header">{t('quizPrompt')}</Text>
+        <SignImageNotice sign={target} />
         {state.imageError && <LearningAction title={t('quizRetryPhoto')} disabled={!enabled} onPress={quizSession.retryPhoto} />}
         {state.phase === 'exposure' && <>
           <Text style={common.body}>{t('quizExposure', { seconds: (state.remaining / 1000).toFixed(1) })}</Text>

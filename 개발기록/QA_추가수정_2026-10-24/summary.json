@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-24",
+  "closedIssues": [
+    "QA-020",
+    "QA-021",
+    "QA-022~047"
+  ],
+  "openIssues": [
+    "QA-048"
+  ],
+  "localizedGroups": 26,
+  "localizedFields": 61,
+  "affectedSigns": 42,
+  "detailLanguageCombinations": 58,
+  "automatedAppTests": 105,
+  "contentRegressionTests": 12,
+  "nativeStudyChecks": 80,
+  "artifact": {
+    "sha256": "d2f7863e6801b7c8c020530c20090cef5878de7294c99cb8e5742a90020c3101",
+    "sourceMapMatchingFiles": 52,
+    "bytes": 160386387
+  },
+  "owner": {
+    "learned": 46,
+    "review": 6,
+    "databaseUnchanged": true,
+    "sha256": "a7a82e4a391cf1040a7bcb453880e3cb94674500d629b6706f7da914ed00ee94"
+  },
+  "restartComparison": {
+    "before": 12,
+    "after": 12,
+    "newCrashBufferEntries": false
+  },
+  "limits": [
+    "No full 600-screen rerun",
+    "No native-speaker certification",
+    "No all-150-audio listening acceptance",
+    "No physical ARM64/Galaxy or live TalkBack run"
+  ]
+}

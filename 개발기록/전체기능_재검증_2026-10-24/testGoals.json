@@ -1,0 +1,18 @@
+[
+  {
+    "case": "daily-five",
+    "learned": 5,
+    "review": 0,
+    "pass": true
+  },
+  {
+    "case": "Daily new five completed",
+    "pass": true,
+    "at": 1792851941689
+  },
+  {
+    "case": "Weekly three distinct days completed",
+    "pass": true,
+    "at": 1792851943111
+  }
+]

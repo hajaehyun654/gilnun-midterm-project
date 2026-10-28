@@ -1,0 +1,30 @@
+[
+  {
+    "case": "before-reset",
+    "learned": 1,
+    "review": 1,
+    "pass": true
+  },
+  {
+    "case": "cancel-reset",
+    "learned": 1,
+    "review": 1,
+    "pass": true
+  },
+  {
+    "case": "Reset cancellation preserves progress",
+    "pass": true,
+    "at": 1792852065611
+  },
+  {
+    "case": "confirmed-reset",
+    "learned": 0,
+    "review": 1,
+    "pass": true
+  },
+  {
+    "case": "Reset clears learned and keeps review",
+    "pass": true,
+    "at": 1792852067918
+  }
+]

@@ -1,0 +1,1866 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-22",
+  "reviewer": "Codex editorial first pass",
+  "reviewScope": "150개 텍스트의 4개 언어 편집 검토 및 150장 연락판 1차 육안 검토. 사진 의미/가독성의 최종 수용 판정이 아님. 2026-10-19 후속: 사용자 허용으로 사진 보완 4건을 원본 SVG 기반 학습용 예시로 교체. 2026-10-22 후속: QA-002~009·011·014·015 재현 후 문구 교정, 로마자 150개 재검토(37개 수정). 브랜드 표기는 유지하고 일반 업종의 영어 번역은 한국어 읽기 표기로 교정. 2026-10-22 이미지 전면 교체: 150개 합성 간판의 주 문구·대상·색상 육안 검토. 기존 원본은 보관 폴더로 분리.",
+  "nativeSpeakerReview": "pending",
+  "audioListeningReview": "pending",
+  "items": [
+    {
+      "signId": "res_001",
+      "recordSha256": "e786e9cd827bc6d323fdd18ab4be0dbe230e050c081bd1fed473f8ca26f48ee1",
+      "imageSha256": "b74ffbbc4b8e9c2f1fd683c87a99a5f149326abd0b44fe6b36c5ac1319f36f3d",
+      "changedFields": [
+        "summary",
+        "description",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글, 업종, 원본 배경과 조화되는 색상 및 배치 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_002",
+      "recordSha256": "5d1925eab6e1fc8abbe740f6e175727133c4c0d83b43354b9f419194003e9ed2",
+      "imageSha256": "d74a584738961b82dccad1977ad76f011ec1da0a2a701ac47ca88a24d755fcde",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 앞서 제작하고 사용자가 선택한 합성 시안. 주 간판의 한글과 업종 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_003",
+      "recordSha256": "e85271d6aaf36e33cc0ec3c00103db399dfe1dbec362c59e27675507eb69b23a",
+      "imageSha256": "c3b4b677e950c9735e81021430b66aaa7a88a7f61f98e83add58a2652d1ef218",
+      "changedFields": [
+        "summary",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글, 업종, 원본 배경과 조화되는 색상 및 배치 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_004",
+      "recordSha256": "9278d3a568e47f80dc1055c31657e9f661af2e58f396e7d4c0c7fde85ad0eaeb",
+      "imageSha256": "e277afcd31e9e3ddf6b9e803be4d97e609a6f00a1564ddb2c6e83b2876c119ee",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글, 업종, 원본 배경과 조화되는 색상 및 배치 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_005",
+      "recordSha256": "6b9057cdaf61fb69d3a5bc762f74c43dd10cbf9f5f27d7095a7b871dba480e3b",
+      "imageSha256": "851b8056c32bbbb45826c28bcde85b24cf60e3a2bed3da81f8556c72af048fea",
+      "changedFields": [
+        "pronunciationRoman",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글, 업종, 원본 배경과 조화되는 색상 및 배치 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_001",
+      "recordSha256": "dc17050ff7a7a1f40b700e660ae3ffb3f92dd027f94a9261a3b7e22f62e56f14",
+      "imageSha256": "f971573f86d74acc9cdeda9894ff52f80e019b3e6d5a49d7aab59e984bad923d",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 앞서 제작하고 사용자가 선택한 합성 시안. 주 간판의 한글과 업종 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_002",
+      "recordSha256": "5e06eb05adff566e6eb944cb3b5f3c74d78bf56eef974116520890d9c18d4455",
+      "imageSha256": "1662f6720b5159a45f27bcfacf3168156801a6f1e826351efa8503f4ff929950",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글, 업종, 원본 배경과 조화되는 색상 및 배치 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_003",
+      "recordSha256": "051364edc69c5be38e9b2bca68236893769153b35df480a2a75c7435fa0ef387",
+      "imageSha256": "9b7b99a312cccaef8b4d7b649760994b0c5bf9d2e51210a2720f7349adc49f31",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글, 업종, 원본 배경과 조화되는 색상 및 배치 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_001",
+      "recordSha256": "a52d548aad0dea4e826424978c06a8b41ccb2ed7b140ac3f4f538c9e3d9fdbfc",
+      "imageSha256": "f8dc0e920246d2237b84a447ccc3d635a4bb22ddf927b7401c7c63e9ad7da612",
+      "changedFields": [
+        "pronunciationRoman",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 앞서 제작하고 사용자가 선택한 합성 시안. 주 간판의 한글과 업종 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_002",
+      "recordSha256": "52d48e441876954943dd0b0846eaedeacb331aaf06cfddbf0dca7460e7a4449b",
+      "imageSha256": "70cfe98a66173ef58d803a9aaf2b90e442a30a0b2a9b3cb0a37a5243558e36cd",
+      "changedFields": [
+        "summary",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글, 업종, 원본 배경과 조화되는 색상 및 배치 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_003",
+      "recordSha256": "4125a3a83465b2c3d8075df5957692f6ecf220073eb0eebf280737d4297160f9",
+      "imageSha256": "b2503f4c425a01566869aeb5816f6dbd9eabc10dedf9b1018b3bf5f089bf1624",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글, 업종, 원본 배경과 조화되는 색상 및 배치 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_001",
+      "recordSha256": "e7df52f814a5275012a70de93bcdb28d3fe271ef6c5269fa28ba2b7d8f203059",
+      "imageSha256": "add00e58fdeb1ce7938d2cfc41035549590a64611286750c87fa9b57ad4280c1",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글, 업종, 원본 배경과 조화되는 색상 및 배치 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_002",
+      "recordSha256": "797a7f87d6fcf840f3b881745a762d9320d321aa1ea81507ea519d982f7502b0",
+      "imageSha256": "e016bcce1fee1c092748c985ecefe9ab1a9cf16cf663eb3dc0903f264c73050c",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글, 업종, 원본 배경과 조화되는 색상 및 배치 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_003",
+      "recordSha256": "4b4c1df7f0bf3f3a3e5988f2d34b3170bd8435d81d23c087a051864498b4c831",
+      "imageSha256": "18af1f81a77ac2ceedba95161ba817b9d72462f7b9ec0b5c60cac2cb512136a6",
+      "changedFields": [
+        "description",
+        "visitTips",
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_004",
+      "recordSha256": "4777109501beb7b6a46120671bd096fd6ac73568d7e616e72a431c4001340327",
+      "imageSha256": "102937fb5276017ecee45b316a9e7fa540afa64513cb4ea8d81101bf2d260856",
+      "changedFields": [
+        "summary",
+        "description",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_006",
+      "recordSha256": "7036fcb25368d54fd389f19b34fd726bd5495556fab4d21104fcdf0ca307518f",
+      "imageSha256": "5bbf070b74c04217635ff6c9bdd475119e3bda15feb0a0399b8aac10eab58aef",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_007",
+      "recordSha256": "36daa3ac6da9da2a6679c9c6094e12b344c9a53e588d1995bdcec38ddff13904",
+      "imageSha256": "72ff6910a08daa042dc104df7698334c2df3bace9fc96dc8fb141e37b379245a",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 메가 MGC 커피 글자와 노란 매장 색상 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_008",
+      "recordSha256": "06d1024814a5e36376ca3d215505a6091d948ff3cdf38be8594021d7729cdb18",
+      "imageSha256": "547b69ca5cde005fe5e6eecfa9e9d1ff2684b3fb668b142327a200924b5d855f",
+      "changedFields": [
+        "description",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_009",
+      "recordSha256": "452184891ae86a3e23524ad5dd1760412a234175b39c8bf354c826f8a0df447b",
+      "imageSha256": "1cb1f8de971d0e61b27acfd6af799b231dfcdbc589a3cd9c2a2e6fd9ea72bdfa",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_010",
+      "recordSha256": "7bacbed330258d5f676e5f7ddaff381084dca83777ca43af48d0ae5bac30bdde",
+      "imageSha256": "e1f8dc7740f7eaac44daeba000ad524312b3066aa69d87d8b57a8d447ac1c883",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_011",
+      "recordSha256": "444db1d10bd9e0818031dcaf0675d6808cd5b664c9e5396358d67a1739f14c27",
+      "imageSha256": "f68961f679d3108c51c83cfe9145d401bee01826023eb0983f971a121cf75dd7",
+      "changedFields": [
+        "pronunciationRoman",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_012",
+      "recordSha256": "5b46d21d7fcbece5d29077d6693b7e161b673ce5903fd8421c9d6c590feeaad2",
+      "imageSha256": "9366f119ec051731b1d068425a7128a91e86ccb92dec31b6c7710fc85caff404",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_013",
+      "recordSha256": "c5d9ca31120c338c2f477683d2f4b480706cf6709706f373e642ada399be6fe2",
+      "imageSha256": "d521b8fcd0baa3de9fdaf5805ce6d5e9380405de1b603e8d61ef900b6d671843",
+      "changedFields": [
+        "visitTips",
+        "summary",
+        "description",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_014",
+      "recordSha256": "377fb0dd3c979d241b8fc4202c3216d5a393e589b800c6e95173ff05f555704c",
+      "imageSha256": "bf651bd3590cffbe4757cfc22e03a56cfe8162400afbd5e47167f102b3088993",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_015",
+      "recordSha256": "07b2e429dd4d9c17e1773d9a82b17b3260093e86bd59ef2577b0b6836c667846",
+      "imageSha256": "00983557f7bd0130944efdd13e1938fe3391163d9f077e7f2b2cf054efb09e03",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_016",
+      "recordSha256": "33695003555128688909fa77d03cb311e4d65730a41c965cabd66b75bdf4f50a",
+      "imageSha256": "0f2867fadc44ef18f96c567c9b613bdb0d1ac9cf3275a7e9861773833040b729",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_017",
+      "recordSha256": "ca80d7996a10022ef15ac1b2456cab228ae6f003fac524713152dffb0bfbfb64",
+      "imageSha256": "f2e30bd28e2d552f9601acecf3bf32380440a38e6285fc3dcf05bc6cfc3ed74f",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_018",
+      "recordSha256": "a7de57927a6472eb6ad5b74ed31af73e51a5cf9f2dfd2f09b83be7679e5ca332",
+      "imageSha256": "3daae5d18a3fb8a1a9a43b9c2732f69b6ef98730f6a8695e33de54aadb4ac450",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_004",
+      "recordSha256": "334f55cbc184d80b5471c5cb262a163f4dc742cc00484237214b33e56d89f86c",
+      "imageSha256": "d712376ff400d515a6ca766ac5d3cb23547833a9d635467858e0e97e8f7d2e4e",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 치과 한글과 기존 건물 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_005",
+      "recordSha256": "b76d4756b9989dd30161d0de2659556eac4cd7224544d68ac2e670830c006caf",
+      "imageSha256": "93da6f4035b8847a1ebc2bd250c69158cdc2400817e31997fb3ccad5e7943b77",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 이비인후과 한글과 남색 간판 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_006",
+      "recordSha256": "80b3d56d4c3ad66f8588e6ef07559cef0d92fa61309b72d0615ff7c8cb4ff584",
+      "imageSha256": "17db2e16c9c2c1dca0db7488eb786e9765958e54d1ee3f1dd53f6e0117927081",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글·업종·색상·사진 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_007",
+      "recordSha256": "889c048b5f21d3f3b575ac7b701f50b7d5728d99a80253b5129a0f781ed43be3",
+      "imageSha256": "020da4e4808eee2fb9921f949f2acbb26a0078bdcdcfa1c0b6621a98951dc5c2",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 정형외과 한글과 남색·노랑 표지 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_008",
+      "recordSha256": "4da219f943369f0b3f98ee308d5e01896e33f6e0f521eef8d95cdda917e0e38a",
+      "imageSha256": "7219dd6dd3103d03310578a325023277a30c8e9709f50913638e64d950304045",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 피부과 한글과 밝은 청록·흰색 간판 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_009",
+      "recordSha256": "683de6a331354d4a5310bbcd30dabf90fa62a023be610df66132d28aee532f12",
+      "imageSha256": "d35f09b7cea7c84846cbbd25f5e686d4389ce8bb1f70e3e0624fb0a695dbc29a",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_010",
+      "recordSha256": "dff022cc98bc085aae7cb8c1d98816aaadb77b2b24c401f7c53d36945f1e38ef",
+      "imageSha256": "a0b433f21d7a8a26916b27247197e8350f02a3816ac936e9dafe78882c2bcdc1",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_004",
+      "recordSha256": "53418fe277194d32c7fb901200a9a9062c483bbe1a60a28cc72e82b8adf0094d",
+      "imageSha256": "49a7ab8b82df87d965c595e02f800bff179c1ff5548ab5759b062b3f680754f5",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_005",
+      "recordSha256": "9f824ea4bbad397c4f071917ef31b5480e9cde7170d91565580f5439a27ad3c4",
+      "imageSha256": "cd0a0258736fb81f3e42dd2f53c3fd244dc85b40a5849d76e1bede49cbf271e1",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_006",
+      "recordSha256": "0c627921ea1a905017e5e50013c520aeedd666ea5df34197f35c3145a511281a",
+      "imageSha256": "af5e8994d8f4ad084c832affb30ae9c648f1d4df93caaa1c508bd4e2700c4b33",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_007",
+      "recordSha256": "b43888206bf8dda1b59f1148dc469dea8775314a5e128260504ad3fcdde324e1",
+      "imageSha256": "4eee3ab2e02f49120b08029aa26b8fdbcb1299e029f87dc39c3d89dffa1f24cf",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_008",
+      "recordSha256": "29957315811bb5418c20c592ad92a3a7013ce34c66e832b128d5c60a8c2a73c4",
+      "imageSha256": "9c10825d1405f041c4803dfa7d6e6d4758912228b6da539bfc83b7e2d773b2cc",
+      "changedFields": [
+        "visitTips",
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 대형마트 한글과 초록·파랑 매장 색상 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_009",
+      "recordSha256": "44cd267a972c5e84354ca90313545b83de69066ec1c46858c5b7863fe1929c4b",
+      "imageSha256": "1217979c73293e0debc9d7b90685499ca71b73c5c44bd0fbf81446265bd0a8e3",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 앞서 제작하고 사용자가 선택한 합성 시안. 주 간판의 한글과 업종 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_010",
+      "recordSha256": "3daf97e659d23a01a5426736a030c1457acb41060053bed1874bfe38e359bd60",
+      "imageSha256": "cb2376025b8894813ad7c8a0d919bdada87bd2143f66a4b588b4241f6308ae35",
+      "changedFields": [
+        "summary",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 백화점 간판과 건물 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_011",
+      "recordSha256": "19831ca864b5da50edac7cec754d9906118b83d8b1217679fddd26d7a6bd0732",
+      "imageSha256": "4c209e9e063c007f747d196e64c146c239ae9e9584d29a07c78b3e6caf8bb44c",
+      "changedFields": [
+        "description",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 지하철역 출입구 한글·2번 출구·노선 표지 유지 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_005",
+      "recordSha256": "b0aa5224c293e59c4d345653f9934065cac1fe7b62c645b12cd72309b702f957",
+      "imageSha256": "ac80ab69037edb6c880252d30c90836bfa402d923769f71d69c3d1e59b926743",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 방탈출카페 한글과 회색·주황 간판 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_006",
+      "recordSha256": "389f87848c101b259028489ff29decf78431550bdb60d93751a4889c21ae4532",
+      "imageSha256": "cea3333f9a4d07a4e9300aa1d6d6d8dea48f55acac3c1941023e41778be09db5",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_007",
+      "recordSha256": "4b901a892d66ec64a86b8b1cfee7f81c20212cf9f51961576120437b34f6c3cb",
+      "imageSha256": "3e1500cbfb7e8cea702ed61aab8fa67471258e8832071b9b6f54fa33d0cbafc9",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_008",
+      "recordSha256": "9cd7d9c87c5c7ec0aa8d1b9d4e7ef6920180acabcfde379f456b6d2a9bae8224",
+      "imageSha256": "0f76a749ba1e526fe12b0ebea2b8cf0548b985e7cabca48dd144b68d40a7d604",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_009",
+      "recordSha256": "f3473023b16f9bbbd165a73dbe9b8c42cce99d3036a980d0bfcfdb943762dbe4",
+      "imageSha256": "d3c0536cd840c4dbe4bc083d12b856c1443ec188c144616eb77184b5962fd84c",
+      "changedFields": [
+        "pronunciationRoman",
+        "summary",
+        "description",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_010",
+      "recordSha256": "29b037045c0cd056fc8d25f810baa81a8b2deabf66dd344177e2d2f6c9460319",
+      "imageSha256": "a1bfffce88d54de1f7a7bb59eb3609671a40697ad9ce9bc442f88d8417f5e82a",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 한글·업종·원래 매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_011",
+      "recordSha256": "93e4f8c54ea825b4b9a01628b9896f0f9d4373bf0cf546e5c3915dbc66dc528f",
+      "imageSha256": "4b03f6d5f3271951d3e85a25774bd10d21e5845a6709c0710866af3bbb3e31d1",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글·업종·색상·사진 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_019",
+      "recordSha256": "e9d4f35429cd3f11e86a572e5f8b1d11760cc0e3dadeb87ee867f64adcb6613c",
+      "imageSha256": "32666ddf0c78bcff40cd21b1a1c8ded12edb82a609085092f795f32fdc645b84",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글·업종·색상·사진 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_020",
+      "recordSha256": "775b535f7a252a5456531541795c93d4af01f73c0ce9eae031d9964d9ef5df75",
+      "imageSha256": "60652b4ebbbcf0a1e85e9e3cfd7ac2d556627e784058adbd6c6d4a2e183dc050",
+      "changedFields": [
+        "description",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글·업종·색상·사진 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_021",
+      "recordSha256": "7ee10ee89c82e76c06076e704d71b3f8b2b10cfa9a2e1b81055e69ac756c548a",
+      "imageSha256": "0daf320603b3eebb55ea2d38401dba74afe95f30890d9f88f6516b0c3da3efbe",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글·업종·색상·사진 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_022",
+      "recordSha256": "3524ee62965945bcba5167146857fa33f6fa425c5c2264ff946d23b3a1d650db",
+      "imageSha256": "9517ea50b18e58c1655ef0ce6eb64eae38691658d718f92f9ad73b92528ae1b0",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글·업종·색상·사진 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_023",
+      "recordSha256": "d2e4c3240d520646941cfc8aaee3b2a256ac45ea11a41731d4ca4205ad048266",
+      "imageSha256": "1a1597822438772e82c3cec31ed210c986431d48e6fdb18dec0862a14fa60bfa",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글·업종·색상·사진 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_024",
+      "recordSha256": "4a5efe40b91da0142859fedeed67a2fb76db791ab21a9f891589d83a56bed899",
+      "imageSha256": "887be147c3664b3d660f203ed250aa33b97e6a78355fa75de3d7aef995c5925d",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글·업종·색상·사진 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_025",
+      "recordSha256": "0053aaed9d9b7c8b787d8a09cc4ba2165ba7fff5fda40febe984b293e4ba789e",
+      "imageSha256": "f177fb01c37f9c35a38bbf111ca27a637ac6391f46cbcbec8dc90bbe2489acb4",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글·업종·색상·사진 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_026",
+      "recordSha256": "a4c24d5a7d61217e5fe7b56126036b483a5ca681ea9f994e42d87dce2100e9b2",
+      "imageSha256": "94e9631b3e66f9a7f10a7de1f71f9a81d02090f022cf815b7f9c6843d08ce1d5",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글·업종·색상·사진 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_027",
+      "recordSha256": "d0693dad92f4ccd998cc7256d7de6f30ff26ec17471cfe9949b1c19821fa314b",
+      "imageSha256": "682bd11fa6322037c2df05f3acb8051a9c1708efa865491dda1abed7188a41d9",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글·업종·색상·사진 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_028",
+      "recordSha256": "f92d2987b5fbfd0caeaa496fec42b471e17347c8a2ec62c7a95633e3ed34f1e8",
+      "imageSha256": "ced6e5a8dd27493e723ab904d80a148888fe51c4b236d423b4b35eb58c8eecd3",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글·업종·색상·사진 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_029",
+      "recordSha256": "f928ddf1ba0c6ca4f95f677d121fd1f1fdf838f0b7656def6a136f047c94937a",
+      "imageSha256": "d409bb8227207d3d782e0329389756b47915a2ac17f5f3e057be9945331e5430",
+      "changedFields": [
+        "visitTips",
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글·업종·색상·사진 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_030",
+      "recordSha256": "8a7048ce3c9a098a8142bfbc44a9352965c507e069e64bd40bb5885d86ca67c0",
+      "imageSha256": "3ba26d6c905955f7ba5372415b1c88f81209d8d5f65d9587f8606b50e0a00816",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글·업종·색상·사진 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_031",
+      "recordSha256": "f72164eb3fe7d7eeda436fc9ce6803015c47682e9ef3049bee742cbd857b6174",
+      "imageSha256": "7c47dcb97a8468a4ae546224274ebc0e41c5ab20140fba8c6a68d06c305dd4cb",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판의 정확한 한글·업종·색상·사진 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_032",
+      "recordSha256": "fce6585692f9c9ef34b6b8df7984e14ad4cf10e92268b58890512f3210e69635",
+      "imageSha256": "d48ec2732df60b152d8cbcee9e6a0abe5dadbb48a864aca113ce350a4f49985b",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_033",
+      "recordSha256": "eda1d66628234689cc213381d652109b97544ee619c646ecf8abd9887fb09838",
+      "imageSha256": "032c81cb00465af9d12ab295cf95122be09f23bda4b3bb5c886ccfaafd9b7b5a",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_034",
+      "recordSha256": "01bdd468ffd5d99a1e05c161d1d4c8493a2381dfedf095f9ae7619f33af35b07",
+      "imageSha256": "2aec84600ebec4ecaa33586284596ff07a6167434afbaab6bd487fefd3077c90",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_011",
+      "recordSha256": "a5449fdac3eff6f4565be61afaec0853dd803495d1d24eaa78a2d93795f20467",
+      "imageSha256": "f29521654f81cc87b33c824585d1de9182b3b365338d24ed3fcb42def1671e7e",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_012",
+      "recordSha256": "33149862fc9874e15c99f4145d52d8432620e686ebe4c33244d9ab0a50a33450",
+      "imageSha256": "719452b4ceaca966424c7dbbc51d3ad3466ed3b7b1139e0de0d35f3f975c1cbe",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_013",
+      "recordSha256": "c8e18a46ee228a3ad88630a3d0b28abb27ed1aea978e8150a2bcc233e5c761c1",
+      "imageSha256": "a56dfabbddcc45e6a94ba8dcda7d52e9325a68f29b71dd8062366d77f103a49d",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_014",
+      "recordSha256": "eef534b0fe34f17439584d2d088f361606cf023dab625d321e6d7f218d74828f",
+      "imageSha256": "366982e4ec3504099a0b0086f2f374957cd350e583b2372111de5b08b763a6ba",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_015",
+      "recordSha256": "f322a55f659911e00954eb32aad7e3d526d0cccc21ed0f5e1a54afd05180304d",
+      "imageSha256": "916163ead982d79f9a91ce1e8bc09a5209288445463f297aa6b9882370206d32",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_016",
+      "recordSha256": "1f33d01d5a681d02b124b3a724e369241cfcc2fe76f7b57e9f7e49ebb10402b8",
+      "imageSha256": "37876cb61e8d681f975eab507408262365a3efd55548014344a2969e38467801",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_017",
+      "recordSha256": "43e5f0d48993ed989fad7837b50451197da4a4f480bd594a4056fa2a62bff619",
+      "imageSha256": "2604759541dc9ed5c6f6043913db5ce57b2f243c69fb33302fe411e114aa96f1",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_018",
+      "recordSha256": "aecfd391ec7d18e8e600eb259a720a4f486023aa8cafe8f04d1dc392f9a35f62",
+      "imageSha256": "d8c28dfbda98b922330ca176b63a0eec043421256c79f333b08c3c399783a3d4",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_019",
+      "recordSha256": "9ec82aef63fc9c8ddcabe3e6006973ff59513c9c8ff5f8676f1b82325c4dccb4",
+      "imageSha256": "b32ac614d36d9f701cd41267b6d6550fc3c2177cfec0571c6f65ce95c02aaa08",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 배경을 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_020",
+      "recordSha256": "4497257485d50a414cf82a817d2fa36cf416c620358317023a1efeda7094a32e",
+      "imageSha256": "a3200b1551ff097da0d2b0b8b2fa9a62b287adc4596a6798e3d4088c3f3aed47",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 사진 구도 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_012",
+      "recordSha256": "cadbef3192c386bff8f3bdc3ce90220a9ddfb8ec8f940fd038d78a9bc16646f7",
+      "imageSha256": "3d29e2dc85840a1e68276b9ec84b2dcd0c0c42ad17ae7f61cdfff7a2af8c5779",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 사진 구도 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_013",
+      "recordSha256": "c349bdfd108404c3622ccc45e423a3a5a905525cab01b92e9dd1154c0f67da6d",
+      "imageSha256": "4c25993f1ff34e29b4a27506d464e7da8f5a23807bd59687a9f1259135b06a9d",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 사진 구도 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_014",
+      "recordSha256": "e6f831d7db43ce402efa1ab625455ab7599df28f406d0bc4399507990738fa87",
+      "imageSha256": "0c1eb7e0f375a4d2ab9b4efc1b2e93a3717620ea3c7949419b0ffb47729b098e",
+      "changedFields": [
+        "summary",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 사진 구도 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_015",
+      "recordSha256": "f64706129f3bc256bd26a420ef5aa93f4d2f1316539bd6060be7b8f3a4ff3360",
+      "imageSha256": "b2c6fcad3b67245047eda1fde9686ae8748fe365b61ed057c0515419712dcded",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 사진 구도 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_016",
+      "recordSha256": "26b9746c6b798681ab4dd821be8a58b274133666f91990c9ff952d3fe55324e3",
+      "imageSha256": "4e116bd2b1a24759a580af7c9e59862f1f9342e3e0338099a81df3a9687bae0f",
+      "changedFields": [
+        "visitTips",
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 주 간판 한글·업종·매장 색상과 사진 구도 육안 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_017",
+      "recordSha256": "5e22ee91a05f4b38db21b2ce8ea35c3255c5bccbe047b5d59d5536a440c6a2e2",
+      "imageSha256": "84ddd19c26163896e006ac15b3185cb278778597eac5ac2344352b12c1d94c35",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 한글 간판·업종·원래 매장 색상과 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_018",
+      "recordSha256": "6d2b60224acd4749d85173b8e7a701843c559d6bf52a645c3c7aae6d6b572f24",
+      "imageSha256": "8917e8006148b0d5525a741bffd2335429b7cb86e1288024d1d8a69c2ff2d3d4",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 한글 간판·업종·원래 매장 색상과 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_019",
+      "recordSha256": "19925959bdbda46959529094e48e19b0c79cc6d797852fecaf6a54c55f32c4d7",
+      "imageSha256": "7112dcc1e49453b8fcdb65000042ef5a7d58d0a37a30e48ee2ab37f2c17e415c",
+      "changedFields": [
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_020",
+      "recordSha256": "2d126580b44425a01b385e18c1c3f3709657f377b6b910be061dba95b8b61307",
+      "imageSha256": "5f6b04322de2020830b7cc7e83b68a62084b310f55ee4fcf1175058904d4c0b1",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_021",
+      "recordSha256": "209544b799cc9ca600b2925d823fe7e20b7bbf0ce374e6ac1a3c0a6a7c3c56b3",
+      "imageSha256": "aad7c518d5c9a7fe126e039355024b6d5a7638ccf323ffcb452ef19c4c58eb64",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_022",
+      "recordSha256": "bd5404eff4b4c26f440980fcb265300101557a2ef995e8cd8d6660b7c65a614e",
+      "imageSha256": "27643fe51faf1fcd6f340465882707f2600bde87d987ebdfc5f0208deab8afb0",
+      "changedFields": [
+        "description",
+        "visitTips",
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_023",
+      "recordSha256": "1f8b1e0abd7551697ea6b511b3b7503beb2e1c3b521a7ddb06eb0d4d0591eaa6",
+      "imageSha256": "c8849f9e703f08d62922bd53cade3333d4d348426f1c266671dc5d346bc32a84",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_012",
+      "recordSha256": "c2d9427d0e1c5410fc116e80c69f765a9d4aa9d5a8dbcec2d353563a4d9fc672",
+      "imageSha256": "2b5d43f93c1ce0adc29a734bc3225fa1ed8c3c0498ae622909d08298f4be54c9",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_013",
+      "recordSha256": "366af5fe566f37d3488ed812e81aeaa671a1ed9caa00b8c1213bdd4e11b08adc",
+      "imageSha256": "c7f55f64eb8a281d157bc9f491350bf1e7d163f0f2fe1ed5b7d1db480113c648",
+      "changedFields": [
+        "visitTips",
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_014",
+      "recordSha256": "21970feb71d70f23a28d76a2e605b8a8b705803ade4639cca6b2dc4a90612523",
+      "imageSha256": "f7744fb8a4fcf1f58505be8643f6f71d33e35ea8bf166d7e3f8aea4963aa1456",
+      "changedFields": [
+        "visitTips",
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_015",
+      "recordSha256": "de187d9998c6d79442ca8fb07e131ff24d9d724705fe72487de55f7af657bc49",
+      "imageSha256": "cffc47eb3c78195300030dc87f53fda87c1e8951adeac0627cbf7a1fd8451394",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_016",
+      "recordSha256": "c10d0b4b4db82e60d115b0c23726bba1d4fc4a6513f1df67469d6779fa60ba9e",
+      "imageSha256": "e2119213b992c7a51b03ce864331850de43024f02fe0db0b10473480add11823",
+      "changedFields": [
+        "pronunciationRoman",
+        "summary",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_017",
+      "recordSha256": "a02ca334a49a79834a57778d815b4dbce3e0ff2e14a1e983f9c7d9940a5c4fb8",
+      "imageSha256": "1f369edbe5f9e19b7eab9999e7ea2f0164b2979c9451281e4a1ead89286b6495",
+      "changedFields": [
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_018",
+      "recordSha256": "702ecff4acfd0e2d4eb5ae03d9d10fbd527f161a9dc2f2f14453707eac330554",
+      "imageSha256": "4e386d0f4eb04e32f5e938e0267d1828f09bb7220af29571c047071afffa6124",
+      "changedFields": [
+        "pronunciationRoman",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_019",
+      "recordSha256": "a1a98bfe20405267ea3de0c82708afe39ee2d6d3861bbe84d779c322ee4a67c2",
+      "imageSha256": "11354d825209e312d2572c53882de16c2ae9157139bdf403e1b7494fd6fa1444",
+      "changedFields": [
+        "visitTips",
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_020",
+      "recordSha256": "7ebcba4d6640802268b17c195c7b37f257a2d11eeea164bb7d85a0b169cfc542",
+      "imageSha256": "b646bf64e70a8bda3b2b90f51976d0d6cbe85728174a76d525822990b46967a9",
+      "changedFields": [
+        "description",
+        "visitTips",
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_021",
+      "recordSha256": "6d27431dfb233bdba61a81975fa7d3516a13071bb01333442f0e6dcd824b4700",
+      "imageSha256": "25e92b447f0a2c67eac79df56740d76043215c30f65eb9498f0db1ba3cf150f3",
+      "changedFields": [
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_022",
+      "recordSha256": "e9c719e2c4df270b904f327780ccd8e35b8e22c8c9d6b4208ee16e2128457e3b",
+      "imageSha256": "ef60c28c616016e3ead282a9377a6bbc98fce1634a10750fd77eff1fef4ec0f5",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_023",
+      "recordSha256": "f62fc97b04a64f5758cbd01c24e951334819097ac3eb058475fd8addab15734a",
+      "imageSha256": "25e19a7a936cf452be4d32030a124e54e08db54a7f230046e1baed83f3b21789",
+      "changedFields": [
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_035",
+      "recordSha256": "55f0c55709a92a6410422bc2d5ad688884f9c77eec9d87878dc45d687fa06008",
+      "imageSha256": "a45e1d01c4d9e7f6118c30549e8fc3d7bc9593bca31a199193b293a78df3ef13",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_036",
+      "recordSha256": "b184d9b06dc4e3489b256f0df3e044a7f9980c0c0ef6e6ee534e3779d3ad6ea5",
+      "imageSha256": "09386d304a1035a3da2844a6c76f0f6043e30b37163c89d6dadc2067685368b8",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_037",
+      "recordSha256": "1b1152c5067952ddc4b2012205604ae215fb670b105ec9183a58e4ae8f60132a",
+      "imageSha256": "a8f4d6cc85950fd4f20b67fdd844146bc592cb50021b4da4c0b1da84de420905",
+      "changedFields": [
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_038",
+      "recordSha256": "7a2ce3262014f58fbb01a7f75f9b2a872d7d189c75d9b061cbe81c5d3b22a662",
+      "imageSha256": "cc7f3d0d54428ce48ec2f1863ffe845e94ba58bc37e4cde9d6a4096d228278ba",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_039",
+      "recordSha256": "3f9abe6819ddd06a3eda7618fc26a32878aca7bea60fac0384525a742af4bda1",
+      "imageSha256": "0a2d329815fbc4880295b3722ee2d88807d0cd5cd459dbe453788f6863f9628a",
+      "changedFields": [
+        "description",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_040",
+      "recordSha256": "3358301868b6856854525bb3e7e2f2b65892b9b5316e612d78e957a416d9c047",
+      "imageSha256": "7ea9c7d3b0b248aef3de8a3e7d8e7a027a14fed0e3743517a0fae69e725b656c",
+      "changedFields": [
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_041",
+      "recordSha256": "d9e84d26421d07afb5ffb2f337698d2471d8e55b355595f2788cd616531fc6f6",
+      "imageSha256": "5290573d0a9b7bd6316227d9461d9334c582644298dac3bbe740548ba351c287",
+      "changedFields": [
+        "summary",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_042",
+      "recordSha256": "cd7a26c8c4728b6a52cef7cb89815b436ad073bf49e7cb736a6b60da6762074d",
+      "imageSha256": "fc06d2ab228346397ba13b9522db9153e28161cee5da1ee4c93629cea01f1c17",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_043",
+      "recordSha256": "7fbd7517789ff67db8cf039c57aaace2e2df7d4fa9395b597f5dfdfd0f6ed861",
+      "imageSha256": "8093e46682b9db8f50c907b705be4db0db0bde98fc782b9d442f02f27c55b91d",
+      "changedFields": [
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_044",
+      "recordSha256": "e1062ac1b5177685445b8172df1866b5211b35ba34db97d491d55870012ab2b4",
+      "imageSha256": "81e628f2b95371f1810c7d887b9890d152a725b8995e0e7045453b56bc45dbf3",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_045",
+      "recordSha256": "9789d21d0947009e6c9fc88e3d177f3a640c8c924075838a78bbc62568d28dcd",
+      "imageSha256": "c94802f25cc75bd20bd0813f4ec18f52b2850bf608bfda77d36e2a3abaa4b826",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_046",
+      "recordSha256": "15b598aa02d0044b17b56c538554543bb9076dc3b9d595157087c69c71930cb3",
+      "imageSha256": "06bc29fa0a8a95ac199ac4618bc765701e5ab206200fd42be798108995509468",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_047",
+      "recordSha256": "4eb8e0d6740cf7d823374a37e487c62192a63affca1eaa17b0cbaa99ffbd8c5f",
+      "imageSha256": "6ab76d2a7b498a151ddb4e6d9d9cad5a0ddcabb5a5a015f6c3543df42601a7fc",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_048",
+      "recordSha256": "803580f8efaf80246e681f8f383461fc56e56f3aa91dde18c1331217671c9146",
+      "imageSha256": "33e046f6965984e29e17cc5951e9cc131abdd2df03813c32ff8a02f8b82c19ce",
+      "changedFields": [
+        "summary",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_049",
+      "recordSha256": "7eda08e6b5e8eb6f89e1ff60a37b013b16ab9f79ecded5710ddcccd947c8977e",
+      "imageSha256": "4fbabdbfa442028fea70cd38ef7b6c035c03c365c0ba3e9709b907a83eba4788",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "res_050",
+      "recordSha256": "3530249778ae56f1c980730061181fc001ee71da593da05a69d6829ba99e4099",
+      "imageSha256": "9b39b06ee88ec7b30c3d0854aa73422f619eaaa88fc0438e1e6fb80b5649c598",
+      "changedFields": [
+        "summary",
+        "description",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 앞서 제작하고 사용자가 선택한 합성 시안. 주 간판의 한글과 업종 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_021",
+      "recordSha256": "cae99940b8a879365360020d414c9daac740eca1631ae3c4aee6af025997475c",
+      "imageSha256": "5483684aed2e127eb1dc454bb79de269f7f80b5e88b1789f7c6751041e695342",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_022",
+      "recordSha256": "601c3771ef7d4b4c814f8b3bf3dc0f715db9bdfe6ab1159fbb8231e5b1a2019b",
+      "imageSha256": "68a0689964288228a7973ee4569632d38a1366a6bae3c6cfd5fe6d8ebfbb9def",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_023",
+      "recordSha256": "e84eb066a045adf3be369a7c222fb9d68321d1b4ba18a9dae0598eb0000343c8",
+      "imageSha256": "0e2140b1f65831aa8c11eed6f60afa564e6a8120fe7f7aac061970cb80e35ff9",
+      "changedFields": [
+        "pronunciationRoman",
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_024",
+      "recordSha256": "28e6d05ed5653a27e805c3bef56431d73515dfb9a327800fd440190ac735949e",
+      "imageSha256": "b6f756a08fe021ca926ccb8f4c3f0718fd5dfbc03163b58719a99e205b4d55f9",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_025",
+      "recordSha256": "c788a5547001b9fe36698a684fb1a50e24121be3e1f0f4e5c2bffd0d267e8265",
+      "imageSha256": "acde6bb1b4ccfff290896948e9480780cbfb1c8f9c26a57729c969298068424a",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_026",
+      "recordSha256": "2648afbc309078b52e30afb49e5b6c590b7ebe93f38410aadab7fbe401ca8a4c",
+      "imageSha256": "7876757f2c81506f8daae7cdce0c249805d11631dd39146fa0e04dcaf14f5268",
+      "changedFields": [
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_027",
+      "recordSha256": "ec90fa1bc066a385630b920c99d1b97ffc68c8f3c1d58f23fc48a99cc0b82696",
+      "imageSha256": "02877bc7bd1dc0f9b9a2977349bc489b7cb5ac8b884612d37768a8952d825cca",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_028",
+      "recordSha256": "988a2379cf1e691ef14dca14effa1a188a8d573b93e21a279844902a3dd180ec",
+      "imageSha256": "cc7bba315a7801992b275c21fa6685a7a1c9c59ba476e9e968c8278559cbcfda",
+      "changedFields": [
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_029",
+      "recordSha256": "f54f782a64747dd988efd6d64b113fdf9512ad4b3d7c1fe4e3b310c0b86538ef",
+      "imageSha256": "e26c42a77a4c1684e16ab22ba368238503df06dd7e07348d66cdab47dc914262",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "eme_030",
+      "recordSha256": "047bfac19e6d075581b98650ad21118fe3573e54fa773eb6f05b8d0e212db5fc",
+      "imageSha256": "2baaf08430f9d65946da42429e02b9c1f4adec9bfee07632fb24f2402cf3ca73",
+      "changedFields": [
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_024",
+      "recordSha256": "b9e9aa3e1d5d747a056a16a0f89afb97e643fb25a5b827f932c581b75e541601",
+      "imageSha256": "c542265e5e8b3c55efeba65294cf65fac8c76528f911dc6276003e0bce048a0c",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_025",
+      "recordSha256": "45b257d914b8929d47b8d7baac7442e264a3d4211f0f9012204a49808556c227",
+      "imageSha256": "46896be7e3cb7b4a1ea4c9fb02261fb00a56c85c529bb96bedf04509f646e63c",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_026",
+      "recordSha256": "8fef7143d9d3ee2afd35b548c761b4df9647579940b8f8c6f6fe796d6568f0aa",
+      "imageSha256": "35eb5d20745b8675eb86650b01132ad02cf79b1f71251da410e3af5591113e4a",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_027",
+      "recordSha256": "0874b400dea0f48d9908e25067db945ee53eee26b65ae1b347c19b1289709379",
+      "imageSha256": "f0e436dc58931e08d8d90a3c75feaba0e32121635cc0fa3b943b8c36f62f71d9",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_028",
+      "recordSha256": "614978b6d5cb863d5112aeaa0b9a0e3e75b388518a32ced828fcb73206c0d644",
+      "imageSha256": "c210d38681b3db8438346a07bbed084e70a9841c1868fb26f512e512e0c417ba",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_029",
+      "recordSha256": "8256659334e60f69a86ce8b21f15a663d9820465bd8c78d17a8da57d60dad98d",
+      "imageSha256": "1acc147877f5f5e8107343464528b380b51c1b44b4d0bc605ede654a366eab9c",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_030",
+      "recordSha256": "39610b9b91d5ed3e2699e4fb89a6b26bd08e0b6ccd6a7e218c0a995a38ce7adc",
+      "imageSha256": "dc650fdcbc59dbf1bb7748afc6f6b861ed7aa5e64827366fb76c02c332efe5d9",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_031",
+      "recordSha256": "a9dc25ee917de5e058946e207272ecd192a83ca5c0f63eed1de3dc24c4ddf0d3",
+      "imageSha256": "26ca77bcbb1ac233d75aeac3a8ae2b9293ca9242c3f4ee9d53e251a722d10acb",
+      "changedFields": [
+        "visitTips",
+        "pronunciationRoman",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_032",
+      "recordSha256": "c39a0a77494413d54b997cb5c7d38b9d6d5d20f4d65fd6c93880b2ccb27cbaff",
+      "imageSha256": "78c193485b5d92cc889636e52481cce7a00e83a898fc3a273cbd2667fc5a4765",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_033",
+      "recordSha256": "d98a7c0fbe0b4012170a0295b29793342e58e5f569628d960158ae1cb87fd536",
+      "imageSha256": "54434ffca78a00b36d5528057e5ec0b04a3d8569f2ce03e749ed867cbde1b51a",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_034",
+      "recordSha256": "2bec175cbba2e15f784399e75939e73c26bf8860fdf1eea9a8d90ec46537681d",
+      "imageSha256": "505467af45360dd0402c378aa4df9130e434a021e83133c78c1b8e17f9dc14bf",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "shp_035",
+      "recordSha256": "e634945021d9fc1e275654bf8875a46f9335207c0e2753f189df241b1183cbd0",
+      "imageSha256": "8a5a766966bb3db272a300ee3bf9d87f27d77ff819b0b491b95203ca3978c115",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_024",
+      "recordSha256": "c7514805e7698205834286ce94e4db9932dafffa11dfe496ef7afc0fe9a7bef6",
+      "imageSha256": "fc366f90f3d36c419f4164506882f8318e8724f3669ef23916c668d1ebcd3d4d",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_025",
+      "recordSha256": "ca4b1329a8d4acac24ae16bfcc655434f1e4d448bf7b0f2529af776f040c49f5",
+      "imageSha256": "2a20fa2ed08600af5d8896a0b1792fe26e47be4c64b731a4f88090653630f2ed",
+      "changedFields": [
+        "summary",
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_026",
+      "recordSha256": "fff47e387fd4d95cf806b89da49a3b185f83ed7b0c10b4c1c5f889d79a7b572b",
+      "imageSha256": "66ec297d41257f3e4e0822df90afb97bd57628db34bf2539a04949288205094d",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_027",
+      "recordSha256": "7850c6817b086f76788354425d01c1049580562f54b0b58167631848d9609fac",
+      "imageSha256": "87555f24ada4dee57d1d8f3610f2c8c6f5aa868037132302e61ab63fee0627fc",
+      "changedFields": [
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_028",
+      "recordSha256": "af383da839b24a55b7b6ad407b56d77c3e2b1779fb5c1c60b6978eab93001dcb",
+      "imageSha256": "dfb7688505e76b139437f39bfa86c9f0ac2343b9aa18289580f0c58b3ebd1078",
+      "changedFields": [
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_029",
+      "recordSha256": "b95576aa86e8c8d02f5922d9e591e316e4545a2037c177d05f627e058e5c73a8",
+      "imageSha256": "2c03b743426d6de5496125622f4e7dd1981cc83ac92943b8917f4ca8c0df9aa8",
+      "changedFields": [
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_030",
+      "recordSha256": "0c4c3ee916642ee3a5429d69fe73c4c8a51a88e006f2026f8f3b408a1fe11e05",
+      "imageSha256": "3561683cb94ae018ef92df07dfb3b46d96f87cef0f42c2fd6b03c08a65341a8a",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_031",
+      "recordSha256": "634c7664ea15999541465622b214609337115108741c34173fec982ecc1a3ae7",
+      "imageSha256": "696c7e8f96cb590249b3469c9098690240e1fe5577fb7e27f2b86c5c171e515f",
+      "changedFields": [
+        "description",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_032",
+      "recordSha256": "1dbcbe5312ba7f4e5731f0abc94a449db5861f7839dc9937ac4a163708dd5dab",
+      "imageSha256": "4494955360b0c37293c7321a58fcb0eb8abfe4f8cb2a23cf18d07f88d603278f",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_033",
+      "recordSha256": "64c596ea71e12b7ca68e76f98cd5d5c35ccb154afb5420bce18cfb9b6bbbb0c5",
+      "imageSha256": "df22398df68dc54b779716b4d513a6da7c60024d69e1f57b07e1dd0d6387b04c",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_034",
+      "recordSha256": "ccc3d6246e0b7e47aefdbae66fab05d6d14646f908a94bf42cac0271591480ab",
+      "imageSha256": "f4a909a9287391177d99e618db46ee87127f118949af5f1bf2cbcc90aa01ee5c",
+      "changedFields": [
+        "summary",
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    },
+    {
+      "signId": "lei_035",
+      "recordSha256": "6a733c24565f31a04252a39880b74fbb8fef459049af26dbf6998e697f9078a6",
+      "imageSha256": "537f435759bdaded62f6f934907111e7ee9d73cb48829e78c05b43e1f3d80283",
+      "changedFields": [
+        "visitTips",
+        "imageUrl",
+        "imageKind"
+      ],
+      "imageStatus": "screened",
+      "imageNote": "학습용 합성 간판으로 교체. 생성 이미지를 개별 열람하여 주 간판의 한글·업종·원래 매장 색상 및 사진 구도 확인. 독립 사용자 식별 검토는 별도."
+    }
+  ]
+}

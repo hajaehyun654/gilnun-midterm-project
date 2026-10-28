@@ -79,13 +79,60 @@ test('QA-010: language picker keeps onboarding mode until closing, then reopens 
 for (const [issue, language, key, expected] of [
   ['QA-012', 'ko', 'quizTitle', '얼마나 알고 있는지 확인해 볼까요?'],
   ['QA-013', 'en', 'searchSigns', 'Search by Korean name, romanization, or meaning'],
-  ['QA-016', 'ja', 'goalDailyNewHint', '新しい看板で「わかる」を選ぶか、クイズで正解しましょう。同じ看板は1回だけ数えます。今日の目標は変わりません。'],
+  ['QA-021', 'ko', 'goalDailyNewHint', '새 간판을 오른쪽으로 넘기거나 퀴즈에서 정답을 맞히면 목표에 반영돼요. 같은 간판은 한 번만 세며, 오늘 목표는 유지돼요.'],
+  ['QA-021', 'en', 'goalDailyNewHint', 'Swipe a new sign to the right, or answer its quiz question correctly. Each sign counts once. The target stays fixed for the day.'],
+  ['QA-021', 'zh', 'goalDailyNewHint', '将新招牌向右滑动，或在测验中答对，即可计入目标。同一招牌只计一次，今日目标保持不变。'],
+  ['QA-021', 'ja', 'goalDailyNewHint', '新しい看板を右にスワイプするか、クイズで正解しましょう。同じ看板は1回だけ数えます。今日の目標は変わりません。'],
 ]) test(`${issue}: corrected ${language}.${key} is used by the exported catalog`, () => {
   const { messages } = fixture().load('src/core/i18n/messages.ts');
   assert.equal(messages[language][key], expected);
 });
 
 const resetTokens = { ko: ['아직 달성하지 않은 일간 목표도 다시 설정', '달성한 목표와 받은 배지'], en: ['An unfinished daily goal will be reset', 'Completed goals and earned badges'], zh: ['重新设置尚未达成的每日目标', '已达成的目标、已获得的徽章'], ja: ['未達成の毎日の目標を設定し直します', '達成済みの目標、獲得したバッジ'] };
+
+for (const phase of ['idle', 'playing']) test(`QA-020: ${phase} back controls stay outside the nested text scroll and pronunciation cannot grade a card`, async () => {
+  const calls = [];
+  let tapEnd;
+  const tap = { enabled() { return this; }, maxDistance() { return this; }, blocksExternalGesture() { return this; }, runOnJS() { return this; }, onEnd(fn) { tapEnd = fn; return this; } };
+  const audio = { state: { phase, source: phase === 'idle' ? null : 'mp3' }, speak: async (...args) => calls.push(args), stop: async () => {} };
+  const native = { simultaneousWithExternalGesture() { return this; } };
+  const f = fixture({
+    react: { useCallback: fn => fn, useEffect() {}, useImperativeHandle() {}, useMemo: fn => fn(), useRef: current => ({ current }), useState: current => [current, () => {}] },
+    'react/jsx-runtime': { jsx, jsxs: jsx },
+    'react-native': { ActivityIndicator: 'ActivityIndicator', Animated: { Value: class { interpolate() { return 0; } }, View: 'Animated.View' }, Easing: {}, Image: 'Image', ScrollView: 'ScrollView', Text: 'Text', View: 'View', StyleSheet: { create: x => x, absoluteFill: {} } },
+    'react-native-gesture-handler': { Gesture: { Native: () => native, Tap: () => tap }, GestureDetector: 'GestureDetector' },
+    'expo-haptics': {},
+    [path.join(app, 'src/core/ui/useMotionPreference.ts')]: { useMotionPreference: () => false },
+    [path.join(app, 'src/core/data/generated/assets.ts')]: { signImages: {} },
+    [path.join(app, 'src/core/i18n/I18nProvider.tsx')]: { useI18n: () => ({ t: key => key, language: 'ko' }) },
+    [path.join(app, 'src/core/navigation/BackActions.tsx')]: { useBackActions: () => ({ registerOverlay() {} }) },
+    [path.join(app, 'src/core/ui/SignImageNotice.tsx')]: { SignImageNotice: 'SignImageNotice' },
+  });
+  const sign = JSON.parse(fs.readFileSync(path.join(app, '../데이터/sample_signs.json'), 'utf8'))[0];
+  const tree = f.load('src/features/study/FlipCardItem.tsx').FlipCardItem({ height: 420, blockers: [], moving: false, sign, active: true, disabled: false, audio, onTransitionChange() {}, onDecision() { throw Error('Pronunciation must not grade'); } });
+  const scrolls = [];
+  const walk = node => { if (!node || typeof node !== 'object') return; if (node.type === 'ScrollView') scrolls.push(node); for (const child of [node.props?.children].flat(Infinity)) walk(child); };
+  walk(tree);
+  assert.equal(scrolls.length, 1);
+  assert.equal(find(scrolls[0], 'pronunciation-play-back'), undefined);
+  assert.equal(find(scrolls[0], 'card-flip-back'), undefined);
+  const footer = find(tree, 'card-back-controls');
+  assert.ok(footer);
+  const control = find(footer, 'pronunciation-play-back');
+  const rendered = control.type(control.props).props.children;
+  tapEnd({}, false);
+  assert.deepEqual(calls, []);
+  tapEnd({}, true);
+  assert.deepEqual(calls, [[sign.nameKorean, sign.id]]);
+  rendered.props.onAccessibilityAction({ nativeEvent: { actionName: 'activate' } });
+  assert.equal(calls.length, 2);
+  assert.equal(rendered.props.accessibilityRole, 'button');
+  control.type({ ...control.props, disabled: true });
+  tapEnd({}, true);
+  assert.equal(calls.length, 2, 'Disabled control cannot activate');
+  assert.equal(!!find(footer, 'pronunciation-stop-back'), phase === 'playing');
+});
+
 for (const [language, expected] of Object.entries(resetTokens)) test(`QA-017: ${language} reset warning distinguishes unfinished goals from completed goals and earned badges`, () => {
   const { messages } = fixture().load('src/core/i18n/messages.ts');
   for (const token of expected) assert.ok(messages[language].restartHint.includes(token), `${language}: ${token}`);

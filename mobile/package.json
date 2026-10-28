@@ -38,10 +38,12 @@
     "typecheck": "tsc --noEmit",
     "artifact:internal": "node scripts/export-internal.cjs",
     "test:audio": "node --test validation/audio-service.test.cjs",
-    "test": "node --test validation/audio-service.test.cjs validation/app-regression.test.cjs validation/localization-regression.test.cjs validation/speed-viewport.test.cjs",
-    "test:regression": "node --test validation/app-regression.test.cjs validation/localization-regression.test.cjs validation/speed-viewport.test.cjs",
+    "test": "node --test validation/audio-service.test.cjs validation/app-regression.test.cjs validation/localization-regression.test.cjs validation/speed-viewport.test.cjs validation/qa-content-20261024.test.cjs validation/hermes-runtime.test.cjs",
+    "test:regression": "node --test validation/app-regression.test.cjs validation/localization-regression.test.cjs validation/speed-viewport.test.cjs validation/qa-content-20261024.test.cjs",
     "check:versions": "expo install --check",
-    "content:audit": "node ../scripts/verify_content_review.js"
+    "content:audit": "node ../scripts/verify_content_review.js",
+    "hermes:verify": "node scripts/verify-hermes-runtime.cjs",
+    "test:hermes": "node --test validation/hermes-runtime.test.cjs"
   },
   "private": true
 }

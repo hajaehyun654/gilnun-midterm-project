@@ -1,0 +1,440 @@
+{
+  "at": "2026-10-23T21:02:38.961Z",
+  "audits": [
+    {
+      "file": "study-en.json",
+      "cases": [
+        {
+          "case": "start",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "audio-only",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-finished-right",
+          "learned": 1,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "undo-3",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "front-stop-only",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "front-stopped-left",
+          "learned": 0,
+          "review": 1,
+          "pass": true
+        },
+        {
+          "case": "undo-6",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-stop-only",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-stopped-right",
+          "learned": 1,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "undo-9",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-finished-left",
+          "learned": 0,
+          "review": 1,
+          "pass": true
+        },
+        {
+          "case": "undo-11",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "short-drag",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "goal-hint-visible",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "study-ja-200.json",
+      "cases": [
+        {
+          "case": "start",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "audio-only",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-finished-right",
+          "learned": 1,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "undo-3",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "front-stop-only",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "front-stopped-left",
+          "learned": 0,
+          "review": 1,
+          "pass": true
+        },
+        {
+          "case": "undo-6",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-stop-only",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-stopped-right",
+          "learned": 1,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "undo-9",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-finished-left",
+          "learned": 0,
+          "review": 1,
+          "pass": true
+        },
+        {
+          "case": "undo-11",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "short-drag",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "goal-hint-visible",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "study-ja.json",
+      "cases": [
+        {
+          "case": "start",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "audio-only",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-finished-right",
+          "learned": 1,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "undo-3",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "front-stop-only",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "front-stopped-left",
+          "learned": 0,
+          "review": 1,
+          "pass": true
+        },
+        {
+          "case": "undo-6",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-stop-only",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-stopped-right",
+          "learned": 1,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "undo-9",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-finished-left",
+          "learned": 0,
+          "review": 1,
+          "pass": true
+        },
+        {
+          "case": "undo-11",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "short-drag",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "goal-hint-visible",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "study-ko.json",
+      "cases": [
+        {
+          "case": "start",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "audio-only",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-finished-right",
+          "learned": 1,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "undo-3",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "front-stop-only",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "front-stopped-left",
+          "learned": 0,
+          "review": 1,
+          "pass": true
+        },
+        {
+          "case": "undo-6",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-stop-only",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-stopped-right",
+          "learned": 1,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "undo-9",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-finished-left",
+          "learned": 0,
+          "review": 1,
+          "pass": true
+        },
+        {
+          "case": "undo-11",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "short-drag",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "goal-hint-visible",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "file": "study-zh.json",
+      "cases": [
+        {
+          "case": "start",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "audio-only",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-finished-right",
+          "learned": 1,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "undo-3",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "front-stop-only",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "front-stopped-left",
+          "learned": 0,
+          "review": 1,
+          "pass": true
+        },
+        {
+          "case": "undo-6",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-stop-only",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-stopped-right",
+          "learned": 1,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "undo-9",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "back-finished-left",
+          "learned": 0,
+          "review": 1,
+          "pass": true
+        },
+        {
+          "case": "undo-11",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "short-drag",
+          "learned": 0,
+          "review": 0,
+          "pass": true
+        },
+        {
+          "case": "goal-hint-visible",
+          "pass": true
+        }
+      ]
+    }
+  ]
+}

@@ -61,6 +61,7 @@ export function PokedexScreen({ route, navigation }: BottomTabScreenProps<RootTa
           <LanguageButton />
           <Text ref={heading} style={styles.title} accessibilityRole="header">{t('gridTitle')}</Text>
           <Text style={styles.body}>{t('gridDescription')}</Text>
+          {signs.every(sign => sign.imageKind === 'synthetic-sign') && <Text style={styles.body}>{t('syntheticSignNotice')}</Text>}
           <StorageStatus />
           <Text style={styles.heading} accessibilityLiveRegion="polite">{t('collectionCount', { learned: summary.learned, total: summary.total })}</Text>
           <Text style={styles.body}>{t('collectionPercent', { percent: summary.percent })}</Text>

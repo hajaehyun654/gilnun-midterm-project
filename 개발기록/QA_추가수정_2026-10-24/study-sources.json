@@ -1,0 +1,38 @@
+[
+  {
+    "case": "front-finished-right",
+    "learned": 1,
+    "review": 0,
+    "pass": true
+  },
+  {
+    "case": "undo-1",
+    "learned": 0,
+    "review": 0,
+    "pass": true
+  },
+  {
+    "case": "review-seed",
+    "learned": 0,
+    "review": 1,
+    "pass": true
+  },
+  {
+    "case": "review-source-audio-right",
+    "learned": 1,
+    "review": 0,
+    "pass": true
+  },
+  {
+    "case": "undo-4",
+    "learned": 0,
+    "review": 1,
+    "pass": true
+  },
+  {
+    "case": "mission-source-audio-right",
+    "learned": 1,
+    "review": 1,
+    "pass": true
+  }
+]

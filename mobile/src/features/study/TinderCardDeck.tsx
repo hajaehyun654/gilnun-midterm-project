@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Image, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { Gesture, GestureDetector, type NativeGesture } from 'react-native-gesture-handler';
 import Animated, { cancelAnimation, Extrapolation, interpolate, ReduceMotion, useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
@@ -14,9 +14,8 @@ import { useMotionPreference } from '../../core/ui/useMotionPreference';
 import { signImages } from '../../core/data/generated/assets';
 import { FlipCardItem, type FlipCardHandle } from './FlipCardItem';
 
-export interface DeckHandle { decide(decision: Decision): void }
 interface Props {
-  ref?: Ref<DeckHandle>;
+  cardHeight: number;
   sign: SignItem;
   nextSign?: SignItem;
   active: boolean;
@@ -31,7 +30,7 @@ interface Props {
 }
 
 export function TinderCardDeck(props: Props) {
-  const { sign, nextSign, active, disabled, paused, scrollGesture, audio, entrance, ref } = props;
+  const { sign, nextSign, active, disabled, paused, scrollGesture, audio, entrance, cardHeight } = props;
   const { t } = useI18n();
   const { width, height } = useWindowDimensions();
   const reduced = useMotionPreference();
@@ -87,7 +86,6 @@ export function TinderCardDeck(props: Props) {
       if (finished) scheduleOnRN(finish, token, decision);
     });
   }, [cancel, distance, finish, phase, reducedValue, x]);
-  useImperativeHandle(ref, () => ({ decide: decision => decide(decision) }), [decide]);
   const dragStarted = useCallback(() => {
     if (!mounted.current || !latest.current.active || latest.current.disabled || phase.value === 0 || phase.value === 4) return;
     setMoving(true);
@@ -171,30 +169,31 @@ export function TinderCardDeck(props: Props) {
   const cardStyle = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }, { rotateZ: `${reducedValue.value ? 0 : interpolate(x.value, [-width, 0, width], [-15, 0, 15], Extrapolation.CLAMP)}deg` }] }));
   const leftStamp = useAnimatedStyle(() => ({ opacity: interpolate(x.value, [-100, -15, 0], [1, 0, 0], Extrapolation.CLAMP) }));
   const rightStamp = useAnimatedStyle(() => ({ opacity: interpolate(x.value, [0, 15, 100], [0, 0, 1], Extrapolation.CLAMP) }));
+  const nextStyle = useAnimatedStyle(() => ({ transform: [{ scale: interpolate(Math.abs(x.value), [0, 120], [0.96, 1], Extrapolation.CLAMP) }], opacity: interpolate(Math.abs(x.value), [0, 120], [0.65, 1], Extrapolation.CLAMP) }));
 
-  return <View style={styles.deck}>
-    {nextSign && <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={styles.nextCard}>
+  return <View style={[styles.deck, { height: cardHeight + 48 }]}>
+    {nextSign && <Animated.View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[styles.nextCard, { height: cardHeight }, nextStyle]}>
       <Image source={signImages[nextSign.id]} resizeMode="contain" style={styles.nextPhoto} />
-    </View>}
+    </Animated.View>}
     <GestureDetector gesture={gestures.composed}>
       <Animated.View style={cardStyle} collapsable={false}>
-        <FlipCardItem ref={card} sign={sign} active={active} disabled={disabled} moving={moving} audio={audio} blockers={blockers} onTransitionChange={flipBusy} />
-        <Animated.View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" style={[styles.stamp, styles.left, leftStamp]}><Text style={styles.review}>{t('reviewAction')}</Text></Animated.View>
+        <FlipCardItem ref={card} height={cardHeight} sign={sign} active={active} disabled={disabled} moving={moving} audio={audio} blockers={blockers} onDecision={decide} onTransitionChange={flipBusy} />
+        <Animated.View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" style={[styles.stamp, styles.left, leftStamp]}><Text style={styles.review}>{t('swipeUnknown')}</Text></Animated.View>
         <Animated.View pointerEvents="none" accessible={false} importantForAccessibility="no-hide-descendants" style={[styles.stamp, styles.right, rightStamp]}><Text style={styles.learned}>{t('learnedAction')}</Text></Animated.View>
       </Animated.View>
     </GestureDetector>
-    <Text style={styles.hint}>{t('swipeHint')}</Text>
+    <Text style={styles.hint} numberOfLines={2} maxFontSizeMultiplier={1.2}>{t('swipeHint')}</Text>
   </View>;
 }
 
 const styles = StyleSheet.create({
   deck: { gap: 12 },
-  nextCard: { position: 'absolute', top: 12, left: 8, right: 8, bottom: 56, overflow: 'hidden', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 24, padding: 16, backgroundColor: '#FFFFFF' },
-  nextPhoto: { width: '100%', aspectRatio: 4 / 5 },
+  nextCard: { position: 'absolute', top: 10, left: 0, right: 0, overflow: 'hidden', borderWidth: 1, borderColor: '#E2E8F0', borderRadius: 24, padding: 12, backgroundColor: '#FFFFFF' },
+  nextPhoto: { width: '100%', height: '100%' },
   stamp: { position: 'absolute', top: 32, maxWidth: '75%', borderWidth: 3, borderRadius: 12, padding: 14, backgroundColor: '#FFFFFFEE' },
   left: { right: 20, borderColor: '#C72F3D', transform: [{ rotate: '12deg' }] },
   right: { left: 20, borderColor: '#166534', transform: [{ rotate: '-12deg' }] },
   review: { color: '#C72F3D', fontSize: 24, fontWeight: '800' },
   learned: { color: '#166534', fontSize: 24, fontWeight: '800' },
-  hint: { color: '#475569', fontSize: 14, textAlign: 'center' },
+  hint: { flex: 1, color: '#475569', fontSize: 14, lineHeight: 18, textAlign: 'center', textAlignVertical: 'center' },
 });

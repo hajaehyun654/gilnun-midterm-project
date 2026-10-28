@@ -19,6 +19,13 @@ const ids = new Set();
 const counts = {};
 const tiers = {};
 const inputs = [];
+const syntheticSet = signs.some(sign => sign.imageKind === 'synthetic-sign');
+let imageProduction;
+if (syntheticSet) {
+  if (!signs.every(sign => sign.imageKind === 'synthetic-sign')) fail('Do not mix old photographs and synthetic signs');
+  imageProduction = JSON.parse(fs.readFileSync(path.join(root, '디자인/간판_전체교체_2026-10-22/manifest.json'), 'utf8'));
+  if (!imageProduction.activated || imageProduction.items.length !== 150 || new Set(imageProduction.items.map(row => row.id)).size !== 150) fail('Incomplete image production manifest');
+}
 if (!Array.isArray(signs) || signs.length !== 150) fail('Expected exactly 150 signs');
 for (const sign of signs) {
   if (!sign || typeof sign !== 'object') fail('Invalid sign record');
@@ -38,12 +45,16 @@ for (const sign of signs) {
   counts[sign.category] = (counts[sign.category] || 0) + 1;
   tiers[sign.learningTier] = (tiers[sign.learningTier] || 0) + 1;
   for (const [field, folder, ext] of [['imageUrl', 'images', 'jpg'], ['audioUrl', 'audio', 'mp3']]) {
-    const relative = `${folder}/${sign.id}.${ext}`;
+    const relative = `${folder}${field === 'imageUrl' && syntheticSet ? '/learning' : ''}/${sign.id}.${ext}`;
     if (sign[field] !== relative) fail(`${sign.id}: unexpected ${field}`);
     const source = path.join(root, relative);
     const bytes = fs.readFileSync(source);
     if (bytes.length === 0) fail(`Empty asset: ${relative}`);
     if (ext === 'jpg' && !(bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff)) fail(`Not a JPEG: ${relative}`);
+    if (ext === 'jpg' && syntheticSet) {
+      const row = imageProduction.items.find(item => item.id === sign.id);
+      if (!row || row.status !== 'reviewed' || row.activePath !== relative || row.activeSha256 !== crypto.createHash('sha256').update(bytes).digest('hex')) fail(`Unreviewed/stale image: ${sign.id}`);
+    }
     if (ext === 'mp3' && !(bytes.toString('ascii', 0, 3) === 'ID3' || (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0))) fail(`Not an MP3: ${relative}`);
     inputs.push({ id: sign.id, relative, source, bytes: bytes.length, sha256: crypto.createHash('sha256').update(bytes).digest('hex') });
   }

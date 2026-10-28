@@ -1,0 +1,33 @@
+10-23 21:58:55.325 12861 12861 F libc    : Fatal signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x751e2bce7000 in tid 12861 (com.gilnun.app), pid 12861 (com.gilnun.app)
+10-23 21:58:56.119 12908 12908 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+10-23 21:58:56.119 12908 12908 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys'
+10-23 21:58:56.119 12908 12908 F DEBUG   : Revision: '0'
+10-23 21:58:56.119 12908 12908 F DEBUG   : ABI: 'x86_64'
+10-23 21:58:56.121 12908 12908 F DEBUG   : Timestamp: 2026-10-23 21:58:55.439313200+0000
+10-23 21:58:56.121 12908 12908 F DEBUG   : Process uptime: 5s
+10-23 21:58:56.122 12908 12908 F DEBUG   : Cmdline: com.gilnun.app
+10-23 21:58:56.123 12908 12908 F DEBUG   : pid: 12861, tid: 12861, name: com.gilnun.app  >>> com.gilnun.app <<<
+10-23 21:58:56.124 12908 12908 F DEBUG   : uid: 1510192
+10-23 21:58:56.124 12908 12908 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x0000751e2bce7000
+10-23 21:58:56.125 12908 12908 F DEBUG   :     rax 0000000000000001  rbx 0000000000000080  rcx 0000751e2bce6ff8  rdx 0000000000000000
+10-23 21:58:56.126 12908 12908 F DEBUG   :     r8  0000000000000400  r9  0000751e1f782140  r10 0000000000002000  r11 0000000000000246
+10-23 21:58:56.126 12908 12908 F DEBUG   :     r12 0000751e2bce6ff8  r13 0000751e1f7821a0  r14 000075197a7fefd0  r15 00007ffc5a758f98
+10-23 21:58:56.126 12908 12908 F DEBUG   :     rdi 0000000000000000  rsi 000075197a7fef80
+10-23 21:58:56.127 12908 12908 F DEBUG   :     rbp 000075197a7fefc0  rsp 000075197a7fef80  rip 0000751e1f773d45
+10-23 21:58:56.128 12908 12908 F DEBUG   : 15 total frames
+10-23 21:58:56.129 12908 12908 F DEBUG   : backtrace:
+10-23 21:58:56.129 12908 12908 F DEBUG   :       #00 pc 00000000000cfd45  /apex/com.android.runtime/lib64/bionic/libc.so (android_unsafe_frame_pointer_chase+117) (BuildId: fa337969c798946280caa45e2d71a2e7)
+10-23 21:58:56.130 12908 12908 F DEBUG   :       #01 pc 0000000000051a77  /apex/com.android.runtime/lib64/bionic/libc.so (gwp_asan::AllocationMetadata::CallSiteInfo::RecordBacktrace(unsigned long (*)(unsigned long*, unsigned long))+87) (BuildId: fa337969c798946280caa45e2d71a2e7)
+10-23 21:58:56.132 12908 12908 F DEBUG   :       #02 pc 000000000005230c  /apex/com.android.runtime/lib64/bionic/libc.so (gwp_asan::GuardedPoolAllocator::deallocate(void*)+380) (BuildId: fa337969c798946280caa45e2d71a2e7)
+10-23 21:58:56.134 12908 12908 F DEBUG   :       #03 pc 000000000010c85b  /data/app/~~GbUVq0lmgwFIbTGBoPv5pw==/com.gilnun.app-RosHRZpgF83S_qFsCLvwNA==/base.apk!libhermesvm.so (offset 0x436c000) (BuildId: 8d927b4d4757e3548fed384ed5666d66ee44c365)
+10-23 21:58:56.135 12908 12908 F DEBUG   :       #04 pc 000000000010c756  /data/app/~~GbUVq0lmgwFIbTGBoPv5pw==/com.gilnun.app-RosHRZpgF83S_qFsCLvwNA==/base.apk!libhermesvm.so (offset 0x436c000) (BuildId: 8d927b4d4757e3548fed384ed5666d66ee44c365)
+10-23 21:58:56.136 12908 12908 F DEBUG   :       #05 pc 000000000010d4b7  /data/app/~~GbUVq0lmgwFIbTGBoPv5pw==/com.gilnun.app-RosHRZpgF83S_qFsCLvwNA==/base.apk!libhermesvm.so (offset 0x436c000) (BuildId: 8d927b4d4757e3548fed384ed5666d66ee44c365)
+10-23 21:58:56.136 12908 12908 F DEBUG   :       #06 pc 000000000010d333  /data/app/~~GbUVq0lmgwFIbTGBoPv5pw==/com.gilnun.app-RosHRZpgF83S_qFsCLvwNA==/base.apk!libhermesvm.so (offset 0x436c000) (BuildId: 8d927b4d4757e3548fed384ed5666d66ee44c365)
+10-23 21:58:56.136 12908 12908 F DEBUG   :       #07 pc 000000000011003f  /data/app/~~GbUVq0lmgwFIbTGBoPv5pw==/com.gilnun.app-RosHRZpgF83S_qFsCLvwNA==/base.apk!libhermesvm.so (offset 0x436c000) (BuildId: 8d927b4d4757e3548fed384ed5666d66ee44c365)
+10-23 21:58:56.138 12908 12908 F DEBUG   :       #08 pc 000000000013415e  /data/app/~~GbUVq0lmgwFIbTGBoPv5pw==/com.gilnun.app-RosHRZpgF83S_qFsCLvwNA==/base.apk!libhermesvm.so (offset 0x436c000) (BuildId: 8d927b4d4757e3548fed384ed5666d66ee44c365)
+10-23 21:58:56.138 12908 12908 F DEBUG   :       #09 pc 0000000000120fe8  /data/app/~~GbUVq0lmgwFIbTGBoPv5pw==/com.gilnun.app-RosHRZpgF83S_qFsCLvwNA==/base.apk!libhermesvm.so (offset 0x436c000) (BuildId: 8d927b4d4757e3548fed384ed5666d66ee44c365)
+10-23 21:58:56.139 12908 12908 F DEBUG   :       #10 pc 00000000001382b0  /data/app/~~GbUVq0lmgwFIbTGBoPv5pw==/com.gilnun.app-RosHRZpgF83S_qFsCLvwNA==/base.apk!libhermesvm.so (offset 0x436c000) (BuildId: 8d927b4d4757e3548fed384ed5666d66ee44c365)
+10-23 21:58:56.139 12908 12908 F DEBUG   :       #11 pc 0000000000120dd0  /data/app/~~GbUVq0lmgwFIbTGBoPv5pw==/com.gilnun.app-RosHRZpgF83S_qFsCLvwNA==/base.apk!libhermesvm.so (offset 0x436c000) (BuildId: 8d927b4d4757e3548fed384ed5666d66ee44c365)
+10-23 21:58:56.141 12908 12908 F DEBUG   :       #12 pc 00000000002599b3  /data/app/~~GbUVq0lmgwFIbTGBoPv5pw==/com.gilnun.app-RosHRZpgF83S_qFsCLvwNA==/base.apk!libhermesvm.so (offset 0x436c000) (BuildId: 8d927b4d4757e3548fed384ed5666d66ee44c365)
+10-23 21:58:56.141 12908 12908 F DEBUG   :       #13 pc 0000000000191a79  /data/app/~~GbUVq0lmgwFIbTGBoPv5pw==/com.gilnun.app-RosHRZpgF83S_qFsCLvwNA==/base.apk!libhermesvm.so (offset 0x436c000) (BuildId: 8d927b4d4757e3548fed384ed5666d66ee44c365)
+10-23 21:58:56.141 12908 12908 F DEBUG   :       #14 pc 00000000000afe8e  /data/app/~~GbUVq0lmgwFIbTGBoPv5pw==/com.gilnun.app-RosHRZpgF83S_qFsCLvwNA==/base.apk!libhermesvm.so (offset 0x436c000) (hoost_make_fcontext+46) (BuildId: 8d927b4d4757e3548fed384ed5666d66ee44c365)

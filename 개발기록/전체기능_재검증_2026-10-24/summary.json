@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-10-24T14:37:41.419Z",
+  "appSourceChanged": false,
+  "featuresAdded": 0,
+  "reproducedAppDefects": [],
+  "automatedTests": {
+    "total": 115,
+    "pass": 115,
+    "fail": 0
+  },
+  "nativeScenarios": 19,
+  "nativeObservations": 150,
+  "restarts": 5,
+  "assets": 150,
+  "audioAssets": 150,
+  "source": {
+    "sourceMapMatchingFiles": 52,
+    "prototypeScriptsParsed": 1
+  },
+  "owner": {
+    "learned": 48,
+    "review": 29,
+    "databaseHashPreserved": true
+  },
+  "scope": "Android 14 API34 x86_64 emulator; physical Galaxy not tested"
+}

@@ -1,0 +1,87 @@
+[
+  {
+    "case": "normal question 1",
+    "pass": true,
+    "at": 1792851633467
+  },
+  {
+    "case": "normal question 2",
+    "pass": true,
+    "at": 1792851638905
+  },
+  {
+    "case": "normal question 3",
+    "pass": true,
+    "at": 1792851644552
+  },
+  {
+    "case": "normal question 4",
+    "pass": true,
+    "at": 1792851649937
+  },
+  {
+    "case": "normal question 5",
+    "pass": true,
+    "at": 1792851654238
+  },
+  {
+    "case": "normal question 6",
+    "pass": true,
+    "at": 1792851659786
+  },
+  {
+    "case": "normal question 7",
+    "pass": true,
+    "at": 1792851665434
+  },
+  {
+    "case": "normal question 8",
+    "pass": true,
+    "at": 1792851669788
+  },
+  {
+    "case": "normal question 9",
+    "pass": true,
+    "at": 1792851675988
+  },
+  {
+    "case": "normal question 10",
+    "pass": true,
+    "at": 1792851681704
+  },
+  {
+    "case": "normal question 11",
+    "pass": true,
+    "at": 1792851686036
+  },
+  {
+    "case": "normal question 12",
+    "pass": true,
+    "at": 1792851691706
+  },
+  {
+    "case": "normal question 13",
+    "pass": true,
+    "at": 1792851696020
+  },
+  {
+    "case": "normal question 14",
+    "pass": true,
+    "at": 1792851701635
+  },
+  {
+    "case": "normal question 15",
+    "pass": true,
+    "at": 1792851707999
+  },
+  {
+    "case": "normal results reached",
+    "pass": true,
+    "at": 1792851708002
+  },
+  {
+    "case": "Quiz result returns to selection",
+    "pass": true,
+    "at": 1792851708908
+  }
+]

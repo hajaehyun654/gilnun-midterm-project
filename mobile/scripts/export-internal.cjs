@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { execFileSync } = require('node:child_process');
+const { verifyApkRuntime } = require('./verify-hermes-runtime.cjs');
 const app = path.resolve(__dirname, '..');
 const root = path.dirname(app);
 const arg = (name, fallback) => {
@@ -45,6 +46,9 @@ try {
   const version = fs.readdirSync(toolsRoot).filter(v => /^\d+\.\d+\.\d+$/.test(v)).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }))[0];
   assert(version, 'Android SDK build-tools are required.');
   const badging = execute(path.join(toolsRoot, version, 'aapt.exe'), ['dump', 'badging', apkPath]);
+  const manifestTree = execute(path.join(toolsRoot, version, 'aapt.exe'), ['dump', 'xmltree', apkPath, 'AndroidManifest.xml']);
+  assert(!manifestTree.includes('gwpAsanMode'), 'Internal APK must keep the platform default GWP-ASan policy; do not export a stress/disabled-protection build.');
+  const nativeRuntime = verifyApkRuntime(app, apkPath);
   const metadata = badging.match(/package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'/);
   assert(metadata && metadata[1] === config.android.package && metadata[2] === String(config.android.versionCode) && metadata[3] === config.version, 'APK identity differs from app.json.');
   assert(badging.includes(`application-label:'${config.name}'`), 'APK app name differs from app.json.');
@@ -68,7 +72,7 @@ try {
       nativeAbis: [...(badging.match(/^native-code: (.+)$/m)?.[1] || '').matchAll(/'([^']+)'/g)].map(match => match[1]),
       debuggable: false },
     apk: { file: `gilnun-${config.version}-internal.apk`, bytes: bytes.length, sha256: digest },
-    sourceMapMatchingFiles: sourceCount, permissions, certificate,
+    sourceMapMatchingFiles: sourceCount, nativeRuntime, permissions, certificate,
     unresolvedImages, runtimeAcceptance: 'This export validates the artifact only. Manual device checks and their limits are recorded separately.',
     publicReleaseRemaining: ['Image and audio distribution rights', 'Production signing and target-store artifact', 'Dependency security and least-privilege permission review', 'Galaxy runtime/accessibility/offline acceptance'],
   };

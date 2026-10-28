@@ -1,0 +1,30 @@
+
+C:\003\gilnun-native-build\android\app\build\intermediates\merged_native_libs\release\mergeReleaseNativeLibs\out\lib\x86_64\libhermesvm.so:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+00000000000afe60 <hoost_make_fcontext>:
+   afe60: 48 89 f8                     	movq	%rdi, %rax
+   afe63: 48 83 e0 f0                  	andq	$-0x10, %rax
+   afe67: 48 8d 40 b8                  	leaq	-0x48(%rax), %rax
+   afe6b: 48 89 50 30                  	movq	%rdx, 0x30(%rax)
+   afe6f: 0f ae 18                     	stmxcsr	(%rax)
+   afe72: d9 78 04                     	fnstcw	0x4(%rax)
+   afe75: 48 8d 0d 10 00 00 00         	leaq	0x10(%rip), %rcx        # 0xafe8c <hoost_make_fcontext+0x2c>
+   afe7c: 48 89 48 40                  	movq	%rcx, 0x40(%rax)
+   afe80: 48 8d 0d 08 00 00 00         	leaq	0x8(%rip), %rcx         # 0xafe8f <hoost_make_fcontext+0x2f>
+   afe87: 48 89 48 38                  	movq	%rcx, 0x38(%rax)
+   afe8b: c3                           	retq
+   afe8c: 55                           	pushq	%rbp
+   afe8d: ff e3                        	jmpq	*%rbx
+   afe8f: 48 31 ff                     	xorq	%rdi, %rdi
+   afe92: e8 c9 e8 1b 00               	callq	0x26e760 <_exit@plt>
+   afe97: f4                           	hlt
+   afe98: cc                           	int3
+   afe99: cc                           	int3
+   afe9a: cc                           	int3
+   afe9b: cc                           	int3
+   afe9c: cc                           	int3
+   afe9d: cc                           	int3
+   afe9e: cc                           	int3
+   afe9f: cc                           	int3

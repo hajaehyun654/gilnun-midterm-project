@@ -1,0 +1,27 @@
+{
+  "initial": [
+    "res_001",
+    "res_002",
+    "res_003",
+    "res_004",
+    "res_005",
+    "eme_001"
+  ],
+  "expected": [
+    "res_003",
+    "res_004",
+    "res_005",
+    "eme_001",
+    "res_001",
+    "res_002"
+  ],
+  "actual": [
+    "res_003",
+    "res_004",
+    "res_005",
+    "eme_001",
+    "res_001",
+    "res_002"
+  ],
+  "pass": true
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "case": "review-left-one",
+    "learned": 0,
+    "review": 6,
+    "pass": true
+  },
+  {
+    "case": "review-left-two",
+    "learned": 0,
+    "review": 6,
+    "pass": true
+  },
+  {
+    "case": "review-right",
+    "learned": 1,
+    "review": 5,
+    "pass": true
+  },
+  {
+    "case": "undo-3",
+    "learned": 0,
+    "review": 6,
+    "pass": true
+  },
+  {
+    "case": "Review queue rotates left and removes right; Undo restores it",
+    "pass": true,
+    "at": 1792852410085
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "abi": "arm64-v8a",
+    "beforeSha256": "bf38be45bf5d6ad8ba961eaf9deda5fa7e032f3ff7d3929ba2a624567093bffa",
+    "afterSha256": "bf38be45bf5d6ad8ba961eaf9deda5fa7e032f3ff7d3929ba2a624567093bffa",
+    "identical": true
+  },
+  {
+    "abi": "armeabi-v7a",
+    "beforeSha256": "180d4113ebea599b2cbb44fe2d2634a7599a8d7afabbcb43670e0fe2839b006a",
+    "afterSha256": "180d4113ebea599b2cbb44fe2d2634a7599a8d7afabbcb43670e0fe2839b006a",
+    "identical": true
+  },
+  {
+    "abi": "x86",
+    "beforeSha256": "5a16c3f6370190033ae6cfb42b4c7d334eb120e706ad10232f5ea72b3d83d85d",
+    "afterSha256": "5a16c3f6370190033ae6cfb42b4c7d334eb120e706ad10232f5ea72b3d83d85d",
+    "identical": true
+  },
+  {
+    "abi": "x86_64",
+    "beforeSha256": "3c5f7f3740b6511b55f3f8ba43c24eb1b38ab2fb9dc1ca5618287c3ca6221e13",
+    "afterSha256": "3c5f7f3740b6511b55f3f8ba43c24eb1b38ab2fb9dc1ca5618287c3ca6221e13",
+    "identical": true
+  }
+]

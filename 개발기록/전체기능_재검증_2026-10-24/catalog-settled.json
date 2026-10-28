@@ -1,0 +1,32 @@
+[
+  {
+    "case": "Roman search opens matching sign",
+    "pass": true,
+    "at": 1792851505609
+  },
+  {
+    "case": "Catalog pronunciation and stop",
+    "pass": true,
+    "at": 1792851507488
+  },
+  {
+    "case": "Android Back closes detail",
+    "pass": true,
+    "at": 1792851508747
+  },
+  {
+    "case": "No results search",
+    "pass": true,
+    "at": 1792851516953
+  },
+  {
+    "case": "Clear search and catalog category filter",
+    "pass": true,
+    "at": 1792851518670
+  },
+  {
+    "case": "Android Back returns from catalog to study",
+    "pass": true,
+    "at": 1792851519364
+  }
+]

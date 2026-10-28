@@ -1,0 +1,213 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.gilnun.hermes",
+    "module": "hermes-android",
+    "version": "250829098.0.17-gilnun-serial-7ad39a61f186",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.14.3"
+    }
+  },
+  "variants": [
+    {
+      "name": "debugVariantDefaultApiPublication",
+      "attributes": {
+        "com.android.build.api.attributes.BuildTypeAttr": "debug",
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "hermes-android-250829098.0.17-gilnun-serial-7ad39a61f186-debug.aar",
+          "url": "hermes-android-250829098.0.17-gilnun-serial-7ad39a61f186-debug.aar",
+          "size": 13715000,
+          "sha512": "709536232d1ac4f605def61d67b0dcbd249c3235f4a6823bd9fd51f1972a8039d264d9fe422fca3738ee88d28abb815871d6404e5cdf97ed269bfe789f2ac98b",
+          "sha256": "e4f3c10e8eb4dba26e17a98c9699729deeece5bb72830a5b070a86d9058cf1f7",
+          "sha1": "5a56307823e94349f5eddaad71e55ee1324827a7",
+          "md5": "47c2370d042caf81d6f30d934d683eaa"
+        }
+      ]
+    },
+    {
+      "name": "debugVariantDefaultRuntimePublication",
+      "attributes": {
+        "com.android.build.api.attributes.BuildTypeAttr": "debug",
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.facebook.fbjni",
+          "module": "fbjni",
+          "version": {
+            "requires": "0.7.0"
+          }
+        },
+        {
+          "group": "com.facebook.yoga",
+          "module": "proguard-annotations",
+          "version": {
+            "requires": "1.19.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.6.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "hermes-android-250829098.0.17-gilnun-serial-7ad39a61f186-debug.aar",
+          "url": "hermes-android-250829098.0.17-gilnun-serial-7ad39a61f186-debug.aar",
+          "size": 13715000,
+          "sha512": "709536232d1ac4f605def61d67b0dcbd249c3235f4a6823bd9fd51f1972a8039d264d9fe422fca3738ee88d28abb815871d6404e5cdf97ed269bfe789f2ac98b",
+          "sha256": "e4f3c10e8eb4dba26e17a98c9699729deeece5bb72830a5b070a86d9058cf1f7",
+          "sha1": "5a56307823e94349f5eddaad71e55ee1324827a7",
+          "md5": "47c2370d042caf81d6f30d934d683eaa"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantDefaultApiPublication",
+      "attributes": {
+        "com.android.build.api.attributes.BuildTypeAttr": "release",
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "hermes-android-250829098.0.17-gilnun-serial-7ad39a61f186-release.aar",
+          "url": "hermes-android-250829098.0.17-gilnun-serial-7ad39a61f186-release.aar",
+          "size": 9026594,
+          "sha512": "d35e548ff7400da5701f5c7cd72244ca70c695adcc812603a20e08c0dc14a8aa65d34cdfcd5d26e43832f74c219251a1778d39a5d4f02751991f31b142241dbf",
+          "sha256": "88aa9e5ca281a8a6581860a0a093154486f857ffdf88a506591fbc53fbd4185c",
+          "sha1": "e2b6af04fb8113a3c1cef96434f5399a3b92d1bd",
+          "md5": "ee4f439a693fb45849d3d0da951b1f80"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantDefaultRuntimePublication",
+      "attributes": {
+        "com.android.build.api.attributes.BuildTypeAttr": "release",
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.facebook.fbjni",
+          "module": "fbjni",
+          "version": {
+            "requires": "0.7.0"
+          }
+        },
+        {
+          "group": "com.facebook.yoga",
+          "module": "proguard-annotations",
+          "version": {
+            "requires": "1.19.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.6.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "hermes-android-250829098.0.17-gilnun-serial-7ad39a61f186-release.aar",
+          "url": "hermes-android-250829098.0.17-gilnun-serial-7ad39a61f186-release.aar",
+          "size": 9026594,
+          "sha512": "d35e548ff7400da5701f5c7cd72244ca70c695adcc812603a20e08c0dc14a8aa65d34cdfcd5d26e43832f74c219251a1778d39a5d4f02751991f31b142241dbf",
+          "sha256": "88aa9e5ca281a8a6581860a0a093154486f857ffdf88a506591fbc53fbd4185c",
+          "sha1": "e2b6af04fb8113a3c1cef96434f5399a3b92d1bd",
+          "md5": "ee4f439a693fb45849d3d0da951b1f80"
+        }
+      ]
+    },
+    {
+      "name": "debugOptimizedVariantDefaultApiPublication",
+      "attributes": {
+        "com.android.build.api.attributes.BuildTypeAttr": "debugOptimized",
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "hermes-android-250829098.0.17-gilnun-serial-7ad39a61f186-debug.aar",
+          "url": "hermes-android-250829098.0.17-gilnun-serial-7ad39a61f186-debug.aar",
+          "size": 13715000,
+          "sha512": "709536232d1ac4f605def61d67b0dcbd249c3235f4a6823bd9fd51f1972a8039d264d9fe422fca3738ee88d28abb815871d6404e5cdf97ed269bfe789f2ac98b",
+          "sha256": "e4f3c10e8eb4dba26e17a98c9699729deeece5bb72830a5b070a86d9058cf1f7",
+          "sha1": "5a56307823e94349f5eddaad71e55ee1324827a7",
+          "md5": "47c2370d042caf81d6f30d934d683eaa"
+        }
+      ]
+    },
+    {
+      "name": "debugOptimizedVariantDefaultRuntimePublication",
+      "attributes": {
+        "com.android.build.api.attributes.BuildTypeAttr": "debugOptimized",
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "com.facebook.fbjni",
+          "module": "fbjni",
+          "version": {
+            "requires": "0.7.0"
+          }
+        },
+        {
+          "group": "com.facebook.yoga",
+          "module": "proguard-annotations",
+          "version": {
+            "requires": "1.19.0"
+          }
+        },
+        {
+          "group": "androidx.annotation",
+          "module": "annotation",
+          "version": {
+            "requires": "1.6.0"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "hermes-android-250829098.0.17-gilnun-serial-7ad39a61f186-debug.aar",
+          "url": "hermes-android-250829098.0.17-gilnun-serial-7ad39a61f186-debug.aar",
+          "size": 13715000,
+          "sha512": "709536232d1ac4f605def61d67b0dcbd249c3235f4a6823bd9fd51f1972a8039d264d9fe422fca3738ee88d28abb815871d6404e5cdf97ed269bfe789f2ac98b",
+          "sha256": "e4f3c10e8eb4dba26e17a98c9699729deeece5bb72830a5b070a86d9058cf1f7",
+          "sha1": "5a56307823e94349f5eddaad71e55ee1324827a7",
+          "md5": "47c2370d042caf81d6f30d934d683eaa"
+        }
+      ]
+    }
+  ]
+}

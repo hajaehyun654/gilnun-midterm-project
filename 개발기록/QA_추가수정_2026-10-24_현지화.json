@@ -1,0 +1,496 @@
+{
+  "date": "2026-10-24",
+  "source": "QA-보고서.md / 현지화-수정안.md (2026-10-24 05:14 KST)",
+  "groupCount": 26,
+  "fieldCount": 61,
+  "changes": [
+    {
+      "issue": "QA-022",
+      "signId": "res_008",
+      "language": "ja",
+      "field": "visitTips[1]",
+      "before": "添え物の牛肉の醤油煮(チャンジョリム)とイカの塩辛が絶品です",
+      "after": "付け合わせの牛肉の醤油煮（チャンジョリム）とイカの甘酢和えも楽しめます。"
+    },
+    {
+      "issue": "QA-023",
+      "signId": "shp_008",
+      "language": "zh",
+      "field": "summary",
+      "before": "大型综合超级市场 (易买得 / 乐天玛特 / 佳施)",
+      "after": "大型超市（易买得 / 乐天玛特 / Hanaro超市）"
+    },
+    {
+      "issue": "QA-024",
+      "signId": "res_034",
+      "language": "zh",
+      "field": "summary",
+      "before": "嫩豆腐热石锅鲜辣泡饭专门店",
+      "after": "韩式嫩豆腐锅专门店"
+    },
+    {
+      "issue": "QA-024",
+      "signId": "res_034",
+      "language": "en",
+      "field": "description",
+      "before": "Sizzling earthenware pots of silky uncurdled soft tofu boiled in spicy chili oil broth with clams and beef, finished by cracking a fresh raw egg into the boiling stew.",
+      "after": "A Korean restaurant serving spicy sundubu-jjigae: silky soft tofu with ingredients such as clams or beef in a bubbling earthenware pot. Ingredients and egg service vary by menu."
+    },
+    {
+      "issue": "QA-024",
+      "signId": "res_034",
+      "language": "ja",
+      "field": "visitTips[1]",
+      "before": "石窯のご飯をお椀によそった後、お湯を注いでおこげ茶を作り、チゲと一緒に楽しみます",
+      "after": "石鍋のご飯をお椀によそった後、お湯を注いでおこげ茶を作り、チゲと一緒に楽しみます。"
+    },
+    {
+      "issue": "QA-025",
+      "signId": "shp_023",
+      "language": "zh",
+      "field": "summary",
+      "before": "公共停车场（蓝色'P'标与自助扫码无感支付车场）",
+      "after": "公共或收费停车场（P标志与自助缴费）"
+    },
+    {
+      "issue": "QA-026",
+      "signId": "lei_016",
+      "language": "zh",
+      "field": "visitTips[1]",
+      "before": "若游戏中出现严重头晕眩晕感，请立即举手示意安全员协助摘下设备",
+      "after": "若感到头晕、恶心等不适，请立即示意工作人员停止体验，并在协助下摘下设备。"
+    },
+    {
+      "issue": "QA-027",
+      "signId": "res_041",
+      "language": "en",
+      "field": "description",
+      "before": "Found in traditional markets (like Mangwon, Gwangjang, and Myeongdong) and busy streets, \"닭강정\" (Dakgangjeong) is bite-sized boneless fried chicken tossed in a sticky, sweet-and-spicy syrup glaze topped with crushed peanuts and rice cakes. Unlike regular fried chicken, it stays crispy even after cooling down, making it the ultimate street snack or hotel late-night treat.",
+      "after": "Dakgangjeong is bite-sized fried chicken coated in a sticky, sweet-and-spicy glaze, often sold in markets and on busy streets. Bones, toppings and portion sizes vary by item, so check the menu before ordering."
+    },
+    {
+      "issue": "QA-027",
+      "signId": "res_041",
+      "language": "ko",
+      "field": "description",
+      "before": "전통시장(광장시장, 망원시장, 남대문시장 등)이나 번화가 거리에서 흔히 만날 수 있는 \"닭강정\" 간판입니다. 일반 양념치킨과 달리 물엿과 조청을 넣어 졸인 소스로 코팅하기 때문에 식어도 바삭함이 오래 유지되며, 땅콩 분태나 떡 사리가 함께 들어 있어 호텔 야식이나 길거리 간식으로 외국인 여행객들에게 폭발적인 인기를 끌고 있습니다.",
+      "after": "전통시장이나 번화가에서 볼 수 있는 닭강정 가게입니다. 한입 크기의 튀긴 닭에 달콤한 양념을 입혀 판매하며, 포장 크기와 뼈 유무, 땅콩·떡 등 토핑은 메뉴마다 다릅니다."
+    },
+    {
+      "issue": "QA-027",
+      "signId": "res_041",
+      "language": "zh",
+      "field": "description",
+      "before": "常见于传统市场（望远市场、广藏市场等）及商业街。“닭강정（辣炸鸡丁）”采用加入麦芽糖熬制的酱汁裹匀，即使放凉后依然酥脆可口，常配有花生碎和炸年糕，是极受外国游客欢迎的街头小吃与酒店夜宵。",
+      "after": "常见于传统市场和商业街的韩式甜酱炸鸡块店。炸鸡裹上甜辣酱汁，分量、是否带骨以及花生、年糕等配料因菜单而异，点餐前请先确认。"
+    },
+    {
+      "issue": "QA-028",
+      "signId": "res_004",
+      "language": "zh",
+      "field": "visitTips[0]",
+      "before": "初次点单通常需要2人份起点",
+      "after": "首次点单通常至少需点两人份，具体以店内规定为准。"
+    },
+    {
+      "issue": "QA-028",
+      "signId": "res_010",
+      "language": "zh",
+      "field": "visitTips[0]",
+      "before": "通常同一种肉需2인분(两人份)起点，店员通常会在桌边亲自帮忙剪肉和烤肉",
+      "after": "通常同一种肉至少需点两人份，具体以店内规定为准。店员有时会在桌边帮忙剪肉和烤肉。"
+    },
+    {
+      "issue": "QA-029",
+      "signId": "lei_004",
+      "language": "zh",
+      "field": "visitTips[1]",
+      "before": "必尝特色小吃组合：麦饭石烤鸡蛋与冰镇甜米露(食酰)",
+      "after": "可以尝尝特色小吃：烤鸡蛋和冰镇甜米露（식혜，sikhye）。"
+    },
+    {
+      "issue": "QA-029",
+      "signId": "res_043",
+      "language": "zh",
+      "field": "summary",
+      "before": "炭火芝士烤贝壳与生蚝海鲜大排档",
+      "after": "烤贝类与烤生蚝餐厅"
+    },
+    {
+      "issue": "QA-029",
+      "signId": "res_047",
+      "language": "zh",
+      "field": "visitTips[1]",
+      "before": "裹满香浓黄豆粉的“인절미（引绝味）”和爆浆芝麻糖馅的“꿀떡（蜜年糕）”最受外国游客欢迎",
+      "after": "可以尝尝裹黄豆粉的年糕（인절미）和芝麻糖馅年糕（꿀떡）。"
+    },
+    {
+      "issue": "QA-029",
+      "signId": "res_049",
+      "language": "en",
+      "field": "visitTips[1]",
+      "before": "Most traditional tea houses include complimentary bite-sized rice puffs (Hangwa) with every tea order",
+      "after": "Some tea houses serve small traditional Korean sweets (hangwa), such as yugwa, with tea. Offerings vary by shop."
+    },
+    {
+      "issue": "QA-029",
+      "signId": "res_049",
+      "language": "zh",
+      "field": "visitTips[1]",
+      "before": "点茶时店家通常会免费附赠一小碟传统米花糖（한과）作为茶点",
+      "after": "有些茶馆会随茶附上少量韩式传统点心（한과），具体以店内提供为准。"
+    },
+    {
+      "issue": "QA-030",
+      "signId": "res_019",
+      "language": "en",
+      "field": "summary",
+      "before": "Spicy Rice Cake (Tteokbokki) & Fries Diner",
+      "after": "Tteokbokki and Korean Fried Snacks"
+    },
+    {
+      "issue": "QA-030",
+      "signId": "res_019",
+      "language": "en",
+      "field": "visitTips[1]",
+      "before": "Dip crispy fries and dumplings into the spicy sauce for the best flavor",
+      "after": "Try dipping the assorted fried snacks and dumplings into the tteokbokki sauce."
+    },
+    {
+      "issue": "QA-030",
+      "signId": "res_028",
+      "language": "en",
+      "field": "description",
+      "before": "Authentic dumpling shop with giant steam baskets outside, churning out juicy pork dumplings, spicy kimchi dumplings, and crunchy fried wontons.",
+      "after": "A Korean dumpling shop serving freshly steamed meat mandu, spicy kimchi mandu and crispy fried dumplings."
+    },
+    {
+      "issue": "QA-030",
+      "signId": "res_030",
+      "language": "en",
+      "field": "visitTips[0]",
+      "before": "Try the classic 'Cinnamon Jam Waffle' for the nostalgic retro Korean schoolyard snack taste",
+      "after": "Try the classic Apple Cinnamon Waffle for a taste of a familiar Korean school-day snack."
+    },
+    {
+      "issue": "QA-030",
+      "signId": "res_032",
+      "language": "en",
+      "field": "visitTips[0]",
+      "before": "Order half 'Salt Grilled' and half 'Soy-Glazed' to experience both authentic savory and sweet profiles",
+      "after": "Try both salt-grilled eel and eel grilled with sauce. Check the menu for the sauce and spice level."
+    },
+    {
+      "issue": "QA-031",
+      "signId": "shp_005",
+      "language": "ko",
+      "field": "visitTips[1]",
+      "before": "결제 키오스크에 상품 바코드를 직접 스캔한 후 신용카드나 삼성페이로 결제합니다",
+      "after": "상품 바코드를 키오스크에 직접 스캔한 뒤 화면에 표시된 결제 수단으로 결제하세요. 이용 가능한 수단은 매장마다 다릅니다."
+    },
+    {
+      "issue": "QA-031",
+      "signId": "shp_005",
+      "language": "en",
+      "field": "visitTips[1]",
+      "before": "Scan each product barcode at the kiosk and pay via credit card or T-money",
+      "after": "Scan each product barcode at the kiosk, then use one of the payment methods shown on screen. Available methods vary by store."
+    },
+    {
+      "issue": "QA-031",
+      "signId": "shp_005",
+      "language": "zh",
+      "field": "visitTips[1]",
+      "before": "在屏幕前对准条形码嘀一下扫描，插入海外信用卡或感应Samsung Pay(三星智付)结账",
+      "after": "在自助收银机扫描每件商品的条形码，再按屏幕显示选择支付方式。可用方式因店而异。"
+    },
+    {
+      "issue": "QA-031",
+      "signId": "shp_005",
+      "language": "ja",
+      "field": "visitTips[1]",
+      "before": "自分でキオスクのバーコードリーダーにかざし、クレジットカードやT-moneyで決済します",
+      "after": "商品のバーコードを読み取り、画面に表示された方法で支払いましょう。利用できる支払い方法は店舗によって異なります。"
+    },
+    {
+      "issue": "QA-032",
+      "signId": "shp_009",
+      "language": "ko",
+      "field": "description",
+      "before": "여행 중 밀린 빨래를 대형 드럼 세탁기에 넣고 30분 만에 빨래와 초고속 고온 열풍 건조까지 뽀송뽀송하게 끝마치는 무인 빨래방입니다.",
+      "after": "세탁기와 건조기를 직접 이용하는 셀프 빨래방입니다. 소요 시간과 요금은 기계·세탁량·설정에 따라 달라집니다."
+    },
+    {
+      "issue": "QA-032",
+      "signId": "shp_009",
+      "language": "en",
+      "field": "description",
+      "before": "24/7 automated laundromats equipped with massive industrial washers and high-heat tumblers that wash and dry clothes in under an hour.",
+      "after": "A self-service laundromat with separate washing and drying cycles. Times and prices depend on the machine, load and settings."
+    },
+    {
+      "issue": "QA-032",
+      "signId": "shp_009",
+      "language": "zh",
+      "field": "description",
+      "before": "旅行途中换洗衣物堆积时，使用超大容量工业滚筒洗衣机与高温热风烘干机，1小时内彻底洗净烘干香喷喷的自助洗衣店。",
+      "after": "配备洗衣机和烘干机的自助洗衣店。所需时间与费用因机器、衣物量和设置而异。"
+    },
+    {
+      "issue": "QA-032",
+      "signId": "shp_009",
+      "language": "ja",
+      "field": "description",
+      "before": "大型洗濯機と強力ガス乾燥機を備え、旅行中の洗濯物を約1時間でふわふわに洗い上げて乾かせる無人施設です。",
+      "after": "洗濯機と乾燥機を自分で使うコインランドリーです。所要時間と料金は、機械や洗濯物の量、設定によって異なります。"
+    },
+    {
+      "issue": "QA-033",
+      "signId": "res_017",
+      "language": "en",
+      "field": "visitTips[0]",
+      "before": "Add 'Cheese Sari' or 'Udon Sari' halfway through to melt rich mozzarella into the spicy sauce",
+      "after": "You can add extra cheese or udon noodles halfway through the meal."
+    },
+    {
+      "issue": "QA-033",
+      "signId": "lei_006",
+      "language": "en",
+      "field": "description",
+      "before": "Social cafes where you pay an hourly rate to play hundreds of party, strategy, and card games while sipping iced tea and snacks.",
+      "after": "A café where you pay an hourly rate to enjoy board games with friends, along with drinks and snacks."
+    },
+    {
+      "issue": "QA-033",
+      "signId": "lei_015",
+      "language": "en",
+      "field": "visitTips[0]",
+      "before": "Non-slip grip socks with silicone studs on the soles are strictly required for safety on reformer springs",
+      "after": "Wear non-slip grip socks with silicone grips when using the equipment, and follow the studio’s instructions."
+    },
+    {
+      "issue": "QA-034",
+      "signId": "shp_010",
+      "language": "ja",
+      "field": "description",
+      "before": "新世界、ロッテ、現代百貨店のように、高級ブランド、話題のK-Fashionポップアップ、地下デパ地下グルメが一堂に会する大型商業施設です。",
+      "after": "新世界、ロッテ、現代百貨店のように、高級ブランド、話題のKファッションのポップアップ、地下の食品売り場（デパ地下）が集まる百貨店です。"
+    },
+    {
+      "issue": "QA-034",
+      "signId": "lei_009",
+      "language": "ja",
+      "field": "summary",
+      "before": "ゲームセンター (アーケード・UFOキャッチャー・ポンプ)",
+      "after": "ゲームセンター（クレーンゲーム・リズムゲームなど）"
+    },
+    {
+      "issue": "QA-034",
+      "signId": "lei_017",
+      "language": "ja",
+      "field": "visitTips[1]",
+      "before": "出発10分前までに乗車ホームへ行き、入口の端末にQRコードをタッチして乗車してください",
+      "after": "出発10分前までに乗車ホームへ行き、入口の読み取り機に乗車券のQRコードをかざして乗車しましょう。"
+    },
+    {
+      "issue": "QA-034",
+      "signId": "lei_032",
+      "language": "ja",
+      "field": "description",
+      "before": "オリンピックアーチェリー最強国・韓国で本物の弓を撃てる室内アーチェリー場と、巨大スクリーンから飛び出すボールを実際にバットで打つスクリーン野球場です。",
+      "after": "実際に弓を射る体験ができる屋内アーチェリー場と、発球機から投げ出されるボールをバットで打つスクリーン野球場です。"
+    },
+    {
+      "issue": "QA-035",
+      "signId": "lei_011",
+      "language": "zh",
+      "field": "visitTips[1]",
+      "before": "剪发前后附带的躺式自动洗发椅头部穴位按摩水疗极其舒服解乏",
+      "after": "剪发前后通常会提供躺式洗发和头皮按摩，具体服务请向店员确认。"
+    },
+    {
+      "issue": "QA-035",
+      "signId": "shp_018",
+      "language": "zh",
+      "field": "summary",
+      "before": "K-Beauty韩系美甲美睫与指甲护理沙龙",
+      "after": "韩式凝胶美甲与指甲护理沙龙"
+    },
+    {
+      "issue": "QA-035",
+      "signId": "lei_013",
+      "language": "zh",
+      "field": "summary",
+      "before": "室内高尔夫模拟器会所（Golfzon推杆对局）",
+      "after": "室内高尔夫模拟体验馆（Golfzon等）"
+    },
+    {
+      "issue": "QA-036",
+      "signId": "lei_008",
+      "language": "zh",
+      "field": "visitTips[1]",
+      "before": "球架上按磅数排列，女生通常选8~10磅，男生选11~13磅最为合适舒适",
+      "after": "请选择适合自己力量、握持舒适的球重；不确定时可请工作人员协助。"
+    },
+    {
+      "issue": "QA-037",
+      "signId": "res_031",
+      "language": "en",
+      "field": "visitTips[1]",
+      "before": "Keep your physical passport handy, as Korean nightlife venues strictly check IDs for guests under legal drinking age",
+      "after": "Bring an accepted photo ID, as the venue may ask you to verify your age before serving alcohol."
+    },
+    {
+      "issue": "QA-037",
+      "signId": "eme_029",
+      "language": "ja",
+      "field": "visitTips[2]",
+      "before": "受け取りの際は本人確認のためパスポートの提示が必要です",
+      "after": "受け取りの際は、パスポートなどの身分証を持参し、本人確認を受けましょう。"
+    },
+    {
+      "issue": "QA-038",
+      "signId": "shp_014",
+      "language": "zh",
+      "field": "summary",
+      "before": "销售可爱角色文具、明信片、钥匙扣及室内装饰小物的感性设计杂货店。",
+      "after": "韩国设计杂货与礼品精选店"
+    },
+    {
+      "issue": "QA-038",
+      "signId": "shp_014",
+      "language": "zh",
+      "field": "description",
+      "before": "遍布弘大、延南洞、圣水洞、望远洞等年轻人聚集街区的感性杂货编辑店。汇集了韩国插画师制作的贴纸（手账用品）、可爱玩偶钥匙扣、明信片等，是购买特色韩国伴手礼的最佳去处。",
+      "after": "这类设计杂货精选店常见于弘大、延南洞、圣水洞和望远洞等街区。店内汇集韩国插画师设计的贴纸、玩偶钥匙扣和明信片等，适合挑选有特色的伴手礼。"
+    },
+    {
+      "issue": "QA-038",
+      "signId": "shp_030",
+      "language": "zh",
+      "field": "description",
+      "before": "常见于弘大、圣水洞、延南洞及东庙市场街区。在韩国，二手复古服装被称为“구제（救济衣/二手衣）”，招牌通常写有“빈티지샵”或“구제샵”。游客可以在此以实惠价格淘到独一无二的复古服饰与潮流品牌单品。",
+      "after": "在韩国，二手或复古服装店常见“구제샵”或“빈티지샵”招牌。游客可以在这里挑选复古服饰和二手品牌单品。"
+    },
+    {
+      "issue": "QA-039",
+      "signId": "shp_021",
+      "language": "en",
+      "field": "description",
+      "before": "Authorized lottery booth selling weekly Lotto 6/45 tickets as well as instant scratch-off tickets with prize drawings every Saturday night.",
+      "after": "An authorized shop selling Lotto 6/45 draw tickets and instant scratch tickets. Check the official lottery guide for draw times and rules."
+    },
+    {
+      "issue": "QA-040",
+      "signId": "shp_022",
+      "language": "en",
+      "field": "summary",
+      "before": "Private Foreign Currency Exchange (Best Rates)",
+      "after": "Currency exchange shop"
+    },
+    {
+      "issue": "QA-040",
+      "signId": "shp_022",
+      "language": "zh",
+      "field": "summary",
+      "before": "民间正规货币兑换所（明洞弘大最优汇率兑换点）",
+      "after": "外币兑换店（外币与韩元兑换）"
+    },
+    {
+      "issue": "QA-041",
+      "signId": "lei_019",
+      "language": "ko",
+      "field": "visitTips[0]",
+      "before": "택시 앞 유리창에 빨간색 '빈차' 불이 켜져 있는 차량을 탑승하세요 ('예약' 불빛은 카카오T 호출 차량입니다)",
+      "after": "빈차 표시가 있는 택시의 승차 가능 여부를 확인하세요. 예약 표시는 미리 예약·배차된 차량을 뜻합니다."
+    },
+    {
+      "issue": "QA-042",
+      "signId": "res_038",
+      "language": "zh",
+      "field": "description",
+      "before": "在桌上用黄铜锅现煮陈年泡菜与厚切猪肉，或做成香辣炒猪肉（두루치기），配大碗米饭和拉面吃的韩国灵魂美食店。",
+      "after": "将陈年泡菜和厚切猪肉放入锅中炖煮，或做成香辣炒猪肉（두루치기），配米饭享用。"
+    },
+    {
+      "issue": "QA-043",
+      "signId": "res_040",
+      "language": "ko",
+      "field": "summary",
+      "before": "미꾸라지·민물고기를 갈아 끓인 진한 전통 보양 탕집",
+      "after": "추어탕과 매운 생선탕을 파는 식당"
+    },
+    {
+      "issue": "QA-043",
+      "signId": "res_040",
+      "language": "zh",
+      "field": "summary",
+      "before": "传统泥鳅汤与鲜辣淡水鱼汤店",
+      "after": "泥鳅汤与辣鱼汤专门店"
+    },
+    {
+      "issue": "QA-044",
+      "signId": "res_050",
+      "language": "en",
+      "field": "visitTips[1]",
+      "before": "For iced drinks, dispense an ice cup from the freezer unit first, then place it into the coffee brewing bay",
+      "after": "For iced drinks, follow the machine’s instructions. If required, get ice from the ice dispenser before placing the cup under the coffee outlet."
+    },
+    {
+      "issue": "QA-045",
+      "signId": "shp_025",
+      "language": "ko",
+      "field": "visitTips[2]",
+      "before": "단기 여행객 숙소가 아니라 최소 3개월~1년 이상 거주할 집을 계약하는 곳입니다",
+      "after": "거주용 임대차를 중개하는 곳입니다. 계약기간·보증금·월세 등 조건은 매물별로 확인하세요."
+    },
+    {
+      "issue": "QA-045",
+      "signId": "shp_025",
+      "language": "en",
+      "field": "visitTips[2]",
+      "before": "Used for long-term leases (usually 6 months to 2 years) rather than nightly tourist stays",
+      "after": "Primarily handles residential rentals. Confirm the lease term, deposit, rent and other conditions for each property."
+    },
+    {
+      "issue": "QA-045",
+      "signId": "shp_025",
+      "language": "zh",
+      "field": "visitTips[2]",
+      "before": "主要办理半年至两年以上的长租合同，不提供日租旅游住宿",
+      "after": "主要办理居住用途的租赁，请逐一确认房源的租期、押金、月租及其他条件。"
+    },
+    {
+      "issue": "QA-045",
+      "signId": "shp_025",
+      "language": "ja",
+      "field": "visitTips[2]",
+      "before": "短期旅行者向けのホテルではなく、留学やワーホリなどの長期賃貸契約を扱う場所です",
+      "after": "居住用の賃貸物件を仲介する事務所です。契約期間、保証金、家賃などの条件は物件ごとに確認しましょう。"
+    },
+    {
+      "issue": "QA-046",
+      "signId": "lei_033",
+      "language": "en",
+      "field": "visitTips[2]",
+      "before": "Snack bars inside serve cup ramen and Dippin' Dots ('Guseul Ice Cream') between skating sessions",
+      "after": "Snack bars may offer cup ramen and tiny ice-cream beads ('guseul ice cream') between skating sessions."
+    },
+    {
+      "issue": "QA-047",
+      "signId": "eme_018",
+      "language": "en",
+      "field": "summary",
+      "before": "Korea Immigration Service (ARC Cards & Visa Extensions)",
+      "after": "Immigration office (residence cards and stay extensions)"
+    },
+    {
+      "issue": "QA-047",
+      "signId": "eme_018",
+      "language": "en",
+      "field": "description",
+      "before": "Official government ministry branch administering legal stays in Korea, including Alien Registration Cards (ARC), visa renewals, and immigration permits.",
+      "after": "A Korea Immigration Service office handling residence cards (often called ARC), extensions of stay and changes of status. Check the official HiKorea website for the procedure you need."
+    }
+  ]
+}

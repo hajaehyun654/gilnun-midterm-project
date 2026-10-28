@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-23T22:00:52.685Z",
+  "launch": "Starting: Intent { cmp=com.gilnun.app/.MainActivity }\r\n",
+  "firstPid": "13551",
+  "secondPid": "13551",
+  "observedMs": 16994,
+  "studyTabReady": true,
+  "cardReady": true,
+  "progressText": "학습 완료 0 · 복습 0 · 연속 0일",
+  "pass": true
+}

@@ -1,1652 +1,3330 @@
 [
   {
     "signId": "res_001",
-    "imagePath": "images/res_001.jpg",
-    "sha256": "cd80c64b90f8937fa93c209792e2a040b21cf6555c447cd45b5edadc797a694b",
+    "imagePath": "images/learning/res_001.jpg",
+    "sha256": "b74ffbbc4b8e9c2f1fd683c87a99a5f149326abd0b44fe6b36c5ac1319f36f3d",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_001.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_001.png",
+      "masterSha256": "0b8160fcd7d19f1b3712564dca60a27a0f553ddab088b697b13e4793bb498304",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_001.jpg",
+      "sourceSha256": "cd80c64b90f8937fa93c209792e2a040b21cf6555c447cd45b5edadc797a694b"
+    }
   },
   {
     "signId": "res_002",
-    "imagePath": "images/res_002.jpg",
-    "sha256": "f1c5f70480eb40c17fc9bacc75dd938afc4d19ad171cfdc40f4103cf8955b524",
+    "imagePath": "images/learning/res_002.jpg",
+    "sha256": "d74a584738961b82dccad1977ad76f011ec1da0a2a701ac47ca88a24d755fcde",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_002.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_002.png",
+      "masterSha256": "154da0eefcc0fd1c6743d272eebd2bea4066fcae624ba8413941223e99155a70",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_002.jpg",
+      "sourceSha256": "f1c5f70480eb40c17fc9bacc75dd938afc4d19ad171cfdc40f4103cf8955b524"
+    }
   },
   {
     "signId": "res_003",
-    "imagePath": "images/res_003.jpg",
-    "sha256": "8603938b2bf369d0cacad5ba9361e572adab4d7e1a5f9fc9b7805143004e6f57",
+    "imagePath": "images/learning/res_003.jpg",
+    "sha256": "c3b4b677e950c9735e81021430b66aaa7a88a7f61f98e83add58a2652d1ef218",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_003.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_003.png",
+      "masterSha256": "ac3d5edacaeb45d23b3f9478b6d57362f4a0faef431dfd80db62abf27b66e694",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_003.jpg",
+      "sourceSha256": "8603938b2bf369d0cacad5ba9361e572adab4d7e1a5f9fc9b7805143004e6f57"
+    }
   },
   {
     "signId": "res_004",
-    "imagePath": "images/res_004.jpg",
-    "sha256": "388cba26a60c2ffc928f94f4e70f346ee366980bd1a99d7293b574795244447a",
+    "imagePath": "images/learning/res_004.jpg",
+    "sha256": "e277afcd31e9e3ddf6b9e803be4d97e609a6f00a1564ddb2c6e83b2876c119ee",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_004.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_004.png",
+      "masterSha256": "4288a544e273c37322fefe77577d6e21c22341fb9533208b51f2d828f815e60a",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_004.jpg",
+      "sourceSha256": "388cba26a60c2ffc928f94f4e70f346ee366980bd1a99d7293b574795244447a"
+    }
   },
   {
     "signId": "res_005",
-    "imagePath": "images/res_005.jpg",
-    "sha256": "a0d3f19cf36c876004fb598ad625610893037e23eeccfe2b5c1fe84c28423829",
+    "imagePath": "images/learning/res_005.jpg",
+    "sha256": "851b8056c32bbbb45826c28bcde85b24cf60e3a2bed3da81f8556c72af048fea",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_005.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_005.png",
+      "masterSha256": "997dcef3a4c8d32bd28797e1ce1f3dab038711e695fd745a1357c6f662865d53",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_005.jpg",
+      "sourceSha256": "a0d3f19cf36c876004fb598ad625610893037e23eeccfe2b5c1fe84c28423829"
+    }
   },
   {
     "signId": "eme_001",
-    "imagePath": "images/eme_001.jpg",
-    "sha256": "be63895e2d1fba013fa7da304fa6f0a74ca3ca7b7f6274ee741f4c0e8017e263",
+    "imagePath": "images/learning/eme_001.jpg",
+    "sha256": "f971573f86d74acc9cdeda9894ff52f80e019b3e6d5a49d7aab59e984bad923d",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_001.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_001.png",
+      "masterSha256": "acf4146ba8af8a7e39f4aef97a34519cdf8409fe7f4a6d509aa6f96bbb578e1b",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_001.jpg",
+      "sourceSha256": "be63895e2d1fba013fa7da304fa6f0a74ca3ca7b7f6274ee741f4c0e8017e263"
+    }
   },
   {
     "signId": "eme_002",
-    "imagePath": "images/eme_002.jpg",
-    "sha256": "75c706f4a02805149b7e339015ef3d419f36f3075f4db5a7a71ec391d9e40916",
+    "imagePath": "images/learning/eme_002.jpg",
+    "sha256": "1662f6720b5159a45f27bcfacf3168156801a6f1e826351efa8503f4ff929950",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_002.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_002.png",
+      "masterSha256": "3cfb6225f61780ae967e3ae7afedd385aae67a6121628d513024dac85ffd1c80",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_002.jpg",
+      "sourceSha256": "75c706f4a02805149b7e339015ef3d419f36f3075f4db5a7a71ec391d9e40916"
+    }
   },
   {
     "signId": "eme_003",
-    "imagePath": "images/eme_003.jpg",
-    "sha256": "dc0ef6c5b79497350acf4d5ee790d8bfbb0ad26cc17ae8f64e8cb311d2626811",
+    "imagePath": "images/learning/eme_003.jpg",
+    "sha256": "9b7b99a312cccaef8b4d7b649760994b0c5bf9d2e51210a2720f7349adc49f31",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_003.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_003.png",
+      "masterSha256": "464a7224364e0e0c556d051fe4784545070a70b0c7e28b9dbe39e1538394562b",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_003.jpg",
+      "sourceSha256": "dc0ef6c5b79497350acf4d5ee790d8bfbb0ad26cc17ae8f64e8cb311d2626811"
+    }
   },
   {
     "signId": "shp_001",
-    "imagePath": "images/shp_001.jpg",
-    "sha256": "b48cd69e8bd2d03cd0cd34e9f478a8f68ed00c38844db0295ce172bec933dae8",
+    "imagePath": "images/learning/shp_001.jpg",
+    "sha256": "f8dc0e920246d2237b84a447ccc3d635a4bb22ddf927b7401c7c63e9ad7da612",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_001.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_001.png",
+      "masterSha256": "4aec8b36a75d8379703c3b430722fefa54713dc150bb054e18fcc93a88d480b0",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_001.jpg",
+      "sourceSha256": "b48cd69e8bd2d03cd0cd34e9f478a8f68ed00c38844db0295ce172bec933dae8"
+    }
   },
   {
     "signId": "shp_002",
-    "imagePath": "images/shp_002.jpg",
-    "sha256": "927c88d5e9576ddbb658bc5753ca72e5355fd3802da5a984abff41860a98a064",
+    "imagePath": "images/learning/shp_002.jpg",
+    "sha256": "70cfe98a66173ef58d803a9aaf2b90e442a30a0b2a9b3cb0a37a5243558e36cd",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_002.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_002.png",
+      "masterSha256": "ddd44ed2fde0ae6b3521ad5276ebbdbf67cd0a3c99295748f2856085d76178ba",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_002.jpg",
+      "sourceSha256": "927c88d5e9576ddbb658bc5753ca72e5355fd3802da5a984abff41860a98a064"
+    }
   },
   {
     "signId": "shp_003",
-    "imagePath": "images/shp_003.jpg",
-    "sha256": "4e12bfdb9cb4bf39c722bb8a44154878b89eb98cb9af3496f294112f7e233db1",
+    "imagePath": "images/learning/shp_003.jpg",
+    "sha256": "b2503f4c425a01566869aeb5816f6dbd9eabc10dedf9b1018b3bf5f089bf1624",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_003.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_003.png",
+      "masterSha256": "c4fc6d20d1bf3947be469b1700a1f29a713680fbd3dfed55bc9889edb3273dce",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_003.jpg",
+      "sourceSha256": "4e12bfdb9cb4bf39c722bb8a44154878b89eb98cb9af3496f294112f7e233db1"
+    }
   },
   {
     "signId": "lei_001",
-    "imagePath": "images/lei_001.jpg",
-    "sha256": "e0f70c142836fb02721b6cc80aa365aed827c66c88e69931f7b0c1976bb88262",
+    "imagePath": "images/learning/lei_001.jpg",
+    "sha256": "add00e58fdeb1ce7938d2cfc41035549590a64611286750c87fa9b57ad4280c1",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_001.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_001.png",
+      "masterSha256": "5dbab46d572d6ba43c4a1751339f80c69b9abd59302b460eee39e613acb3f451",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_001.jpg",
+      "sourceSha256": "e0f70c142836fb02721b6cc80aa365aed827c66c88e69931f7b0c1976bb88262"
+    }
   },
   {
     "signId": "lei_002",
-    "imagePath": "images/lei_002.jpg",
-    "sha256": "6df455e6e5fa6dd378a39c99006ec0eb10839bbc2a2745aa9c4db4c588ef09b8",
+    "imagePath": "images/learning/lei_002.jpg",
+    "sha256": "e016bcce1fee1c092748c985ecefe9ab1a9cf16cf663eb3dc0903f264c73050c",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_002.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_002.png",
+      "masterSha256": "09b6cd02e3e95e46aa9f50ddc445612ea1a0b8b7882e673258d0904216d5b45c",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_002.jpg",
+      "sourceSha256": "6df455e6e5fa6dd378a39c99006ec0eb10839bbc2a2745aa9c4db4c588ef09b8"
+    }
   },
   {
     "signId": "lei_003",
-    "imagePath": "images/lei_003.jpg",
-    "sha256": "c16f6b21bf30d71fc01d5674a8c0a15feb634021cd5fa0c1051ac0325cc2b13e",
+    "imagePath": "images/learning/lei_003.jpg",
+    "sha256": "18af1f81a77ac2ceedba95161ba817b9d72462f7b9ec0b5c60cac2cb512136a6",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_003.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_003.png",
+      "masterSha256": "b08862f8d6d79b3eb89d847bd10961a6217ffb2b3c6289e0ec29f0ae09913d95",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_003.jpg",
+      "sourceSha256": "c16f6b21bf30d71fc01d5674a8c0a15feb634021cd5fa0c1051ac0325cc2b13e"
+    }
   },
   {
     "signId": "lei_004",
-    "imagePath": "images/lei_004.jpg",
-    "sha256": "c81d9797d5b2f2625451a35916cd7951eab1880b2166660fe5a7a433ee1f1181",
+    "imagePath": "images/learning/lei_004.jpg",
+    "sha256": "102937fb5276017ecee45b316a9e7fa540afa64513cb4ea8d81101bf2d260856",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_004.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_004.png",
+      "masterSha256": "9f3f907da16f04ad7b3a04e2b9ac82b0fb6fe6619d6b51dba258499e671ae62b",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_004.jpg",
+      "sourceSha256": "c81d9797d5b2f2625451a35916cd7951eab1880b2166660fe5a7a433ee1f1181"
+    }
   },
   {
     "signId": "res_006",
-    "imagePath": "images/res_006.jpg",
-    "sha256": "092244edc602117da22c15aac8e44fc03b4aadcec846f5060e2c1140e4f89857",
+    "imagePath": "images/learning/res_006.jpg",
+    "sha256": "5bbf070b74c04217635ff6c9bdd475119e3bda15feb0a0399b8aac10eab58aef",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_006.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_006.png",
+      "masterSha256": "026778188a1a0ffbebf0c79910894937156c909dbe112f5bd4bd11811a3d9404",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_006.jpg",
+      "sourceSha256": "092244edc602117da22c15aac8e44fc03b4aadcec846f5060e2c1140e4f89857"
+    }
   },
   {
     "signId": "res_007",
-    "imagePath": "images/res_007.jpg",
-    "sha256": "adc918b0ad810131e1613081e4b431d1244fc70795d1e6c197515eb2eb8df90a",
+    "imagePath": "images/learning/res_007.jpg",
+    "sha256": "72ff6910a08daa042dc104df7698334c2df3bace9fc96dc8fb141e37b379245a",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_007.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_007.png",
+      "masterSha256": "0fb1fdd2de6d9943b5b3462f5fed4569740fcd5f20724176b82c3c6e77e15d88",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_007.jpg",
+      "sourceSha256": "adc918b0ad810131e1613081e4b431d1244fc70795d1e6c197515eb2eb8df90a"
+    }
   },
   {
     "signId": "res_008",
-    "imagePath": "images/res_008.jpg",
-    "sha256": "4a279b50edb2e5faecf030cfb414589f3de16b622dd7359f5cfa2e74e2e3eb4a",
+    "imagePath": "images/learning/res_008.jpg",
+    "sha256": "547b69ca5cde005fe5e6eecfa9e9d1ff2684b3fb668b142327a200924b5d855f",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_008.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_008.png",
+      "masterSha256": "4abd3b2b1dc4ac3df960e1ef8ad19be7b94fb733ebe8a961c2aea0335974a043",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_008.jpg",
+      "sourceSha256": "4a279b50edb2e5faecf030cfb414589f3de16b622dd7359f5cfa2e74e2e3eb4a"
+    }
   },
   {
     "signId": "res_009",
-    "imagePath": "images/res_009.jpg",
-    "sha256": "f08f4aadf4b13dd45dbd7a08b7faf92598ec0010ba99837810c8021933423e93",
+    "imagePath": "images/learning/res_009.jpg",
+    "sha256": "1cb1f8de971d0e61b27acfd6af799b231dfcdbc589a3cd9c2a2e6fd9ea72bdfa",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_009.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_009.png",
+      "masterSha256": "af3bfd0fae4030288232de74c8c54f368dc324c7dc1cf357d7732bef97d7a6ca",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_009.jpg",
+      "sourceSha256": "f08f4aadf4b13dd45dbd7a08b7faf92598ec0010ba99837810c8021933423e93"
+    }
   },
   {
     "signId": "res_010",
-    "imagePath": "images/res_010.jpg",
-    "sha256": "4c117e61f16cb2cea772fd0907b97b975f42c023535a72ac2846e144b3620003",
-    "sourceUrl": null,
-    "author": null,
-    "license": null,
-    "evidence": null,
-    "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "imagePath": "images/learning/res_010.jpg",
+    "sha256": "1f54c8dc652ba0ed5f9194b9a77a8528c498c5869a520f029de53c4c9c8ffc27",
+    "sourceUrl": "디자인/간판_정합성보완_2026-10-23/sources/res_010.png",
+    "author": "Gilnun / built-in image_gen",
+    "license": "Project-generated educational asset",
+    "evidence": "디자인/간판_정합성보완_2026-10-23/prompts/res_010.txt",
+    "status": "approved",
+    "notes": "2026-10-23 정합성 검토 후 보완한 학습용 합성 간판. 기존 사진을 편집하지 않은 새 생성 외관. 한우·숯불갈비 간판·구이 아이콘·식당 내부 일치, 기관 로고 없음.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "generate",
+      "promptPath": "디자인/간판_정합성보완_2026-10-23/prompts/res_010.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_010.png",
+      "masterSha256": "22a72cd9d9686cfb37c834cde9120be9fae97aca52c10e7a77e4a951af7a5c63"
+    },
+    "generationHistory": [
+      {
+        "tool": "built-in image_gen",
+        "mode": "edit",
+        "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_010.txt",
+        "refinementPrompts": [],
+        "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_010.png",
+        "masterSha256": "49dbe58052da5713da40d1409a28c34ee4a4198e2541eef02a9e146859d1e270",
+        "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_010.jpg",
+        "sourceSha256": "4c117e61f16cb2cea772fd0907b97b975f42c023535a72ac2846e144b3620003",
+        "sha256": "e1f8dc7740f7eaac44daeba000ad524312b3066aa69d87d8b57a8d447ac1c883"
+      }
+    ]
   },
   {
     "signId": "res_011",
-    "imagePath": "images/res_011.jpg",
-    "sha256": "bf6d33ad40402cc3d0a8065499e325e6dbb5952103cae848b2756c258f14b1fc",
+    "imagePath": "images/learning/res_011.jpg",
+    "sha256": "f68961f679d3108c51c83cfe9145d401bee01826023eb0983f971a121cf75dd7",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_011.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_011.png",
+      "masterSha256": "9c9b3735d131e39fcd055d648599b95fab01c9291631676ca424a1e5e36fcd24",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_011.jpg",
+      "sourceSha256": "bf6d33ad40402cc3d0a8065499e325e6dbb5952103cae848b2756c258f14b1fc"
+    }
   },
   {
     "signId": "res_012",
-    "imagePath": "images/res_012.jpg",
-    "sha256": "8db00092d5d53a4cb9e724f8ec0f3e287a5cf9e52013ee88612cd14c4f26828c",
+    "imagePath": "images/learning/res_012.jpg",
+    "sha256": "9366f119ec051731b1d068425a7128a91e86ccb92dec31b6c7710fc85caff404",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_012.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_012.png",
+      "masterSha256": "6302ab2e4e4a14d3e0f0b43bd9e0439ac8d12cbbf68455aa4d8051081b64fac1",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_012.jpg",
+      "sourceSha256": "8db00092d5d53a4cb9e724f8ec0f3e287a5cf9e52013ee88612cd14c4f26828c"
+    }
   },
   {
     "signId": "res_013",
-    "imagePath": "images/res_013.jpg",
-    "sha256": "4ed6c731b7fbccf5795bb9b0205ae52382a9270e3067a00b253329401cfc7d83",
+    "imagePath": "images/learning/res_013.jpg",
+    "sha256": "d521b8fcd0baa3de9fdaf5805ce6d5e9380405de1b603e8d61ef900b6d671843",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_013.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_013.png",
+      "masterSha256": "7d376037bfabbe6d91fa94c00f4bb7e1e33713c6c31f922c2cf413c348f347dd",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_013.jpg",
+      "sourceSha256": "4ed6c731b7fbccf5795bb9b0205ae52382a9270e3067a00b253329401cfc7d83"
+    }
   },
   {
     "signId": "res_014",
-    "imagePath": "images/res_014.jpg",
-    "sha256": "f146645b886e3cd9aca5c4cee6cbe73106e17375ab5843e51874675e5d1c9709",
+    "imagePath": "images/learning/res_014.jpg",
+    "sha256": "bf651bd3590cffbe4757cfc22e03a56cfe8162400afbd5e47167f102b3088993",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_014.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_014.png",
+      "masterSha256": "90cfe565737b05f8658fcfe02cc863ec0bf34ffac4ca1fbcef2b302624070dea",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_014.jpg",
+      "sourceSha256": "f146645b886e3cd9aca5c4cee6cbe73106e17375ab5843e51874675e5d1c9709"
+    }
   },
   {
     "signId": "res_015",
-    "imagePath": "images/res_015.jpg",
-    "sha256": "3e519470885156b9e8329a62ff2c0b68a84ba353ece32b964f6f0b8505272a40",
-    "sourceUrl": "local:데이터/illustrations/res_015.svg",
-    "author": "길눈 프로젝트 — 코드로 제작한 학습용 예시",
-    "license": "Project-authored educational vector illustration; no external photo or logo",
-    "evidence": "개발기록/사용성개선_2026-10-19.md 및 데이터/illustrations/res_015.svg",
+    "imagePath": "images/learning/res_015.jpg",
+    "sha256": "00983557f7bd0130944efdd13e1938fe3391163d9f077e7f2b2cf054efb09e03",
+    "sourceUrl": "디자인/간판_전체교체_2026-10-22/sources/res_015.png",
+    "author": "Gilnun / built-in image_gen",
+    "license": "Project-generated educational asset",
+    "evidence": "디자인/간판_전체교체_2026-10-22/prompts/res_015.txt",
     "status": "approved",
-    "notes": "사용자의 예시 그래픽 허용에 따라 직접 제작. 실제 매장 사진이 아님을 네 언어로 이미지에 표시. 폰트 파일은 배포하지 않음."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 자체 제작 예시 그래픽을 기반으로 새 사진형 이미지를 생성.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_015.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_015.png",
+      "masterSha256": "9f2eb7e045fa17bff7bec36a9a952f6a29cfe1a33b79ceea92d67cdf2f67328c",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_015.jpg",
+      "sourceSha256": "3e519470885156b9e8329a62ff2c0b68a84ba353ece32b964f6f0b8505272a40"
+    }
   },
   {
     "signId": "res_016",
-    "imagePath": "images/res_016.jpg",
-    "sha256": "97d702ab57569281cde8543313f1315a64826f488035d33be2643e17a5a0bd38",
+    "imagePath": "images/learning/res_016.jpg",
+    "sha256": "0f2867fadc44ef18f96c567c9b613bdb0d1ac9cf3275a7e9861773833040b729",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_016.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_016.png",
+      "masterSha256": "a88f6b25e8ae9803b90edf12eba2c9aeab2085cd7d724c9dad2eb50f0ff116d2",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_016.jpg",
+      "sourceSha256": "97d702ab57569281cde8543313f1315a64826f488035d33be2643e17a5a0bd38"
+    }
   },
   {
     "signId": "res_017",
-    "imagePath": "images/res_017.jpg",
-    "sha256": "213fedb92b945c9c739f8113b92f0b9033c39f5381630cd6883a79f5baebdbde",
+    "imagePath": "images/learning/res_017.jpg",
+    "sha256": "f2e30bd28e2d552f9601acecf3bf32380440a38e6285fc3dcf05bc6cfc3ed74f",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_017.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_017.png",
+      "masterSha256": "831f7b3000164754878e63a7d47480f840978d0641a8253f21275b1efadba45c",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_017.jpg",
+      "sourceSha256": "213fedb92b945c9c739f8113b92f0b9033c39f5381630cd6883a79f5baebdbde"
+    }
   },
   {
     "signId": "res_018",
-    "imagePath": "images/res_018.jpg",
-    "sha256": "aebb0b96d4de8e07f4f774ad724cf6fd2933868bf797b030d0b25d4555b89916",
+    "imagePath": "images/learning/res_018.jpg",
+    "sha256": "3daae5d18a3fb8a1a9a43b9c2732f69b6ef98730f6a8695e33de54aadb4ac450",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_018.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_018.png",
+      "masterSha256": "f9a50b6d9cbeb2d6be9b50c4a56eea2dd97437f2905fb29af9f3307e091453a1",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_018.jpg",
+      "sourceSha256": "aebb0b96d4de8e07f4f774ad724cf6fd2933868bf797b030d0b25d4555b89916"
+    }
   },
   {
     "signId": "eme_004",
-    "imagePath": "images/eme_004.jpg",
-    "sha256": "dc482037da5ce77bd6a9612c8d45cae4ff444db6cfa83602d0ead434bb285d2a",
+    "imagePath": "images/learning/eme_004.jpg",
+    "sha256": "d712376ff400d515a6ca766ac5d3cb23547833a9d635467858e0e97e8f7d2e4e",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_004.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_004.png",
+      "masterSha256": "20dff2acbdbdd3b3381f7e2015a4a5d3a2f7e636a6115919afe60e156a1aa8a1",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_004.jpg",
+      "sourceSha256": "dc482037da5ce77bd6a9612c8d45cae4ff444db6cfa83602d0ead434bb285d2a"
+    }
   },
   {
     "signId": "eme_005",
-    "imagePath": "images/eme_005.jpg",
-    "sha256": "0a01d28de0829cacc6be8379c273f80b15838121650fdc46553859701fe17c98",
+    "imagePath": "images/learning/eme_005.jpg",
+    "sha256": "93da6f4035b8847a1ebc2bd250c69158cdc2400817e31997fb3ccad5e7943b77",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_005.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_005.png",
+      "masterSha256": "4ace1f539befc36a5a83b2dd538b95c2724dcf396f8748268923db599cf88ac2",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_005.jpg",
+      "sourceSha256": "0a01d28de0829cacc6be8379c273f80b15838121650fdc46553859701fe17c98"
+    }
   },
   {
     "signId": "eme_006",
-    "imagePath": "images/eme_006.jpg",
-    "sha256": "9fda975f31fafd06a94f9c0f2fd772af474ed7dcbef5fc86660381f79dcf6b58",
+    "imagePath": "images/learning/eme_006.jpg",
+    "sha256": "17db2e16c9c2c1dca0db7488eb786e9765958e54d1ee3f1dd53f6e0117927081",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_006.txt",
+      "refinementPrompts": [
+        "디자인/간판_전체교체_2026-10-22/prompts/eme_006-corner-fix.txt"
+      ],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_006.png",
+      "masterSha256": "dc6f81e0e0c8d527fcda3c47b64d2a050c870985c8d7ddc73fff2d84e330bb48",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_006.jpg",
+      "sourceSha256": "9fda975f31fafd06a94f9c0f2fd772af474ed7dcbef5fc86660381f79dcf6b58"
+    }
   },
   {
     "signId": "eme_007",
-    "imagePath": "images/eme_007.jpg",
-    "sha256": "3bc454dd293d3d08d539b2a4999ae3079b7d44af5d1ac95ab098f08bc8a23a00",
+    "imagePath": "images/learning/eme_007.jpg",
+    "sha256": "020da4e4808eee2fb9921f949f2acbb26a0078bdcdcfa1c0b6621a98951dc5c2",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_007.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_007.png",
+      "masterSha256": "398af607c526b3091511d1a1b48690903a9b0f1d5052f13b8748081676332fe3",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_007.jpg",
+      "sourceSha256": "3bc454dd293d3d08d539b2a4999ae3079b7d44af5d1ac95ab098f08bc8a23a00"
+    }
   },
   {
     "signId": "eme_008",
-    "imagePath": "images/eme_008.jpg",
-    "sha256": "ae41d55164d4576c601727246266db469fc23f3e7d81b36d8d2a6c4a43974c8a",
+    "imagePath": "images/learning/eme_008.jpg",
+    "sha256": "7219dd6dd3103d03310578a325023277a30c8e9709f50913638e64d950304045",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_008.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_008.png",
+      "masterSha256": "28ae00ab90704300a19e67fce7103a6060bc1b6ee4e838b7dac5fc27f5a1c5a5",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_008.jpg",
+      "sourceSha256": "ae41d55164d4576c601727246266db469fc23f3e7d81b36d8d2a6c4a43974c8a"
+    }
   },
   {
     "signId": "eme_009",
-    "imagePath": "images/eme_009.jpg",
-    "sha256": "79aceff0d817df53b6af1fb3c86d168a3045fcf79b58fff01838477c89fb9f38",
+    "imagePath": "images/learning/eme_009.jpg",
+    "sha256": "d35f09b7cea7c84846cbbd25f5e686d4389ce8bb1f70e3e0624fb0a695dbc29a",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_009.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_009.png",
+      "masterSha256": "de74f04a687b6d71fcb9030eec2628dcc8f0cc470e7007b977e9634ca5ffee86",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_009.jpg",
+      "sourceSha256": "79aceff0d817df53b6af1fb3c86d168a3045fcf79b58fff01838477c89fb9f38"
+    }
   },
   {
     "signId": "eme_010",
-    "imagePath": "images/eme_010.jpg",
-    "sha256": "9028eaba4ad9063b6b41d9e76f6427d5ffcbf504f47a5f2141be0b342aa2dac6",
+    "imagePath": "images/learning/eme_010.jpg",
+    "sha256": "a0b433f21d7a8a26916b27247197e8350f02a3816ac936e9dafe78882c2bcdc1",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_010.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_010.png",
+      "masterSha256": "bc27ed3ddd572d02bdbcf6e60f13016febad565c68213181cda088a721cbb099",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_010.jpg",
+      "sourceSha256": "9028eaba4ad9063b6b41d9e76f6427d5ffcbf504f47a5f2141be0b342aa2dac6"
+    }
   },
   {
     "signId": "shp_004",
-    "imagePath": "images/shp_004.jpg",
-    "sha256": "25a2ae87924f8ebf977efdd33a3227a3446f2a6eaf6bee0e00aa3a7a89f77359",
+    "imagePath": "images/learning/shp_004.jpg",
+    "sha256": "49a7ab8b82df87d965c595e02f800bff179c1ff5548ab5759b062b3f680754f5",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_004.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_004.png",
+      "masterSha256": "db92cc00285f37351c66a78ad91e83e4a8f48ce84a5df1bed4b04fb017b39f69",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_004.jpg",
+      "sourceSha256": "25a2ae87924f8ebf977efdd33a3227a3446f2a6eaf6bee0e00aa3a7a89f77359"
+    }
   },
   {
     "signId": "shp_005",
-    "imagePath": "images/shp_005.jpg",
-    "sha256": "4ccfa1d5a1426eeb00ed782a2ac258b5102c04aabdae9dc335687aa26f3a7846",
+    "imagePath": "images/learning/shp_005.jpg",
+    "sha256": "cd0a0258736fb81f3e42dd2f53c3fd244dc85b40a5849d76e1bede49cbf271e1",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_005.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_005.png",
+      "masterSha256": "36cba6ea13c8fb595100e7cf3b7f6847bc2d78b16d463133389d52744388c948",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_005.jpg",
+      "sourceSha256": "4ccfa1d5a1426eeb00ed782a2ac258b5102c04aabdae9dc335687aa26f3a7846"
+    }
   },
   {
     "signId": "shp_006",
-    "imagePath": "images/shp_006.jpg",
-    "sha256": "39c995974534856187365560ac185ffb34b860bf49e0ed2ab54accf6cf014b35",
+    "imagePath": "images/learning/shp_006.jpg",
+    "sha256": "af5e8994d8f4ad084c832affb30ae9c648f1d4df93caaa1c508bd4e2700c4b33",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_006.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_006.png",
+      "masterSha256": "158d5f71a71824fff923f072e8acc96abe8f3272988e71c928c7d99da05bb82b",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_006.jpg",
+      "sourceSha256": "39c995974534856187365560ac185ffb34b860bf49e0ed2ab54accf6cf014b35"
+    }
   },
   {
     "signId": "shp_007",
-    "imagePath": "images/shp_007.jpg",
-    "sha256": "f488305ad2223a157ca712797f5824f06ff3ba93c7f3f888666a94e5d5fe16ef",
+    "imagePath": "images/learning/shp_007.jpg",
+    "sha256": "4eee3ab2e02f49120b08029aa26b8fdbcb1299e029f87dc39c3d89dffa1f24cf",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_007.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_007.png",
+      "masterSha256": "777ee8cf05c22405de3b7b86891558a2bfda3336a1d7dbb8bf95e3d76bdcf78b",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_007.jpg",
+      "sourceSha256": "f488305ad2223a157ca712797f5824f06ff3ba93c7f3f888666a94e5d5fe16ef"
+    }
   },
   {
     "signId": "shp_008",
-    "imagePath": "images/shp_008.jpg",
-    "sha256": "97383bc54b914959e9c1074f57eecfb072f4b44117aa362b0cf9ad49b5b5cdd3",
-    "sourceUrl": null,
-    "author": null,
-    "license": null,
-    "evidence": null,
-    "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "imagePath": "images/learning/shp_008.jpg",
+    "sha256": "4c457176ae96b0d2f81668bce4890c91724acc1576dd29065c3dbc12cc9d7526",
+    "sourceUrl": "디자인/간판_정합성보완_2026-10-23/sources/shp_008.png",
+    "author": "Gilnun / built-in image_gen",
+    "license": "Project-generated educational asset",
+    "evidence": "디자인/간판_정합성보완_2026-10-23/prompts/shp_008.txt",
+    "status": "approved",
+    "notes": "2026-10-23 정합성 검토 후 보완한 학습용 합성 간판. 대형 건물·넓은 출입구·카트·식품 매대가 함께 보여 대형마트 설명과 일치.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "generate",
+      "promptPath": "디자인/간판_정합성보완_2026-10-23/prompts/shp_008.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_008.png",
+      "masterSha256": "77e53ab0a2db1856e30fc596d2f1cc9bba1b666859cce01c844e8ed33d75ffd0"
+    },
+    "generationHistory": [
+      {
+        "tool": "built-in image_gen",
+        "mode": "edit",
+        "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_008.txt",
+        "refinementPrompts": [],
+        "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_008.png",
+        "masterSha256": "7dd80c154a0bd9da3256afbcea4f2985f0e6618ea65ebf1b09268a92b0f0a90e",
+        "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_008.jpg",
+        "sourceSha256": "97383bc54b914959e9c1074f57eecfb072f4b44117aa362b0cf9ad49b5b5cdd3",
+        "sha256": "9c10825d1405f041c4803dfa7d6e6d4758912228b6da539bfc83b7e2d773b2cc"
+      }
+    ]
   },
   {
     "signId": "shp_009",
-    "imagePath": "images/shp_009.jpg",
-    "sha256": "472295f1ccf962c9427f61f9cb29939e91c270c1f14b221ce9077a168500ba7d",
+    "imagePath": "images/learning/shp_009.jpg",
+    "sha256": "1217979c73293e0debc9d7b90685499ca71b73c5c44bd0fbf81446265bd0a8e3",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_009.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_009.png",
+      "masterSha256": "bb2741de80651b89cd9797f5fe740b442133fb291be2a76c96cb135c664be021",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_009.jpg",
+      "sourceSha256": "472295f1ccf962c9427f61f9cb29939e91c270c1f14b221ce9077a168500ba7d"
+    }
   },
   {
     "signId": "shp_010",
-    "imagePath": "images/shp_010.jpg",
-    "sha256": "af977329022546019dd62a977ecc98999905f2e5136d6ac867fa92ec1a2a50a1",
+    "imagePath": "images/learning/shp_010.jpg",
+    "sha256": "cb2376025b8894813ad7c8a0d919bdada87bd2143f66a4b588b4241f6308ae35",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_010.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_010.png",
+      "masterSha256": "abbd50d848a93184cb487a1f85df0d2dae3bb2c06eb935200a80ebff65239fab",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_010.jpg",
+      "sourceSha256": "af977329022546019dd62a977ecc98999905f2e5136d6ac867fa92ec1a2a50a1"
+    }
   },
   {
     "signId": "shp_011",
-    "imagePath": "images/shp_011.jpg",
-    "sha256": "5f7d694a21945ac6404e11b69f55abc31572ec0d7a10991af09126ed41634b58",
+    "imagePath": "images/learning/shp_011.jpg",
+    "sha256": "4c209e9e063c007f747d196e64c146c239ae9e9584d29a07c78b3e6caf8bb44c",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_011.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_011.png",
+      "masterSha256": "1ba86d48352fc35329ebcb50851381b3d4aac1f186e8d066c9b035608e5be495",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_011.jpg",
+      "sourceSha256": "5f7d694a21945ac6404e11b69f55abc31572ec0d7a10991af09126ed41634b58"
+    }
   },
   {
     "signId": "lei_005",
-    "imagePath": "images/lei_005.jpg",
-    "sha256": "35fcb10ee164b6a3e604ac1398d4285d75e083c8dad31c5066f2c01b1626eee6",
+    "imagePath": "images/learning/lei_005.jpg",
+    "sha256": "ac80ab69037edb6c880252d30c90836bfa402d923769f71d69c3d1e59b926743",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_005.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_005.png",
+      "masterSha256": "751d8466245dc3d44981f1f7540d80666873dd8f638834a27c668287c6ba1966",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_005.jpg",
+      "sourceSha256": "35fcb10ee164b6a3e604ac1398d4285d75e083c8dad31c5066f2c01b1626eee6"
+    }
   },
   {
     "signId": "lei_006",
-    "imagePath": "images/lei_006.jpg",
-    "sha256": "2504b8449226099e5976e2d73bd2e76f5f5cb3596e70b1a1097bb26030f249e3",
+    "imagePath": "images/learning/lei_006.jpg",
+    "sha256": "d1e2a676d374a82f6a5df0efcb5ad225cb0089c4979ecc7980c87394376d8ee2",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "2026-10-23 정합성 검토 후 보완한 학습용 합성 간판. 보드게임카페 글자와 주사위·게임 말이 크게 보이는 가까운 구도로 가독성 보완.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_정합성보완_2026-10-23/prompts/lei_006.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_006.png",
+      "masterSha256": "e4fd64bc044a09c1235b8fdce6b18a599bf2d9a63cd62b8db7916cb1759ddef1",
+      "sourceArchivePath": "디자인/간판_정합성보완_2026-10-23/before/lei_006.jpg",
+      "sourceSha256": "cea3333f9a4d07a4e9300aa1d6d6d8dea48f55acac3c1941023e41778be09db5"
+    },
+    "generationHistory": [
+      {
+        "tool": "built-in image_gen",
+        "mode": "edit",
+        "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_006.txt",
+        "refinementPrompts": [],
+        "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_006.png",
+        "masterSha256": "64b5896e08632ef89e8b2247a8bc63c02dd1fabccd772b6aefe0fcb771fdbd08",
+        "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_006.jpg",
+        "sourceSha256": "2504b8449226099e5976e2d73bd2e76f5f5cb3596e70b1a1097bb26030f249e3",
+        "sha256": "cea3333f9a4d07a4e9300aa1d6d6d8dea48f55acac3c1941023e41778be09db5"
+      }
+    ]
   },
   {
     "signId": "lei_007",
-    "imagePath": "images/lei_007.jpg",
-    "sha256": "36d5bc2aa4a30b12229ea83b66b2fa123b9b09df2001b6e5c7ceddd1d315821f",
+    "imagePath": "images/learning/lei_007.jpg",
+    "sha256": "3e1500cbfb7e8cea702ed61aab8fa67471258e8832071b9b6f54fa33d0cbafc9",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_007.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_007.png",
+      "masterSha256": "6478a3ba06c9d6e0423e41c498d523d16055835a67cee40c6fa0095a76c72c91",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_007.jpg",
+      "sourceSha256": "36d5bc2aa4a30b12229ea83b66b2fa123b9b09df2001b6e5c7ceddd1d315821f"
+    }
   },
   {
     "signId": "lei_008",
-    "imagePath": "images/lei_008.jpg",
-    "sha256": "79d8c64d65021dec3e19fe89ff3114958913f700f3700b7e4ee03827e1440bc1",
+    "imagePath": "images/learning/lei_008.jpg",
+    "sha256": "0f76a749ba1e526fe12b0ebea2b8cf0548b985e7cabca48dd144b68d40a7d604",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_008.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_008.png",
+      "masterSha256": "16d9f38de4b7ac0039d23ff973a1632a9a500897809845b348f8d4b01ed02a89",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_008.jpg",
+      "sourceSha256": "79d8c64d65021dec3e19fe89ff3114958913f700f3700b7e4ee03827e1440bc1"
+    }
   },
   {
     "signId": "lei_009",
-    "imagePath": "images/lei_009.jpg",
-    "sha256": "a40f200e3679f6cdc51549f5983dd6897956200098de7862ab66153454d0d81d",
+    "imagePath": "images/learning/lei_009.jpg",
+    "sha256": "d3c0536cd840c4dbe4bc083d12b856c1443ec188c144616eb77184b5962fd84c",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_009.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_009.png",
+      "masterSha256": "d70e67b704a23a5190855b52ea5a124a8455d7ae32f521d16234e1035ecc036a",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_009.jpg",
+      "sourceSha256": "a40f200e3679f6cdc51549f5983dd6897956200098de7862ab66153454d0d81d"
+    }
   },
   {
     "signId": "lei_010",
-    "imagePath": "images/lei_010.jpg",
-    "sha256": "d456352fc827d0c622dd3e84c4042f4a769204258d338d730163dd7640c4ae3b",
+    "imagePath": "images/learning/lei_010.jpg",
+    "sha256": "a1bfffce88d54de1f7a7bb59eb3609671a40697ad9ce9bc442f88d8417f5e82a",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_010.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_010.png",
+      "masterSha256": "bd3b28042f4936a9f08692c616a0447b1509f9fc2e39850d3e9b15d8852fbc65",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_010.jpg",
+      "sourceSha256": "d456352fc827d0c622dd3e84c4042f4a769204258d338d730163dd7640c4ae3b"
+    }
   },
   {
     "signId": "lei_011",
-    "imagePath": "images/lei_011.jpg",
-    "sha256": "650c678e75fba1da50f73e206517c4ed07f6e326a9f76d2aba5f645599465812",
+    "imagePath": "images/learning/lei_011.jpg",
+    "sha256": "4b03f6d5f3271951d3e85a25774bd10d21e5845a6709c0710866af3bbb3e31d1",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_011.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_011.png",
+      "masterSha256": "6c3cf89ae80c8b2709b894390df416c391170f4bf0ff037401054760c6f17594",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_011.jpg",
+      "sourceSha256": "650c678e75fba1da50f73e206517c4ed07f6e326a9f76d2aba5f645599465812"
+    }
   },
   {
     "signId": "res_019",
-    "imagePath": "images/res_019.jpg",
-    "sha256": "7d543b84e77c509bac3ddc15de497522f2cea1435553d367b55f51f83f2214c8",
+    "imagePath": "images/learning/res_019.jpg",
+    "sha256": "32666ddf0c78bcff40cd21b1a1c8ded12edb82a609085092f795f32fdc645b84",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_019.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_019.png",
+      "masterSha256": "b36c47c07eb47527381f74228558e7ccf3be864bf9c3d75aef35ed7211a20b01",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_019.jpg",
+      "sourceSha256": "7d543b84e77c509bac3ddc15de497522f2cea1435553d367b55f51f83f2214c8"
+    }
   },
   {
     "signId": "res_020",
-    "imagePath": "images/res_020.jpg",
-    "sha256": "6f79e7900ea0d24cc06a861632f164482fc18d0acf23d0e9ba73cedec2a15f28",
+    "imagePath": "images/learning/res_020.jpg",
+    "sha256": "60652b4ebbbcf0a1e85e9e3cfd7ac2d556627e784058adbd6c6d4a2e183dc050",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_020.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_020.png",
+      "masterSha256": "e80607bf80d3cf2c8d11264d6ba734acdcd42496d2b159f1a64a2f8239d2f1aa",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_020.jpg",
+      "sourceSha256": "6f79e7900ea0d24cc06a861632f164482fc18d0acf23d0e9ba73cedec2a15f28"
+    }
   },
   {
     "signId": "res_021",
-    "imagePath": "images/res_021.jpg",
-    "sha256": "df2bf1a6f6958a0dfff987e98f4346db930ec81ab816029f1be26633adb87906",
+    "imagePath": "images/learning/res_021.jpg",
+    "sha256": "0daf320603b3eebb55ea2d38401dba74afe95f30890d9f88f6516b0c3da3efbe",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_021.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_021.png",
+      "masterSha256": "78279f2629e2f45d9f1b0754c19e888260313d92de9b90247915794ccebcaa2e",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_021.jpg",
+      "sourceSha256": "df2bf1a6f6958a0dfff987e98f4346db930ec81ab816029f1be26633adb87906"
+    }
   },
   {
     "signId": "res_022",
-    "imagePath": "images/res_022.jpg",
-    "sha256": "72fbffc58b47e7b081b09f1160101503dfceb2872f0a29bf515e67a680275502",
+    "imagePath": "images/learning/res_022.jpg",
+    "sha256": "825b8cb4b6cb3764a2e85200c0c315a9decc8ddda917d44e4f5eb6d8220b44b3",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "2026-10-23 정합성 검토 후 보완한 학습용 합성 간판. 미용실 잔여 문구를 백반 전문으로 교체. 주 간판·세 기둥의 업종 일치 확인.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_정합성보완_2026-10-23/prompts/res_022.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_022.png",
+      "masterSha256": "57855e4d3c63f4c5d4d310db854aed87093bad736536c846b083743cb244535e",
+      "sourceArchivePath": "디자인/간판_정합성보완_2026-10-23/before/res_022.jpg",
+      "sourceSha256": "9517ea50b18e58c1655ef0ce6eb64eae38691658d718f92f9ad73b92528ae1b0"
+    },
+    "generationHistory": [
+      {
+        "tool": "built-in image_gen",
+        "mode": "edit",
+        "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_022.txt",
+        "refinementPrompts": [],
+        "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_022.png",
+        "masterSha256": "226a75868c00ea98b9f32deaa89df2af57ef2da2a7712023912d10064ae4a49c",
+        "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_022.jpg",
+        "sourceSha256": "72fbffc58b47e7b081b09f1160101503dfceb2872f0a29bf515e67a680275502",
+        "sha256": "9517ea50b18e58c1655ef0ce6eb64eae38691658d718f92f9ad73b92528ae1b0"
+      }
+    ]
   },
   {
     "signId": "res_023",
-    "imagePath": "images/res_023.jpg",
-    "sha256": "08cc4aa97cbeeda0adecc74645ff403fc913c72ad1dbe552b603b712cded5ed4",
+    "imagePath": "images/learning/res_023.jpg",
+    "sha256": "1a1597822438772e82c3cec31ed210c986431d48e6fdb18dec0862a14fa60bfa",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_023.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_023.png",
+      "masterSha256": "2dc31d996cedf94aa3322b79e9c2aa4e955d2eaa3161bca012a012357995acc9",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_023.jpg",
+      "sourceSha256": "08cc4aa97cbeeda0adecc74645ff403fc913c72ad1dbe552b603b712cded5ed4"
+    }
   },
   {
     "signId": "res_024",
-    "imagePath": "images/res_024.jpg",
-    "sha256": "f7b49de70011062e043953f5e43967980afc97d96a06380159347f9ef20ccf55",
+    "imagePath": "images/learning/res_024.jpg",
+    "sha256": "887be147c3664b3d660f203ed250aa33b97e6a78355fa75de3d7aef995c5925d",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_024.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_024.png",
+      "masterSha256": "cbaa191a1ae0a45679ec1afa1e37b86ef2155e2b4d94630ea66de918f322e238",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_024.jpg",
+      "sourceSha256": "f7b49de70011062e043953f5e43967980afc97d96a06380159347f9ef20ccf55"
+    }
   },
   {
     "signId": "res_025",
-    "imagePath": "images/res_025.jpg",
-    "sha256": "0ca3b2e81f5ada5cd9d2a23176d6096a452d5c69a96423ebae6e33d49e9aed17",
+    "imagePath": "images/learning/res_025.jpg",
+    "sha256": "f177fb01c37f9c35a38bbf111ca27a637ac6391f46cbcbec8dc90bbe2489acb4",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_025.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_025.png",
+      "masterSha256": "24d7b5610d316dea063c3cc4180aa10ba17e23edd0115d98de70ddfc0ae8cb41",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_025.jpg",
+      "sourceSha256": "0ca3b2e81f5ada5cd9d2a23176d6096a452d5c69a96423ebae6e33d49e9aed17"
+    }
   },
   {
     "signId": "res_026",
-    "imagePath": "images/res_026.jpg",
-    "sha256": "103fc7807bfe3323a7c847d22c2bde4f9c42f65f0f282da42541d150077c1055",
+    "imagePath": "images/learning/res_026.jpg",
+    "sha256": "94e9631b3e66f9a7f10a7de1f71f9a81d02090f022cf815b7f9c6843d08ce1d5",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_026.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_026.png",
+      "masterSha256": "e60dc4a1edbfc4105be9a0bcabd7b21955a15b5587c788607e132f1857b8ba60",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_026.jpg",
+      "sourceSha256": "103fc7807bfe3323a7c847d22c2bde4f9c42f65f0f282da42541d150077c1055"
+    }
   },
   {
     "signId": "res_027",
-    "imagePath": "images/res_027.jpg",
-    "sha256": "128d55cd19d6845312858f26474521151e438502ebcbbd3dd2014b71bce23bc4",
+    "imagePath": "images/learning/res_027.jpg",
+    "sha256": "682bd11fa6322037c2df05f3acb8051a9c1708efa865491dda1abed7188a41d9",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_027.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_027.png",
+      "masterSha256": "e9eaa7354f8e97be707d9d0ab79076970ae2c873c6d3c6065ed15f7c6e27676e",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_027.jpg",
+      "sourceSha256": "128d55cd19d6845312858f26474521151e438502ebcbbd3dd2014b71bce23bc4"
+    }
   },
   {
     "signId": "res_028",
-    "imagePath": "images/res_028.jpg",
-    "sha256": "9b1e6d1fb97f9b3169b053a4ff35396c171b0e8f698617ea4f1326690b3b9e03",
+    "imagePath": "images/learning/res_028.jpg",
+    "sha256": "ced6e5a8dd27493e723ab904d80a148888fe51c4b236d423b4b35eb58c8eecd3",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_028.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_028.png",
+      "masterSha256": "b5c4ba5c58a3a1d27b821155d2df69b7c3336f2d7845fe9f2893e8cfe797cafc",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_028.jpg",
+      "sourceSha256": "9b1e6d1fb97f9b3169b053a4ff35396c171b0e8f698617ea4f1326690b3b9e03"
+    }
   },
   {
     "signId": "res_029",
-    "imagePath": "images/res_029.jpg",
-    "sha256": "2a5fa1fd3d58da66b9aef8b047aabf06c7eb4c0cb2297a16ff5dd90f04ae6eb9",
+    "imagePath": "images/learning/res_029.jpg",
+    "sha256": "d409bb8227207d3d782e0329389756b47915a2ac17f5f3e057be9945331e5430",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_029.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_029.png",
+      "masterSha256": "8ddfdeb41ae8f56b737907f7cd0e5faa1190bfd0b21cd4ea8cdd3142006d3f08",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_029.jpg",
+      "sourceSha256": "2a5fa1fd3d58da66b9aef8b047aabf06c7eb4c0cb2297a16ff5dd90f04ae6eb9"
+    }
   },
   {
     "signId": "res_030",
-    "imagePath": "images/res_030.jpg",
-    "sha256": "90abea3df16a895f650e23ebc28afc436d978db710af3f3a3e320500238d5501",
+    "imagePath": "images/learning/res_030.jpg",
+    "sha256": "3ba26d6c905955f7ba5372415b1c88f81209d8d5f65d9587f8606b50e0a00816",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_030.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_030.png",
+      "masterSha256": "ba06bde00bed1005aeacd83bd0e2f51416733bdce1745c453be63aa717194f57",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_030.jpg",
+      "sourceSha256": "90abea3df16a895f650e23ebc28afc436d978db710af3f3a3e320500238d5501"
+    }
   },
   {
     "signId": "res_031",
-    "imagePath": "images/res_031.jpg",
-    "sha256": "9c29ad7c2aac4dd521f92605d9124d7747720b27680dd0c7712b06136b4981c6",
+    "imagePath": "images/learning/res_031.jpg",
+    "sha256": "7c47dcb97a8468a4ae546224274ebc0e41c5ab20140fba8c6a68d06c305dd4cb",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_031.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_031.png",
+      "masterSha256": "8d346a5b5497faf2e1d8a4174bc834d4255866cbe7ec39a9427d434025c0b647",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_031.jpg",
+      "sourceSha256": "9c29ad7c2aac4dd521f92605d9124d7747720b27680dd0c7712b06136b4981c6"
+    }
   },
   {
     "signId": "res_032",
-    "imagePath": "images/res_032.jpg",
-    "sha256": "994c7e1202ca649734dc8b21189070201c702d52f70d79267c028177652fbabf",
+    "imagePath": "images/learning/res_032.jpg",
+    "sha256": "d48ec2732df60b152d8cbcee9e6a0abe5dadbb48a864aca113ce350a4f49985b",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_032.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_032.png",
+      "masterSha256": "63547d4c67ee5444e749097aa0faca82907b35d572d2ca25414f2965db050401",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_032.jpg",
+      "sourceSha256": "994c7e1202ca649734dc8b21189070201c702d52f70d79267c028177652fbabf"
+    }
   },
   {
     "signId": "res_033",
-    "imagePath": "images/res_033.jpg",
-    "sha256": "100c27010563d24f31f3c844f8dec5bb14d74e1c0a7da0767d20fcf2a558c258",
+    "imagePath": "images/learning/res_033.jpg",
+    "sha256": "032c81cb00465af9d12ab295cf95122be09f23bda4b3bb5c886ccfaafd9b7b5a",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_033.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_033.png",
+      "masterSha256": "86c5c583e4863047312096abf00710b77947a363947e21447c6e19a1d160541b",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_033.jpg",
+      "sourceSha256": "100c27010563d24f31f3c844f8dec5bb14d74e1c0a7da0767d20fcf2a558c258"
+    }
   },
   {
     "signId": "res_034",
-    "imagePath": "images/res_034.jpg",
-    "sha256": "39ffd5b61cde0e4ded23013422de2d19509952d3e8c4039d9c43a15559d3b663",
+    "imagePath": "images/learning/res_034.jpg",
+    "sha256": "2aec84600ebec4ecaa33586284596ff07a6167434afbaab6bd487fefd3077c90",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_034.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_034.png",
+      "masterSha256": "f85a1baa9c6f8046872098066a9ada075d98411272f68eeb80f7f473ef400ac5",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_034.jpg",
+      "sourceSha256": "39ffd5b61cde0e4ded23013422de2d19509952d3e8c4039d9c43a15559d3b663"
+    }
   },
   {
     "signId": "eme_011",
-    "imagePath": "images/eme_011.jpg",
-    "sha256": "b44d58b2428a6d72e976feab38c8ac08e700ab447d4dd5d87f5673774c25318b",
+    "imagePath": "images/learning/eme_011.jpg",
+    "sha256": "f29521654f81cc87b33c824585d1de9182b3b365338d24ed3fcb42def1671e7e",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_011.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_011.png",
+      "masterSha256": "7d15b2fd70638be09b46449bf8057564da5243b2e41908622c448e23cf368e40",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_011.jpg",
+      "sourceSha256": "b44d58b2428a6d72e976feab38c8ac08e700ab447d4dd5d87f5673774c25318b"
+    }
   },
   {
     "signId": "eme_012",
-    "imagePath": "images/eme_012.jpg",
-    "sha256": "c8ca25eda29844ae9d9a5cda5052c9f097b39eeaf2ca379b70223d5c18f5c6c7",
+    "imagePath": "images/learning/eme_012.jpg",
+    "sha256": "719452b4ceaca966424c7dbbc51d3ad3466ed3b7b1139e0de0d35f3f975c1cbe",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_012.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_012.png",
+      "masterSha256": "e2e8489095cc1b6ae4189995f22c5c87549b195bdf109fe8120ced9f16b0662e",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_012.jpg",
+      "sourceSha256": "c8ca25eda29844ae9d9a5cda5052c9f097b39eeaf2ca379b70223d5c18f5c6c7"
+    }
   },
   {
     "signId": "eme_013",
-    "imagePath": "images/eme_013.jpg",
-    "sha256": "b7b7edf370f628494ce223ce5e0ba72b012a3e24150dc0eecb56c67b4b977d71",
+    "imagePath": "images/learning/eme_013.jpg",
+    "sha256": "a56dfabbddcc45e6a94ba8dcda7d52e9325a68f29b71dd8062366d77f103a49d",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_013.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_013.png",
+      "masterSha256": "ba09493e2b3345d62c00968104c533d0b1d0cfaa1de79c3edd24fe19634b948e",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_013.jpg",
+      "sourceSha256": "b7b7edf370f628494ce223ce5e0ba72b012a3e24150dc0eecb56c67b4b977d71"
+    }
   },
   {
     "signId": "eme_014",
-    "imagePath": "images/eme_014.jpg",
-    "sha256": "85d365c101e1ef93a5e1285c7606e586e7bd5e34f9fa95aa110e0ef63f3a8000",
+    "imagePath": "images/learning/eme_014.jpg",
+    "sha256": "366982e4ec3504099a0b0086f2f374957cd350e583b2372111de5b08b763a6ba",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_014.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_014.png",
+      "masterSha256": "cec0b15e4d2721ee976841f315b8b674ffd3c76b2b1f6e17cf119a9dd9f19851",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_014.jpg",
+      "sourceSha256": "85d365c101e1ef93a5e1285c7606e586e7bd5e34f9fa95aa110e0ef63f3a8000"
+    }
   },
   {
     "signId": "eme_015",
-    "imagePath": "images/eme_015.jpg",
-    "sha256": "40c8ad6005a81cac1c03e5f76010771c01450e774d99d349c1e694d90a67a097",
+    "imagePath": "images/learning/eme_015.jpg",
+    "sha256": "916163ead982d79f9a91ce1e8bc09a5209288445463f297aa6b9882370206d32",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_015.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_015.png",
+      "masterSha256": "957b194ddaf41214283ff26ba26f46362b2c44aab1ed19aaaec7c01a19a721f9",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_015.jpg",
+      "sourceSha256": "40c8ad6005a81cac1c03e5f76010771c01450e774d99d349c1e694d90a67a097"
+    }
   },
   {
     "signId": "eme_016",
-    "imagePath": "images/eme_016.jpg",
-    "sha256": "e93f66b385453758e89011bf5ca0c2627ae838a9f46031fb2e8cafea023e82d3",
+    "imagePath": "images/learning/eme_016.jpg",
+    "sha256": "474515b535e2d955b308fcd0237fe5bced7fda30f5f308c99438daa3e9968486",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "2026-10-23 정합성 검토 후 보완한 학습용 합성 간판. LeShop 표기를 모두 제거하고 소아청소년과·진료 안내가 보이는 병원 출입구로 보완.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_정합성보완_2026-10-23/prompts/eme_016.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_016.png",
+      "masterSha256": "64ef9159c89fbe300c9b3d87446ef7430f8f2ee10ee65ab2f1480c2071b36d63",
+      "sourceArchivePath": "디자인/간판_정합성보완_2026-10-23/before/eme_016.jpg",
+      "sourceSha256": "37876cb61e8d681f975eab507408262365a3efd55548014344a2969e38467801"
+    },
+    "generationHistory": [
+      {
+        "tool": "built-in image_gen",
+        "mode": "edit",
+        "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_016.txt",
+        "refinementPrompts": [],
+        "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_016.png",
+        "masterSha256": "f0c309fdbff2c1b517de4fc03e87fd8c067e72f8353b132ecdbaa440dc09d86b",
+        "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_016.jpg",
+        "sourceSha256": "e93f66b385453758e89011bf5ca0c2627ae838a9f46031fb2e8cafea023e82d3",
+        "sha256": "37876cb61e8d681f975eab507408262365a3efd55548014344a2969e38467801"
+      }
+    ]
   },
   {
     "signId": "eme_017",
-    "imagePath": "images/eme_017.jpg",
-    "sha256": "8d6b78205d6ab24ed72c972e81df8cb0c22d953ba71949974384e8485d99976b",
+    "imagePath": "images/learning/eme_017.jpg",
+    "sha256": "2604759541dc9ed5c6f6043913db5ce57b2f243c69fb33302fe411e114aa96f1",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_017.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_017.png",
+      "masterSha256": "f0a1002f9e9364bc80f7642aaf95626ad93154e4bdbfc36cb08ba3e9d6f682d4",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_017.jpg",
+      "sourceSha256": "8d6b78205d6ab24ed72c972e81df8cb0c22d953ba71949974384e8485d99976b"
+    }
   },
   {
     "signId": "eme_018",
-    "imagePath": "images/eme_018.jpg",
-    "sha256": "e3144011762f3f80a61d2b9359404c380ca405f9a0197a1db47fa22fb98eb567",
+    "imagePath": "images/learning/eme_018.jpg",
+    "sha256": "d8c28dfbda98b922330ca176b63a0eec043421256c79f333b08c3c399783a3d4",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_018.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_018.png",
+      "masterSha256": "76f5d510ead24f7e48e8f165a18df69b0f9d7d5e0ff3b9d2aff43aa6b24b4baf",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_018.jpg",
+      "sourceSha256": "e3144011762f3f80a61d2b9359404c380ca405f9a0197a1db47fa22fb98eb567"
+    }
   },
   {
     "signId": "eme_019",
-    "imagePath": "images/eme_019.jpg",
-    "sha256": "c2c2e297c61b9ee33b919a5da1f8f77ef7dc7435720fc31df870dca6156ade2b",
+    "imagePath": "images/learning/eme_019.jpg",
+    "sha256": "b32ac614d36d9f701cd41267b6d6550fc3c2177cfec0571c6f65ce95c02aaa08",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_019.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_019.png",
+      "masterSha256": "72e21e08b9ac2357cd4924d239da63f06845814aaf0bd4c0646f4efb5e6c48cd",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_019.jpg",
+      "sourceSha256": "c2c2e297c61b9ee33b919a5da1f8f77ef7dc7435720fc31df870dca6156ade2b"
+    }
   },
   {
     "signId": "eme_020",
-    "imagePath": "images/eme_020.jpg",
-    "sha256": "6260048023d66746cc4390204c6e8cc348cb9f56cd8fdeca99827b7e4cf6a8d9",
+    "imagePath": "images/learning/eme_020.jpg",
+    "sha256": "a3200b1551ff097da0d2b0b8b2fa9a62b287adc4596a6798e3d4088c3f3aed47",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_020.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_020.png",
+      "masterSha256": "432cc217ca74e0d679b5fd679f7dcf4ff18c504aa4ad58da888361a916cef3d1",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_020.jpg",
+      "sourceSha256": "6260048023d66746cc4390204c6e8cc348cb9f56cd8fdeca99827b7e4cf6a8d9"
+    }
   },
   {
     "signId": "shp_012",
-    "imagePath": "images/shp_012.jpg",
-    "sha256": "c32c116782546750c9d0886596fbba8c3336272d06a7973be7f6606222b2030c",
+    "imagePath": "images/learning/shp_012.jpg",
+    "sha256": "3d29e2dc85840a1e68276b9ec84b2dcd0c0c42ad17ae7f61cdfff7a2af8c5779",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_012.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_012.png",
+      "masterSha256": "d26174350413386cca7c8cc5c1c4ef483c638af3c93c0ad4de2715288f029a3e",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_012.jpg",
+      "sourceSha256": "c32c116782546750c9d0886596fbba8c3336272d06a7973be7f6606222b2030c"
+    }
   },
   {
     "signId": "shp_013",
-    "imagePath": "images/shp_013.jpg",
-    "sha256": "c387c387681f29cbcb99158dc74bf14fc40bade3c14134ae1d08fa8bd999a174",
+    "imagePath": "images/learning/shp_013.jpg",
+    "sha256": "4c25993f1ff34e29b4a27506d464e7da8f5a23807bd59687a9f1259135b06a9d",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_013.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_013.png",
+      "masterSha256": "45030cbef7ce6f0de3525b082f4e415e6e62dd25a932930aa3ada8192fe46f61",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_013.jpg",
+      "sourceSha256": "c387c387681f29cbcb99158dc74bf14fc40bade3c14134ae1d08fa8bd999a174"
+    }
   },
   {
     "signId": "shp_014",
-    "imagePath": "images/shp_014.jpg",
-    "sha256": "f1cebd9a340a4fa741b9870ccd298aff2f710e71e5a6bea247dcdd956e190154",
+    "imagePath": "images/learning/shp_014.jpg",
+    "sha256": "0c1eb7e0f375a4d2ab9b4efc1b2e93a3717620ea3c7949419b0ffb47729b098e",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_014.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_014.png",
+      "masterSha256": "c496c679a6c2efaba1b52886e6ac13695c02f53d1eb813f289beb402e00459e6",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_014.jpg",
+      "sourceSha256": "f1cebd9a340a4fa741b9870ccd298aff2f710e71e5a6bea247dcdd956e190154"
+    }
   },
   {
     "signId": "shp_015",
-    "imagePath": "images/shp_015.jpg",
-    "sha256": "89311986bd85b5d441c4ed24949d5c3913198c6be360d269a4b44f667d60bfc4",
+    "imagePath": "images/learning/shp_015.jpg",
+    "sha256": "b2c6fcad3b67245047eda1fde9686ae8748fe365b61ed057c0515419712dcded",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_015.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_015.png",
+      "masterSha256": "105ffebcb1080bee19ab1ecab47243b5444242641f203d38a2b1737be2c4365b",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_015.jpg",
+      "sourceSha256": "89311986bd85b5d441c4ed24949d5c3913198c6be360d269a4b44f667d60bfc4"
+    }
   },
   {
     "signId": "shp_016",
-    "imagePath": "images/shp_016.jpg",
-    "sha256": "a0890af9935581b9127cbdd7d700ba16d8c7faf1795fba8555fe23c2877fb795",
-    "sourceUrl": "local:데이터/illustrations/shp_016.svg",
-    "author": "길눈 프로젝트 — 코드로 제작한 학습용 예시",
-    "license": "Project-authored educational vector illustration; no external photo or logo",
-    "evidence": "개발기록/사용성개선_2026-10-19.md 및 데이터/illustrations/shp_016.svg",
+    "imagePath": "images/learning/shp_016.jpg",
+    "sha256": "4e116bd2b1a24759a580af7c9e59862f1f9342e3e0338099a81df3a9687bae0f",
+    "sourceUrl": "디자인/간판_전체교체_2026-10-22/sources/shp_016.png",
+    "author": "Gilnun / built-in image_gen",
+    "license": "Project-generated educational asset",
+    "evidence": "디자인/간판_전체교체_2026-10-22/prompts/shp_016.txt",
     "status": "approved",
-    "notes": "사용자의 예시 그래픽 허용에 따라 직접 제작. 실제 매장 사진이 아님을 네 언어로 이미지에 표시. 폰트 파일은 배포하지 않음."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 자체 제작 예시 그래픽을 기반으로 새 사진형 이미지를 생성.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_016.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_016.png",
+      "masterSha256": "369d013e46b0dca653704cda0d1b85a04f16c1e01b433eaf70ba0c8385152529",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_016.jpg",
+      "sourceSha256": "a0890af9935581b9127cbdd7d700ba16d8c7faf1795fba8555fe23c2877fb795"
+    }
   },
   {
     "signId": "shp_017",
-    "imagePath": "images/shp_017.jpg",
-    "sha256": "ec7f5956fbb906ae6e1dbf26ddf8904d1f675f5e9da79b481047dd463fb2add3",
+    "imagePath": "images/learning/shp_017.jpg",
+    "sha256": "84ddd19c26163896e006ac15b3185cb278778597eac5ac2344352b12c1d94c35",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_017.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_017.png",
+      "masterSha256": "3639763c15f08d68d3b83d37dff57690a9675743e1661949054cf5fe67dd6d13",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_017.jpg",
+      "sourceSha256": "ec7f5956fbb906ae6e1dbf26ddf8904d1f675f5e9da79b481047dd463fb2add3"
+    }
   },
   {
     "signId": "shp_018",
-    "imagePath": "images/shp_018.jpg",
-    "sha256": "6439b47cc660852eac1ba4abe30f8ddc5359cf16911abd628a10d195392cb8df",
+    "imagePath": "images/learning/shp_018.jpg",
+    "sha256": "8917e8006148b0d5525a741bffd2335429b7cb86e1288024d1d8a69c2ff2d3d4",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_018.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_018.png",
+      "masterSha256": "f80ec94dcc070738b3df636771099044b66749fc54c18f2219b5d52cd56457f7",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_018.jpg",
+      "sourceSha256": "6439b47cc660852eac1ba4abe30f8ddc5359cf16911abd628a10d195392cb8df"
+    }
   },
   {
     "signId": "shp_019",
-    "imagePath": "images/shp_019.jpg",
-    "sha256": "2c4e04c208af0f775adf4774fc89d55a806a4b275b8d2b2171a25c15f13eeb93",
+    "imagePath": "images/learning/shp_019.jpg",
+    "sha256": "7112dcc1e49453b8fcdb65000042ef5a7d58d0a37a30e48ee2ab37f2c17e415c",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_019.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_019.png",
+      "masterSha256": "e0cf62226226bb3caf3874bd994d695fa7d26042d50b07ae0af3690361b66571",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_019.jpg",
+      "sourceSha256": "2c4e04c208af0f775adf4774fc89d55a806a4b275b8d2b2171a25c15f13eeb93"
+    }
   },
   {
     "signId": "shp_020",
-    "imagePath": "images/shp_020.jpg",
-    "sha256": "77abb47350211dba2781c06c466a16b29cb793e5cb2fad1e20442cb354d555d3",
+    "imagePath": "images/learning/shp_020.jpg",
+    "sha256": "5f6b04322de2020830b7cc7e83b68a62084b310f55ee4fcf1175058904d4c0b1",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_020.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_020.png",
+      "masterSha256": "4d636a437481f746ad7b7ce62d9e7760ecb87346d03bb42892055dc65f87aaea",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_020.jpg",
+      "sourceSha256": "77abb47350211dba2781c06c466a16b29cb793e5cb2fad1e20442cb354d555d3"
+    }
   },
   {
     "signId": "shp_021",
-    "imagePath": "images/shp_021.jpg",
-    "sha256": "ef6ffa993dcea8237d9e24e4e50bdc077a735aeb9b9a01ed629fde1de4aad130",
+    "imagePath": "images/learning/shp_021.jpg",
+    "sha256": "aad7c518d5c9a7fe126e039355024b6d5a7638ccf323ffcb452ef19c4c58eb64",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_021.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_021.png",
+      "masterSha256": "d608a0aa9a9275b66ad4df39b90f5d0e34554aeed32a060599add0abfd8ac213",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_021.jpg",
+      "sourceSha256": "ef6ffa993dcea8237d9e24e4e50bdc077a735aeb9b9a01ed629fde1de4aad130"
+    }
   },
   {
     "signId": "shp_022",
-    "imagePath": "images/shp_022.jpg",
-    "sha256": "e4e8b095658b8544210ac4809c262170cd8d83da4ec5f0a882eb49813bb4bcc2",
+    "imagePath": "images/learning/shp_022.jpg",
+    "sha256": "27643fe51faf1fcd6f340465882707f2600bde87d987ebdfc5f0208deab8afb0",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_022.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_022.png",
+      "masterSha256": "f00fa571191165876adb18739fd9395dbcdbac2146db41c21db9b7f2fdda348e",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_022.jpg",
+      "sourceSha256": "e4e8b095658b8544210ac4809c262170cd8d83da4ec5f0a882eb49813bb4bcc2"
+    }
   },
   {
     "signId": "shp_023",
-    "imagePath": "images/shp_023.jpg",
-    "sha256": "706c09bcadfcf2a79b5cc861d3feff8340923fcf0dd557d141dae2a3276579cd",
+    "imagePath": "images/learning/shp_023.jpg",
+    "sha256": "c8849f9e703f08d62922bd53cade3333d4d348426f1c266671dc5d346bc32a84",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_023.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_023.png",
+      "masterSha256": "7896c1f91837da58577d82fbe00bb53dfbfe2d0a31ef57e0bcce130b7b32c3cf",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_023.jpg",
+      "sourceSha256": "706c09bcadfcf2a79b5cc861d3feff8340923fcf0dd557d141dae2a3276579cd"
+    }
   },
   {
     "signId": "lei_012",
-    "imagePath": "images/lei_012.jpg",
-    "sha256": "02f664e1373ad86cf6fe2f6cbe958e59c2ccc9738a56b8c66ee3e8de98fbca45",
+    "imagePath": "images/learning/lei_012.jpg",
+    "sha256": "2b5d43f93c1ce0adc29a734bc3225fa1ed8c3c0498ae622909d08298f4be54c9",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_012.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_012.png",
+      "masterSha256": "333862ffe721d83db688c81eccac0548bd4e7e9010efc6b6e92da54093b364fd",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_012.jpg",
+      "sourceSha256": "02f664e1373ad86cf6fe2f6cbe958e59c2ccc9738a56b8c66ee3e8de98fbca45"
+    }
   },
   {
     "signId": "lei_013",
-    "imagePath": "images/lei_013.jpg",
-    "sha256": "7fb339121387702f388378f83d27a453adfa09aba78a4c2ee04ba5523b3f09c1",
+    "imagePath": "images/learning/lei_013.jpg",
+    "sha256": "c7f55f64eb8a281d157bc9f491350bf1e7d163f0f2fe1ed5b7d1db480113c648",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_013.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_013.png",
+      "masterSha256": "c835440d47919b7bcf60699930405b203d8e38b57c7193a05799690c90055be0",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_013.jpg",
+      "sourceSha256": "7fb339121387702f388378f83d27a453adfa09aba78a4c2ee04ba5523b3f09c1"
+    }
   },
   {
     "signId": "lei_014",
-    "imagePath": "images/lei_014.jpg",
-    "sha256": "a4ebf2ae4e5e12f75c69bc433e95ce5ead1785a7aaa23ae33d005dc2f8592a8d",
+    "imagePath": "images/learning/lei_014.jpg",
+    "sha256": "f7744fb8a4fcf1f58505be8643f6f71d33e35ea8bf166d7e3f8aea4963aa1456",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_014.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_014.png",
+      "masterSha256": "341a0ec2d191b7a775117066a6ea38a17ab9e32c8acb86285ae5d9e7abb4f041",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_014.jpg",
+      "sourceSha256": "a4ebf2ae4e5e12f75c69bc433e95ce5ead1785a7aaa23ae33d005dc2f8592a8d"
+    }
   },
   {
     "signId": "lei_015",
-    "imagePath": "images/lei_015.jpg",
-    "sha256": "d2b2bbc89d430c2358819401d1219c42fa4e288cefcf4bd53315e5a98f056651",
+    "imagePath": "images/learning/lei_015.jpg",
+    "sha256": "cffc47eb3c78195300030dc87f53fda87c1e8951adeac0627cbf7a1fd8451394",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_015.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_015.png",
+      "masterSha256": "80252a2b9d2b9f9740feb40dcf8295c943317f74d15e34e54e10701f82e6e37e",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_015.jpg",
+      "sourceSha256": "d2b2bbc89d430c2358819401d1219c42fa4e288cefcf4bd53315e5a98f056651"
+    }
   },
   {
     "signId": "lei_016",
-    "imagePath": "images/lei_016.jpg",
-    "sha256": "2d8b9b1f25d026afc75d54de00d482b19e92f0466bcbb3954d7318b3eed42578",
+    "imagePath": "images/learning/lei_016.jpg",
+    "sha256": "e2119213b992c7a51b03ce864331850de43024f02fe0db0b10473480add11823",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_016.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_016.png",
+      "masterSha256": "b7199bf9ab311dae1e2febed3d18e9d44f99dba3bbb86af0a45c1f72491eddee",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_016.jpg",
+      "sourceSha256": "2d8b9b1f25d026afc75d54de00d482b19e92f0466bcbb3954d7318b3eed42578"
+    }
   },
   {
     "signId": "lei_017",
-    "imagePath": "images/lei_017.jpg",
-    "sha256": "f56c5b08c25b79f9915257210a633acd07065f9380d3243eb5d70778727ac71d",
+    "imagePath": "images/learning/lei_017.jpg",
+    "sha256": "c60611b07b25bff16a43995602bd3c2ea36a5f85a89d65d00f2a894da2c420b3",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "2026-10-23 정합성 검토 후 보완한 학습용 합성 간판. 고속버스터미널 간판·버스 그림 확대, 실제 버스와 출입구 맥락 확인.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_정합성보완_2026-10-23/prompts/lei_017.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_017.png",
+      "masterSha256": "0ca1314dd652c0446316930323691b6d928aa967e1b3e1a20fc70acf1e3fa434",
+      "sourceArchivePath": "디자인/간판_정합성보완_2026-10-23/before/lei_017.jpg",
+      "sourceSha256": "1f369edbe5f9e19b7eab9999e7ea2f0164b2979c9451281e4a1ead89286b6495"
+    },
+    "generationHistory": [
+      {
+        "tool": "built-in image_gen",
+        "mode": "edit",
+        "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_017.txt",
+        "refinementPrompts": [],
+        "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_017.png",
+        "masterSha256": "5a77cdc453dc6c6bae83f6ae3e01be802e1f3d412472ed88d4464768b73415c7",
+        "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_017.jpg",
+        "sourceSha256": "f56c5b08c25b79f9915257210a633acd07065f9380d3243eb5d70778727ac71d",
+        "sha256": "1f369edbe5f9e19b7eab9999e7ea2f0164b2979c9451281e4a1ead89286b6495"
+      }
+    ]
   },
   {
     "signId": "lei_018",
-    "imagePath": "images/lei_018.jpg",
-    "sha256": "a0dc7114f1be0233abafa25b43a7c4935aeed5d8bb7a15c433371c1b65448f9d",
+    "imagePath": "images/learning/lei_018.jpg",
+    "sha256": "4e386d0f4eb04e32f5e938e0267d1828f09bb7220af29571c047071afffa6124",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_018.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_018.png",
+      "masterSha256": "6694deedb35e2a9e86f836479c736e665ca646f3fbf37d208a555054f6a805ed",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_018.jpg",
+      "sourceSha256": "a0dc7114f1be0233abafa25b43a7c4935aeed5d8bb7a15c433371c1b65448f9d"
+    }
   },
   {
     "signId": "lei_019",
-    "imagePath": "images/lei_019.jpg",
-    "sha256": "2a30f30e3ab0e5c9686dd6bc3e5c5245f2c4ebb67dc3000aa85bd630045337c0",
+    "imagePath": "images/learning/lei_019.jpg",
+    "sha256": "11354d825209e312d2572c53882de16c2ae9157139bdf403e1b7494fd6fa1444",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_019.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_019.png",
+      "masterSha256": "5fc430a46e751fb191e7f67a24adf794626bdc33df19bcbacdda09a550d8ddcc",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_019.jpg",
+      "sourceSha256": "2a30f30e3ab0e5c9686dd6bc3e5c5245f2c4ebb67dc3000aa85bd630045337c0"
+    }
   },
   {
     "signId": "lei_020",
-    "imagePath": "images/lei_020.jpg",
-    "sha256": "615b66b53ec81497cafdb0a03547aa1dc5ede2ec559cbd0bf44712a569740d41",
+    "imagePath": "images/learning/lei_020.jpg",
+    "sha256": "b646bf64e70a8bda3b2b90f51976d0d6cbe85728174a76d525822990b46967a9",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_020.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_020.png",
+      "masterSha256": "871c35cd93c9cf72bcebc655c8c735c3e5293bc0512fde675c9d9e3fe17cf558",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_020.jpg",
+      "sourceSha256": "615b66b53ec81497cafdb0a03547aa1dc5ede2ec559cbd0bf44712a569740d41"
+    }
   },
   {
     "signId": "lei_021",
-    "imagePath": "images/lei_021.jpg",
-    "sha256": "d6eff306c213b7a550b4819bc2445d5ea86cbb629d2ee8fbf3cbc57185bf47bd",
+    "imagePath": "images/learning/lei_021.jpg",
+    "sha256": "e0d13c23e43952775143f6c5afb6d89e24ab1ac1d368df0e5123ffbef7d402dc",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "2026-10-23 정합성 검토 후 보완한 학습용 합성 간판. 물품보관함 주 문구 확대. 안내 문구를 정확한 네 줄로 단순화하고 임의 요금·전화번호·깨진 작은 글자 제거.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_정합성보완_2026-10-23/prompts/lei_021.txt",
+      "refinementPrompts": [
+        "디자인/간판_정합성보완_2026-10-23/prompts/lei_021-refine.txt"
+      ],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_021.png",
+      "masterSha256": "90658b16cd3b302d9111b2161e2f7008dd6d96b2f9a494c0cc04165a1e60dcb8",
+      "sourceArchivePath": "디자인/간판_정합성보완_2026-10-23/before/lei_021.jpg",
+      "sourceSha256": "25e92b447f0a2c67eac79df56740d76043215c30f65eb9498f0db1ba3cf150f3"
+    },
+    "generationHistory": [
+      {
+        "tool": "built-in image_gen",
+        "mode": "edit",
+        "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_021.txt",
+        "refinementPrompts": [],
+        "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_021.png",
+        "masterSha256": "d70ed1e22e75daf9504e17fabbca90fc9ea982f23f74ebec481f6a1f3336696c",
+        "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_021.jpg",
+        "sourceSha256": "d6eff306c213b7a550b4819bc2445d5ea86cbb629d2ee8fbf3cbc57185bf47bd",
+        "sha256": "25e92b447f0a2c67eac79df56740d76043215c30f65eb9498f0db1ba3cf150f3"
+      }
+    ]
   },
   {
     "signId": "lei_022",
-    "imagePath": "images/lei_022.jpg",
-    "sha256": "6f64cb74a48a56023cb90f4ccace77b444f4c1842fcd5e2965bfc9578f819b99",
-    "sourceUrl": null,
-    "author": null,
-    "license": null,
-    "evidence": null,
-    "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "imagePath": "images/learning/lei_022.jpg",
+    "sha256": "b6a2e0f33408d43a789838898d117d04ab140e3d972f2004acf7b5e4052030d2",
+    "sourceUrl": "디자인/간판_정합성보완_2026-10-23/sources/lei_022.png",
+    "author": "Gilnun / built-in image_gen",
+    "license": "Project-generated educational asset",
+    "evidence": "디자인/간판_정합성보완_2026-10-23/prompts/lei_022.txt",
+    "status": "approved",
+    "notes": "2026-10-23 정합성 검토 후 보완한 학습용 합성 간판. 도로변 고정 표지·대기 쉼터·버스 맥락 일치. 버스정류장 글자와 101·202만 남긴 간결한 노선판 확인.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "generate",
+      "promptPath": "디자인/간판_정합성보완_2026-10-23/prompts/lei_022.txt",
+      "refinementPrompts": [
+        "디자인/간판_정합성보완_2026-10-23/prompts/lei_022-refine.txt"
+      ],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_022.png",
+      "masterSha256": "b6f55da7a1352e9e69dfeb31870f6c07b1aef5c07df221bf11879477a60c7f1e"
+    },
+    "generationHistory": [
+      {
+        "tool": "built-in image_gen",
+        "mode": "edit",
+        "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_022.txt",
+        "refinementPrompts": [],
+        "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_022.png",
+        "masterSha256": "a70bb1eb7c653e19957a0465b7cb69bca563aa2346d736d2685af58ba574227e",
+        "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_022.jpg",
+        "sourceSha256": "6f64cb74a48a56023cb90f4ccace77b444f4c1842fcd5e2965bfc9578f819b99",
+        "sha256": "ef60c28c616016e3ead282a9377a6bbc98fce1634a10750fd77eff1fef4ec0f5"
+      }
+    ]
   },
   {
     "signId": "lei_023",
-    "imagePath": "images/lei_023.jpg",
-    "sha256": "a561852dd1a0eeaa6a9410718c43f7fa01ba2e653b4a3be86e42c8d6d1fd89dc",
+    "imagePath": "images/learning/lei_023.jpg",
+    "sha256": "25e19a7a936cf452be4d32030a124e54e08db54a7f230046e1baed83f3b21789",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_023.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_023.png",
+      "masterSha256": "26b845216d340e982711e7e7cdcc19ea547c6858b45df107f37e2675b9a796a5",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_023.jpg",
+      "sourceSha256": "a561852dd1a0eeaa6a9410718c43f7fa01ba2e653b4a3be86e42c8d6d1fd89dc"
+    }
   },
   {
     "signId": "res_035",
-    "imagePath": "images/res_035.jpg",
-    "sha256": "b1140f306197e1dca0de1960a9c8062645f889cc19dfdfa405d6df1ef4fb5cbb",
+    "imagePath": "images/learning/res_035.jpg",
+    "sha256": "a45e1d01c4d9e7f6118c30549e8fc3d7bc9593bca31a199193b293a78df3ef13",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_035.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_035.png",
+      "masterSha256": "6ca354a775f85b5d2145e23da1c6f4d5f326b70b17d1aa29190b835743c973ae",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_035.jpg",
+      "sourceSha256": "b1140f306197e1dca0de1960a9c8062645f889cc19dfdfa405d6df1ef4fb5cbb"
+    }
   },
   {
     "signId": "res_036",
-    "imagePath": "images/res_036.jpg",
-    "sha256": "c62d0c3561c3c68830aff68864f0b110c4d8ecb5bbeea49223c31ebea3213c33",
+    "imagePath": "images/learning/res_036.jpg",
+    "sha256": "09386d304a1035a3da2844a6c76f0f6043e30b37163c89d6dadc2067685368b8",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_036.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_036.png",
+      "masterSha256": "c9d88871b228fd22096de10725ef28a70f3a9bb620574c6814d955642e2e6e65",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_036.jpg",
+      "sourceSha256": "c62d0c3561c3c68830aff68864f0b110c4d8ecb5bbeea49223c31ebea3213c33"
+    }
   },
   {
     "signId": "res_037",
-    "imagePath": "images/res_037.jpg",
-    "sha256": "6233f31c8dbcc197aa04dfca1140adeef8fa66f7c0328d381a0e52256860971c",
+    "imagePath": "images/learning/res_037.jpg",
+    "sha256": "a8f4d6cc85950fd4f20b67fdd844146bc592cb50021b4da4c0b1da84de420905",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_037.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_037.png",
+      "masterSha256": "beec2e7a0a370fc1838f760123bf99efd5ee01319c5a9dab0325bdbc78853b81",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_037.jpg",
+      "sourceSha256": "6233f31c8dbcc197aa04dfca1140adeef8fa66f7c0328d381a0e52256860971c"
+    }
   },
   {
     "signId": "res_038",
-    "imagePath": "images/res_038.jpg",
-    "sha256": "a12773636cdb719095223372d55868c0d00c29ded65cbe32ce373717af04eeeb",
+    "imagePath": "images/learning/res_038.jpg",
+    "sha256": "cc7f3d0d54428ce48ec2f1863ffe845e94ba58bc37e4cde9d6a4096d228278ba",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_038.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_038.png",
+      "masterSha256": "76b72c74ba2b61d35ce290510dcc554a2b9934ebde8be5017af16f76e887534d",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_038.jpg",
+      "sourceSha256": "a12773636cdb719095223372d55868c0d00c29ded65cbe32ce373717af04eeeb"
+    }
   },
   {
     "signId": "res_039",
-    "imagePath": "images/res_039.jpg",
-    "sha256": "2e3ce40b5f070de5db9c885221eda5bc710f78f9f61da0ccee7c99556ec41d9c",
+    "imagePath": "images/learning/res_039.jpg",
+    "sha256": "0a2d329815fbc4880295b3722ee2d88807d0cd5cd459dbe453788f6863f9628a",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_039.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_039.png",
+      "masterSha256": "a645897161dbb8d2c568ac614c49f63dd9f43c8eef5db8c6c315386f46d73fee",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_039.jpg",
+      "sourceSha256": "2e3ce40b5f070de5db9c885221eda5bc710f78f9f61da0ccee7c99556ec41d9c"
+    }
   },
   {
     "signId": "res_040",
-    "imagePath": "images/res_040.jpg",
-    "sha256": "5113076f66233d9ae50fbaa40d59ed48cf7f6d8b55162c1ed48b90c35fc87e69",
+    "imagePath": "images/learning/res_040.jpg",
+    "sha256": "7ea9c7d3b0b248aef3de8a3e7d8e7a027a14fed0e3743517a0fae69e725b656c",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_040.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_040.png",
+      "masterSha256": "1a1363b53337a677af2f450407d5b789a7849eec61cc7f3c98d50342508fefad",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_040.jpg",
+      "sourceSha256": "5113076f66233d9ae50fbaa40d59ed48cf7f6d8b55162c1ed48b90c35fc87e69"
+    }
   },
   {
     "signId": "res_041",
-    "imagePath": "images/res_041.jpg",
-    "sha256": "6870dc76ab02a5e37045f5dbfda4f14636d4d8290c8d608537237bc193d849bf",
+    "imagePath": "images/learning/res_041.jpg",
+    "sha256": "5290573d0a9b7bd6316227d9461d9334c582644298dac3bbe740548ba351c287",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_041.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_041.png",
+      "masterSha256": "867d6de5fcbd78a74ee5398480df1655baaba7fa7e9a4fe942b740c433a9fc56",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_041.jpg",
+      "sourceSha256": "6870dc76ab02a5e37045f5dbfda4f14636d4d8290c8d608537237bc193d849bf"
+    }
   },
   {
     "signId": "res_042",
-    "imagePath": "images/res_042.jpg",
-    "sha256": "f22045d39224d499328fdf0a88134fd0bd9bb74fbef89507294024cd7754c300",
+    "imagePath": "images/learning/res_042.jpg",
+    "sha256": "fc06d2ab228346397ba13b9522db9153e28161cee5da1ee4c93629cea01f1c17",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_042.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_042.png",
+      "masterSha256": "de176b7f5043ad399c59c1b3aa1b4529c796ddb2b062d47d9167bb86b6a44ad5",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_042.jpg",
+      "sourceSha256": "f22045d39224d499328fdf0a88134fd0bd9bb74fbef89507294024cd7754c300"
+    }
   },
   {
     "signId": "res_043",
-    "imagePath": "images/res_043.jpg",
-    "sha256": "cab2f749dca975d4ecfa2039ed6a3e3a1b176a469d7bf3455adbad3aa502dc8f",
+    "imagePath": "images/learning/res_043.jpg",
+    "sha256": "8093e46682b9db8f50c907b705be4db0db0bde98fc782b9d442f02f27c55b91d",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_043.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_043.png",
+      "masterSha256": "ee1ee48ff9b239726be00c824394ed95e3150686765a510b3d5c6942ebc1fb7d",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_043.jpg",
+      "sourceSha256": "cab2f749dca975d4ecfa2039ed6a3e3a1b176a469d7bf3455adbad3aa502dc8f"
+    }
   },
   {
     "signId": "res_044",
-    "imagePath": "images/res_044.jpg",
-    "sha256": "840fb43347f1d153cb95b0152ed2b2ed1c7816d1fd33c67d8d621481d8f6f0dd",
+    "imagePath": "images/learning/res_044.jpg",
+    "sha256": "81e628f2b95371f1810c7d887b9890d152a725b8995e0e7045453b56bc45dbf3",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_044.txt",
+      "refinementPrompts": [
+        "디자인/간판_전체교체_2026-10-22/prompts/res_044-main-sign-fix.txt"
+      ],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_044.png",
+      "masterSha256": "929abfb3c4a669ac1461f76790ea6a3a0574137a5af43a9e18c0cbcfa00a6511",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_044.jpg",
+      "sourceSha256": "840fb43347f1d153cb95b0152ed2b2ed1c7816d1fd33c67d8d621481d8f6f0dd"
+    }
   },
   {
     "signId": "res_045",
-    "imagePath": "images/res_045.jpg",
-    "sha256": "0071a1cf22050ec614ddb58105cbb0db4094e7f37c5244add28c01eb1e47e989",
-    "sourceUrl": "local:데이터/illustrations/res_045.svg",
-    "author": "길눈 프로젝트 — 코드로 제작한 학습용 예시",
-    "license": "Project-authored educational vector illustration; no external photo or logo",
-    "evidence": "개발기록/사용성개선_2026-10-19.md 및 데이터/illustrations/res_045.svg",
+    "imagePath": "images/learning/res_045.jpg",
+    "sha256": "c94802f25cc75bd20bd0813f4ec18f52b2850bf608bfda77d36e2a3abaa4b826",
+    "sourceUrl": "디자인/간판_전체교체_2026-10-22/sources/res_045.png",
+    "author": "Gilnun / built-in image_gen",
+    "license": "Project-generated educational asset",
+    "evidence": "디자인/간판_전체교체_2026-10-22/prompts/res_045.txt",
     "status": "approved",
-    "notes": "사용자의 예시 그래픽 허용에 따라 직접 제작. 실제 매장 사진이 아님을 네 언어로 이미지에 표시. 폰트 파일은 배포하지 않음."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 자체 제작 예시 그래픽을 기반으로 새 사진형 이미지를 생성.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_045.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_045.png",
+      "masterSha256": "357321aea8137200be4db0d9fe46639b8d5d1debe9d69359b4c5c606781d9717",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_045.jpg",
+      "sourceSha256": "0071a1cf22050ec614ddb58105cbb0db4094e7f37c5244add28c01eb1e47e989"
+    }
   },
   {
     "signId": "res_046",
-    "imagePath": "images/res_046.jpg",
-    "sha256": "975020bebac0c375c85c334ffb9cce739ae5fedd1b739f71636126392d10dcbc",
+    "imagePath": "images/learning/res_046.jpg",
+    "sha256": "06bc29fa0a8a95ac199ac4618bc765701e5ab206200fd42be798108995509468",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_046.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_046.png",
+      "masterSha256": "3a7d26b580853d4de84aec0b412323413968d7f57af52659bcd14f59b982f6c0",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_046.jpg",
+      "sourceSha256": "975020bebac0c375c85c334ffb9cce739ae5fedd1b739f71636126392d10dcbc"
+    }
   },
   {
     "signId": "res_047",
-    "imagePath": "images/res_047.jpg",
-    "sha256": "995ab717246f916dc20a479d02663ea37f2cb6115f315492b8a0f851680a26f5",
+    "imagePath": "images/learning/res_047.jpg",
+    "sha256": "6ab76d2a7b498a151ddb4e6d9d9cad5a0ddcabb5a5a015f6c3543df42601a7fc",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_047.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_047.png",
+      "masterSha256": "1829037df93232bb5793d3dac7511c48b5ae7c3765a3300b38d19c25f8b338fb",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_047.jpg",
+      "sourceSha256": "995ab717246f916dc20a479d02663ea37f2cb6115f315492b8a0f851680a26f5"
+    }
   },
   {
     "signId": "res_048",
-    "imagePath": "images/res_048.jpg",
-    "sha256": "86fa8e05827cd2a3080991104ce4496c69aecd0b890ed199e5b482eebe3d53e5",
+    "imagePath": "images/learning/res_048.jpg",
+    "sha256": "33e046f6965984e29e17cc5951e9cc131abdd2df03813c32ff8a02f8b82c19ce",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_048.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_048.png",
+      "masterSha256": "3867d97ae105798d6de46158539d5978799124367b5e5fcec210ffd4d8298821",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_048.jpg",
+      "sourceSha256": "86fa8e05827cd2a3080991104ce4496c69aecd0b890ed199e5b482eebe3d53e5"
+    }
   },
   {
     "signId": "res_049",
-    "imagePath": "images/res_049.jpg",
-    "sha256": "952ec0b5dd82b0efc69b32caaafefde035c93ace1a363d7dffba7dc43e072d2b",
+    "imagePath": "images/learning/res_049.jpg",
+    "sha256": "4fbabdbfa442028fea70cd38ef7b6c035c03c365c0ba3e9709b907a83eba4788",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_049.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_049.png",
+      "masterSha256": "ea20c039cf72c437f13354fedbbcf7ecd0e54a4586a46bbd59c4b3727823bc21",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_049.jpg",
+      "sourceSha256": "952ec0b5dd82b0efc69b32caaafefde035c93ace1a363d7dffba7dc43e072d2b"
+    }
   },
   {
     "signId": "res_050",
-    "imagePath": "images/res_050.jpg",
-    "sha256": "8a02525112532f381a8a3a03a9d6c1a0c3a6349a9ff2d6c305ab092655592727",
+    "imagePath": "images/learning/res_050.jpg",
+    "sha256": "9b39b06ee88ec7b30c3d0854aa73422f619eaaa88fc0438e1e6fb80b5649c598",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/res_050.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/res_050.png",
+      "masterSha256": "e94f66a8d6243b6a2de8ec797deb4cf9ecbd609973ed106d5fbc895955bf313e",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/res_050.jpg",
+      "sourceSha256": "8a02525112532f381a8a3a03a9d6c1a0c3a6349a9ff2d6c305ab092655592727"
+    }
   },
   {
     "signId": "eme_021",
-    "imagePath": "images/eme_021.jpg",
-    "sha256": "2cb46dda602dbc7d5160d9d4aba02e7d9cf827f63a3324b9455efa06da847044",
+    "imagePath": "images/learning/eme_021.jpg",
+    "sha256": "5483684aed2e127eb1dc454bb79de269f7f80b5e88b1789f7c6751041e695342",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_021.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_021.png",
+      "masterSha256": "011cd7ea39fa09cd6ad6f6d99b10641484330f8e39b621ff2faa68b1353e817d",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_021.jpg",
+      "sourceSha256": "2cb46dda602dbc7d5160d9d4aba02e7d9cf827f63a3324b9455efa06da847044"
+    }
   },
   {
     "signId": "eme_022",
-    "imagePath": "images/eme_022.jpg",
-    "sha256": "8b382469b892f59872aac81d1a75ed46806cee0ef4b95aa8747a62ab8dc641d2",
+    "imagePath": "images/learning/eme_022.jpg",
+    "sha256": "68a0689964288228a7973ee4569632d38a1366a6bae3c6cfd5fe6d8ebfbb9def",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_022.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_022.png",
+      "masterSha256": "81fcb82d961cf5bf0f29b618eaeac8c4abfcf8ff045a0d6becbe1a9955eafbed",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_022.jpg",
+      "sourceSha256": "8b382469b892f59872aac81d1a75ed46806cee0ef4b95aa8747a62ab8dc641d2"
+    }
   },
   {
     "signId": "eme_023",
-    "imagePath": "images/eme_023.jpg",
-    "sha256": "c23e17f60624f0cbda194fe764a56b3e6088354eb82e932ae10d541f00ec4256",
+    "imagePath": "images/learning/eme_023.jpg",
+    "sha256": "0e2140b1f65831aa8c11eed6f60afa564e6a8120fe7f7aac061970cb80e35ff9",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_023.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_023.png",
+      "masterSha256": "a0b507974a7a76708ce20e299ef032d67ce2d9497188e3c9a884ae150e708b30",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_023.jpg",
+      "sourceSha256": "c23e17f60624f0cbda194fe764a56b3e6088354eb82e932ae10d541f00ec4256"
+    }
   },
   {
     "signId": "eme_024",
-    "imagePath": "images/eme_024.jpg",
-    "sha256": "5817313cf54ffd9a4fb2817bcf28c36e945598c4cc17887c8de721bbe1d33580",
+    "imagePath": "images/learning/eme_024.jpg",
+    "sha256": "b6f756a08fe021ca926ccb8f4c3f0718fd5dfbc03163b58719a99e205b4d55f9",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_024.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_024.png",
+      "masterSha256": "c39c434d236fbd75f60e56d79f6763aafa074e46002bdc80dedf5fdeaf5dc92e",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_024.jpg",
+      "sourceSha256": "5817313cf54ffd9a4fb2817bcf28c36e945598c4cc17887c8de721bbe1d33580"
+    }
   },
   {
     "signId": "eme_025",
-    "imagePath": "images/eme_025.jpg",
-    "sha256": "57ac07b4eceb47ff1cb218335e86183360f95dad6401ea1f2d27433d7b8439d7",
+    "imagePath": "images/learning/eme_025.jpg",
+    "sha256": "acde6bb1b4ccfff290896948e9480780cbfb1c8f9c26a57729c969298068424a",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_025.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_025.png",
+      "masterSha256": "94774fcaef3f09afb9c7d207f4f605b277a340eb3271bd29424ea90df5f039d0",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_025.jpg",
+      "sourceSha256": "57ac07b4eceb47ff1cb218335e86183360f95dad6401ea1f2d27433d7b8439d7"
+    }
   },
   {
     "signId": "eme_026",
-    "imagePath": "images/eme_026.jpg",
-    "sha256": "d4169c4720090e57992b8822d00356cdedc36906351767265b3f56a5ed77b6f4",
+    "imagePath": "images/learning/eme_026.jpg",
+    "sha256": "7876757f2c81506f8daae7cdce0c249805d11631dd39146fa0e04dcaf14f5268",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_026.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_026.png",
+      "masterSha256": "b2eb93772ec8b00f5d9778d915d33027db31005ed23bea96761ba850210d2b28",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_026.jpg",
+      "sourceSha256": "d4169c4720090e57992b8822d00356cdedc36906351767265b3f56a5ed77b6f4"
+    }
   },
   {
     "signId": "eme_027",
-    "imagePath": "images/eme_027.jpg",
-    "sha256": "7e1f5540d6c66f5a4fe0c23d0aba53fdd8d3c21feee008b91b22c87dc46b3563",
+    "imagePath": "images/learning/eme_027.jpg",
+    "sha256": "6f39a59ce6d5737ebd42b78d90ae0f770713b59f451e4cbb695d0f59f5a5e8a7",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "2026-10-23 정합성 검토 후 보완한 학습용 합성 간판. 오른쪽 방향을 유지한 초록 화살표, 비상구 글자와 피난 그림 색상 일치 확인.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_정합성보완_2026-10-23/prompts/eme_027.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_027.png",
+      "masterSha256": "bcf61bc1b3a7490ca2bcff3912d47e421d135754ab3c40ecd6d60c087186edd7",
+      "sourceArchivePath": "디자인/간판_정합성보완_2026-10-23/before/eme_027.jpg",
+      "sourceSha256": "02877bc7bd1dc0f9b9a2977349bc489b7cb5ac8b884612d37768a8952d825cca"
+    },
+    "generationHistory": [
+      {
+        "tool": "built-in image_gen",
+        "mode": "edit",
+        "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_027.txt",
+        "refinementPrompts": [],
+        "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_027.png",
+        "masterSha256": "9417cb7f98c494245b76ec0d0ca8aa0bebde7b0d053378135c8af3dffb561f36",
+        "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_027.jpg",
+        "sourceSha256": "7e1f5540d6c66f5a4fe0c23d0aba53fdd8d3c21feee008b91b22c87dc46b3563",
+        "sha256": "02877bc7bd1dc0f9b9a2977349bc489b7cb5ac8b884612d37768a8952d825cca"
+      }
+    ]
   },
   {
     "signId": "eme_028",
-    "imagePath": "images/eme_028.jpg",
-    "sha256": "6afecda4448996b589ab6a8f108992d23c70789e952fb1956e910b07d3973156",
+    "imagePath": "images/learning/eme_028.jpg",
+    "sha256": "90900bf943c4c453865e4e3fc63a54bc005fd79f4e615292850d3f3e12cd5410",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "2026-10-23 정합성 검토 후 보완한 학습용 합성 간판. 보관함 안의 AED 장비·운반 손잡이·표시가 명확히 보이며 자동심장충격기 문구 일치 확인.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_정합성보완_2026-10-23/prompts/eme_028.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_028.png",
+      "masterSha256": "245d089a102fc4c5efcbb17fac55578e2a7488708e76ed9b3d089628daea7251",
+      "sourceArchivePath": "디자인/간판_정합성보완_2026-10-23/before/eme_028.jpg",
+      "sourceSha256": "cc7bba315a7801992b275c21fa6685a7a1c9c59ba476e9e968c8278559cbcfda"
+    },
+    "generationHistory": [
+      {
+        "tool": "built-in image_gen",
+        "mode": "edit",
+        "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_028.txt",
+        "refinementPrompts": [],
+        "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_028.png",
+        "masterSha256": "389c389b38e142f2d1a13cb2dfd734b7d5b91ee8a5223f60043677d16a31da6d",
+        "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_028.jpg",
+        "sourceSha256": "6afecda4448996b589ab6a8f108992d23c70789e952fb1956e910b07d3973156",
+        "sha256": "cc7bba315a7801992b275c21fa6685a7a1c9c59ba476e9e968c8278559cbcfda"
+      }
+    ]
   },
   {
     "signId": "eme_029",
-    "imagePath": "images/eme_029.jpg",
-    "sha256": "cf1db7fc7f134af094b322c66e46f3b102f04e6d5472b4ca5ac437225f0f476c",
+    "imagePath": "images/learning/eme_029.jpg",
+    "sha256": "e26c42a77a4c1684e16ab22ba368238503df06dd7e07348d66cdab47dc914262",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_029.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_029.png",
+      "masterSha256": "83eff062c67a3750e24ab57baedc4e9f397ca9d7006aa7917b5fbf7a0ce75a39",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_029.jpg",
+      "sourceSha256": "cf1db7fc7f134af094b322c66e46f3b102f04e6d5472b4ca5ac437225f0f476c"
+    }
   },
   {
     "signId": "eme_030",
-    "imagePath": "images/eme_030.jpg",
-    "sha256": "8777f2ee46f772feae319d378b6872eb4cd17ca29ad38c48ebc8d7b9ca1bb900",
+    "imagePath": "images/learning/eme_030.jpg",
+    "sha256": "2baaf08430f9d65946da42429e02b9c1f4adec9bfee07632fb24f2402cf3ca73",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/eme_030.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/eme_030.png",
+      "masterSha256": "044e40dfab1cc98999e75dda15053b1f9c3e657a2b59b6a0d0a0c4b08b737900",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/eme_030.jpg",
+      "sourceSha256": "8777f2ee46f772feae319d378b6872eb4cd17ca29ad38c48ebc8d7b9ca1bb900"
+    }
   },
   {
     "signId": "shp_024",
-    "imagePath": "images/shp_024.jpg",
-    "sha256": "690baacf987ba137d58be134ad62ace6409715e4c9f3bef3ebb27999074b3f0e",
+    "imagePath": "images/learning/shp_024.jpg",
+    "sha256": "c542265e5e8b3c55efeba65294cf65fac8c76528f911dc6276003e0bce048a0c",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_024.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_024.png",
+      "masterSha256": "da2274068618603f85f273a2bed563d8835a03870550daac2bbb508d393760b2",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_024.jpg",
+      "sourceSha256": "690baacf987ba137d58be134ad62ace6409715e4c9f3bef3ebb27999074b3f0e"
+    }
   },
   {
     "signId": "shp_025",
-    "imagePath": "images/shp_025.jpg",
-    "sha256": "31d7d8925e7eb64d95c46e466c96af160c98a9884d9da12416da0d2469cc9f23",
+    "imagePath": "images/learning/shp_025.jpg",
+    "sha256": "b1f183be0214f94838255f02228a850ff46b1b775de39bfd9ee13c93abb5df99",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "2026-10-23 정합성 검토 후 보완한 학습용 합성 간판. 공인중개사사무소 간판과 매매·임대 안내 중심 구도. 다른 업체명·전선 정리.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_정합성보완_2026-10-23/prompts/shp_025.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_025.png",
+      "masterSha256": "9c2d43fb6c4101fc1e0f4f3d04711c12d13d42d56f7669e030c6b07f40eb80e1",
+      "sourceArchivePath": "디자인/간판_정합성보완_2026-10-23/before/shp_025.jpg",
+      "sourceSha256": "46896be7e3cb7b4a1ea4c9fb02261fb00a56c85c529bb96bedf04509f646e63c"
+    },
+    "generationHistory": [
+      {
+        "tool": "built-in image_gen",
+        "mode": "edit",
+        "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_025.txt",
+        "refinementPrompts": [],
+        "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_025.png",
+        "masterSha256": "f44b91c17ef82f21c48646ed3d3f72bcb250599f110fa0690e700dcffa80a31d",
+        "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_025.jpg",
+        "sourceSha256": "31d7d8925e7eb64d95c46e466c96af160c98a9884d9da12416da0d2469cc9f23",
+        "sha256": "46896be7e3cb7b4a1ea4c9fb02261fb00a56c85c529bb96bedf04509f646e63c"
+      }
+    ]
   },
   {
     "signId": "shp_026",
-    "imagePath": "images/shp_026.jpg",
-    "sha256": "e8e6198e6b487388b9a953d8ff335d3bf91df821d284517aeeb776aca53cb5f4",
+    "imagePath": "images/learning/shp_026.jpg",
+    "sha256": "35eb5d20745b8675eb86650b01132ad02cf79b1f71251da410e3af5591113e4a",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_026.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_026.png",
+      "masterSha256": "79fc89452b5bfbc7809999bb0ac97d7ecca77896730b82309b9fbfa3452d05f9",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_026.jpg",
+      "sourceSha256": "e8e6198e6b487388b9a953d8ff335d3bf91df821d284517aeeb776aca53cb5f4"
+    }
   },
   {
     "signId": "shp_027",
-    "imagePath": "images/shp_027.jpg",
-    "sha256": "fa31088e5bd2dcce5fc64b31d96be10f774f34d1f44408616695905c0e75632b",
+    "imagePath": "images/learning/shp_027.jpg",
+    "sha256": "f0e436dc58931e08d8d90a3c75feaba0e32121635cc0fa3b943b8c36f62f71d9",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_027.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_027.png",
+      "masterSha256": "edf8f1bf4c07b1fb8694d9caa282a38cd1d30f25daaca30606be6e13b15ac7ee",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_027.jpg",
+      "sourceSha256": "fa31088e5bd2dcce5fc64b31d96be10f774f34d1f44408616695905c0e75632b"
+    }
   },
   {
     "signId": "shp_028",
-    "imagePath": "images/shp_028.jpg",
-    "sha256": "baeec9e43b74d5acccd31116cb0f6ed29c4cb7524759276e9be16e5d7c680663",
+    "imagePath": "images/learning/shp_028.jpg",
+    "sha256": "c210d38681b3db8438346a07bbed084e70a9841c1868fb26f512e512e0c417ba",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_028.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_028.png",
+      "masterSha256": "c358364a2785fb0653d99a6a06595856492496305670a037db889e8d660dc054",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_028.jpg",
+      "sourceSha256": "baeec9e43b74d5acccd31116cb0f6ed29c4cb7524759276e9be16e5d7c680663"
+    }
   },
   {
     "signId": "shp_029",
-    "imagePath": "images/shp_029.jpg",
-    "sha256": "3e92d089de799cf73bc5284fe2d9dd43a305aa53d35577b70dfaa42f715d5a68",
+    "imagePath": "images/learning/shp_029.jpg",
+    "sha256": "1acc147877f5f5e8107343464528b380b51c1b44b4d0bc605ede654a366eab9c",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_029.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_029.png",
+      "masterSha256": "59b152e98bc75e984b7397dff72487b9fa8f029fc6b950d44345df09d6bf3061",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_029.jpg",
+      "sourceSha256": "3e92d089de799cf73bc5284fe2d9dd43a305aa53d35577b70dfaa42f715d5a68"
+    }
   },
   {
     "signId": "shp_030",
-    "imagePath": "images/shp_030.jpg",
-    "sha256": "16cdf75226768e7f1130a042a3341bbeb7896272afcceeb010c09dc2ecfcc63b",
+    "imagePath": "images/learning/shp_030.jpg",
+    "sha256": "dc650fdcbc59dbf1bb7748afc6f6b861ed7aa5e64827366fb76c02c332efe5d9",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_030.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_030.png",
+      "masterSha256": "6fe3d6916c5c3ff9beba3b0fc0d074bf4692314d97de8e2e42ee56b50a7f453e",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_030.jpg",
+      "sourceSha256": "16cdf75226768e7f1130a042a3341bbeb7896272afcceeb010c09dc2ecfcc63b"
+    }
   },
   {
     "signId": "shp_031",
-    "imagePath": "images/shp_031.jpg",
-    "sha256": "284f3ffa0b99b6cc9c96a383f6bee2411c53bf8d26ad2e129142bcb1028d9c4c",
-    "sourceUrl": null,
-    "author": null,
-    "license": null,
-    "evidence": null,
-    "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "imagePath": "images/learning/shp_031.jpg",
+    "sha256": "9455f64df6605c70b4f8d8a63f79a682b4e23488bb9e17c582f52218fc913441",
+    "sourceUrl": "디자인/간판_정합성보완_2026-10-23/sources/shp_031.png",
+    "author": "Gilnun / built-in image_gen",
+    "license": "Project-generated educational asset",
+    "evidence": "디자인/간판_정합성보완_2026-10-23/prompts/shp_031.txt",
+    "status": "approved",
+    "notes": "2026-10-23 정합성 검토 후 보완한 학습용 합성 간판. IKEA 잔여 간판 없이 패션 매장 진열과 아울렛 대형 간판이 보이는 새 외관 확인.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "generate",
+      "promptPath": "디자인/간판_정합성보완_2026-10-23/prompts/shp_031.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_031.png",
+      "masterSha256": "faa54e9b873ed7bc1554b5261a7a905c87ec7a9655134cf105931c8d66afdef8"
+    },
+    "generationHistory": [
+      {
+        "tool": "built-in image_gen",
+        "mode": "edit",
+        "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_031.txt",
+        "refinementPrompts": [],
+        "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_031.png",
+        "masterSha256": "b6141173c88dbf3d8b065bdbb2c3c2e7f7fac4d084b94d2e459e4e2fc50366d9",
+        "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_031.jpg",
+        "sourceSha256": "284f3ffa0b99b6cc9c96a383f6bee2411c53bf8d26ad2e129142bcb1028d9c4c",
+        "sha256": "26ca77bcbb1ac233d75aeac3a8ae2b9293ca9242c3f4ee9d53e251a722d10acb"
+      }
+    ]
   },
   {
     "signId": "shp_032",
-    "imagePath": "images/shp_032.jpg",
-    "sha256": "002f194e8b15cbfc5a0b20c53cd656878e61d4b334c8a389609a410834a7082c",
-    "sourceUrl": null,
-    "author": null,
-    "license": null,
-    "evidence": null,
-    "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "imagePath": "images/learning/shp_032.jpg",
+    "sha256": "34d491a223465092202ffad6dab32147cca4c69f76a53c6b12e0f59c71c4f49b",
+    "sourceUrl": "디자인/간판_정합성보완_2026-10-23/sources/shp_032.png",
+    "author": "Gilnun / built-in image_gen",
+    "license": "Project-generated educational asset",
+    "evidence": "디자인/간판_정합성보완_2026-10-23/prompts/shp_032.txt",
+    "status": "approved",
+    "notes": "2026-10-23 정합성 검토 후 보완한 학습용 합성 간판. 지하상가 간판과 내려가는 출입구·점포 통로가 연결되는 새 장면 확인.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "generate",
+      "promptPath": "디자인/간판_정합성보완_2026-10-23/prompts/shp_032.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_032.png",
+      "masterSha256": "58b3229ec05213c188dbb00f305c28a10cd170a1691db91dd06b820a901012c7"
+    },
+    "generationHistory": [
+      {
+        "tool": "built-in image_gen",
+        "mode": "edit",
+        "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_032.txt",
+        "refinementPrompts": [],
+        "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_032.png",
+        "masterSha256": "c877084771c84db61d410c5e1b2269792ad23ab8319efd4be18e072dfaf43749",
+        "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_032.jpg",
+        "sourceSha256": "002f194e8b15cbfc5a0b20c53cd656878e61d4b334c8a389609a410834a7082c",
+        "sha256": "78c193485b5d92cc889636e52481cce7a00e83a898fc3a273cbd2667fc5a4765"
+      }
+    ]
   },
   {
     "signId": "shp_033",
-    "imagePath": "images/shp_033.jpg",
-    "sha256": "1b08eeae7c12adf836da86d908ddd032a9008d939d27e331bcbbd60e225aff25",
-    "sourceUrl": "local:데이터/illustrations/shp_033.svg",
-    "author": "길눈 프로젝트 — 코드로 제작한 학습용 예시",
-    "license": "Project-authored educational vector illustration; no external photo or logo",
-    "evidence": "개발기록/사용성개선_2026-10-19.md 및 데이터/illustrations/shp_033.svg",
+    "imagePath": "images/learning/shp_033.jpg",
+    "sha256": "54434ffca78a00b36d5528057e5ec0b04a3d8569f2ce03e749ed867cbde1b51a",
+    "sourceUrl": "디자인/간판_전체교체_2026-10-22/sources/shp_033.png",
+    "author": "Gilnun / built-in image_gen",
+    "license": "Project-generated educational asset",
+    "evidence": "디자인/간판_전체교체_2026-10-22/prompts/shp_033.txt",
     "status": "approved",
-    "notes": "사용자의 예시 그래픽 허용에 따라 직접 제작. 실제 매장 사진이 아님을 네 언어로 이미지에 표시. 폰트 파일은 배포하지 않음."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 자체 제작 예시 그래픽을 기반으로 새 사진형 이미지를 생성.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_033.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_033.png",
+      "masterSha256": "e7a1568600cd4ebf6ce94f8c56c327d4ee07fe1abab9d11e6a08c4fcd224804a",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_033.jpg",
+      "sourceSha256": "1b08eeae7c12adf836da86d908ddd032a9008d939d27e331bcbbd60e225aff25"
+    }
   },
   {
     "signId": "shp_034",
-    "imagePath": "images/shp_034.jpg",
-    "sha256": "1e1f22604b1fd116cb23ef66b4d6293f47063a2bf9e8dcae791cc3b370c980b8",
+    "imagePath": "images/learning/shp_034.jpg",
+    "sha256": "505467af45360dd0402c378aa4df9130e434a021e83133c78c1b8e17f9dc14bf",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_034.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_034.png",
+      "masterSha256": "61f637d071d17ea8aa99f31f4ebe406a0411361b9089c9c52c410f306b46f632",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_034.jpg",
+      "sourceSha256": "1e1f22604b1fd116cb23ef66b4d6293f47063a2bf9e8dcae791cc3b370c980b8"
+    }
   },
   {
     "signId": "shp_035",
-    "imagePath": "images/shp_035.jpg",
-    "sha256": "b2b407d47fe8c9cb2d9935c315916a3c9103d0a7ffa4efa2bc5130f2b573788b",
-    "sourceUrl": null,
-    "author": null,
-    "license": null,
-    "evidence": null,
-    "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "imagePath": "images/learning/shp_035.jpg",
+    "sha256": "d5684c72f41a4770b6ed057458a378c50344dbdad4c48937c4812496545d8fac",
+    "sourceUrl": "디자인/간판_정합성보완_2026-10-23/sources/shp_035.png",
+    "author": "Gilnun / built-in image_gen",
+    "license": "Project-generated educational asset",
+    "evidence": "디자인/간판_정합성보완_2026-10-23/prompts/shp_035.txt",
+    "status": "approved",
+    "notes": "2026-10-23 정합성 검토 후 보완한 학습용 합성 간판. 서로 다른 두 장소를 흰 경계로 분리. 왼쪽 흡연부스·흡연 가능, 오른쪽 금연구역·흡연 금지의 글자와 아이콘 의미 일치.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "generate",
+      "promptPath": "디자인/간판_정합성보완_2026-10-23/prompts/shp_035.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_035.png",
+      "masterSha256": "f5e776a110a1dfcf69789336218ecee20d17e6106f78251d0ada74563d154ebf"
+    },
+    "generationHistory": [
+      {
+        "tool": "built-in image_gen",
+        "mode": "edit",
+        "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/shp_035.txt",
+        "refinementPrompts": [],
+        "masterPath": "디자인/간판_전체교체_2026-10-22/sources/shp_035.png",
+        "masterSha256": "3b64f365fe4804fce33da1422fd6cb1cdc727f3927cb16a1fcc57079fbb3b330",
+        "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/shp_035.jpg",
+        "sourceSha256": "b2b407d47fe8c9cb2d9935c315916a3c9103d0a7ffa4efa2bc5130f2b573788b",
+        "sha256": "8a5a766966bb3db272a300ee3bf9d87f27d77ff819b0b491b95203ca3978c115"
+      }
+    ]
   },
   {
     "signId": "lei_024",
-    "imagePath": "images/lei_024.jpg",
-    "sha256": "6142a069a7857df1c4aa3c5c435e44ec951c5e75186fd4ff89d4e5f8d3ce1cff",
+    "imagePath": "images/learning/lei_024.jpg",
+    "sha256": "fc366f90f3d36c419f4164506882f8318e8724f3669ef23916c668d1ebcd3d4d",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_024.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_024.png",
+      "masterSha256": "b6117304d2024c2a4f0007071caf652cbc9b698a94995784ba0080d3033876b8",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_024.jpg",
+      "sourceSha256": "6142a069a7857df1c4aa3c5c435e44ec951c5e75186fd4ff89d4e5f8d3ce1cff"
+    }
   },
   {
     "signId": "lei_025",
-    "imagePath": "images/lei_025.jpg",
-    "sha256": "1b2f652f3dc119cf1d58633732ac1ab72e12fd5555aaa7badb31a597d66c136c",
+    "imagePath": "images/learning/lei_025.jpg",
+    "sha256": "2a20fa2ed08600af5d8896a0b1792fe26e47be4c64b731a4f88090653630f2ed",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_025.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_025.png",
+      "masterSha256": "e1967bdd0e4765b427784859b64e332bc784be70862263d8562fe618f5a8a007",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_025.jpg",
+      "sourceSha256": "1b2f652f3dc119cf1d58633732ac1ab72e12fd5555aaa7badb31a597d66c136c"
+    }
   },
   {
     "signId": "lei_026",
-    "imagePath": "images/lei_026.jpg",
-    "sha256": "060899ab05332a529a60e3c2cb4701a0cc0e42ebbbbbb2b11434e0f4266b69d2",
+    "imagePath": "images/learning/lei_026.jpg",
+    "sha256": "66ec297d41257f3e4e0822df90afb97bd57628db34bf2539a04949288205094d",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_026.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_026.png",
+      "masterSha256": "1c9908ea6971189722b25503a470a41b8fcd34f37e302f22a229ecdf8a2c4146",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_026.jpg",
+      "sourceSha256": "060899ab05332a529a60e3c2cb4701a0cc0e42ebbbbbb2b11434e0f4266b69d2"
+    }
   },
   {
     "signId": "lei_027",
-    "imagePath": "images/lei_027.jpg",
-    "sha256": "df77a38cbb106446861cc151c6635dc0d7208c06849a6f9d1a79d42568786f06",
+    "imagePath": "images/learning/lei_027.jpg",
+    "sha256": "87555f24ada4dee57d1d8f3610f2c8c6f5aa868037132302e61ab63fee0627fc",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_027.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_027.png",
+      "masterSha256": "26a36644d65e13a0e33fe9734675b7d5016549e83da5ff53a019cd0660b82c61",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_027.jpg",
+      "sourceSha256": "df77a38cbb106446861cc151c6635dc0d7208c06849a6f9d1a79d42568786f06"
+    }
   },
   {
     "signId": "lei_028",
-    "imagePath": "images/lei_028.jpg",
-    "sha256": "7a3a9c01137f42401584f2684a7edd064d3c4e9907cca4f001ca8e7951c460f1",
+    "imagePath": "images/learning/lei_028.jpg",
+    "sha256": "dfb7688505e76b139437f39bfa86c9f0ac2343b9aa18289580f0c58b3ebd1078",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_028.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_028.png",
+      "masterSha256": "1e2938fa332bcc62a943c48a05e30d375a4fadfb89b9afc3d3d542d040cdcc35",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_028.jpg",
+      "sourceSha256": "7a3a9c01137f42401584f2684a7edd064d3c4e9907cca4f001ca8e7951c460f1"
+    }
   },
   {
     "signId": "lei_029",
-    "imagePath": "images/lei_029.jpg",
-    "sha256": "1f956c49ebdda6889f54e60b2c209b0ea1b4551a619858fc0d4e98202f3515ee",
+    "imagePath": "images/learning/lei_029.jpg",
+    "sha256": "2c03b743426d6de5496125622f4e7dd1981cc83ac92943b8917f4ca8c0df9aa8",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_029.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_029.png",
+      "masterSha256": "45a9165c40368a22a6b077f404bd577855268139839c417f1aa9db97def32027",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_029.jpg",
+      "sourceSha256": "1f956c49ebdda6889f54e60b2c209b0ea1b4551a619858fc0d4e98202f3515ee"
+    }
   },
   {
     "signId": "lei_030",
-    "imagePath": "images/lei_030.jpg",
-    "sha256": "538d6b220624eac3c68cd5d1ef2c40c27657567042d6e98a8725adacf6f6db60",
+    "imagePath": "images/learning/lei_030.jpg",
+    "sha256": "3561683cb94ae018ef92df07dfb3b46d96f87cef0f42c2fd6b03c08a65341a8a",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_030.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_030.png",
+      "masterSha256": "a49a8978afacf84608bf5ea0d8d95011fe5530ccc5f859815770a27136e14d59",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_030.jpg",
+      "sourceSha256": "538d6b220624eac3c68cd5d1ef2c40c27657567042d6e98a8725adacf6f6db60"
+    }
   },
   {
     "signId": "lei_031",
-    "imagePath": "images/lei_031.jpg",
-    "sha256": "c69566d419b4c20ac0f420199cc453d8edef34c3719dc67f38b6842c90b43cd9",
+    "imagePath": "images/learning/lei_031.jpg",
+    "sha256": "696c7e8f96cb590249b3469c9098690240e1fe5577fb7e27f2b86c5c171e515f",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_031.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_031.png",
+      "masterSha256": "ab20450eec9918dc8254bf1612f167e180fb51fa582d5773bb2c018da6c7360f",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_031.jpg",
+      "sourceSha256": "c69566d419b4c20ac0f420199cc453d8edef34c3719dc67f38b6842c90b43cd9"
+    }
   },
   {
     "signId": "lei_032",
-    "imagePath": "images/lei_032.jpg",
-    "sha256": "ed036a1028424fa7c183c0402e1e968816a755aeefca0d4c8fec5e51a791f111",
+    "imagePath": "images/learning/lei_032.jpg",
+    "sha256": "4494955360b0c37293c7321a58fcb0eb8abfe4f8cb2a23cf18d07f88d603278f",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_032.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_032.png",
+      "masterSha256": "cefe90ce45d0759d9c16161edd5b532087786e9c3f8635203d83958af3bf8fef",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_032.jpg",
+      "sourceSha256": "ed036a1028424fa7c183c0402e1e968816a755aeefca0d4c8fec5e51a791f111"
+    }
   },
   {
     "signId": "lei_033",
-    "imagePath": "images/lei_033.jpg",
-    "sha256": "c0a9a7bde0112d0b80f49770cb7cd83f8a78aa7c071489044a0bf4f547c43177",
+    "imagePath": "images/learning/lei_033.jpg",
+    "sha256": "df22398df68dc54b779716b4d513a6da7c60024d69e1f57b07e1dd0d6387b04c",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_033.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_033.png",
+      "masterSha256": "22da4be496c27c426adb9d5e6de3fd964a1d54b566d510153cec001c12a19e86",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_033.jpg",
+      "sourceSha256": "c0a9a7bde0112d0b80f49770cb7cd83f8a78aa7c071489044a0bf4f547c43177"
+    }
   },
   {
     "signId": "lei_034",
-    "imagePath": "images/lei_034.jpg",
-    "sha256": "0478c03ab73def1445dfe613f8ef5c2506419ddad5617ffca63a388b7b77a80e",
+    "imagePath": "images/learning/lei_034.jpg",
+    "sha256": "f4a909a9287391177d99e618db46ee87127f118949af5f1bf2cbcc90aa01ee5c",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_034.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_034.png",
+      "masterSha256": "d2f2b0b75998edddcade904e7464124ed95e41f5edcee4cdc047db714c7926cc",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_034.jpg",
+      "sourceSha256": "0478c03ab73def1445dfe613f8ef5c2506419ddad5617ffca63a388b7b77a80e"
+    }
   },
   {
     "signId": "lei_035",
-    "imagePath": "images/lei_035.jpg",
-    "sha256": "9e8ae3739c9c90231257edc3fe137db75557b71e6691dab113517efc38102a69",
+    "imagePath": "images/learning/lei_035.jpg",
+    "sha256": "537f435759bdaded62f6f934907111e7ee9d73cb48829e78c05b43e1f3d80283",
     "sourceUrl": null,
     "author": null,
     "license": null,
     "evidence": null,
     "status": "pending",
-    "notes": "원본 출처와 앱 배포 사용 허가를 확인하지 못함. 공개 배포 전 확인 또는 교체 필요."
+    "notes": "학습용 합성 간판. 간판 디자인을 교체한 이미지이며 실제 매장 현황을 나타내지 않음. 기존 사진 배경을 사용한 파생 이미지로 원본 사진 권리 확인 상태를 유지.",
+    "generation": {
+      "tool": "built-in image_gen",
+      "mode": "edit",
+      "promptPath": "디자인/간판_전체교체_2026-10-22/prompts/lei_035.txt",
+      "refinementPrompts": [],
+      "masterPath": "디자인/간판_전체교체_2026-10-22/sources/lei_035.png",
+      "masterSha256": "27af4316a2f3fda0bf9ec679a0d681e0e47cccc0fb28e07fa9b19d7c63173bbf",
+      "sourceArchivePath": "보관/기존_간판이미지_2026-10-22/images/lei_035.jpg",
+      "sourceSha256": "9e8ae3739c9c90231257edc3fe137db75557b71e6691dab113517efc38102a69"
+    }
   }
 ]

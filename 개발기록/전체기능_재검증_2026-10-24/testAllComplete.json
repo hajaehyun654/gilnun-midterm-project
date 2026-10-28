@@ -1,0 +1,38 @@
+[
+  {
+    "case": "all-complete",
+    "learned": 150,
+    "review": 0,
+    "pass": true
+  },
+  {
+    "case": "All 150 learned reaches completion state",
+    "pass": true,
+    "at": 1792852380683
+  },
+  {
+    "case": "No review work when all schedules are in future",
+    "pass": true,
+    "at": 1792852381567
+  },
+  {
+    "case": "Completed mission unlock restaurant_order",
+    "pass": true,
+    "at": 1792852385540
+  },
+  {
+    "case": "Completed mission unlock emergency_help",
+    "pass": true,
+    "at": 1792852387259
+  },
+  {
+    "case": "Completed mission unlock transit",
+    "pass": true,
+    "at": 1792852389063
+  },
+  {
+    "case": "Completed mission unlock shopping",
+    "pass": true,
+    "at": 1792852390506
+  }
+]

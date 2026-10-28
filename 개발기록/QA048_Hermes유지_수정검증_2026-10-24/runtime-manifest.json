@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "upstreamVersion": "250829098.0.17",
+  "reactNativeVersion": "0.86.3",
+  "hermesCompilerVersion": "250829098.0.17",
+  "mavenGroup": "com.gilnun.hermes",
+  "sourceUrl": "https://codeload.github.com/facebook/hermes/tar.gz/refs/tags/hermes-v250829098.0.17",
+  "sourceArchiveSha256": "37e91915c67ce0c457f69b2de00fcaf28fcf755ab7de6e4f33f1d6ee9efcffed",
+  "toolchain": {
+    "ndk": "27.1.12297006",
+    "cmake": "3.31.6",
+    "minSdk": 24
+  },
+  "cmake": {
+    "HERMES_ALLOW_BOOST_CONTEXT": "0",
+    "HERMES_IS_ANDROID": "ON",
+    "HERMES_ENABLE_INTL": "ON"
+  },
+  "variants": {
+    "release": {
+      "sha256": "88aa9e5ca281a8a6581860a0a093154486f857ffdf88a506591fbc53fbd4185c",
+      "bytes": 9026594,
+      "upstreamAarSha256": "6fb440b29aadb5925bed1109338da61623c54c3508020bb2cecebcaaa80e53b8",
+      "publicHeadersVerified": 42,
+      "libraries": {
+        "x86_64": {
+          "sha256": "a66b55addf0a0d683c52fb9eccdfb62bb7ad3e8d3a64c4bf588255a3b04edc6b",
+          "bytes": 2593768,
+          "buildId": "758ee1622a764b11265c4487647fd3e1db6c0dfb",
+          "elfClass": 2,
+          "elfMachine": 62,
+          "boostContextSymbolsAbsent": true,
+          "serialExecutorPresent": true
+        },
+        "arm64-v8a": {
+          "sha256": "38e9d6b118d8dfff0c0eae02fa386769943d97c4aee606f24520887b3f947c39",
+          "bytes": 2479112,
+          "buildId": "bca075620b9286f18f0b98a9d010ea813092754b",
+          "elfClass": 2,
+          "elfMachine": 183,
+          "boostContextSymbolsAbsent": true,
+          "serialExecutorPresent": true
+        },
+        "armeabi-v7a": {
+          "sha256": "3fcff8714dfd22fa9ccadd571fa077f21fb29cb99cc4034d8b85e983f80ccce9",
+          "bytes": 1701628,
+          "buildId": "37d6d050b28edada3cd7fada9ef4b91996475799",
+          "elfClass": 1,
+          "elfMachine": 40,
+          "boostContextSymbolsAbsent": true,
+          "serialExecutorPresent": true
+        },
+        "x86": {
+          "sha256": "93a812d18db21355a9d41afb8cea7918bac4c12fa4ad7867163ac549cb228792",
+          "bytes": 3021196,
+          "buildId": "022683ed9f86bfed81721f8def7eabc571c567ac",
+          "elfClass": 1,
+          "elfMachine": 3,
+          "boostContextSymbolsAbsent": true,
+          "serialExecutorPresent": true
+        }
+      },
+      "aar": "maven/com/gilnun/hermes/hermes-android/250829098.0.17-gilnun-serial-7ad39a61f186/hermes-android-250829098.0.17-gilnun-serial-7ad39a61f186-release.aar"
+    },
+    "debug": {
+      "sha256": "e4f3c10e8eb4dba26e17a98c9699729deeece5bb72830a5b070a86d9058cf1f7",
+      "bytes": 13715000,
+      "upstreamAarSha256": "2a2f6431807d46cb6c5cd16e1f96c4a033dd76756b641e1901462bded6b1ed61",
+      "publicHeadersVerified": 42,
+      "libraries": {
+        "x86_64": {
+          "sha256": "0daeeff6c7258c0bcc6cd20a9592ce2e7ba56eebf1d00d20ea18fe535e4dd726",
+          "bytes": 4033104,
+          "buildId": "86de5f92904830ec188b41b043fb4650b34f4574",
+          "elfClass": 2,
+          "elfMachine": 62,
+          "boostContextSymbolsAbsent": true,
+          "serialExecutorPresent": true
+        },
+        "arm64-v8a": {
+          "sha256": "36487a6d6cadb922b422ccabe6f0ba0a33424b7242947784daf1c0d5b45d5fa0",
+          "bytes": 3722336,
+          "buildId": "387b3ad9cfac9bcd0af929ac08f0d682c2818d03",
+          "elfClass": 2,
+          "elfMachine": 183,
+          "boostContextSymbolsAbsent": true,
+          "serialExecutorPresent": true
+        },
+        "armeabi-v7a": {
+          "sha256": "3d05538aca9eec3f43b70f421f8b8e7a5e3bd4790ca271cccdbb2e5c50ac3dd7",
+          "bytes": 2723116,
+          "buildId": "b38e9d91322e0ea71299b2809d2e3a9fc082fea2",
+          "elfClass": 1,
+          "elfMachine": 40,
+          "boostContextSymbolsAbsent": true,
+          "serialExecutorPresent": true
+        },
+        "x86": {
+          "sha256": "1f75b5624ffbf755ba24806496f2faf00a6f73fafc608ca2b000dc1a1c70952e",
+          "bytes": 4879484,
+          "buildId": "7784f6a14f44b9d7cb49dd18d2e3aef500d51475",
+          "elfClass": 1,
+          "elfMachine": 3,
+          "boostContextSymbolsAbsent": true,
+          "serialExecutorPresent": true
+        }
+      },
+      "aar": "maven/com/gilnun/hermes/hermes-android/250829098.0.17-gilnun-serial-7ad39a61f186/hermes-android-250829098.0.17-gilnun-serial-7ad39a61f186-debug.aar"
+    }
+  },
+  "jsiHeaders": {
+    "jsi.h": "db2f1ee9291340f3d05b11abdcdc3d12ac84c239e58599d4ef2ac06dbaa14d92",
+    "jsi-inl.h": "a6cbf72ee25991a25cd43049e96fb275c900e24da67d5c2b9581faaca11f06a4",
+    "instrumentation.h": "1395779ad53ec372518b977d077e65a876215bc31a94cf049ed55d0a3d2426f4",
+    "hermes-interfaces.h": "2cd4b50cdcdb9cf61bd5940b257d7878ceb018438cc2ea8b34acdb552d56d56d"
+  },
+  "mavenVersion": "250829098.0.17-gilnun-serial-7ad39a61f186"
+}

@@ -1,0 +1,64 @@
+{
+  "output": "C:\\003\\중간고사 대체과제\\mobile\\dist\\internal\\0.1.0-1792847758949-66d03288",
+  "kind": "internal-local-apk",
+  "publicReleaseReady": false,
+  "generatedAt": "2026-10-24T13:15:58.464Z",
+  "apkBuiltAt": "2026-10-24T13:15:55.462Z",
+  "sourceCommit": "bdc79ef872a59936e15eb89e38cb3b9ad79a3750",
+  "sourceWorkingTreeDirty": true,
+  "app": {
+    "name": "길눈",
+    "package": "com.gilnun.app",
+    "version": "0.1.0",
+    "versionCode": 1,
+    "minSdk": 24,
+    "targetSdk": 36,
+    "nativeAbis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "debuggable": false
+  },
+  "apk": {
+    "file": "gilnun-0.1.0-internal.apk",
+    "bytes": 160386411,
+    "sha256": "66d03288c08ea857490c4215720eefae4d2a56b48c5fe82ca24f3acfb4aa3c4f"
+  },
+  "sourceMapMatchingFiles": 52,
+  "nativeRuntime": {
+    "engine": "Hermes",
+    "upstreamVersion": "250829098.0.17",
+    "mavenVersion": "250829098.0.17-gilnun-serial-7ad39a61f186",
+    "stackExecutor": "SerialExecutor",
+    "manifestSha256": "92c64f48f3169b81b4f3b96897fd4520cb300c080ff30fc8159d093b11e70a24",
+    "variant": "release",
+    "libraries": {
+      "arm64-v8a": "38e9d6b118d8dfff0c0eae02fa386769943d97c4aee606f24520887b3f947c39",
+      "armeabi-v7a": "3fcff8714dfd22fa9ccadd571fa077f21fb29cb99cc4034d8b85e983f80ccce9",
+      "x86": "93a812d18db21355a9d41afb8cea7918bac4c12fa4ad7867163ac549cb228792",
+      "x86_64": "a66b55addf0a0d683c52fb9eccdfb62bb7ad3e8d3a64c4bf588255a3b04edc6b"
+    }
+  },
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.MODIFY_AUDIO_SETTINGS",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.SYSTEM_ALERT_WINDOW",
+    "android.permission.VIBRATE",
+    "android.permission.WRITE_EXTERNAL_STORAGE",
+    "android.permission.ACCESS_NETWORK_STATE",
+    "android.permission.WAKE_LOCK",
+    "com.gilnun.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+  ],
+  "certificate": "Signer #1 certificate DN: CN=Android Debug, OU=Android, O=Unknown, L=Unknown, ST=Unknown, C=US\r\nSigner #1 certificate SHA-256 digest: fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c\r\nSigner #1 certificate SHA-1 digest: 5e8f16062ea3cd2c4a0d547876baa6f38cabf625\r\nSigner #1 certificate MD5 digest: 20f46148b72d8e5e5ca23d37a4f41490",
+  "unresolvedImages": 140,
+  "runtimeAcceptance": "This export validates the artifact only. Manual device checks and their limits are recorded separately.",
+  "publicReleaseRemaining": [
+    "Image and audio distribution rights",
+    "Production signing and target-store artifact",
+    "Dependency security and least-privilege permission review",
+    "Galaxy runtime/accessibility/offline acceptance"
+  ]
+}

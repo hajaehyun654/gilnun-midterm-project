@@ -8,6 +8,7 @@ import { LanguageButton } from '../../core/i18n/LanguageControls';
 import type { SignItem } from '../../core/model/SignItem';
 import { useMotionPreference } from '../../core/ui/useMotionPreference';
 import { colors } from '../../core/ui/theme';
+import { SignImageNotice } from '../../core/ui/SignImageNotice';
 import { LearningAction } from '../shared/LearningComponents';
 
 export function SignDetailBottomSheet({ sign, active, learned, review, onClosed }: {
@@ -72,6 +73,7 @@ export function SignDetailBottomSheet({ sign, active, learned, review, onClosed 
             {photo === 'error' && <Text style={styles.body} accessibilityRole="alert">{t('photoError')}</Text>}
           </View>
           {ready && <LanguageButton />}
+          <SignImageNotice sign={sign} />
           <LearningAction title={`🔊 ${t('listen')}`} disabled={disabled} onPress={() => { if (!disabled && !closing.current) void audio.speak(sign.nameKorean, sign.id); }} testID="detail-pronunciation" />
           {busy && <LearningAction title={t('stop')} disabled={!active} onPress={() => { void audio.stop().catch(() => {}); }} testID="detail-audio-stop" />}
           {showAudio && <Text style={styles.body} accessibilityLiveRegion="polite">{t(audio.state.phase === 'loading' ? 'audioLoading' : audio.state.phase === 'playing' ? 'audioPlaying' : audio.state.phase === 'tts' ? 'audioTts' : audio.state.phase === 'unavailable' ? 'audioUnavailable' : 'audioError')}</Text>}

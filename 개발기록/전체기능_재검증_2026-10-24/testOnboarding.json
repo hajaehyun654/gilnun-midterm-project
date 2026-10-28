@@ -1,0 +1,27 @@
+[
+  {
+    "case": "First language confirmation opens study",
+    "pass": true,
+    "at": 1792852032755
+  },
+  {
+    "case": "Language en renders study",
+    "pass": true,
+    "at": 1792852037822
+  },
+  {
+    "case": "Language zh renders study",
+    "pass": true,
+    "at": 1792852043398
+  },
+  {
+    "case": "Language ja renders study",
+    "pass": true,
+    "at": 1792852048833
+  },
+  {
+    "case": "Language ko renders study",
+    "pass": true,
+    "at": 1792852054276
+  }
+]

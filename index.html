@@ -588,7 +588,7 @@
       position: absolute;
       width: calc(100% - 24px);
       height: calc(100% - 10px);
-      max-height: 520px;
+      max-height: none;
       border-radius: var(--radius-xl);
       cursor: grab;
       transform-style: preserve-3d;
@@ -867,9 +867,9 @@
     .action-controls {
       padding: 8px 12px;
       display: flex;
-      justify-content: space-around;
-      align-items: flex-end;
-      gap: 4px;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 12px;
       background: var(--white);
       border-top: 1px solid var(--slate-100);
       flex-shrink: 0;
@@ -882,7 +882,7 @@
       align-items: center;
       gap: 4px;
       width: 76px;
-      min-height: 72px;
+      min-height: 44px;
       border-radius: 12px;
       background: transparent;
       color: var(--slate-700);
@@ -894,9 +894,8 @@
     .ctrl-btn .action-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 21px; }
     .ctrl-btn .action-label { max-width: 100%; font-size: 13px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
     .btn-undo .action-icon { background: var(--slate-100); color: var(--slate-700); }
-    .btn-nope .action-icon { background: #FEE2E2; color: var(--danger); }
     .btn-voice .action-icon { background: #EFF6FF; color: var(--secondary); }
-    .btn-like .action-icon { background: #D1FAE5; color: #047857; }
+    .swipe-guide { flex: 1; margin: 0; text-align: center; color: var(--slate-600); font-size: 14px; font-weight: 600; }
     button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #2563EB; outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
 
@@ -1664,9 +1663,7 @@
         <!-- 하단 퀵 액션 컨트롤 바 -->
         <div class="action-controls" id="action-controls-bar">
           <button class="ctrl-btn btn-undo" id="btn-undo" aria-label="되돌리기"> <span class="action-icon" aria-hidden="true">↩</span><span class="action-label" id="action-label-undo">되돌리기</span></button>
-          <button class="ctrl-btn btn-nope" id="btn-nope" aria-label="복습"> <span class="action-icon" aria-hidden="true">❌</span><span class="action-label" id="action-label-review">복습</span></button>
-          <button class="ctrl-btn btn-voice" id="btn-tts" aria-label="발음 듣기"> <span class="action-icon" aria-hidden="true">🔊</span><span class="action-label" id="action-label-listen">발음 듣기</span></button>
-          <button class="ctrl-btn btn-like" id="btn-like" aria-label="알아요"> <span class="action-icon" aria-hidden="true">⭕</span><span class="action-label" id="action-label-know">알아요</span></button>
+          <p class="swipe-guide" id="swipe-guide">← 몰라요 · 알아요 →</p>
         </div>
       </section>
 
@@ -1862,13 +1859,19 @@
   <!-- ======================================================================= -->
   <script>
     // 1. 대표 150개 핵심 간판 데이터셋 (식당 50개, 응급 30개, 쇼핑 35개, 놀거리 35개)
+    function signImageNotice(sign) {
+      if (sign.imageKind !== 'synthetic-sign') return '';
+      const label = { ko: '학습용 합성 간판', en: 'Composite sign image for learning', zh: '学习用合成招牌', ja: '学習用の合成看板' };
+      return `<div style="font-size:12px;color:var(--slate-500);padding:4px 0;">${label[currentLang] || label.ko}</div>`;
+    }
+
     const SIGNS_DATA = [
   {
     "id": "res_001",
     "nameKorean": "김밥천국",
     "pronunciationRoman": "Gimbap-cheonguk",
     "category": "restaurant",
-    "imageUrl": "images/res_001.jpg",
+    "imageUrl": "images/learning/res_001.jpg",
     "summary": {
       "ko": "김밥·라면 등을 파는 분식집",
       "en": "Korean snack restaurant (bunsik)",
@@ -1911,14 +1914,15 @@
       "가성비"
     ],
     "audioUrl": "audio/res_001.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_002",
     "nameKorean": "순대국밥",
     "pronunciationRoman": "Sundae-gukbap",
     "category": "restaurant",
-    "imageUrl": "images/res_002.jpg",
+    "imageUrl": "images/learning/res_002.jpg",
     "summary": {
       "ko": "순대 & 돼지국밥 전문점",
       "en": "Blood Sausage & Pork Soup Diner",
@@ -1957,14 +1961,15 @@
       "뜨거움"
     ],
     "audioUrl": "audio/res_002.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_003",
     "nameKorean": "파리바게뜨",
     "pronunciationRoman": "Paris Baguette",
     "category": "restaurant",
-    "imageUrl": "images/res_003.jpg",
+    "imageUrl": "images/learning/res_003.jpg",
     "summary": {
       "ko": "빵과 음료를 파는 베이커리 체인",
       "en": "Bakery and café chain",
@@ -2003,14 +2008,15 @@
       "간식"
     ],
     "audioUrl": "audio/res_003.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_004",
     "nameKorean": "삼겹살",
     "pronunciationRoman": "Samgyeopsal",
     "category": "restaurant",
-    "imageUrl": "images/res_004.jpg",
+    "imageUrl": "images/learning/res_004.jpg",
     "summary": {
       "ko": "삼겹살 돼지고기 구이 전문점",
       "en": "Korean Pork Belly BBQ Restaurant",
@@ -2033,7 +2039,7 @@
         "Put clothes and bags inside the hollow storage chairs to prevent smoke smell"
       ],
       "zh": [
-        "初次点单通常需要2人份起点",
+        "首次点单通常至少需点两人份，具体以店内规定为准。",
         "可将外套和包放入中空的椅子桶中以防油烟味"
       ],
       "ja": [
@@ -2049,14 +2055,15 @@
       "회식"
     ],
     "audioUrl": "audio/res_004.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_005",
     "nameKorean": "치킨호프",
     "pronunciationRoman": "Chikin-hopeu",
     "category": "restaurant",
-    "imageUrl": "images/res_005.jpg",
+    "imageUrl": "images/learning/res_005.jpg",
     "summary": {
       "ko": "치맥 & 생맥주 전문 펍",
       "en": "Fried Chicken & Draft Beer Pub (Chimaek)",
@@ -2095,14 +2102,15 @@
       "야식"
     ],
     "audioUrl": "audio/res_005.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_001",
     "nameKorean": "약국",
     "pronunciationRoman": "Yak-guk",
     "category": "emergency",
-    "imageUrl": "images/eme_001.jpg",
+    "imageUrl": "images/learning/eme_001.jpg",
     "summary": {
       "ko": "약국 (의약품 판매처)",
       "en": "Pharmacy / Drugstore",
@@ -2141,14 +2149,15 @@
       "필수"
     ],
     "audioUrl": "audio/eme_001.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_002",
     "nameKorean": "내과",
     "pronunciationRoman": "Nae-gwa",
     "category": "emergency",
-    "imageUrl": "images/eme_002.jpg",
+    "imageUrl": "images/learning/eme_002.jpg",
     "summary": {
       "ko": "내과 진료소",
       "en": "Internal medicine clinic",
@@ -2187,14 +2196,15 @@
       "의사"
     ],
     "audioUrl": "audio/eme_002.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_003",
     "nameKorean": "지구대 / 파출소",
     "pronunciationRoman": "Jigudae / Pachulso",
     "category": "emergency",
-    "imageUrl": "images/eme_003.jpg",
+    "imageUrl": "images/learning/eme_003.jpg",
     "summary": {
       "ko": "지역 경찰 파출소 / 지구대",
       "en": "Neighborhood Police Substation",
@@ -2233,14 +2243,15 @@
       "긴급"
     ],
     "audioUrl": "audio/eme_003.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_001",
     "nameKorean": "편의점 (GS25 / CU / 세븐일레븐)",
     "pronunciationRoman": "Pyeonuijeom",
     "category": "shopping",
-    "imageUrl": "images/shp_001.jpg",
+    "imageUrl": "images/learning/shp_001.jpg",
     "summary": {
       "ko": "24시간 편의점 (GS25 / CU)",
       "en": "24/7 Convenience Store",
@@ -2279,14 +2290,15 @@
       "24시간"
     ],
     "audioUrl": "audio/shp_001.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_002",
     "nameKorean": "다이소",
     "pronunciationRoman": "Daiso",
     "category": "shopping",
-    "imageUrl": "images/shp_002.jpg",
+    "imageUrl": "images/learning/shp_002.jpg",
     "summary": {
       "ko": "균일가 생활잡화 메가스토어",
       "en": "Ultra-Budget Household Goods Variety Store",
@@ -2325,14 +2337,15 @@
       "여행필수"
     ],
     "audioUrl": "audio/shp_002.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_003",
     "nameKorean": "올리브영",
     "pronunciationRoman": "Olive Young",
     "category": "shopping",
-    "imageUrl": "images/shp_003.jpg",
+    "imageUrl": "images/learning/shp_003.jpg",
     "summary": {
       "ko": "K-뷰티 헬스 & 코스메틱 스토어",
       "en": "K-Beauty Health & Cosmetics Store",
@@ -2371,14 +2384,15 @@
       "선물"
     ],
     "audioUrl": "audio/shp_003.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_001",
     "nameKorean": "코인노래연습장 (코노)",
     "pronunciationRoman": "Koin noraeyeonseupjang (Kono)",
     "category": "leisure",
-    "imageUrl": "images/lei_001.jpg",
+    "imageUrl": "images/learning/lei_001.jpg",
     "summary": {
       "ko": "코인 노래방 (코노)",
       "en": "Coin Karaoke Booth",
@@ -2417,14 +2431,15 @@
       "혼자놀기"
     ],
     "audioUrl": "audio/lei_001.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_002",
     "nameKorean": "PC방",
     "pronunciationRoman": "Pisi-bang",
     "category": "leisure",
-    "imageUrl": "images/lei_002.jpg",
+    "imageUrl": "images/learning/lei_002.jpg",
     "summary": {
       "ko": "최고사양 e스포츠 게임 라운지 & 식당",
       "en": "High-Spec Internet Gaming Lounge & Diner",
@@ -2463,14 +2478,15 @@
       "놀거리"
     ],
     "audioUrl": "audio/lei_002.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_003",
     "nameKorean": "인생네컷 / 포토이즘",
     "pronunciationRoman": "Insaeng-nekeot",
     "category": "leisure",
-    "imageUrl": "images/lei_003.jpg",
+    "imageUrl": "images/learning/lei_003.jpg",
     "summary": {
       "ko": "무인 셀프 사진관 (4컷 포토)",
       "en": "Self-Service 4-Cut Photo Booth",
@@ -2509,14 +2525,15 @@
       "셀프"
     ],
     "audioUrl": "audio/lei_003.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_004",
     "nameKorean": "찜질방",
     "pronunciationRoman": "Jjimjilbang",
     "category": "leisure",
-    "imageUrl": "images/lei_004.jpg",
+    "imageUrl": "images/learning/lei_004.jpg",
     "summary": {
       "ko": "목욕·찜질·휴식 시설",
       "en": "Bathhouse and jjimjilbang sauna",
@@ -2540,7 +2557,7 @@
       ],
       "zh": [
         "男女分开的大浴池需全裸入浴；公共汗蒸休息区必须穿着店内统一发放的纯棉汗蒸服",
-        "必尝特色小吃组合：麦饭石烤鸡蛋与冰镇甜米露(食酰)"
+        "可以尝尝特色小吃：烤鸡蛋和冰镇甜米露（식혜，sikhye）。"
       ],
       "ja": [
         "浴場は男女別で全裸入浴、共有のチムジルバンエリアは貸出服を着用します",
@@ -2555,25 +2572,26 @@
       "24시간"
     ],
     "audioUrl": "audio/lei_004.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_006",
     "nameKorean": "포장마차",
     "pronunciationRoman": "Pojangmacha",
     "category": "restaurant",
-    "imageUrl": "images/res_006.jpg",
+    "imageUrl": "images/learning/res_006.jpg",
     "summary": {
-      "ko": "길거리 포장마차 & 야외 간식 노점",
-      "en": "Street Food Cart & Snack Stall",
-      "zh": "街头布帐马车 / 户外小吃摊",
-      "ja": "ポジャンマチャ (屋台・立ち食い軽食)"
+      "ko": "길가·시장 안에서 간식이나 음식을 파는 포장마차",
+      "en": "Street or market food stall, sometimes with seating",
+      "zh": "街边或市场内的小吃摊，部分设有座位",
+      "ja": "道沿いや市場内の屋台。座席がある店もあります"
     },
     "description": {
-      "ko": "길가 천막이나 노점에서 따뜻한 어묵, 떡볶이, 붕어빵, 순대를 서서 먹거나 포장하는 한국의 대표 길거리 음식점입니다.",
-      "en": "Outdoor street food tents where you stand to eat fish cakes, tteokbokki, bungeoppang (fish pastry), and hot broth.",
-      "zh": "路边红色帐篷或小吃车，站着享用热气腾腾的鱼糕串、辣炒年糕、鲫鱼饼和米肠的韩国特色街头文化。",
-      "ja": "屋外のテントや屋台で、温かいおでん、トッポッキ、たい焼きなどを立ち食いまたはテイクアウトする韓国の代表的な屋台です。"
+      "ko": "길가 천막이나 시장 안에서 어묵, 떡볶이, 순대 등 간식과 음식을 파는 곳입니다. 서서 먹거나 포장하는 노점도 있고, 이미지처럼 좌석에 앉아 식사하는 시장형 포장마차도 있습니다. 판매 메뉴와 이용 방식은 가게마다 다릅니다.",
+      "en": "A food stall on the street or inside a market, selling foods such as fish cakes, tteokbokki and sundae. Some serve standing customers or takeaway orders, while market stalls like the one pictured have seats for dining. Menus and service styles vary.",
+      "zh": "在街边帐篷或市场内出售鱼饼、炒年糕、米肠等小吃和餐食的摊位。有些供站着吃或打包，也有像图中这样可坐下用餐的市场摊位。菜单和用餐方式因店而异。",
+      "ja": "道沿いのテントや市場内で、おでん、トッポッキ、スンデなどの軽食や料理を売る店です。立ち食い・持ち帰りの屋台もあれば、写真のように席に座って食事をする市場の屋台もあります。メニューや利用方法は店によって異なります。"
     },
     "visitTips": {
       "ko": [
@@ -2601,14 +2619,15 @@
       "현금"
     ],
     "audioUrl": "audio/res_006.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_007",
     "nameKorean": "메가MGC커피",
     "pronunciationRoman": "Mega MGC Coffee",
     "category": "restaurant",
-    "imageUrl": "images/res_007.jpg",
+    "imageUrl": "images/learning/res_007.jpg",
     "summary": {
       "ko": "대용량 가성비 테이크아웃 카페",
       "en": "Large-Size Budget Takeout Coffee",
@@ -2647,14 +2666,15 @@
       "키오스크"
     ],
     "audioUrl": "audio/res_007.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_008",
     "nameKorean": "본죽",
     "pronunciationRoman": "Bonjuk",
     "category": "restaurant",
-    "imageUrl": "images/res_008.jpg",
+    "imageUrl": "images/learning/res_008.jpg",
     "summary": {
       "ko": "한국식 건강 영양죽 전문점",
       "en": "Traditional Korean Healthy Porridge",
@@ -2682,7 +2702,7 @@
       ],
       "ja": [
         "1人前の量がとても多いため、テイクアウト時は2〜3個の小容器に分けて包装してもらうことができます",
-        "添え物の牛肉の醤油煮(チャンジョリム)とイカの塩辛が絶品です"
+        "付け合わせの牛肉の醤油煮（チャンジョリム）とイカの甘酢和えも楽しめます。"
       ]
     },
     "difficulty": "intermediate",
@@ -2693,14 +2713,15 @@
       "포장"
     ],
     "audioUrl": "audio/res_008.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_009",
     "nameKorean": "설빙",
     "pronunciationRoman": "Sulbing",
     "category": "restaurant",
-    "imageUrl": "images/res_009.jpg",
+    "imageUrl": "images/learning/res_009.jpg",
     "summary": {
       "ko": "한국식 우유 눈꽃 빙수 디저트 카페",
       "en": "Korean Snow Flake Milk Bingsu Cafe",
@@ -2739,14 +2760,15 @@
       "딸기"
     ],
     "audioUrl": "audio/res_009.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_010",
     "nameKorean": "한우 / 숯불갈비",
     "pronunciationRoman": "Hanu / Sutbul-galbi",
     "category": "restaurant",
-    "imageUrl": "images/res_010.jpg",
+    "imageUrl": "images/learning/res_010.jpg",
     "summary": {
       "ko": "프리미엄 한우 & 양념 숯불갈비 구이",
       "en": "Premium Korean Beef & Charcoal Ribs",
@@ -2769,7 +2791,7 @@
         "Finishing with cold naengmyeon noodles or doenjang-jjigae soup is the classic course"
       ],
       "zh": [
-        "通常同一种肉需2인분(两人份)起点，店员通常会在桌边亲自帮忙剪肉和烤肉",
+        "通常同一种肉至少需点两人份，具体以店内规定为准。店员有时会在桌边帮忙剪肉和烤肉。",
         "烤肉吃完后加点后食冷面(후식냉면)或大酱汤是韩国人的经典吃法"
       ],
       "ja": [
@@ -2785,14 +2807,15 @@
       "숯불"
     ],
     "audioUrl": "audio/res_010.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_011",
     "nameKorean": "감자탕 / 뼈해장국",
     "pronunciationRoman": "Gamjatang / Ppyeo-haejangguk",
     "category": "restaurant",
-    "imageUrl": "images/res_011.jpg",
+    "imageUrl": "images/learning/res_011.jpg",
     "summary": {
       "ko": "돼지 등뼈 우거지 얼큰 뚝배기 탕",
       "en": "Pork Back-Bone Stew with Cabbage",
@@ -2831,14 +2854,15 @@
       "혼밥"
     ],
     "audioUrl": "audio/res_011.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_012",
     "nameKorean": "부대찌개",
     "pronunciationRoman": "Budae-jjigae",
     "category": "restaurant",
-    "imageUrl": "images/res_012.jpg",
+    "imageUrl": "images/learning/res_012.jpg",
     "summary": {
       "ko": "스팸 햄·소시지 퓨전 매콤 찌개",
       "en": "Army Base Stew (Spam & Sausage)",
@@ -2877,14 +2901,15 @@
       "가성비"
     ],
     "audioUrl": "audio/res_012.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_013",
     "nameKorean": "냉면 / 칼국수",
     "pronunciationRoman": "Naengmyeon / Kalguksu",
     "category": "restaurant",
-    "imageUrl": "images/res_013.jpg",
+    "imageUrl": "images/learning/res_013.jpg",
     "summary": {
       "ko": "시원한 물냉면 & 쫄깃한 손칼국수",
       "en": "Cold Buckwheat & Handmade Knife Noodles",
@@ -2923,14 +2948,15 @@
       "김치"
     ],
     "audioUrl": "audio/res_013.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_014",
     "nameKorean": "중국집 (짜장면 / 짬뽕)",
     "pronunciationRoman": "Jjajangmyeon / Jjamppong",
     "category": "restaurant",
-    "imageUrl": "images/res_014.jpg",
+    "imageUrl": "images/learning/res_014.jpg",
     "summary": {
       "ko": "달콤한 검은 춘장 짜장면 & 얼큰 짬뽕",
       "en": "Korean-Chinese Black Bean & Seafood Noodles",
@@ -2969,14 +2995,15 @@
       "단무지"
     ],
     "audioUrl": "audio/res_014.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_015",
     "nameKorean": "곱창 / 막창",
     "pronunciationRoman": "Gopchang / Makchang",
     "category": "restaurant",
-    "imageUrl": "images/res_015.jpg",
+    "imageUrl": "images/learning/res_015.jpg",
     "summary": {
       "ko": "고소하고 쫄깃한 소·돼지 특수부위 구이",
       "en": "Grilled Beef & Pork Intestines (Gopchang)",
@@ -3015,14 +3042,15 @@
       "야식"
     ],
     "audioUrl": "audio/res_015.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_016",
     "nameKorean": "이삭토스트",
     "pronunciationRoman": "Isaac Toast",
     "category": "restaurant",
-    "imageUrl": "images/res_016.jpg",
+    "imageUrl": "images/learning/res_016.jpg",
     "summary": {
       "ko": "달콤한 특제 키위 소스의 K-길거리 토스트",
       "en": "Sweet Signature Sauce Korean Street Toast",
@@ -3061,14 +3089,15 @@
       "간식"
     ],
     "audioUrl": "audio/res_016.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_017",
     "nameKorean": "닭갈비",
     "pronunciationRoman": "Dak-galbi",
     "category": "restaurant",
-    "imageUrl": "images/res_017.jpg",
+    "imageUrl": "images/learning/res_017.jpg",
     "summary": {
       "ko": "매콤달콤 철판 양념 닭고기 볶음",
       "en": "Spicy Stir-Fried Chicken with Rice Cakes",
@@ -3087,7 +3116,7 @@
         "고기를 조금 남겨두었을 때 볶음밥을 주문해야 고기와 함께 볶아줍니다"
       ],
       "en": [
-        "Add 'Cheese Sari' or 'Udon Sari' halfway through to melt rich mozzarella into the spicy sauce",
+        "You can add extra cheese or udon noodles halfway through the meal.",
         "Leave a few pieces of chicken before ordering fried rice so they chop it into the rice"
       ],
       "zh": [
@@ -3107,14 +3136,15 @@
       "볶음밥"
     ],
     "audioUrl": "audio/res_017.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_018",
     "nameKorean": "족발 / 보쌈",
     "pronunciationRoman": "Jokbal / Bossam",
     "category": "restaurant",
-    "imageUrl": "images/res_018.jpg",
+    "imageUrl": "images/learning/res_018.jpg",
     "summary": {
       "ko": "쫄깃한 한약재 돼지 족발 & 담백한 수육 쌈",
       "en": "Braised Pig's Trotters & Steamed Pork Wraps",
@@ -3153,14 +3183,15 @@
       "쌈밥"
     ],
     "audioUrl": "audio/res_018.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_004",
     "nameKorean": "치과 (치과의원)",
     "pronunciationRoman": "Chigwa",
     "category": "emergency",
-    "imageUrl": "images/eme_004.jpg",
+    "imageUrl": "images/learning/eme_004.jpg",
     "summary": {
       "ko": "치과 진료소",
       "en": "Dental clinic",
@@ -3199,14 +3230,15 @@
       "여권"
     ],
     "audioUrl": "audio/eme_004.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_005",
     "nameKorean": "이비인후과",
     "pronunciationRoman": "Ibi-inhugwa",
     "category": "emergency",
-    "imageUrl": "images/eme_005.jpg",
+    "imageUrl": "images/learning/eme_005.jpg",
     "summary": {
       "ko": "귀·코·목을 진료하는 이비인후과",
       "en": "Ear, nose and throat clinic (ENT)",
@@ -3245,14 +3277,15 @@
       "병원"
     ],
     "audioUrl": "audio/eme_005.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_006",
     "nameKorean": "안과",
     "pronunciationRoman": "Angwa",
     "category": "emergency",
-    "imageUrl": "images/eme_006.jpg",
+    "imageUrl": "images/learning/eme_006.jpg",
     "summary": {
       "ko": "눈을 진료하는 안과",
       "en": "Eye clinic",
@@ -3291,14 +3324,15 @@
       "렌즈"
     ],
     "audioUrl": "audio/eme_006.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_007",
     "nameKorean": "정형외과",
     "pronunciationRoman": "Jeonghyeong-oegwa",
     "category": "emergency",
-    "imageUrl": "images/eme_007.jpg",
+    "imageUrl": "images/learning/eme_007.jpg",
     "summary": {
       "ko": "뼈·관절을 진료하는 정형외과",
       "en": "Bone and joint clinic (orthopedics)",
@@ -3337,14 +3371,15 @@
       "물리치료"
     ],
     "audioUrl": "audio/eme_007.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_008",
     "nameKorean": "피부과",
     "pronunciationRoman": "Pibugwa",
     "category": "emergency",
-    "imageUrl": "images/eme_008.jpg",
+    "imageUrl": "images/learning/eme_008.jpg",
     "summary": {
       "ko": "피부 질환을 진료하는 피부과",
       "en": "Skin clinic (dermatology)",
@@ -3383,14 +3418,15 @@
       "클리닉"
     ],
     "audioUrl": "audio/eme_008.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_009",
     "nameKorean": "한의원",
     "pronunciationRoman": "Han-ui-won",
     "category": "emergency",
-    "imageUrl": "images/eme_009.jpg",
+    "imageUrl": "images/learning/eme_009.jpg",
     "summary": {
       "ko": "한국 전통의학 진료소",
       "en": "Traditional Korean medicine clinic",
@@ -3429,14 +3465,15 @@
       "전통의학"
     ],
     "audioUrl": "audio/eme_009.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_010",
     "nameKorean": "응급실 / 종합병원",
     "pronunciationRoman": "Eung-geupsil",
     "category": "emergency",
-    "imageUrl": "images/eme_010.jpg",
+    "imageUrl": "images/learning/eme_010.jpg",
     "summary": {
       "ko": "병원 응급실·응급의료센터",
       "en": "Hospital emergency room (ER)",
@@ -3475,14 +3512,15 @@
       "여권"
     ],
     "audioUrl": "audio/eme_010.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_004",
     "nameKorean": "안경점",
     "pronunciationRoman": "An-gyeong-jeom",
     "category": "shopping",
-    "imageUrl": "images/shp_004.jpg",
+    "imageUrl": "images/learning/shp_004.jpg",
     "summary": {
       "ko": "안경·렌즈를 판매하는 안경점",
       "en": "Eyewear and contact lens shop",
@@ -3517,14 +3555,15 @@
       "즉석제작"
     ],
     "audioUrl": "audio/shp_004.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_005",
     "nameKorean": "무인 아이스크림 할인점",
     "pronunciationRoman": "Muin aiseukeurim harinjeom",
     "category": "shopping",
-    "imageUrl": "images/shp_005.jpg",
+    "imageUrl": "images/learning/shp_005.jpg",
     "summary": {
       "ko": "24시간 셀프 계산 간식 & 아이스크림점",
       "en": "24H Unmanned Self-Checkout Ice Cream & Snacks",
@@ -3540,19 +3579,19 @@
     "visitTips": {
       "ko": [
         "막대 아이스크림이 500원~800원으로 편의점의 절반 이하 가격이라 가성비가 뛰어납니다",
-        "결제 키오스크에 상품 바코드를 직접 스캔한 후 신용카드나 삼성페이로 결제합니다"
+        "상품 바코드를 키오스크에 직접 스캔한 뒤 화면에 표시된 결제 수단으로 결제하세요. 이용 가능한 수단은 매장마다 다릅니다."
       ],
       "en": [
         "Ice cream popsicles cost as little as 500 to 800 KRW, less than half the price of convenience stores",
-        "Scan each product barcode at the kiosk and pay via credit card or T-money"
+        "Scan each product barcode at the kiosk, then use one of the payment methods shown on screen. Available methods vary by store."
       ],
       "zh": [
         "单只雪糕仅需500~800韩元左右，价格不到便利店的一半，性价比极高",
-        "在屏幕前对准条形码嘀一下扫描，插入海外信用卡或感应Samsung Pay(三星智付)结账"
+        "在自助收银机扫描每件商品的条形码，再按屏幕显示选择支付方式。可用方式因店而异。"
       ],
       "ja": [
         "バーアイスが1本500〜800ウォンと、コンビニの半額以下で買えるのでコスパ抜群です",
-        "自分でキオスクのバーコードリーダーにかざし、クレジットカードやT-moneyで決済します"
+        "商品のバーコードを読み取り、画面に表示された方法で支払いましょう。利用できる支払い方法は店舗によって異なります。"
       ]
     },
     "difficulty": "beginner",
@@ -3563,14 +3602,15 @@
       "키오스크"
     ],
     "audioUrl": "audio/shp_005.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_006",
     "nameKorean": "문구팬시점 (아트박스 / 모닝글로리)",
     "pronunciationRoman": "Mungu paensijeom (Artbox)",
     "category": "shopping",
-    "imageUrl": "images/shp_006.jpg",
+    "imageUrl": "images/learning/shp_006.jpg",
     "summary": {
       "ko": "캐릭터 문구 팬시 & 아기자기한 선물샵",
       "en": "Artbox Character Stationery & Gift Shop",
@@ -3609,14 +3649,15 @@
       "스티커"
     ],
     "audioUrl": "audio/shp_006.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_007",
     "nameKorean": "전통시장 / 재래시장",
     "pronunciationRoman": "Jeontong Sijang",
     "category": "shopping",
-    "imageUrl": "images/shp_007.jpg",
+    "imageUrl": "images/learning/shp_007.jpg",
     "summary": {
       "ko": "활기찬 먹거리와 정이 넘치는 전통시장",
       "en": "Traditional Korean Street Market",
@@ -3655,18 +3696,19 @@
       "현금"
     ],
     "audioUrl": "audio/shp_007.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_008",
     "nameKorean": "대형마트 (이마트 / 롯데마트 / 하나로마트)",
     "pronunciationRoman": "Daehyeong mateu",
     "category": "shopping",
-    "imageUrl": "images/shp_008.jpg",
+    "imageUrl": "images/learning/shp_008.jpg",
     "summary": {
       "ko": "과자·라면 대량 쇼핑 & 즉석 델리 코너",
       "en": "Hypermarket (E-Mart / Lotte Mart)",
-      "zh": "大型综合超级市场 (易买得 / 乐天玛特 / 佳施)",
+      "zh": "大型超市（易买得 / 乐天玛特 / Hanaro超市）",
       "ja": "大型マート (Eマート / ロッテマート)"
     },
     "description": {
@@ -3701,14 +3743,15 @@
       "텍스프리"
     ],
     "audioUrl": "audio/shp_008.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_009",
     "nameKorean": "코인빨래방",
     "pronunciationRoman": "Koin ppallaebang",
     "category": "shopping",
-    "imageUrl": "images/shp_009.jpg",
+    "imageUrl": "images/learning/shp_009.jpg",
     "summary": {
       "ko": "24시간 셀프 세탁 & 초고속 열풍 건조기",
       "en": "24-Hour Self-Service Coin Laundromat",
@@ -3716,10 +3759,10 @@
       "ja": "コインランドリー (24時間セルフ洗濯・乾燥)"
     },
     "description": {
-      "ko": "여행 중 밀린 빨래를 대형 드럼 세탁기에 넣고 30분 만에 빨래와 초고속 고온 열풍 건조까지 뽀송뽀송하게 끝마치는 무인 빨래방입니다.",
-      "en": "24/7 automated laundromats equipped with massive industrial washers and high-heat tumblers that wash and dry clothes in under an hour.",
-      "zh": "旅行途中换洗衣物堆积时，使用超大容量工业滚筒洗衣机与高温热风烘干机，1小时内彻底洗净烘干香喷喷的自助洗衣店。",
-      "ja": "大型洗濯機と強力ガス乾燥機を備え、旅行中の洗濯物を約1時間でふわふわに洗い上げて乾かせる無人施設です。"
+      "ko": "세탁기와 건조기를 직접 이용하는 셀프 빨래방입니다. 소요 시간과 요금은 기계·세탁량·설정에 따라 달라집니다.",
+      "en": "A self-service laundromat with separate washing and drying cycles. Times and prices depend on the machine, load and settings.",
+      "zh": "配备洗衣机和烘干机的自助洗衣店。所需时间与费用因机器、衣物量和设置而异。",
+      "ja": "洗濯機と乾燥機を自分で使うコインランドリーです。所要時間と料金は、機械や洗濯物の量、設定によって異なります。"
     },
     "visitTips": {
       "ko": [
@@ -3747,14 +3790,15 @@
       "24시간"
     ],
     "audioUrl": "audio/shp_009.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_010",
     "nameKorean": "백화점",
     "pronunciationRoman": "Baekhwajeom",
     "category": "shopping",
-    "imageUrl": "images/shp_010.jpg",
+    "imageUrl": "images/learning/shp_010.jpg",
     "summary": {
       "ko": "의류·생활용품 등을 파는 백화점",
       "en": "Department store",
@@ -3765,7 +3809,7 @@
       "ko": "신세계, 롯데, 현대백화점처럼 고급 명품 패션, K-패션 팝업, 지하 프리미엄 푸드코트와 면세점 쇼핑을 한 번에 즐기는 쇼핑몰입니다.",
       "en": "Prestigious stores like Shinsegae and Hyundai Department Store featuring luxury brands, trendy K-fashion pop-ups, and legendary basement gourmet food halls.",
       "zh": "如乐天、新世界、现代百货(The Hyundai)，集结国际大牌名品、顶流K-Fashion快闪潮牌、地下一层网红高阶美食广场于一体的殿堂级商场。",
-      "ja": "新世界、ロッテ、現代百貨店のように、高級ブランド、話題のK-Fashionポップアップ、地下デパ地下グルメが一堂に会する大型商業施設です。"
+      "ja": "新世界、ロッテ、現代百貨店のように、高級ブランド、話題のKファッションのポップアップ、地下の食品売り場（デパ地下）が集まる百貨店です。"
     },
     "visitTips": {
       "ko": [
@@ -3793,14 +3837,15 @@
       "면세점"
     ],
     "audioUrl": "audio/shp_010.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_011",
     "nameKorean": "지하철역 출입구",
     "pronunciationRoman": "Jihacheol-yeok",
     "category": "shopping",
-    "imageUrl": "images/shp_011.jpg",
+    "imageUrl": "images/learning/shp_011.jpg",
     "summary": {
       "ko": "노선 번호 & 출구 번호가 적힌 지하철 표지",
       "en": "Subway Station Numbered Entrance Pillar",
@@ -3839,14 +3884,15 @@
       "티머니"
     ],
     "audioUrl": "audio/shp_011.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_005",
     "nameKorean": "방탈출카페",
     "pronunciationRoman": "Bangtalchul-kape",
     "category": "leisure",
-    "imageUrl": "images/lei_005.jpg",
+    "imageUrl": "images/learning/lei_005.jpg",
     "summary": {
       "ko": "60분 테마 추리 밀실 탈출 게임 카페",
       "en": "60-Minute Themed Escape Room Game Cafe",
@@ -3885,14 +3931,15 @@
       "예약"
     ],
     "audioUrl": "audio/lei_005.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_006",
     "nameKorean": "보드게임카페",
     "pronunciationRoman": "Bodeugeim-kape",
     "category": "leisure",
-    "imageUrl": "images/lei_006.jpg",
+    "imageUrl": "images/learning/lei_006.jpg",
     "summary": {
       "ko": "음료와 함께 수백 종 게임을 즐기는 라운지",
       "en": "Board Game Lounge with Hundreds of Games",
@@ -3901,7 +3948,7 @@
     },
     "description": {
       "ko": "시간당 요금을 내고 진열된 수백 종의 세계 보드게임을 자유롭게 가져와 음료, 떡볶이, 스낵을 먹으며 친구들과 즐기는 놀이 공간입니다.",
-      "en": "Social cafes where you pay an hourly rate to play hundreds of party, strategy, and card games while sipping iced tea and snacks.",
+      "en": "A café where you pay an hourly rate to enjoy board games with friends, along with drinks and snacks.",
       "zh": "按小时计费的休闲包厢，可自由拿取架上数百款正版益智/派对卡牌桌游，同时点冷饮小吃与朋友度过欢聚时光。",
       "ja": "時間制の料金で、棚に並ぶ数百種類のボードゲームを自由に選んでドリンクや軽食と一緒に楽しめるプレイスペースです。"
     },
@@ -3931,14 +3978,15 @@
       "태블릿"
     ],
     "audioUrl": "audio/lei_006.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_007",
     "nameKorean": "당구장",
     "pronunciationRoman": "Danggu-jang",
     "category": "leisure",
-    "imageUrl": "images/lei_007.jpg",
+    "imageUrl": "images/learning/lei_007.jpg",
     "summary": {
       "ko": "4구·3쿠션 & 포켓볼 당구 스포츠 클럽",
       "en": "Billiards & Pocket Pool Hall",
@@ -3977,14 +4025,15 @@
       "시간제"
     ],
     "audioUrl": "audio/lei_007.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_008",
     "nameKorean": "볼링장 / 락볼링장",
     "pronunciationRoman": "Bollingjang / Rakbollingjang",
     "category": "leisure",
-    "imageUrl": "images/lei_008.jpg",
+    "imageUrl": "images/learning/lei_008.jpg",
     "summary": {
       "ko": "네온 조명 & K-POP 신나는 락볼링장",
       "en": "Glow-in-the-Dark Rock Bowling Alley",
@@ -4008,7 +4057,7 @@
       ],
       "zh": [
         "入场前先在前台告知鞋码租借专用保龄球鞋，并在球道专属座位区换好鞋",
-        "球架上按磅数排列，女生通常选8~10磅，男生选11~13磅最为合适舒适"
+        "请选择适合自己力量、握持舒适的球重；不确定时可请工作人员协助。"
       ],
       "ja": [
         "受付で足のサイズに合った専用ボウリングシューズをレンタルして履き替えます",
@@ -4023,19 +4072,20 @@
       "맥주"
     ],
     "audioUrl": "audio/lei_008.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_009",
     "nameKorean": "오락실 / 짱오락실",
     "pronunciationRoman": "Oraksil",
     "category": "leisure",
-    "imageUrl": "images/lei_009.jpg",
+    "imageUrl": "images/learning/lei_009.jpg",
     "summary": {
       "ko": "인형뽑기·리듬게임 등을 즐기는 오락실",
       "en": "Multi-Floor Arcade & Claw Game Center",
       "zh": "大型游乐街机游戏厅 (抓娃娃机 / 劲乐跳舞机)",
-      "ja": "ゲームセンター (アーケード・UFOキャッチャー・ポンプ)"
+      "ja": "ゲームセンター（クレーンゲーム・リズムゲームなど）"
     },
     "description": {
       "ko": "인형뽑기, 펌프 잇 업 같은 발판 리듬게임, 레이싱, 에어하키 등을 즐기는 오락실입니다.",
@@ -4069,14 +4119,15 @@
       "게임"
     ],
     "audioUrl": "audio/lei_009.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_010",
     "nameKorean": "만화카페 (벌툰 / 놀숲)",
     "pronunciationRoman": "Manhwa-kape",
     "category": "leisure",
-    "imageUrl": "images/lei_010.jpg",
+    "imageUrl": "images/learning/lei_010.jpg",
     "summary": {
       "ko": "벌집 토굴방 & 라면 만화 힐링 카페",
       "en": "Cozy Comic Book Lounge & Ramen Cafe",
@@ -4115,14 +4166,15 @@
       "휴식"
     ],
     "audioUrl": "audio/lei_010.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_011",
     "nameKorean": "미용실 / 헤어샵",
     "pronunciationRoman": "Miyongsil",
     "category": "leisure",
-    "imageUrl": "images/lei_011.jpg",
+    "imageUrl": "images/learning/lei_011.jpg",
     "summary": {
       "ko": "K-헤어 컷·펌·염색 & 두피 샴푸 살롱",
       "en": "K-Beauty Hair Salon & Styling Studio",
@@ -4146,7 +4198,7 @@
       ],
       "zh": [
         "把手机里保存的偶像发型或理想发型模特照片直接给发型总监看沟通最精准",
-        "剪发前后附带的躺式自动洗发椅头部穴位按摩水疗极其舒服解乏"
+        "剪发前后通常会提供躺式洗发和头皮按摩，具体服务请向店员确认。"
       ],
       "ja": [
         "なりたいヘアスタイルの写真をスマホで見せるのが一番スムーズで確実です",
@@ -4161,17 +4213,18 @@
       "샴푸"
     ],
     "audioUrl": "audio/lei_011.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_019",
     "nameKorean": "떡볶이 전문점 (신전 / 죠스 / 청년다방)",
     "pronunciationRoman": "Tteokbokki Jeonmunjeom",
     "category": "restaurant",
-    "imageUrl": "images/res_019.jpg",
+    "imageUrl": "images/learning/res_019.jpg",
     "summary": {
       "ko": "매콤달콤 떡볶이 & 튀김 전문점",
-      "en": "Spicy Rice Cake (Tteokbokki) & Fries Diner",
+      "en": "Tteokbokki and Korean Fried Snacks",
       "zh": "韩式辣炒年糕与炸物专门店",
       "ja": "甘辛トッポッキ＆天ぷら専門店"
     },
@@ -4189,7 +4242,7 @@
       ],
       "en": [
         "You can choose your spiciness level from mild to extra spicy",
-        "Dip crispy fries and dumplings into the spicy sauce for the best flavor",
+        "Try dipping the assorted fried snacks and dumplings into the tteokbokki sauce.",
         "Add melted mozzarella cheese on top to soften the spiciness"
       ],
       "zh": [
@@ -4211,14 +4264,15 @@
       "분식"
     ],
     "audioUrl": "audio/res_019.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_020",
     "nameKorean": "설렁탕 / 곰탕",
     "pronunciationRoman": "Seolleongtang / Gomtang",
     "category": "restaurant",
-    "imageUrl": "images/res_020.jpg",
+    "imageUrl": "images/learning/res_020.jpg",
     "summary": {
       "ko": "진한 사골 육수 소고기 뚝배기 탕",
       "en": "Ox Bone Soup & Sliced Beef Broth",
@@ -4257,14 +4311,15 @@
       "깍두기"
     ],
     "audioUrl": "audio/res_020.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_021",
     "nameKorean": "샤브샤브 / 훠궈",
     "pronunciationRoman": "Syabeusyabeu / Hwogwo",
     "category": "restaurant",
-    "imageUrl": "images/res_021.jpg",
+    "imageUrl": "images/learning/res_021.jpg",
     "summary": {
       "ko": "샤브샤브·훠궈를 파는 냄비 요리점",
       "en": "Shabu-shabu or Chinese hot pot restaurant",
@@ -4303,14 +4358,15 @@
       "야채죽"
     ],
     "audioUrl": "audio/res_021.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_022",
     "nameKorean": "가정식 백반 / 솥밥",
     "pronunciationRoman": "Gajeongsik Baekban / Sotbap",
     "category": "restaurant",
-    "imageUrl": "images/res_022.jpg",
+    "imageUrl": "images/learning/res_022.jpg",
     "summary": {
       "ko": "정갈한 찌개 & 밑반찬 한국 가정식",
       "en": "Korean Homestyle Meal & Cast Iron Rice",
@@ -4349,14 +4405,15 @@
       "밑반찬"
     ],
     "audioUrl": "audio/res_022.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_023",
     "nameKorean": "돈까스 전문점 (경양식 / 일식)",
     "pronunciationRoman": "Donkkaseu Jeonmunjeom",
     "category": "restaurant",
-    "imageUrl": "images/res_023.jpg",
+    "imageUrl": "images/learning/res_023.jpg",
     "summary": {
       "ko": "바삭한 프리미엄 수제 돈까스 전문점",
       "en": "Crispy Pork Cutlet (Tonkatsu) Restaurant",
@@ -4395,14 +4452,15 @@
       "크림스프"
     ],
     "audioUrl": "audio/res_023.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_024",
     "nameKorean": "탕후루",
     "pronunciationRoman": "Tanghuru",
     "category": "restaurant",
-    "imageUrl": "images/res_024.jpg",
+    "imageUrl": "images/learning/res_024.jpg",
     "summary": {
       "ko": "바삭한 설탕 코팅 과일 꼬치 디저트",
       "en": "Candied Fruit Skewer Street Sweet",
@@ -4441,14 +4499,15 @@
       "길거리간식"
     ],
     "audioUrl": "audio/res_024.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_025",
     "nameKorean": "호떡 / 붕어빵",
     "pronunciationRoman": "Hotteok / Bungeoppang",
     "category": "restaurant",
-    "imageUrl": "images/res_025.jpg",
+    "imageUrl": "images/learning/res_025.jpg",
     "summary": {
       "ko": "달콤한 꿀호떡 & 팥·슈크림 붕어빵 노점",
       "en": "Sweet Honey Hotteok & Fish-Shaped Pastry",
@@ -4487,14 +4546,15 @@
       "겨울간식"
     ],
     "audioUrl": "audio/res_025.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_026",
     "nameKorean": "찜닭 (안동찜닭 / 봉추찜닭)",
     "pronunciationRoman": "Jjimdak",
     "category": "restaurant",
-    "imageUrl": "images/res_026.jpg",
+    "imageUrl": "images/learning/res_026.jpg",
     "summary": {
       "ko": "단짠 간장 양념 닭고기 & 넙적당면 조림",
       "en": "Savory Braised Soy-Sauce Chicken & Glass Noodles",
@@ -4533,14 +4593,15 @@
       "닭고기"
     ],
     "audioUrl": "audio/res_026.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_027",
     "nameKorean": "전집 / 빈대떡 (파전 & 막걸리 주막)",
     "pronunciationRoman": "Jeon-jip / Bindaetteok",
     "category": "restaurant",
-    "imageUrl": "images/res_027.jpg",
+    "imageUrl": "images/learning/res_027.jpg",
     "summary": {
       "ko": "바삭한 해물파전 & 전통 쌀막걸리 주막",
       "en": "Korean Savory Pancake & Makgeolli Tavern",
@@ -4579,14 +4640,15 @@
       "비오는날"
     ],
     "audioUrl": "audio/res_027.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_028",
     "nameKorean": "만두집 (수제만두 / 왕만두)",
     "pronunciationRoman": "Mandu-jip",
     "category": "restaurant",
-    "imageUrl": "images/res_028.jpg",
+    "imageUrl": "images/learning/res_028.jpg",
     "summary": {
       "ko": "김이 모락모락 피어나는 수제 찐만두 전문점",
       "en": "Steamed Handmade Dumpling & Baozi Shop",
@@ -4595,7 +4657,7 @@
     },
     "description": {
       "ko": "매장 앞 대형 찜기에서 하얀 김을 뿜어내며 얇은 피에 고기와 당면, 부추를 꽉 채운 고기만두, 매콤한 김치만두, 바삭한 튀김만두를 즉석 조리하는 만두 맛집입니다.",
-      "en": "Authentic dumpling shop with giant steam baskets outside, churning out juicy pork dumplings, spicy kimchi dumplings, and crunchy fried wontons.",
+      "en": "A Korean dumpling shop serving freshly steamed meat mandu, spicy kimchi mandu and crispy fried dumplings.",
       "zh": "门前大蒸笼热气腾腾，薄皮大馅塞满鲜肉粉条的肉包、鲜辣泡菜包和炸饺子的传统点心铺。",
       "ja": "店先のせいろから湯気が立ち上り、薄皮に豚肉やニラがぎっしり詰まった肉餃子、ピリ辛キムチ餃子、揚げ餃子を出来立てで味わえる専門店です。"
     },
@@ -4625,14 +4687,15 @@
       "수제"
     ],
     "audioUrl": "audio/res_028.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_029",
     "nameKorean": "K-핫도그 전문점 (명랑핫도그)",
     "pronunciationRoman": "Kei-hatdogeu jeonmunjeom (Myeongrang Hotdog)",
     "category": "restaurant",
-    "imageUrl": "images/res_029.jpg",
+    "imageUrl": "images/learning/res_029.jpg",
     "summary": {
       "ko": "바삭한 쌀가루 반죽 치즈 스트릿 핫도그",
       "en": "Crispy Korean Rice Corn Dog (Corndog)",
@@ -4671,14 +4734,15 @@
       "길거리"
     ],
     "audioUrl": "audio/res_029.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_030",
     "nameKorean": "와플 & 크로플 디저트 카페 (와플대학)",
     "pronunciationRoman": "Wapeul / Keuropeul dijeoteu kape",
     "category": "restaurant",
-    "imageUrl": "images/res_030.jpg",
+    "imageUrl": "images/learning/res_030.jpg",
     "summary": {
       "ko": "바삭한 벨기에 와플 & 크루아상 크로플",
       "en": "Crispy Waffle & Croffle Dessert Cafe",
@@ -4697,7 +4761,7 @@
         "매장 내 키오스크에서 토핑(토핑 크림, 과일, 아이스크림)을 취향껏 커스텀할 수 있습니다"
       ],
       "en": [
-        "Try the classic 'Cinnamon Jam Waffle' for the nostalgic retro Korean schoolyard snack taste",
+        "Try the classic Apple Cinnamon Waffle for a taste of a familiar Korean school-day snack.",
         "Customize your toppings—add fresh strawberries or gelato using the touch kiosk"
       ],
       "zh": [
@@ -4717,14 +4781,15 @@
       "생크림"
     ],
     "audioUrl": "audio/res_030.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_031",
     "nameKorean": "수제맥주 펍 (크래프트 비어)",
     "pronunciationRoman": "Suje-maekju peop (Keuraepeuteu bieo)",
     "category": "restaurant",
-    "imageUrl": "images/res_031.jpg",
+    "imageUrl": "images/learning/res_031.jpg",
     "summary": {
       "ko": "로컬 에일·라거 생맥주 탭룸 & 펍",
       "en": "Korean Local Craft Beer Taproom & Pub",
@@ -4744,7 +4809,7 @@
       ],
       "en": [
         "Order a 'Beer Sampler' flight of 3 to 4 mini glasses to taste different brewing styles",
-        "Keep your physical passport handy, as Korean nightlife venues strictly check IDs for guests under legal drinking age"
+        "Bring an accepted photo ID, as the venue may ask you to verify your age before serving alcohol."
       ],
       "zh": [
         "想一次体验不同风味的话，可以点包含3~4款小杯啤酒的'品鉴组合（Sampler）'",
@@ -4763,14 +4828,15 @@
       "술집"
     ],
     "audioUrl": "audio/res_031.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_032",
     "nameKorean": "장어구이 (풍천장어)",
     "pronunciationRoman": "Jangeo-gui",
     "category": "restaurant",
-    "imageUrl": "images/res_032.jpg",
+    "imageUrl": "images/learning/res_032.jpg",
     "summary": {
       "ko": "원기 회복 숯불 소금·양념 장어구이",
       "en": "Charcoal-Grilled Freshwater Eel BBQ",
@@ -4789,7 +4855,7 @@
         "장어 특유의 기름진 맛을 잡아주는 얇게 썬 생강채와 깻잎 장아찌를 꼭 곁들여 드세요"
       ],
       "en": [
-        "Order half 'Salt Grilled' and half 'Soy-Glazed' to experience both authentic savory and sweet profiles",
+        "Try both salt-grilled eel and eel grilled with sauce. Check the menu for the sauce and spice level.",
         "Try the eel with sliced ginger and pickled perilla leaves to balance its rich flavor."
       ],
       "zh": [
@@ -4809,14 +4875,15 @@
       "생강"
     ],
     "audioUrl": "audio/res_032.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_033",
     "nameKorean": "해물탕 / 아구찜",
     "pronunciationRoman": "Haemultang / Agujjim",
     "category": "restaurant",
-    "imageUrl": "images/res_033.jpg",
+    "imageUrl": "images/learning/res_033.jpg",
     "summary": {
       "ko": "얼큰한 해산물 뚝배기 전골 & 매콤 콩나물 아구찜",
       "en": "Spicy Seafood Hot Pot & Braised Monkfish",
@@ -4855,23 +4922,24 @@
       "볶음밥"
     ],
     "audioUrl": "audio/res_033.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_034",
     "nameKorean": "순두부찌개 전문점 (북창동순두부 등)",
     "pronunciationRoman": "Sundubu-jjigae Jeonmunjeom",
     "category": "restaurant",
-    "imageUrl": "images/res_034.jpg",
+    "imageUrl": "images/learning/res_034.jpg",
     "summary": {
       "ko": "부드러운 연두부 & 날달걀 얼큰 뚝배기 찌개",
       "en": "Soft Tofu Stew (Sundubu-jjigae) in Stone Bowl",
-      "zh": "嫩豆腐热石锅鲜辣泡饭专门店",
+      "zh": "韩式嫩豆腐锅专门店",
       "ja": "スンドゥブチゲ（純豆腐チゲ）専門店"
     },
     "description": {
       "ko": "몽글몽글 부드러운 생순두부와 신선한 바지락, 소고기를 뚝배기에서 매콤하게 끓여내어, 테이블에 비치된 날달걀을 깨 넣어 함께 섞어 먹는 영양 만점 찌개 식당입니다.",
-      "en": "Sizzling earthenware pots of silky uncurdled soft tofu boiled in spicy chili oil broth with clams and beef, finished by cracking a fresh raw egg into the boiling stew.",
+      "en": "A Korean restaurant serving spicy sundubu-jjigae: silky soft tofu with ingredients such as clams or beef in a bubbling earthenware pot. Ingredients and egg service vary by menu.",
       "zh": "在滚烫的黑陶锅中将细嫩软滑的纯豆腐、新鲜蛤蜊及牛肉炖煮至沸腾，趁热打入一枚生鸡蛋拌匀食用的香辣韩式豆腐锅。",
       "ja": "熱々のトゥッペギ（土鍋）で煮え立つ柔らかいおぼろ豆腐とアサリ、牛肉の辛口チゲに、生卵を割り入れてまろやかに味わう定番料理です。"
     },
@@ -4890,7 +4958,7 @@
       ],
       "ja": [
         "スープがグツグツ沸騰しているうちにテーブルの生卵を割り入れると、余熱で程よく半熟になります",
-        "石窯のご飯をお椀によそった後、お湯を注いでおこげ茶を作り、チゲと一緒に楽しみます"
+        "石鍋のご飯をお椀によそった後、お湯を注いでおこげ茶を作り、チゲと一緒に楽しみます。"
       ]
     },
     "difficulty": "beginner",
@@ -4901,14 +4969,15 @@
       "찌개"
     ],
     "audioUrl": "audio/res_034.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_011",
     "nameKorean": "소방서 (119 안전센터)",
     "pronunciationRoman": "Sobangseo (119 Anjeon senteo)",
     "category": "emergency",
-    "imageUrl": "images/eme_011.jpg",
+    "imageUrl": "images/learning/eme_011.jpg",
     "summary": {
       "ko": "화재 진압 & 긴급 119 구급차 출동 기지",
       "en": "Fire Station & 119 Emergency Medical Services",
@@ -4947,14 +5016,15 @@
       "응급"
     ],
     "audioUrl": "audio/eme_011.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_012",
     "nameKorean": "주민센터 (행정복지센터)",
     "pronunciationRoman": "Jumin senteo (Haengjeong bokji senteo)",
     "category": "emergency",
-    "imageUrl": "images/eme_012.jpg",
+    "imageUrl": "images/learning/eme_012.jpg",
     "summary": {
       "ko": "동사무소 / 지역 주민 행정 & 복지 서비스 기관",
       "en": "Community Service & Local Administrative Center",
@@ -4993,14 +5063,15 @@
       "행정"
     ],
     "audioUrl": "audio/eme_012.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_013",
     "nameKorean": "우체국 (우정사업본부)",
     "pronunciationRoman": "Ucheguk",
     "category": "emergency",
-    "imageUrl": "images/eme_013.jpg",
+    "imageUrl": "images/learning/eme_013.jpg",
     "summary": {
       "ko": "빨간 제비 마크 / 국내외 우편 & EMS 국제특송",
       "en": "Korea Post Office & International Express Mail (EMS)",
@@ -5039,14 +5110,15 @@
       "엽서"
     ],
     "audioUrl": "audio/eme_013.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_014",
     "nameKorean": "관광안내소 (i TOURIST INFO)",
     "pronunciationRoman": "Gwangwang Annaeso",
     "category": "emergency",
-    "imageUrl": "images/eme_014.jpg",
+    "imageUrl": "images/learning/eme_014.jpg",
     "summary": {
       "ko": "다국어 무료 관광 지도 & 여행 통역 안내소",
       "en": "Tourist Information Center (Multilingual Assistance)",
@@ -5085,14 +5157,15 @@
       "여행정보"
     ],
     "audioUrl": "audio/eme_014.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_015",
     "nameKorean": "외과의원",
     "pronunciationRoman": "Oegwa-uiwon",
     "category": "emergency",
-    "imageUrl": "images/eme_015.jpg",
+    "imageUrl": "images/learning/eme_015.jpg",
     "summary": {
       "ko": "외과 진료소",
       "en": "General surgery clinic",
@@ -5131,14 +5204,15 @@
       "드레싱"
     ],
     "audioUrl": "audio/eme_015.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_016",
     "nameKorean": "소아청소년과 (소아과)",
     "pronunciationRoman": "Soa-cheongsonyeon-gwa (Soagwa)",
     "category": "emergency",
-    "imageUrl": "images/eme_016.jpg",
+    "imageUrl": "images/learning/eme_016.jpg",
     "summary": {
       "ko": "어린이·청소년을 진료하는 소아청소년과",
       "en": "Children and adolescents clinic (pediatrics)",
@@ -5177,14 +5251,15 @@
       "감기"
     ],
     "audioUrl": "audio/eme_016.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_017",
     "nameKorean": "동물병원 (24시 동물병원)",
     "pronunciationRoman": "Dongmul-byeongwon",
     "category": "emergency",
-    "imageUrl": "images/eme_017.jpg",
+    "imageUrl": "images/learning/eme_017.jpg",
     "summary": {
       "ko": "동물병원·반려동물 진료소",
       "en": "Veterinary clinic or animal hospital",
@@ -5223,23 +5298,24 @@
       "24시"
     ],
     "audioUrl": "audio/eme_017.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_018",
     "nameKorean": "출입국·외국인청",
     "pronunciationRoman": "Churipguk / Oegugincheong",
     "category": "emergency",
-    "imageUrl": "images/eme_018.jpg",
+    "imageUrl": "images/learning/eme_018.jpg",
     "summary": {
       "ko": "외국인 등록증(ARC) & 비자 연장·체류 관리 정부기관",
-      "en": "Korea Immigration Service (ARC Cards & Visa Extensions)",
+      "en": "Immigration office (residence cards and stay extensions)",
       "zh": "出入境外国人厅（法务部外国人居留与签证管理机构）",
       "ja": "出入国・外国人庁（外国人登録・ビザ延長・在留管理所）"
     },
     "description": {
       "ko": "법무부 산하 국가 행정기관으로, 외국인의 비자 발급 및 체류 기간 연장, 체류 자격 변경, 외국인 등록증(ARC) 발급 등 체류 관련 필수 업무를 총괄합니다.",
-      "en": "Official government ministry branch administering legal stays in Korea, including Alien Registration Cards (ARC), visa renewals, and immigration permits.",
+      "en": "A Korea Immigration Service office handling residence cards (often called ARC), extensions of stay and changes of status. Check the official HiKorea website for the procedure you need.",
       "zh": "韩国法务部下辖国家出入境管理局，主管在韩外国人的外国人登录证（ARC）核发、签证延期及在留资格变更等全套法定事务。",
       "ja": "韓国法務部傘下の政府機関で、外国人登録証（ARC）の発行、滞在ビザの延長申請、在留資格変更など重要な公的手続きを行います。"
     },
@@ -5269,14 +5345,15 @@
       "하이코리아"
     ],
     "audioUrl": "audio/eme_018.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_019",
     "nameKorean": "공공심야약국 / 365심야약국",
     "pronunciationRoman": "Gonggongsimyayakguk / Samyugo Simyayakguk",
     "category": "emergency",
-    "imageUrl": "images/eme_019.jpg",
+    "imageUrl": "images/learning/eme_019.jpg",
     "summary": {
       "ko": "밤늦게 운영하는 약국",
       "en": "Late-night pharmacy",
@@ -5317,14 +5394,15 @@
       "LateNightPharmacy"
     ],
     "audioUrl": "audio/eme_019.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_020",
     "nameKorean": "구청 / 시청",
     "pronunciationRoman": "Gucheong / Sicheong",
     "category": "emergency",
-    "imageUrl": "images/eme_020.jpg",
+    "imageUrl": "images/learning/eme_020.jpg",
     "summary": {
       "ko": "지방자치단체 종합 행정 청사",
       "en": "District Office (Gu-cheong) & City Hall (Si-cheong)",
@@ -5363,14 +5441,15 @@
       "행정"
     ],
     "audioUrl": "audio/eme_020.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_012",
     "nameKorean": "정육점 (식육점)",
     "pronunciationRoman": "Jeong-yukjeom",
     "category": "shopping",
-    "imageUrl": "images/shp_012.jpg",
+    "imageUrl": "images/learning/shp_012.jpg",
     "summary": {
       "ko": "신선한 한우 & 암퇘지 생고기 정육점",
       "en": "Traditional Butcher Shop (Fresh Beef & Pork)",
@@ -5409,14 +5488,15 @@
       "고기"
     ],
     "audioUrl": "audio/shp_012.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_013",
     "nameKorean": "세탁소 / 크린토피아",
     "pronunciationRoman": "Setakso / Cleantopia",
     "category": "shopping",
-    "imageUrl": "images/shp_013.jpg",
+    "imageUrl": "images/learning/shp_013.jpg",
     "summary": {
       "ko": "정장 드라이클리닝 & 운동화 세탁 전문점",
       "en": "Dry Cleaner & Sneaker Laundry Service",
@@ -5455,24 +5535,25 @@
       "운동화"
     ],
     "audioUrl": "audio/shp_013.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_014",
     "nameKorean": "소품샵 / 기프트샵 (오브젝트 / 문구소품)",
     "pronunciationRoman": "Sopumsyap / Gipeuteusyap",
     "category": "shopping",
-    "imageUrl": "images/shp_014.jpg",
+    "imageUrl": "images/learning/shp_014.jpg",
     "summary": {
       "ko": "귀여운 캐릭터 문구류, 엽서, 키링, 인테리어 소품 등을 판매하는 감성 디자인 편집샵입니다.",
       "en": "Trendy Korean design & indie gift shop selling cute stationery, postcards, keyrings, and lifestyle goods.",
-      "zh": "销售可爱角色文具、明信片、钥匙扣及室内装饰小物的感性设计杂货店。",
+      "zh": "韩国设计杂货与礼品精选店",
       "ja": "韓国デザインの雑貨・ギフトショップ"
     },
     "description": {
       "ko": "홍대, 연남동, 성수동, 망원동 등 젊은 층이 모이는 골목마다 자리 잡은 감성 소품 편집샵입니다. 한국 일러스트레이터들이 직접 제작한 스티커(다꾸 용품), 귀여운 인형 키링, 엽서, 머그컵 등 특별하고 아기자기한 한국 여행 기념품을 구매하기에 가장 좋은 장소입니다.",
       "en": "Found in trendy neighborhoods like Hongdae, Yeonnam-dong, Seongsu, and Mangwon, these curated gift shops feature goods made by independent Korean illustrators and designers. They are a paradise for stickers, plush keyrings, postcards, and unique souvenirs.",
-      "zh": "遍布弘大、延南洞、圣水洞、望远洞等年轻人聚集街区的感性杂货编辑店。汇集了韩国插画师制作的贴纸（手账用品）、可爱玩偶钥匙扣、明信片等，是购买特色韩国伴手礼的最佳去处。",
+      "zh": "这类设计杂货精选店常见于弘大、延南洞、圣水洞和望远洞等街区。店内汇集韩国插画师设计的贴纸、玩偶钥匙扣和明信片等，适合挑选有特色的伴手礼。",
       "ja": "弘大、延南洞、聖水洞、望遠洞などの人気エリアにあるセレクト雑貨店です。韓国のイラストレーターが制作したステッカー（ダイアリーデコ用品）、ぬいぐるみキーリング、ポストカードなど、特別なお土産探しに最適です。"
     },
     "visitTips": {
@@ -5501,14 +5582,15 @@
       "Souvenir"
     ],
     "audioUrl": "audio/shp_014.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_015",
     "nameKorean": "꽃집 (플라워샵)",
     "pronunciationRoman": "Kkotjip (Peullawosyap)",
     "category": "shopping",
-    "imageUrl": "images/shp_015.jpg",
+    "imageUrl": "images/learning/shp_015.jpg",
     "summary": {
       "ko": "향기로운 생화 꽃다발 & 인테리어 화분 숍",
       "en": "Boutique Flower Shop & Plant Studio",
@@ -5547,14 +5629,15 @@
       "화분"
     ],
     "audioUrl": "audio/shp_015.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_016",
     "nameKorean": "K-POP 굿즈 & 음반 매장 (위드뮤 / K타운4U)",
     "pronunciationRoman": "Keipap gutjeu / Eumban maejang",
     "category": "shopping",
-    "imageUrl": "images/shp_016.jpg",
+    "imageUrl": "images/learning/shp_016.jpg",
     "summary": {
       "ko": "아이돌 앨범, 공식 응원봉 & 포토카드 굿즈숍",
       "en": "Official K-POP Albums & Merchandise Mega Store",
@@ -5593,14 +5676,15 @@
       "응원봉"
     ],
     "audioUrl": "audio/shp_016.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_017",
     "nameKorean": "신발 매장 (ABC마트 / 슈마커)",
     "pronunciationRoman": "Sinbal Maejang (ABC Mart)",
     "category": "shopping",
-    "imageUrl": "images/shp_017.jpg",
+    "imageUrl": "images/learning/shp_017.jpg",
     "summary": {
       "ko": "스니커즈 & 러닝화 멀티 브랜드 슈즈 스토어",
       "en": "Multi-Brand Sneaker & Footwear Superstore",
@@ -5639,18 +5723,19 @@
       "쇼핑"
     ],
     "audioUrl": "audio/shp_017.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_018",
     "nameKorean": "네일샵 (네일아트)",
     "pronunciationRoman": "Neilsyap (Neilateu)",
     "category": "shopping",
-    "imageUrl": "images/shp_018.jpg",
+    "imageUrl": "images/learning/shp_018.jpg",
     "summary": {
       "ko": "K-뷰티 젤네일 아트 & 손발톱 케어 살롱",
       "en": "K-Beauty Gel Nail Art & Nail Care Salon",
-      "zh": "K-Beauty韩系美甲美睫与指甲护理沙龙",
+      "zh": "韩式凝胶美甲与指甲护理沙龙",
       "ja": "韓国ネイルサロン（ジェルネイル・ハンドケア）"
     },
     "description": {
@@ -5685,14 +5770,15 @@
       "네일아트"
     ],
     "audioUrl": "audio/shp_018.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_019",
     "nameKorean": "휴대폰 대리점 (SKT / KT / LGU+)",
     "pronunciationRoman": "Hyudaepon Daerijeom",
     "category": "shopping",
-    "imageUrl": "images/shp_019.jpg",
+    "imageUrl": "images/learning/shp_019.jpg",
     "summary": {
       "ko": "이동통신사 선불 유심(USIM) & 스마트폰 공식 대리점",
       "en": "Mobile Telecom Carrier Store (Prepaid SIM & eSIM)",
@@ -5731,14 +5817,15 @@
       "통신사"
     ],
     "audioUrl": "audio/shp_019.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_020",
     "nameKorean": "대형서점 (교보문고 / 영풍문고)",
     "pronunciationRoman": "Daehyeong seojeom (Kyobo / YP Books)",
     "category": "shopping",
-    "imageUrl": "images/shp_020.jpg",
+    "imageUrl": "images/learning/shp_020.jpg",
     "summary": {
       "ko": "베스트셀러, 한국어 학습서 & 감성 문구 대형 서점",
       "en": "Mega Bookstore & Lifestyle Stationery Complex",
@@ -5777,14 +5864,15 @@
       "문구"
     ],
     "audioUrl": "audio/shp_020.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_021",
     "nameKorean": "로또 복권 판매점",
     "pronunciationRoman": "Lotto Bokgwon Panmaejeom",
     "category": "shopping",
-    "imageUrl": "images/shp_021.jpg",
+    "imageUrl": "images/learning/shp_021.jpg",
     "summary": {
       "ko": "로또 6/45 & 스피또 즉석 복권 공식 판매처",
       "en": "Official National Lottery & Scratch Ticket Kiosk",
@@ -5793,7 +5881,7 @@
     },
     "description": {
       "ko": "매주 토요일 추첨하는 한국 공식 숫자 추첨식 로또 6/45와 동전으로 긁어 즉석 당첨을 확인하는 스피또 복권을 구매할 수 있는 소형 가두 판매점입니다.",
-      "en": "Authorized lottery booth selling weekly Lotto 6/45 tickets as well as instant scratch-off tickets with prize drawings every Saturday night.",
+      "en": "An authorized shop selling Lotto 6/45 draw tickets and instant scratch tickets. Check the official lottery guide for draw times and rules.",
       "zh": "每周六晚开奖的韩国官方数字乐透彩票Lotto 6/45，以及用硬币刮开即开即兑奖的刮刮乐官方零售点。",
       "ja": "毎週土曜日に抽せんが行われる韓国の公式ロト（6/45）や、コインで削ってその場で当たりがわかるスクラッチ宝くじの売り場です。"
     },
@@ -5823,18 +5911,19 @@
       "현금"
     ],
     "audioUrl": "audio/shp_021.mp3",
-    "learningTier": "optional"
+    "learningTier": "optional",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_022",
     "nameKorean": "사설 환전소 (머니박스 등)",
     "pronunciationRoman": "Saseol hwanjeonso",
     "category": "shopping",
-    "imageUrl": "images/shp_022.jpg",
+    "imageUrl": "images/learning/shp_022.jpg",
     "summary": {
       "ko": "외화 현금 환전 & 우대 환율 사설 환전소",
-      "en": "Private Foreign Currency Exchange (Best Rates)",
-      "zh": "民间正规货币兑换所（明洞弘大最优汇率兑换点）",
+      "en": "Currency exchange shop",
+      "zh": "外币兑换店（外币与韩元兑换）",
       "ja": "公認両替所（マネーボックス・優遇レート両替所）"
     },
     "description": {
@@ -5869,18 +5958,19 @@
       "여권"
     ],
     "audioUrl": "audio/shp_022.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_023",
     "nameKorean": "공영주차장 / 유료주차장",
     "pronunciationRoman": "Gong-yeong Juchajang",
     "category": "shopping",
-    "imageUrl": "images/shp_023.jpg",
+    "imageUrl": "images/learning/shp_023.jpg",
     "summary": {
       "ko": "무인 카드 사전 정산 공영·유료 주차 시설",
       "en": "Public Parking Lot ('P' Sign & Automated Pay)",
-      "zh": "公共停车场（蓝色'P'标与自助扫码无感支付车场）",
+      "zh": "公共或收费停车场（P标志与自助缴费）",
       "ja": "公営駐車場（青い「P」マーク・事前精算機）"
     },
     "description": {
@@ -5915,14 +6005,15 @@
       "카드전용"
     ],
     "audioUrl": "audio/shp_023.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_012",
     "nameKorean": "영화관 (CGV / 롯데시네마 / 메가박스)",
     "pronunciationRoman": "Yeonghwagwan (CGV)",
     "category": "leisure",
-    "imageUrl": "images/lei_012.jpg",
+    "imageUrl": "images/learning/lei_012.jpg",
     "summary": {
       "ko": "최신 K-무비 상영 & 캐러멜 팝콘 대형 멀티플렉스",
       "en": "Multiplex Movie Theater (CGV / Megabox / Cinema)",
@@ -5961,18 +6052,19 @@
       "문화"
     ],
     "audioUrl": "audio/lei_012.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_013",
     "nameKorean": "스크린골프장 (골프존)",
     "pronunciationRoman": "Seukeurin golpeujang (Golfzon)",
     "category": "leisure",
-    "imageUrl": "images/lei_013.jpg",
+    "imageUrl": "images/learning/lei_013.jpg",
     "summary": {
       "ko": "실내 3D 시뮬레이터 가상 골프 라운딩",
       "en": "Indoor 3D Virtual Screen Golf Lounge",
-      "zh": "室内高尔夫模拟器会所（Golfzon推杆对局）",
+      "zh": "室内高尔夫模拟体验馆（Golfzon等）",
       "ja": "スクリーンゴルフ（室内バーチャルゴルフ練習場）"
     },
     "description": {
@@ -6007,14 +6099,15 @@
       "여가"
     ],
     "audioUrl": "audio/lei_013.mp3",
-    "learningTier": "optional"
+    "learningTier": "optional",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_014",
     "nameKorean": "헬스장 / 피트니스 (헬스 & PT)",
     "pronunciationRoman": "Helseujang / Piteuniseu",
     "category": "leisure",
-    "imageUrl": "images/lei_014.jpg",
+    "imageUrl": "images/learning/lei_014.jpg",
     "summary": {
       "ko": "웨이트 트레이닝 기구 & 1:1 퍼스널 트레이닝 센터",
       "en": "Fitness Gym & 1:1 Personal Training Center",
@@ -6053,14 +6146,15 @@
       "운동"
     ],
     "audioUrl": "audio/lei_014.mp3",
-    "learningTier": "optional"
+    "learningTier": "optional",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_015",
     "nameKorean": "기구 필라테스 / 요가원",
     "pronunciationRoman": "Gigu pillateseu / Yogawon",
     "category": "leisure",
-    "imageUrl": "images/lei_015.jpg",
+    "imageUrl": "images/learning/lei_015.jpg",
     "summary": {
       "ko": "리포머 체형 교정 기구 필라테스 & 요가 스튜디오",
       "en": "Reformer Equipment Pilates & Yoga Studio",
@@ -6079,7 +6173,7 @@
         "소규모 그룹 레슨이나 1:1 체험 레슨을 사전에 예약할 수 있습니다"
       ],
       "en": [
-        "Non-slip grip socks with silicone studs on the soles are strictly required for safety on reformer springs",
+        "Wear non-slip grip socks with silicone grips when using the equipment, and follow the studio’s instructions.",
         "Book a one-time trial private session or small-group mat class in advance"
       ],
       "zh": [
@@ -6099,14 +6193,15 @@
       "운동"
     ],
     "audioUrl": "audio/lei_015.mp3",
-    "learningTier": "optional"
+    "learningTier": "optional",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_016",
     "nameKorean": "VR 체험존 / 메타버스 게임장",
     "pronunciationRoman": "Beuial cheheomjon / Metabeoseu geimjang",
     "category": "leisure",
-    "imageUrl": "images/lei_016.jpg",
+    "imageUrl": "images/learning/lei_016.jpg",
     "summary": {
       "ko": "VR 헤드셋 착용 롤러코스터 & 인터랙티브 슈팅 게임장",
       "en": "Virtual Reality (VR) Theme Park & Arcade",
@@ -6130,7 +6225,7 @@
       ],
       "zh": [
         "为保障个人卫生，佩戴公共VR设备前请先戴上工作人员分发的一次性无纺布眼罩",
-        "若游戏中出现严重头晕眩晕感，请立即举手示意安全员协助摘下设备"
+        "若感到头晕、恶心等不适，请立即示意工作人员停止体验，并在协助下摘下设备。"
       ],
       "ja": [
         "衛生管理のため、入場時に配られる使い捨てのアイマスクを着用してからVR機器を装着します",
@@ -6145,14 +6240,15 @@
       "놀거리"
     ],
     "audioUrl": "audio/lei_016.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_017",
     "nameKorean": "고속버스터미널 / 시외버스터미널",
     "pronunciationRoman": "Gosok beoseu teomineol / Sioe beoseu teomineol",
     "category": "leisure",
-    "imageUrl": "images/lei_017.jpg",
+    "imageUrl": "images/learning/lei_017.jpg",
     "summary": {
       "ko": "전국 주요 도시 연결 장거리 우등·고속버스 승차장",
       "en": "Express & Intercity Bus Terminal (Domestic Travel Hub)",
@@ -6180,7 +6276,7 @@
       ],
       "ja": [
         "飛行機のファーストクラスのようにリクライニングできる「プレミアムバス」を選ぶと長距離移動も極めて快適です",
-        "出発10分前までに乗車ホームへ行き、入口の端末にQRコードをタッチして乗車してください"
+        "出発10分前までに乗車ホームへ行き、入口の読み取り機に乗車券のQRコードをかざして乗車しましょう。"
       ]
     },
     "difficulty": "beginner",
@@ -6191,14 +6287,15 @@
       "교통"
     ],
     "audioUrl": "audio/lei_017.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_018",
     "nameKorean": "서울자전거 따릉이 대여소",
     "pronunciationRoman": "Seoul Jajeongeo Ttareungi Daeyeoso",
     "category": "leisure",
-    "imageUrl": "images/lei_018.jpg",
+    "imageUrl": "images/learning/lei_018.jpg",
     "summary": {
       "ko": "서울시 공공 무인 자전거 대여 & 반납 거치대",
       "en": "Seoul Public Bike (Ddareungi) Rental Station",
@@ -6237,14 +6334,15 @@
       "공공교통"
     ],
     "audioUrl": "audio/lei_018.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_019",
     "nameKorean": "택시 승강장 (TAXI STAND)",
     "pronunciationRoman": "Taeksi seunggangjang",
     "category": "leisure",
-    "imageUrl": "images/lei_019.jpg",
+    "imageUrl": "images/learning/lei_019.jpg",
     "summary": {
       "ko": "주황·은색 일반택시 & 모범택시 공식 대기선",
       "en": "Official Taxi Stand (Standard Orange & Black Deluxe)",
@@ -6259,7 +6357,7 @@
     },
     "visitTips": {
       "ko": [
-        "택시 앞 유리창에 빨간색 '빈차' 불이 켜져 있는 차량을 탑승하세요 ('예약' 불빛은 카카오T 호출 차량입니다)",
+        "빈차 표시가 있는 택시의 승차 가능 여부를 확인하세요. 예약 표시는 미리 예약·배차된 차량을 뜻합니다.",
         "해외 카드·교통카드 사용 가능 여부를 탑승 전에 확인하세요."
       ],
       "en": [
@@ -6283,14 +6381,15 @@
       "티머니"
     ],
     "audioUrl": "audio/lei_019.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_020",
     "nameKorean": "기차역 (KTX / SRT 철도역)",
     "pronunciationRoman": "Gichayeok (KTX / SRT)",
     "category": "leisure",
-    "imageUrl": "images/lei_020.jpg",
+    "imageUrl": "images/learning/lei_020.jpg",
     "summary": {
       "ko": "최고시속 300km 한국 고속철도 KTX 탑승역",
       "en": "KTX & SRT High-Speed Train Station (Intercity Railway)",
@@ -6329,14 +6428,15 @@
       "고속철도"
     ],
     "audioUrl": "audio/lei_020.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_021",
     "nameKorean": "물품보관함 / T-Locker (지하철 코인라커)",
     "pronunciationRoman": "Mulpum Bogwanham (T-Locker)",
     "category": "leisure",
-    "imageUrl": "images/lei_021.jpg",
+    "imageUrl": "images/learning/lei_021.jpg",
     "summary": {
       "ko": "지하철역 무인 전자식 캐리어 & 짐 보관함",
       "en": "Subway Automated Luggage Locker (T-Locker)",
@@ -6375,14 +6475,15 @@
       "지하철"
     ],
     "audioUrl": "audio/lei_021.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_022",
     "nameKorean": "버스정류장 (BIT 버스도착안내기)",
     "pronunciationRoman": "Beoseu jeongnyujang",
     "category": "leisure",
-    "imageUrl": "images/lei_022.jpg",
+    "imageUrl": "images/learning/lei_022.jpg",
     "summary": {
       "ko": "버스를 기다리는 정류장",
       "en": "Bus stop and arrival information",
@@ -6417,14 +6518,15 @@
       "대중교통"
     ],
     "audioUrl": "audio/lei_022.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_023",
     "nameKorean": "공중화장실 (개방화장실)",
     "pronunciationRoman": "Gongjung Hwajangsil",
     "category": "leisure",
-    "imageUrl": "images/lei_023.jpg",
+    "imageUrl": "images/learning/lei_023.jpg",
     "summary": {
       "ko": "남녀 구분 무료 개방 공공 청결 화장실",
       "en": "Public Restroom (Clean & Free Open Facility)",
@@ -6463,14 +6565,15 @@
       "편의시설"
     ],
     "audioUrl": "audio/lei_023.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_035",
     "nameKorean": "삼계탕 (토속촌 / 영양삼계탕)",
     "pronunciationRoman": "Samgyetang",
     "category": "restaurant",
-    "imageUrl": "images/res_035.jpg",
+    "imageUrl": "images/learning/res_035.jpg",
     "summary": {
       "ko": "인삼·찹쌀 한국 전통 보양 닭백숙 전문점",
       "en": "Ginseng Chicken Soup (Samgyetang) Restaurant",
@@ -6513,14 +6616,15 @@
       "한식"
     ],
     "audioUrl": "audio/res_035.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_036",
     "nameKorean": "간장게장 / 양념게장",
     "pronunciationRoman": "Ganjang-gejang / Yangnyeom-gejang",
     "category": "restaurant",
-    "imageUrl": "images/res_036.jpg",
+    "imageUrl": "images/learning/res_036.jpg",
     "summary": {
       "ko": "'밥도둑' 간장·매콤 양념 숙성 꽃게장 전문점",
       "en": "Soy & Spicy Marinated Raw Crab (Gejang) Diner",
@@ -6563,14 +6667,15 @@
       "꽃게"
     ],
     "audioUrl": "audio/res_036.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_037",
     "nameKorean": "횟집 / 활어회 (수산)",
     "pronunciationRoman": "Hoetjip / Hwareohoe (Susan)",
     "category": "restaurant",
-    "imageUrl": "images/res_037.jpg",
+    "imageUrl": "images/learning/res_037.jpg",
     "summary": {
       "ko": "수조 속 살아있는 생선 즉석 활어회 & 매운탕 식당",
       "en": "Live Sliced Raw Fish (Hoe) & Seafood Restaurant",
@@ -6613,14 +6718,15 @@
       "매운탕"
     ],
     "audioUrl": "audio/res_037.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_038",
     "nameKorean": "김치찌개 / 두루치기 전문점",
     "pronunciationRoman": "Gimchi-jjigae / Duruchigi",
     "category": "restaurant",
-    "imageUrl": "images/res_038.jpg",
+    "imageUrl": "images/learning/res_038.jpg",
     "summary": {
       "ko": "숙성 묵은지와 돼지고기 양은냄비 찌개·볶음 식당",
       "en": "Kimchi Stew & Spicy Stir-fried Pork Diner",
@@ -6630,7 +6736,7 @@
     "description": {
       "ko": "잘 익은 김치와 두툼한 생돼지고기를 양은냄비에 보글보글 끓여내거나 매콤하게 볶아(두루치기) 갓 지은 대접밥과 비벼 먹는 한국인의 소울푸드 식당입니다.",
       "en": "A beloved everyday Korean diner boiling aged kimchi and thick pork chunks in a pot at your table, or stir-frying them spicy (Duruchigi) with ramen noodles.",
-      "zh": "在桌上用黄铜锅现煮陈年泡菜与厚切猪肉，或做成香辣炒猪肉（두루치기），配大碗米饭和拉面吃的韩国灵魂美食店。",
+      "zh": "将陈年泡菜和厚切猪肉放入锅中炖煮，或做成香辣炒猪肉（두루치기），配米饭享用。",
       "ja": "熟成キムチと厚切り豚肉をテーブルの鍋でグツグツ煮込むキムチチゲや、甘辛く炒めるトゥルチギを提供する韓国の定番大衆食堂です。"
     },
     "visitTips": {
@@ -6663,14 +6769,15 @@
       "한식"
     ],
     "audioUrl": "audio/res_038.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_039",
     "nameKorean": "막국수 / 메밀소바",
     "pronunciationRoman": "Makguksu / Memil-soba",
     "category": "restaurant",
-    "imageUrl": "images/res_039.jpg",
+    "imageUrl": "images/learning/res_039.jpg",
     "summary": {
       "ko": "구수한 메밀면과 시원한 동치미·양념장 국수 전문점",
       "en": "Buckwheat Noodles (Makguksu) Specialty Diner",
@@ -6713,18 +6820,19 @@
       "별미"
     ],
     "audioUrl": "audio/res_039.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_040",
     "nameKorean": "추어탕 / 매운탕",
     "pronunciationRoman": "Chueotang / Maeuntang",
     "category": "restaurant",
-    "imageUrl": "images/res_040.jpg",
+    "imageUrl": "images/learning/res_040.jpg",
     "summary": {
-      "ko": "미꾸라지·민물고기를 갈아 끓인 진한 전통 보양 탕집",
+      "ko": "추어탕과 매운 생선탕을 파는 식당",
       "en": "Loach Soup (Chueotang) & Spicy Fish Stew House",
-      "zh": "传统泥鳅汤与鲜辣淡水鱼汤店",
+      "zh": "泥鳅汤与辣鱼汤专门店",
       "ja": "ドジョウ汁（チュオタン）＆ピリ辛魚鍋専門店"
     },
     "description": {
@@ -6763,14 +6871,15 @@
       "전통음식"
     ],
     "audioUrl": "audio/res_040.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_041",
     "nameKorean": "닭강정 전문점 (시장·길거리 닭강정)",
     "pronunciationRoman": "Dakgangjeong Jeonmunjeom",
     "category": "restaurant",
-    "imageUrl": "images/res_041.jpg",
+    "imageUrl": "images/learning/res_041.jpg",
     "summary": {
       "ko": "달콤한 양념을 입힌 닭강정 가게",
       "en": "Sweet glazed fried chicken shop",
@@ -6778,9 +6887,9 @@
       "ja": "甘辛だれのタッカンジョン専門店"
     },
     "description": {
-      "ko": "전통시장(광장시장, 망원시장, 남대문시장 등)이나 번화가 거리에서 흔히 만날 수 있는 \"닭강정\" 간판입니다. 일반 양념치킨과 달리 물엿과 조청을 넣어 졸인 소스로 코팅하기 때문에 식어도 바삭함이 오래 유지되며, 땅콩 분태나 떡 사리가 함께 들어 있어 호텔 야식이나 길거리 간식으로 외국인 여행객들에게 폭발적인 인기를 끌고 있습니다.",
-      "en": "Found in traditional markets (like Mangwon, Gwangjang, and Myeongdong) and busy streets, \"닭강정\" (Dakgangjeong) is bite-sized boneless fried chicken tossed in a sticky, sweet-and-spicy syrup glaze topped with crushed peanuts and rice cakes. Unlike regular fried chicken, it stays crispy even after cooling down, making it the ultimate street snack or hotel late-night treat.",
-      "zh": "常见于传统市场（望远市场、广藏市场等）及商业街。“닭강정（辣炸鸡丁）”采用加入麦芽糖熬制的酱汁裹匀，即使放凉后依然酥脆可口，常配有花生碎和炸年糕，是极受外国游客欢迎的街头小吃与酒店夜宵。",
+      "ko": "전통시장이나 번화가에서 볼 수 있는 닭강정 가게입니다. 한입 크기의 튀긴 닭에 달콤한 양념을 입혀 판매하며, 포장 크기와 뼈 유무, 땅콩·떡 등 토핑은 메뉴마다 다릅니다.",
+      "en": "Dakgangjeong is bite-sized fried chicken coated in a sticky, sweet-and-spicy glaze, often sold in markets and on busy streets. Bones, toppings and portion sizes vary by item, so check the menu before ordering.",
+      "zh": "常见于传统市场和商业街的韩式甜酱炸鸡块店。炸鸡裹上甜辣酱汁，分量、是否带骨以及花生、年糕等配料因菜单而异，点餐前请先确认。",
       "ja": "伝統市場（望遠市場、広蔵市場など）や繁華街でよく見かける「닭강정（タッカンジョン）」の看板です。水あめを使った特製ソースでコーティングされているため冷めてもカリッとした食感が続き、食べ歩き用のカップから持ち帰り用の箱まで選べます。"
     },
     "visitTips": {
@@ -6812,14 +6921,15 @@
       "KoreanFriedChicken"
     ],
     "audioUrl": "audio/res_041.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_042",
     "nameKorean": "양꼬치 / 마라탕",
     "pronunciationRoman": "Yang-kkochi / Maratang",
     "category": "restaurant",
-    "imageUrl": "images/res_042.jpg",
+    "imageUrl": "images/learning/res_042.jpg",
     "summary": {
       "ko": "자동 회전 숯불 양꼬치 & 셀프 재료 마라탕 전문점",
       "en": "Lamb Skewers (Yang-kkochi) & Mala Soup Diner",
@@ -6862,18 +6972,19 @@
       "외식"
     ],
     "audioUrl": "audio/res_042.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_043",
     "nameKorean": "조개구이 / 굴구이",
     "pronunciationRoman": "Jogae-gui / Gul-gui",
     "category": "restaurant",
-    "imageUrl": "images/res_043.jpg",
+    "imageUrl": "images/learning/res_043.jpg",
     "summary": {
       "ko": "가리비·키조개를 불판에 치즈와 구워 먹는 해산물 포차",
       "en": "Grilled Clams & Scallops with Cheese BBQ",
-      "zh": "炭火芝士烤贝壳与生蚝海鲜大排档",
+      "zh": "烤贝类与烤生蚝餐厅",
       "ja": "貝焼き（チョゲグイ）＆牡蠣焼き海鮮居酒屋"
     },
     "description": {
@@ -6908,14 +7019,15 @@
       "포차"
     ],
     "audioUrl": "audio/res_043.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_044",
     "nameKorean": "낙지볶음 / 주꾸미볶음",
     "pronunciationRoman": "Nakji-bokkeum / Jukkumi-bokkeum",
     "category": "restaurant",
-    "imageUrl": "images/res_044.jpg",
+    "imageUrl": "images/learning/res_044.jpg",
     "summary": {
       "ko": "화끈한 불맛 매콤 해물 볶음 & 콩나물 비빔밥 식당",
       "en": "Fiery Stir-Fried Octopus & Webfoot Octopus Diner",
@@ -6958,14 +7070,15 @@
       "비빔밥"
     ],
     "audioUrl": "audio/res_044.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_045",
     "nameKorean": "콩나물국밥",
     "pronunciationRoman": "Kongnamul-gukbap",
     "category": "restaurant",
-    "imageUrl": "images/res_045.jpg",
+    "imageUrl": "images/learning/res_045.jpg",
     "summary": {
       "ko": "시원하고 칼칼한 전주식 콩나물 해장 국밥 & 수란",
       "en": "Jeonju-Style Bean Sprout Hangover Soup Diner",
@@ -7008,14 +7121,15 @@
       "가성비"
     ],
     "audioUrl": "audio/res_045.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_046",
     "nameKorean": "한식뷔페 / 기사식당",
     "pronunciationRoman": "Hansik-bwipe / Gisa-sikdang",
     "category": "restaurant",
-    "imageUrl": "images/res_046.jpg",
+    "imageUrl": "images/learning/res_046.jpg",
     "summary": {
       "ko": "한식 뷔페 또는 기사식당",
       "en": "Korean buffet or drivers’ diner",
@@ -7054,14 +7168,15 @@
       "가성비"
     ],
     "audioUrl": "audio/res_046.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_047",
     "nameKorean": "떡집 / 전통떡방 (시루떡)",
     "pronunciationRoman": "Tteokjip / Jeontong-tteokbang",
     "category": "restaurant",
-    "imageUrl": "images/res_047.jpg",
+    "imageUrl": "images/learning/res_047.jpg",
     "summary": {
       "ko": "갓 쪄낸 꿀떡·인절미·송편 한국 전통 쌀 디저트 가게",
       "en": "Traditional Korean Rice Cake (Tteok) Bakery",
@@ -7087,7 +7202,7 @@
       ],
       "zh": [
         "上午光顾能买到刚出笼、温热软糯的当日现做年糕",
-        "裹满香浓黄豆粉的“인절미（引绝味）”和爆浆芝麻糖馅的“꿀떡（蜜年糕）”最受外国游客欢迎",
+        "可以尝尝裹黄豆粉的年糕（인절미）和芝麻糖馅年糕（꿀떡）。",
         "请查看包装或向店家确认保存方法及食用期限。"
       ],
       "ja": [
@@ -7104,14 +7219,15 @@
       "전통간식"
     ],
     "audioUrl": "audio/res_047.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_048",
     "nameKorean": "호두과자 / 계란빵 (길거리 간식 매장)",
     "pronunciationRoman": "Hodugwaja / Gyeranppang",
     "category": "restaurant",
-    "imageUrl": "images/res_048.jpg",
+    "imageUrl": "images/learning/res_048.jpg",
     "summary": {
       "ko": "호두과자·계란빵 등 길거리 간식 가게",
       "en": "Walnut pastry or egg bread shop",
@@ -7153,14 +7269,15 @@
       "Gyeranppang"
     ],
     "audioUrl": "audio/res_048.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_049",
     "nameKorean": "전통찻집 / 한옥카페",
     "pronunciationRoman": "Jeontong-chatjip / Hanok-kape",
     "category": "restaurant",
-    "imageUrl": "images/res_049.jpg",
+    "imageUrl": "images/learning/res_049.jpg",
     "summary": {
       "ko": "쌍화차·대추차·수정과와 한과를 즐기는 고즈넉한 한옥 카페",
       "en": "Traditional Korean Tea House & Hanok Cafe",
@@ -7181,12 +7298,12 @@
       ],
       "en": [
         "If you prefer fruity & refreshing over herbal, order iced 'Omija-cha' (five-flavor berry tea) or 'Sikhye' (sweet rice punch)",
-        "Most traditional tea houses include complimentary bite-sized rice puffs (Hangwa) with every tea order",
+        "Some tea houses serve small traditional Korean sweets (hangwa), such as yugwa, with tea. Offerings vary by shop.",
         "Try the pan-grilled rice cake sticks ('Garaetteok-gui') dipped in warm rice syrup!"
       ],
       "zh": [
         "如果不习惯中药草本味，推荐点酸甜清爽的冰五味子茶（오미자차）或甜米露（식혜）",
-        "点茶时店家通常会免费附赠一小碟传统米花糖（한과）作为茶点",
+        "有些茶馆会随茶附上少量韩式传统点心（한과），具体以店内提供为准。",
         "强烈推荐加点一份蘸着麦芽糖浆吃的烤长条年糕（가래떡구이）"
       ],
       "ja": [
@@ -7203,14 +7320,15 @@
       "디저트"
     ],
     "audioUrl": "audio/res_049.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "res_050",
     "nameKorean": "무인카페 (24시 데이앤나잇)",
     "pronunciationRoman": "Muin-kape",
     "category": "restaurant",
-    "imageUrl": "images/res_050.jpg",
+    "imageUrl": "images/learning/res_050.jpg",
     "summary": {
       "ko": "직원이 상주하지 않는 셀프 카페",
       "en": "Self-service café without on-site staff",
@@ -7231,7 +7349,7 @@
       ],
       "en": [
         "Almost all unmanned cafes are card-only—insert your credit card into the machine after selecting your drink",
-        "For iced drinks, dispense an ice cup from the freezer unit first, then place it into the coffee brewing bay",
+        "For iced drinks, follow the machine’s instructions. If required, get ice from the ice dispenser before placing the cup under the coffee outlet.",
         "Sleeves, lids, and straws are at the self-bar; please sort your empty cup and remaining ice at the trash station"
       ],
       "zh": [
@@ -7253,14 +7371,15 @@
       "가성비"
     ],
     "audioUrl": "audio/res_050.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_021",
     "nameKorean": "산부인과 (여성의원)",
     "pronunciationRoman": "Sanbuingwa (Yeoseong-uiwon)",
     "category": "emergency",
-    "imageUrl": "images/eme_021.jpg",
+    "imageUrl": "images/learning/eme_021.jpg",
     "summary": {
       "ko": "산부인과·여성 건강 진료소",
       "en": "Obstetrics and gynecology clinic (OB/GYN)",
@@ -7299,14 +7418,15 @@
       "응급"
     ],
     "audioUrl": "audio/eme_021.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_022",
     "nameKorean": "관광경찰대 (TOURIST POLICE / 안내초소)",
     "pronunciationRoman": "Gwangwanggyeongchaldae",
     "category": "emergency",
-    "imageUrl": "images/eme_022.jpg",
+    "imageUrl": "images/learning/eme_022.jpg",
     "summary": {
       "ko": "외국인 여행자도 도움을 요청할 수 있는 관광경찰",
       "en": "Tourist police assistance",
@@ -7344,14 +7464,15 @@
       "EmergencyHelp"
     ],
     "audioUrl": "audio/eme_022.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_023",
     "nameKorean": "신경외과 / 통증의학과",
     "pronunciationRoman": "Singyeong-oegwa / Tongjeung-uihakgwa",
     "category": "emergency",
-    "imageUrl": "images/eme_023.jpg",
+    "imageUrl": "images/learning/eme_023.jpg",
     "summary": {
       "ko": "신경외과·통증의학과 진료소",
       "en": "Neurosurgery and pain medicine clinic",
@@ -7390,14 +7511,15 @@
       "두통"
     ],
     "audioUrl": "audio/eme_023.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_024",
     "nameKorean": "정신건강의학과 (심리상담)",
     "pronunciationRoman": "Jeongsin-geongang-uihakgwa",
     "category": "emergency",
-    "imageUrl": "images/eme_024.jpg",
+    "imageUrl": "images/learning/eme_024.jpg",
     "summary": {
       "ko": "정신건강의학과 진료소",
       "en": "Psychiatry and mental health clinic",
@@ -7436,14 +7558,15 @@
       "병원"
     ],
     "audioUrl": "audio/eme_024.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_025",
     "nameKorean": "재활의학과 / 도수치료",
     "pronunciationRoman": "Jaehwal-uihakgwa / Dosu-chiryo",
     "category": "emergency",
-    "imageUrl": "images/eme_025.jpg",
+    "imageUrl": "images/learning/eme_025.jpg",
     "summary": {
       "ko": "재활의학과·물리치료 진료소",
       "en": "Rehabilitation and physical therapy clinic",
@@ -7482,14 +7605,15 @@
       "체형교정"
     ],
     "audioUrl": "audio/eme_025.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_026",
     "nameKorean": "보건소 (구립·시립 보건소)",
     "pronunciationRoman": "Bogeonso",
     "category": "emergency",
-    "imageUrl": "images/eme_026.jpg",
+    "imageUrl": "images/learning/eme_026.jpg",
     "summary": {
       "ko": "예방접종·건강검진 및 기초 진료를 제공하는 공공 의료기관",
       "en": "Public Health Center (Bogeonso)",
@@ -7524,14 +7648,15 @@
       "건강검진"
     ],
     "audioUrl": "audio/eme_026.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_027",
     "nameKorean": "비상구 / 피난계단 (EXIT)",
     "pronunciationRoman": "Bisanggu / Pinan-gyedan",
     "category": "emergency",
-    "imageUrl": "images/eme_027.jpg",
+    "imageUrl": "images/learning/eme_027.jpg",
     "summary": {
       "ko": "건물 화재·정전 시 탈출하는 초록색 안전 유도등 표지",
       "en": "Emergency Exit & Fire Escape Stairs Sign",
@@ -7574,14 +7699,15 @@
       "응급"
     ],
     "audioUrl": "audio/eme_027.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_028",
     "nameKorean": "자동심장충격기 (AED)",
     "pronunciationRoman": "Jadong-simjang-chunggyeokgi",
     "category": "emergency",
-    "imageUrl": "images/eme_028.jpg",
+    "imageUrl": "images/learning/eme_028.jpg",
     "summary": {
       "ko": "지하철역·공공장소 심정지 환자 응급 소생 장비함",
       "en": "Automated External Defibrillator (AED) Cabinet",
@@ -7620,14 +7746,15 @@
       "119"
     ],
     "audioUrl": "audio/eme_028.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_029",
     "nameKorean": "유실물센터 (분실물보관소)",
     "pronunciationRoman": "Yusilmul-senteo",
     "category": "emergency",
-    "imageUrl": "images/eme_029.jpg",
+    "imageUrl": "images/learning/eme_029.jpg",
     "summary": {
       "ko": "지하철·기차·공공장소 분실물 접수 및 보관 센터",
       "en": "Lost & Found Center (Subway / Train / Mall)",
@@ -7659,7 +7786,7 @@
       "ja": [
         "地下鉄の車内に忘れ物をした場合は、降りた時刻と車両番号を控えてすぐに駅務室（역무실）へ伝えてください",
         "韓国警察庁の遺失物ポータルサイト「LOST112」で全国に届けられた忘れ物を検索できます",
-        "受け取りの際は本人確認のためパスポートの提示が必要です"
+        "受け取りの際は、パスポートなどの身分証を持参し、本人確認を受けましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -7670,14 +7797,15 @@
       "안내"
     ],
     "audioUrl": "audio/eme_029.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "eme_030",
     "nameKorean": "여성안심귀갓길 / 방범초소",
     "pronunciationRoman": "Yeoseong-ansim-gwigatgil",
     "category": "emergency",
-    "imageUrl": "images/eme_030.jpg",
+    "imageUrl": "images/learning/eme_030.jpg",
     "summary": {
       "ko": "야간 안전 보행을 위한 CCTV·비상벨 집중 설치 구역",
       "en": "Safe Night Walk Zone & Emergency SOS Bell Sign",
@@ -7716,14 +7844,15 @@
       "치안"
     ],
     "audioUrl": "audio/eme_030.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_024",
     "nameKorean": "은행 / 365자동화코너 (ATM)",
     "pronunciationRoman": "Eunhaeng / Sam-yuk-o Jadonghwa-koneo",
     "category": "shopping",
-    "imageUrl": "images/shp_024.jpg",
+    "imageUrl": "images/learning/shp_024.jpg",
     "summary": {
       "ko": "은행·자동화기기(ATM) 코너",
       "en": "Bank and ATM area",
@@ -7762,14 +7891,15 @@
       "현금인출"
     ],
     "audioUrl": "audio/shp_024.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_025",
     "nameKorean": "공인중개사사무소 (부동산)",
     "pronunciationRoman": "Gongin-junggaesa-samuso (Budongsan)",
     "category": "shopping",
-    "imageUrl": "images/shp_025.jpg",
+    "imageUrl": "images/learning/shp_025.jpg",
     "summary": {
       "ko": "원룸·오피스텔 월세·전세 방을 구하는 부동산 중개 사무소",
       "en": "Licensed Real Estate Agency (Budongsan)",
@@ -7786,22 +7916,22 @@
       "ko": [
         "한국 거리에 가장 많은 간판 중 하나로, 식당이나 상점이 아니라 집을 구하는 부동산 사무실입니다",
         "'월세 500/50'이라고 적혀 있으면 보증금 500만 원에 매달 월세 50만 원이라는 뜻입니다",
-        "단기 여행객 숙소가 아니라 최소 3개월~1년 이상 거주할 집을 계약하는 곳입니다"
+        "거주용 임대차를 중개하는 곳입니다. 계약기간·보증금·월세 등 조건은 매물별로 확인하세요."
       ],
       "en": [
         "One of the most common signs on Korean streets—it is a real estate office, not a retail shop",
         "Numbers like '500/50' on window listings mean a 5,000,000 KRW security deposit and 500,000 KRW monthly rent",
-        "Used for long-term leases (usually 6 months to 2 years) rather than nightly tourist stays"
+        "Primarily handles residential rentals. Confirm the lease term, deposit, rent and other conditions for each property."
       ],
       "zh": [
         "这是韩国街头最常见的招牌之一，属于房产中介办公室而非零售商店",
         "橱窗贴纸上写的“500/50”代表保证金（押金）500万韩元、月租50万韩元",
-        "主要办理半年至两年以上的长租合同，不提供日租旅游住宿"
+        "主要办理居住用途的租赁，请逐一确认房源的租期、押金、月租及其他条件。"
       ],
       "ja": [
         "韓国の街中で非常に多く見かける看板ですが、お店ではなく不動産仲介オフィスです",
         "窓の貼り紙にある「500/50」などの数字は「保証金500万ウォン／家賃月50万ウォン」を意味します",
-        "短期旅行者向けのホテルではなく、留学やワーホリなどの長期賃貸契約を扱う場所です"
+        "居住用の賃貸物件を仲介する事務所です。契約期間、保証金、家賃などの条件は物件ごとに確認しましょう。"
       ]
     },
     "difficulty": "intermediate",
@@ -7812,14 +7942,15 @@
       "생활"
     ],
     "audioUrl": "audio/shp_025.mp3",
-    "learningTier": "optional"
+    "learningTier": "optional",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_026",
     "nameKorean": "수선집 / 옷수선 (명품수선)",
     "pronunciationRoman": "Suseonjip / Ot-suseon",
     "category": "shopping",
-    "imageUrl": "images/shp_026.jpg",
+    "imageUrl": "images/learning/shp_026.jpg",
     "summary": {
       "ko": "바지 기장 줄이기, 지퍼 교체 및 가방·의류 수선 전문점",
       "en": "Clothing Alterations & Tailoring Repair Shop",
@@ -7862,14 +7993,15 @@
       "생활편의"
     ],
     "audioUrl": "audio/shp_026.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_027",
     "nameKorean": "금은방 / 한국금거래소",
     "pronunciationRoman": "Geumeunbang / Hanguk-geum-georaeso",
     "category": "shopping",
-    "imageUrl": "images/shp_027.jpg",
+    "imageUrl": "images/learning/shp_027.jpg",
     "summary": {
       "ko": "순금·14K·18K 주얼리 매매 및 시계 배터리 교체 귀금속점",
       "en": "Gold & Jewelry Shop / Gold Exchange",
@@ -7912,14 +8044,15 @@
       "시계수리"
     ],
     "audioUrl": "audio/shp_027.mp3",
-    "learningTier": "optional"
+    "learningTier": "optional",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_028",
     "nameKorean": "팝업스토어 (성수·홍대 브랜드 팝업)",
     "pronunciationRoman": "Pabeopseutoeo",
     "category": "shopping",
-    "imageUrl": "images/shp_028.jpg",
+    "imageUrl": "images/learning/shp_028.jpg",
     "summary": {
       "ko": "K-뷰티, 패션, K-POP 아이돌, 인기 캐릭터 브랜드가 일정 기간 동안만 특별 운영하는 체험형 임시 매장입니다.",
       "en": "Limited-time experiential Pop-up Store (\"팝업스토어\") run by K-beauty, fashion, K-pop, or character brands.",
@@ -7960,14 +8093,15 @@
       "Seongsu"
     ],
     "audioUrl": "audio/shp_028.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_029",
     "nameKorean": "건어물 / 김·멸치 전문점",
     "pronunciationRoman": "Geoneomul / Gim-myeolchi",
     "category": "shopping",
-    "imageUrl": "images/shp_029.jpg",
+    "imageUrl": "images/learning/shp_029.jpg",
     "summary": {
       "ko": "바삭한 구운 김·오징어채·쥐포 등 마른안주 & 특산품 가게",
       "en": "Dried Seafood, Roasted Seaweed (Gim) & Snack Shop",
@@ -8010,14 +8144,15 @@
       "기념품"
     ],
     "audioUrl": "audio/shp_029.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_030",
     "nameKorean": "빈티지샵 / 구제샵 (구제옷가게)",
     "pronunciationRoman": "Bintijisyap / Gujesyap",
     "category": "shopping",
-    "imageUrl": "images/shp_030.jpg",
+    "imageUrl": "images/learning/shp_030.jpg",
     "summary": {
       "ko": "독특한 중고 브랜드 의류, 레트로 패션 아이템, 리워크 의류 등을 판매하는 빈티지·구제 의류 매장입니다.",
       "en": "Vintage & secondhand clothing shop selling curated retro fashion, pre-loved brand apparel, and reworked streetwear.",
@@ -8027,7 +8162,7 @@
     "description": {
       "ko": "홍대, 성수동, 연남동, 동묘 구제시장 골목 등에서 흔히 볼 수 있는 패션 매장입니다. 한국에서는 중고·빈티지 의류를 \"구제(구제옷)\"라고 부르며, \"빈티지샵\" 또는 \"구제샵\" 간판이 걸려 있습니다. 세상에 하나뿐인 레트로 의류나 해외 유명 스트릿·명품 브랜드의 빈티지 제품을 합리적인 가격에 보물찾기하듯 쇼핑할 수 있어 외국인 여행객들에게 인기가 높습니다.",
       "en": "Found throughout trendy streets in Hongdae, Seongsu, Yeonnam, and the famous Dongmyo Flea Market, these shops carry signs reading \"빈티지샵\" (Vintage Shop) or \"구제샵\" (Secondhand Shop—in Korea, \"Guje\" refers to pre-owned/vintage clothes). They are a favorite among travelers hunting for one-of-a-kind streetwear and retro fashion.",
-      "zh": "常见于弘大、圣水洞、延南洞及东庙市场街区。在韩国，二手复古服装被称为“구제（救济衣/二手衣）”，招牌通常写有“빈티지샵”或“구제샵”。游客可以在此以实惠价格淘到独一无二的复古服饰与潮流品牌单品。",
+      "zh": "在韩国，二手或复古服装店常见“구제샵”或“빈티지샵”招牌。游客可以在这里挑选复古服饰和二手品牌单品。",
       "ja": "弘大、聖水洞、延南洞、東廟（トンミョ）市場などでよく見かける人気ショップです。韓国では古着のことを「구제（クジェ）」と呼び、「빈티지샵（ヴィンテージショップ）」や「구제샵（古着屋）」という看板が掲げられています。一点物のレトロ服やブランド古着を宝探し感覚で楽しめます。"
     },
     "visitTips": {
@@ -8055,14 +8190,15 @@
       "ThriftStore"
     ],
     "audioUrl": "audio/shp_030.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_031",
     "nameKorean": "아울렛 (현대/신세계/롯데 아울렛)",
     "pronunciationRoman": "Aullet",
     "category": "shopping",
-    "imageUrl": "images/shp_031.jpg",
+    "imageUrl": "images/learning/shp_031.jpg",
     "summary": {
       "ko": "패션·스포츠 브랜드 의류를 상시 30~70% 할인하는 쇼핑몰",
       "en": "Factory & Urban Fashion Outlet Mall",
@@ -8105,14 +8241,15 @@
       "면세"
     ],
     "audioUrl": "audio/shp_031.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_032",
     "nameKorean": "지하상가 / 지하쇼핑센터 (고투몰 등)",
     "pronunciationRoman": "Jiha-sangga / Jiha-syoping-senteo",
     "category": "shopping",
-    "imageUrl": "images/shp_032.jpg",
+    "imageUrl": "images/learning/shp_032.jpg",
     "summary": {
       "ko": "지하철역과 연결된 가성비 K-패션 보세 의류·액세서리 거리",
       "en": "Underground Shopping Mall (Subway Fashion Arcade)",
@@ -8151,14 +8288,15 @@
       "가성비쇼핑"
     ],
     "audioUrl": "audio/shp_032.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_033",
     "nameKorean": "사후면세점 / 택스리펀드 (즉시환급 매장)",
     "pronunciationRoman": "Sahumyeonsejeom / Taekseuripeondeu",
     "category": "shopping",
-    "imageUrl": "images/shp_033.jpg",
+    "imageUrl": "images/learning/shp_033.jpg",
     "summary": {
       "ko": "택스리펀드 참여 매장 표지",
       "en": "Tax refund participating store sign",
@@ -8200,14 +8338,15 @@
       "TaxRefund"
     ],
     "audioUrl": "audio/shp_033.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_034",
     "nameKorean": "무인환전 / 와우패스 키오스크 (WOWPASS)",
     "pronunciationRoman": "Muinhwanjeon / Waupaeseu Kioseukeu",
     "category": "shopping",
-    "imageUrl": "images/shp_034.jpg",
+    "imageUrl": "images/learning/shp_034.jpg",
     "summary": {
       "ko": "무인 환전·선불카드 키오스크",
       "en": "Currency exchange and prepaid card kiosk",
@@ -8249,25 +8388,26 @@
       "CurrencyExchange"
     ],
     "audioUrl": "audio/shp_034.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "shp_035",
     "nameKorean": "흡연부스 / 금연구역 표지판",
     "pronunciationRoman": "Heubyeonbuseu / Geumyeonguyeok",
     "category": "shopping",
-    "imageUrl": "images/shp_035.jpg",
+    "imageUrl": "images/learning/shp_035.jpg",
     "summary": {
-      "ko": "금연구역·지정 흡연구역 안내",
-      "en": "No-smoking and designated smoking area signs",
-      "zh": "禁烟区与指定吸烟区标志",
-      "ja": "禁煙区域・指定喫煙所の案内"
+      "ko": "흡연 가능한 부스와 담배를 피울 수 없는 금연구역의 비교",
+      "en": "Compare a smoking booth with a no-smoking area",
+      "zh": "对比可吸烟的吸烟亭与禁止吸烟的禁烟区",
+      "ja": "喫煙できるブースと、喫煙できない禁煙区域の比較"
     },
     "description": {
-      "ko": "금연구역은 담배를 피울 수 없는 곳, 흡연구역은 지정된 흡연 공간을 뜻합니다. 범위와 과태료 등은 현장의 표지와 해당 지역 안내를 확인하세요.",
-      "en": "Geumyeon-guyeok means no-smoking area; heubyeon-guyeok means a designated smoking area. Check local signs for boundaries and penalties.",
-      "zh": "“금연구역”指禁烟区，“흡연구역”指指定吸烟区。具体范围和处罚请查看现场及当地公告。",
-      "ja": "「금연구역」は禁煙区域、「흡연구역」は指定喫煙所です。範囲や過料などは現地の標識と地域の案内を確認しましょう。"
+      "ko": "이미지 왼쪽의 흡연부스는 지정된 흡연 공간이고, 오른쪽의 금연구역은 담배를 피울 수 없는 곳입니다. 두 표지는 서로 다른 장소의 반대 의미를 비교한 것으로, 같은 장소의 이용 허용을 뜻하지 않습니다. 현장에서는 지정 범위와 이용 안내를 확인하세요.",
+      "en": "The smoking booth on the left is a designated place to smoke. The no-smoking sign on the right means smoking is prohibited. The image compares opposite signs at two separate locations; it does not show permission to smoke in the same area. Check the boundaries and instructions at the actual location.",
+      "zh": "图左的吸烟亭是指定吸烟空间，图右的禁烟区禁止吸烟。图片对比的是两个不同地点、含义相反的标志，并非表示同一地点允许吸烟。请在现场确认指定范围和使用说明。",
+      "ja": "画像左の喫煙ブースは指定された喫煙場所で、右の禁煙区域は喫煙できない場所です。別々の場所にある反対の意味の標識を比較しており、同じ場所で喫煙できることを示すものではありません。現地で指定範囲と利用案内を確認してください。"
     },
     "visitTips": {
       "ko": [
@@ -8294,14 +8434,15 @@
       "NoSmoking"
     ],
     "audioUrl": "audio/shp_035.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_024",
     "nameKorean": "스터디카페 (24시 무인 스터디카페)",
     "pronunciationRoman": "Seuteodi-kape",
     "category": "leisure",
-    "imageUrl": "images/lei_024.jpg",
+    "imageUrl": "images/learning/lei_024.jpg",
     "summary": {
       "ko": "키오스크로 시간권을 결제해 집중 공부·노트북 작업하는 공간",
       "en": "24/7 Quiet Study & Co-working Cafe",
@@ -8344,14 +8485,15 @@
       "공부"
     ],
     "audioUrl": "audio/lei_024.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_025",
     "nameKorean": "고궁 / 문화재 매표소 (경복궁·창덕궁)",
     "pronunciationRoman": "Gogung Maepyoso / Munhwajae Maepyoso",
     "category": "leisure",
-    "imageUrl": "images/lei_025.jpg",
+    "imageUrl": "images/learning/lei_025.jpg",
     "summary": {
       "ko": "궁궐·문화유산 등의 입장권 매표소",
       "en": "Ticket office at a palace or heritage site",
@@ -8393,14 +8535,15 @@
       "Gyeongbokgung"
     ],
     "audioUrl": "audio/lei_025.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_026",
     "nameKorean": "바버샵 / 이용원 (이발소)",
     "pronunciationRoman": "Babeosyap / Iyongwon (Ibalso)",
     "category": "leisure",
-    "imageUrl": "images/lei_026.jpg",
+    "imageUrl": "images/learning/lei_026.jpg",
     "summary": {
       "ko": "삼색 회전등이 돌아가는 남성 전문 포마드 헤어 & 면도 살롱",
       "en": "Men's Barber Shop & Traditional Barber (Iyongwon)",
@@ -8439,14 +8582,15 @@
       "남성헤어"
     ],
     "audioUrl": "audio/lei_026.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_027",
     "nameKorean": "마사지 / 체형관리 (에스테틱)",
     "pronunciationRoman": "Masaji / Chehyeong-gwalli (Eseutetik)",
     "category": "leisure",
-    "imageUrl": "images/lei_027.jpg",
+    "imageUrl": "images/learning/lei_027.jpg",
     "summary": {
       "ko": "여행 피로를 풀어주는 족욕·발 마사지 & K-뷰티 경락 에스테틱",
       "en": "Foot & Body Massage Spa / K-Beauty Aesthetic Salon",
@@ -8485,14 +8629,15 @@
       "힐링"
     ],
     "audioUrl": "audio/lei_027.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_028",
     "nameKorean": "타로 / 사주카페 (철학관)",
     "pronunciationRoman": "Taro / Saju-kape (Cheolhakgwan)",
     "category": "leisure",
-    "imageUrl": "images/lei_028.jpg",
+    "imageUrl": "images/learning/lei_028.jpg",
     "summary": {
       "ko": "생년월일시(사주팔자)로 동양 운세를 보거나 타로점을 보는 카페",
       "en": "Korean Fortune-Telling (Saju) & Tarot Cafe",
@@ -8535,14 +8680,15 @@
       "홍대놀거리"
     ],
     "audioUrl": "audio/lei_028.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_029",
     "nameKorean": "고양이카페 / 애견카페",
     "pronunciationRoman": "Goyangi-kape / Aegyeon-kape",
     "category": "leisure",
-    "imageUrl": "images/lei_029.jpg",
+    "imageUrl": "images/learning/lei_029.jpg",
     "summary": {
       "ko": "음료를 마시며 귀여운 고양이·강아지와 교감하는 힐링 카페",
       "en": "Cat Cafe & Dog Petting Lounge Cafe",
@@ -8585,14 +8731,15 @@
       "이색카페"
     ],
     "audioUrl": "audio/lei_029.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_030",
     "nameKorean": "공방 / 원데이클래스 (향수·반지·도자기)",
     "pronunciationRoman": "Gongbang / Wondei-keullaeseu",
     "category": "leisure",
-    "imageUrl": "images/lei_030.jpg",
+    "imageUrl": "images/learning/lei_030.jpg",
     "summary": {
       "ko": "나만의 향수·은반지·도자기를 직접 만드는 체험형 공방",
       "en": "Craft Studio & One-Day DIY Workshop (Perfume / Ring)",
@@ -8631,14 +8778,15 @@
       "반지카페"
     ],
     "audioUrl": "audio/lei_030.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_031",
     "nameKorean": "클라이밍 / 실내암장 (볼더링)",
     "pronunciationRoman": "Keullaiming / Sillae-amjang",
     "category": "leisure",
-    "imageUrl": "images/lei_031.jpg",
+    "imageUrl": "images/learning/lei_031.jpg",
     "summary": {
       "ko": "알록달록한 홀드를 잡고 벽을 오르는 도심 실내 볼더링 센터",
       "en": "Indoor Bouldering & Rock Climbing Gym",
@@ -8677,14 +8825,15 @@
       "실내스포츠"
     ],
     "audioUrl": "audio/lei_031.mp3",
-    "learningTier": "optional"
+    "learningTier": "optional",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_032",
     "nameKorean": "실내양궁장 / 스크린야구장",
     "pronunciationRoman": "Sillae-yanggungjang / Seukeurin-yagujang",
     "category": "leisure",
-    "imageUrl": "images/lei_032.jpg",
+    "imageUrl": "images/learning/lei_032.jpg",
     "summary": {
       "ko": "양궁 강국 한국의 실내 양궁 체험 & 실제 타격 스크린야구장",
       "en": "Indoor Archery Range & Screen Baseball Batting Cage",
@@ -8695,7 +8844,7 @@
       "ko": "올림픽 양궁 최강국인 한국에서 실제 리커브 활을 쏴볼 수 있는 실내양궁장과, 거대한 스크린에서 날아오는 실제 야구공을 배트로 타격하는 스크린야구장입니다.",
       "en": "Experience Korea's national pride at an indoor archery cafe with real recurve bows and coaching, or hit real pitched baseballs into a giant 3D stadium simulator screen!",
       "zh": "可以在射箭奥运强国亲手体验真实反曲弓射击的室内射箭馆，以及挥棒击打发球机投出的真实棒球、联动巨幕3D球场的屏幕棒球馆。",
-      "ja": "オリンピックアーチェリー最強国・韓国で本物の弓を撃てる室内アーチェリー場と、巨大スクリーンから飛び出すボールを実際にバットで打つスクリーン野球場です。"
+      "ja": "実際に弓を射る体験ができる屋内アーチェリー場と、発球機から投げ出されるボールをバットで打つスクリーン野球場です。"
     },
     "visitTips": {
       "ko": [
@@ -8723,14 +8872,15 @@
       "놀거리"
     ],
     "audioUrl": "audio/lei_032.mp3",
-    "learningTier": "optional"
+    "learningTier": "optional",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_033",
     "nameKorean": "롤러스케이트장 (롤러장)",
     "pronunciationRoman": "Rolleo-seukeiteujang",
     "category": "leisure",
-    "imageUrl": "images/lei_033.jpg",
+    "imageUrl": "images/learning/lei_033.jpg",
     "summary": {
       "ko": "네온 조명과 신나는 K-POP 음악 속 실내 롤러스케이트 트랙",
       "en": "Retro Neon Indoor Roller Skating Rink",
@@ -8752,7 +8902,7 @@
       "en": [
         "Check whether admission includes skate and protective gear rental.",
         "Bring crew-length socks to prevent blisters (socks are also sold at the counter for ~2,000 KRW)",
-        "Snack bars inside serve cup ramen and Dippin' Dots ('Guseul Ice Cream') between skating sessions"
+        "Snack bars may offer cup ramen and tiny ice-cream beads ('guseul ice cream') between skating sessions."
       ],
       "zh": [
         "请确认门票是否包含旱冰鞋及护具租赁。",
@@ -8773,14 +8923,15 @@
       "실내액티비티"
     ],
     "audioUrl": "audio/lei_033.mp3",
-    "learningTier": "optional"
+    "learningTier": "optional",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_034",
     "nameKorean": "한복대여점 (전통한복 체험)",
     "pronunciationRoman": "Hanbok-daeyeojeom",
     "category": "leisure",
-    "imageUrl": "images/lei_034.jpg",
+    "imageUrl": "images/learning/lei_034.jpg",
     "summary": {
       "ko": "한복과 장신구를 빌리는 대여점",
       "en": "Traditional Korean Hanbok Rental & Hair Styling Shop",
@@ -8823,14 +8974,15 @@
       "인생샷"
     ],
     "audioUrl": "audio/lei_034.mp3",
-    "learningTier": "core"
+    "learningTier": "core",
+    "imageKind": "synthetic-sign"
   },
   {
     "id": "lei_035",
     "nameKorean": "모텔 / 부티크호텔 (숙박)",
     "pronunciationRoman": "Motel / Butikeu-hotel (Sukbak)",
     "category": "leisure",
-    "imageUrl": "images/lei_035.jpg",
+    "imageUrl": "images/learning/lei_035.jpg",
     "summary": {
       "ko": "'숙박·대실' 표기가 있는 가성비 도심 숙소 & 부티크 호텔",
       "en": "Urban Boutique Hotel & Motel ('Sukbak' / Lodging)",
@@ -8873,7 +9025,8 @@
       "여행숙소"
     ],
     "audioUrl": "audio/lei_035.mp3",
-    "learningTier": "supplemental"
+    "learningTier": "supplemental",
+    "imageKind": "synthetic-sign"
   }
 ];
 
@@ -8890,7 +9043,7 @@
         chipReviewPrefix: "복습 목록 Review List",
         actionUndo: "되돌리기", actionReview: "복습", actionListen: "발음 듣기", actionKnow: "알아요", filterLabel: "학습 주제 선택",
         flipHint: "👆 탭하여 정보 확인",
-        backHint: "👈 왼쪽: 모름 | 오른쪽: 알아요 👉",
+        backHint: "← 몰라요 · 알아요 →",
         backTag: "3D 뒤집기",
         defLabel: "📌 이곳은 어떤 곳인가요?",
         tipsLabel: "💡 외국인 방문 꿀팁",
@@ -8950,7 +9103,7 @@
         chipReviewPrefix: "Review List",
         actionUndo: "Undo", actionReview: "Review", actionListen: "Listen", actionKnow: "I know", filterLabel: "Choose a study topic",
         flipHint: "👆 Tap to reveal details",
-        backHint: "👈 Left: Nope | Right: Got It 👉",
+        backHint: "← I don't know · I know it →",
         backTag: "3D FLIP",
         defLabel: "📌 What is this place?",
         tipsLabel: "💡 Tourist Survival Tips",
@@ -9010,7 +9163,7 @@
         chipReviewPrefix: "复习列表 Review List",
         actionUndo: "撤销", actionReview: "复习", actionListen: "听发音", actionKnow: "我会了", filterLabel: "选择学习主题",
         flipHint: "👆 点击查看详细信息",
-        backHint: "👈 左划: 没记住 | 右划: 已掌握 👉",
+        backHint: "← 不认识 · 我认识 →",
         backTag: "3D 翻转",
         defLabel: "📌 这是什么地方？",
         tipsLabel: "💡 访韩实用消费贴士",
@@ -9070,7 +9223,7 @@
         chipReviewPrefix: "復習リスト Review List",
         actionUndo: "戻す", actionReview: "復習", actionListen: "発音", actionKnow: "わかった", filterLabel: "学習テーマを選択",
         flipHint: "👆 タップして詳細確認",
-        backHint: "👈 左: まだ | 右: 覚えた 👉",
+        backHint: "← わからない · わかる →",
         backTag: "3D 回転",
         defLabel: "📌 ここはどんな場所？",
         tipsLabel: "💡 旅行者向けお役立ち情報",
@@ -9764,10 +9917,11 @@
         learningOrderNote.hidden = !activeMission;
         learningOrderNote.textContent = activeMission ? `${activeMission.icon} ${t[activeMission.titleKey]}` : '';
       }
-      const actionLabels = [["undo", t.actionUndo], ["review", t.actionReview], ["listen", t.actionListen], ["know", t.actionKnow]];
+      document.getElementById('swipe-guide').textContent = t.backHint;
+      const actionLabels = [["undo", t.actionUndo]];
       actionLabels.forEach(([key, value]) => {
         const label = document.getElementById(`action-label-${key}`);
-        const button = document.getElementById(key === "review" ? "btn-nope" : key === "listen" ? "btn-tts" : key === "know" ? "btn-like" : "btn-undo");
+        const button = document.getElementById('btn-undo');
         if (label) label.textContent = value;
         if (button) button.setAttribute("aria-label", value);
       });
@@ -9920,13 +10074,15 @@
 
       if (activeDeck.length === 0) {
         deckContainer.style.display = 'none';
-        controls.style.display = 'none';
+        controls.style.display = undoHistory.length ? 'flex' : 'none';
+        document.getElementById('swipe-guide').hidden = true;
         emptyView.style.display = 'flex';
         return;
       }
 
       deckContainer.style.display = 'flex';
       controls.style.display = 'flex';
+      document.getElementById('swipe-guide').hidden = false;
       emptyView.style.display = 'none';
 
       // 상위 3장 렌더링 (메모리 최적화)
@@ -9959,8 +10115,8 @@
 
       card.innerHTML = `
         <!-- 스탬프 오버레이 -->
-        <div class="stamp-overlay stamp-like">GOT IT! ⭕</div>
-        <div class="stamp-overlay stamp-nope">REVIEW ❌</div>
+        <div class="stamp-overlay stamp-like">${I18N_UI[currentLang].actionKnow}</div>
+        <div class="stamp-overlay stamp-nope">${({ko:'몰라요',en:"I don't know",zh:'不认识',ja:'わからない'})[currentLang]}</div>
 
         <!-- 카드 앞면 (Front) -->
         <div class="card-face card-front">
@@ -9972,6 +10128,7 @@
           </div>
           <div class="card-front-info">
             <div class="card-front-text">
+              ${signImageNotice(sign)}
               <div class="name-kr">${sign.nameKorean}</div>
               <div class="name-roman">${sign.pronunciationRoman}</div>
             </div>
@@ -10011,6 +10168,13 @@
 
     // 카드 드래그 & 스와이프 제스처 핸들링 (메모리 누수 방지 처리)
     function bindCardGestures(card) {
+      card.tabIndex = 0;
+      card.setAttribute('aria-label', `${SIGNS_DATA.find(sign => sign.id === card.dataset.id)?.nameKorean}. ${I18N_UI[currentLang].backHint}`);
+      card.addEventListener('keydown', event => {
+        if (event.target !== card || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        swipeCard(card, event.key === 'ArrowLeft' ? 'left' : 'right');
+      });
       let isDragging = false;
       let startX = 0;
       let currentX = 0;
@@ -10143,24 +10307,6 @@
 
     // 8. 하단 액션 버튼 조작
     function setupActionButtons() {
-      document.getElementById('btn-like').addEventListener('click', () => {
-        const topCard = document.getElementById('deck-container').lastElementChild;
-        if (topCard && topCard.dataset.swiping !== 'true') swipeCard(topCard, 'right');
-      });
-      document.getElementById('btn-nope').addEventListener('click', () => {
-        const topCard = document.getElementById('deck-container').lastElementChild;
-        if (topCard && topCard.dataset.swiping !== 'true') {
-          // 복습 버튼은 부저로 복습 표시를 알리고, 카드를 복습 목록에 보관한 뒤 넘긴다.
-          swipeCard(topCard, 'left');
-        }
-      });
-      document.getElementById('btn-tts').addEventListener('click', () => {
-        const topCard = document.getElementById('deck-container').lastElementChild;
-        if (topCard) {
-          const sign = SIGNS_DATA.find(s => s.id === topCard.dataset.id);
-          if (sign) speakKorean(sign.nameKorean, sign.id);
-        }
-      });
       document.getElementById('btn-undo').addEventListener('click', () => {
         if (undoHistory.length === 0) return;
         const lastAction = undoHistory.pop();
@@ -10289,6 +10435,7 @@
           <img src="${sign.imageUrl}" style="position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain;">
           <div class="quiz-zoom-badge">🔍 확대</div>
         </div>
+        ${signImageNotice(sign)}
         <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 14px;">
           <div style="flex:1;">
             <div style="font-size: 20px; font-weight: 800;">${sign.nameKorean}</div>

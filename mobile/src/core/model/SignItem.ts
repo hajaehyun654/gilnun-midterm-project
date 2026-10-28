@@ -11,6 +11,7 @@ export interface SignItem {
   readonly pronunciationRoman: string;
   readonly category: Category;
   readonly imageUrl: string;
+  readonly imageKind?: 'synthetic-sign';
   readonly audioUrl: string;
   readonly summary: Localized<string>;
   readonly description: Localized<string>;

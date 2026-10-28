@@ -1,0 +1,22 @@
+[
+  {
+    "case": "catalog",
+    "observation": "스크롤 직후 첫 탭에서 상세 진입 미확인. 스크롤 정지 650ms 대기 후 같은 흐름 통과. 앱 결함으로 확정하지 않음.",
+    "evidence": "catalog-settled.json"
+  },
+  {
+    "case": "speed-replay",
+    "observation": "UiObject.waitUntilGone의 탐색/폴링이 짧은 1.5초 구간을 놓침. 직접 시간별 화면 및 1.4초 노출 캡처로 재확인, 전체 퀴즈 완료.",
+    "evidence": "스피드퀴즈_다시보기.png"
+  },
+  {
+    "case": "font200",
+    "observation": "첫 보기의 UI 노드가 화면 아래에 있는 동안 기다리던 실행기 조건. 스크롤로 마지막 보기까지 이동한 뒤 네 언어 모두 활성 상태 확인.",
+    "evidence": "font200-fixed-ko.json"
+  },
+  {
+    "case": "review-fixture",
+    "observation": "원본 데이터 앞 6개 중 6번째는 eme_001인데 실행기 기대값에 res_006을 하드코딩함. 원본 순서로 기대 큐를 만들고 이미 저장된 결과와 재대조하여 일치 확인.",
+    "evidence": "review-queue-order.json"
+  }
+]

@@ -1,0 +1,305 @@
+[
+  {
+    "id": "res_034",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-res_034-00.png",
+      "all-en-res_034-01.png",
+      "all-en-res_034-02.png"
+    ],
+    "checkedFieldCount": 6,
+    "at": 1792789893694
+  },
+  {
+    "id": "res_041",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-res_041-00.png",
+      "all-en-res_041-01.png",
+      "all-en-res_041-02.png"
+    ],
+    "checkedFieldCount": 6,
+    "at": 1792789918042
+  },
+  {
+    "id": "res_049",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-res_049-00.png",
+      "all-en-res_049-01.png",
+      "all-en-res_049-02.png"
+    ],
+    "checkedFieldCount": 7,
+    "at": 1792789944685
+  },
+  {
+    "id": "res_019",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-res_019-00.png",
+      "all-en-res_019-01.png",
+      "all-en-res_019-02.png"
+    ],
+    "checkedFieldCount": 7,
+    "at": 1792789968231
+  },
+  {
+    "id": "res_028",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-res_028-00.png",
+      "all-en-res_028-01.png",
+      "all-en-res_028-02.png"
+    ],
+    "checkedFieldCount": 6,
+    "at": 1792789993536
+  },
+  {
+    "id": "res_030",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-res_030-00.png",
+      "all-en-res_030-01.png",
+      "all-en-res_030-02.png"
+    ],
+    "checkedFieldCount": 6,
+    "at": 1792790016666
+  },
+  {
+    "id": "res_032",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-res_032-00.png",
+      "all-en-res_032-01.png",
+      "all-en-res_032-02.png"
+    ],
+    "checkedFieldCount": 6,
+    "at": 1792790037666
+  },
+  {
+    "id": "shp_005",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-shp_005-00.png",
+      "all-en-shp_005-01.png",
+      "all-en-shp_005-02.png"
+    ],
+    "checkedFieldCount": 6,
+    "at": 1792790058955
+  },
+  {
+    "id": "shp_009",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-shp_009-00.png",
+      "all-en-shp_009-01.png",
+      "all-en-shp_009-02.png"
+    ],
+    "checkedFieldCount": 6,
+    "at": 1792790081659
+  },
+  {
+    "id": "res_017",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-res_017-00.png",
+      "all-en-res_017-01.png",
+      "all-en-res_017-02.png"
+    ],
+    "checkedFieldCount": 6,
+    "at": 1792790102530
+  },
+  {
+    "id": "lei_006",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-lei_006-00.png",
+      "all-en-lei_006-01.png",
+      "all-en-lei_006-02.png"
+    ],
+    "checkedFieldCount": 6,
+    "at": 1792790127636
+  },
+  {
+    "id": "lei_015",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-lei_015-00.png",
+      "all-en-lei_015-01.png",
+      "all-en-lei_015-02.png"
+    ],
+    "checkedFieldCount": 6,
+    "at": 1792790150378
+  },
+  {
+    "id": "res_031",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-res_031-00.png",
+      "all-en-res_031-01.png"
+    ],
+    "checkedFieldCount": 6,
+    "at": 1792790171143
+  },
+  {
+    "id": "shp_021",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-shp_021-00.png",
+      "all-en-shp_021-01.png",
+      "all-en-shp_021-02.png"
+    ],
+    "checkedFieldCount": 6,
+    "at": 1792790191662
+  },
+  {
+    "id": "shp_022",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-shp_022-00.png",
+      "all-en-shp_022-01.png",
+      "all-en-shp_022-02.png"
+    ],
+    "checkedFieldCount": 6,
+    "at": 1792790214523
+  },
+  {
+    "id": "res_050",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-res_050-00.png",
+      "all-en-res_050-01.png",
+      "all-en-res_050-02.png"
+    ],
+    "checkedFieldCount": 7,
+    "at": 1792790234966
+  },
+  {
+    "id": "shp_025",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-shp_025-00.png",
+      "all-en-shp_025-01.png",
+      "all-en-shp_025-02.png"
+    ],
+    "checkedFieldCount": 7,
+    "at": 1792790260121
+  },
+  {
+    "id": "lei_033",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-lei_033-00.png",
+      "all-en-lei_033-01.png",
+      "all-en-lei_033-02.png"
+    ],
+    "checkedFieldCount": 7,
+    "at": 1792790284632
+  },
+  {
+    "id": "eme_018",
+    "language": "en",
+    "opened": true,
+    "closed": true,
+    "reachedBottom": true,
+    "missing": [],
+    "photoError": false,
+    "screenshots": [
+      "all-en-eme_018-00.png",
+      "all-en-eme_018-01.png",
+      "all-en-eme_018-02.png"
+    ],
+    "checkedFieldCount": 6,
+    "at": 1792790307716
+  }
+]

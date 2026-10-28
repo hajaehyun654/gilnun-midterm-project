@@ -1,0 +1,32 @@
+[
+  {
+    "id": "res_006",
+    "summary": {
+      "ko": "길가·시장 안에서 간식이나 음식을 파는 포장마차",
+      "en": "Street or market food stall, sometimes with seating",
+      "zh": "街边或市场内的小吃摊，部分设有座位",
+      "ja": "道沿いや市場内の屋台。座席がある店もあります"
+    },
+    "description": {
+      "ko": "길가 천막이나 시장 안에서 어묵, 떡볶이, 순대 등 간식과 음식을 파는 곳입니다. 서서 먹거나 포장하는 노점도 있고, 이미지처럼 좌석에 앉아 식사하는 시장형 포장마차도 있습니다. 판매 메뉴와 이용 방식은 가게마다 다릅니다.",
+      "en": "A food stall on the street or inside a market, selling foods such as fish cakes, tteokbokki and sundae. Some serve standing customers or takeaway orders, while market stalls like the one pictured have seats for dining. Menus and service styles vary.",
+      "zh": "在街边帐篷或市场内出售鱼饼、炒年糕、米肠等小吃和餐食的摊位。有些供站着吃或打包，也有像图中这样可坐下用餐的市场摊位。菜单和用餐方式因店而异。",
+      "ja": "道沿いのテントや市場内で、おでん、トッポッキ、スンデなどの軽食や料理を売る店です。立ち食い・持ち帰りの屋台もあれば、写真のように席に座って食事をする市場の屋台もあります。メニューや利用方法は店によって異なります。"
+    }
+  },
+  {
+    "id": "shp_035",
+    "summary": {
+      "ko": "흡연 가능한 부스와 담배를 피울 수 없는 금연구역의 비교",
+      "en": "Compare a smoking booth with a no-smoking area",
+      "zh": "对比可吸烟的吸烟亭与禁止吸烟的禁烟区",
+      "ja": "喫煙できるブースと、喫煙できない禁煙区域の比較"
+    },
+    "description": {
+      "ko": "이미지 왼쪽의 흡연부스는 지정된 흡연 공간이고, 오른쪽의 금연구역은 담배를 피울 수 없는 곳입니다. 두 표지는 서로 다른 장소의 반대 의미를 비교한 것으로, 같은 장소의 이용 허용을 뜻하지 않습니다. 현장에서는 지정 범위와 이용 안내를 확인하세요.",
+      "en": "The smoking booth on the left is a designated place to smoke. The no-smoking sign on the right means smoking is prohibited. The image compares opposite signs at two separate locations; it does not show permission to smoke in the same area. Check the boundaries and instructions at the actual location.",
+      "zh": "图左的吸烟亭是指定吸烟空间，图右的禁烟区禁止吸烟。图片对比的是两个不同地点、含义相反的标志，并非表示同一地点允许吸烟。请在现场确认指定范围和使用说明。",
+      "ja": "画像左の喫煙ブースは指定された喫煙場所で、右の禁煙区域は喫煙できない場所です。別々の場所にある反対の意味の標識を比較しており、同じ場所で喫煙できることを示すものではありません。現地で指定範囲と利用案内を確認してください。"
+    }
+  }
+]

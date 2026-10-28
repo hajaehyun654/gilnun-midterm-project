@@ -1,0 +1,6 @@
+{
+  "apkSha256": "59b10a736ac3273389fbccf58bf35248e5ab8b8b619cd0d7e4430d6f41b44247",
+  "hermesSha256": "a66b55addf0a0d683c52fb9eccdfb62bb7ad3e8d3a64c4bf588255a3b04edc6b",
+  "gwpAsanMode": "always",
+  "buildId": "758ee1622a764b11265c4487647fd3e1db6c0dfb"
+}

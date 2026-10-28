@@ -1,0 +1,58 @@
+[
+  {
+    "case": "last",
+    "learned": 8,
+    "review": 0,
+    "pass": true
+  },
+  {
+    "case": "normal question 1",
+    "pass": true,
+    "at": 1792851963628
+  },
+  {
+    "case": "normal question 2",
+    "pass": true,
+    "at": 1792851969072
+  },
+  {
+    "case": "normal question 3",
+    "pass": true,
+    "at": 1792851974671
+  },
+  {
+    "case": "normal question 4",
+    "pass": true,
+    "at": 1792851979070
+  },
+  {
+    "case": "normal question 5",
+    "pass": true,
+    "at": 1792851984786
+  },
+  {
+    "case": "normal question 6",
+    "pass": true,
+    "at": 1792851990439
+  },
+  {
+    "case": "normal question 7",
+    "pass": true,
+    "at": 1792851996069
+  },
+  {
+    "case": "normal question 8",
+    "pass": true,
+    "at": 1792852001943
+  },
+  {
+    "case": "normal results reached",
+    "pass": true,
+    "at": 1792852001947
+  },
+  {
+    "case": "Monthly goal awarded after mission quiz finishes",
+    "pass": true,
+    "at": 1792852007640
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "ownerHashMatches": true,
+  "learned": 46,
+  "review": 6,
+  "activeUser": "0",
+  "font": "1.0",
+  "adbIdentity": "uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0",
+  "remainingUsers": "Users:\r\n\tUserInfo{0:Owner:4c13} running\r\n\tUserInfo{10:Gilnun:410}\r\n",
+  "installedSha256": "66d03288c08ea857490c4215720eefae4d2a56b48c5fe82ca24f3acfb4aa3c4f"
+}

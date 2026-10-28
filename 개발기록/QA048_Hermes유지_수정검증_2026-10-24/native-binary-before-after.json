@@ -1,0 +1,34 @@
+{
+  "oldApkSha256": "d2f7863e6801b7c8c020530c20090cef5878de7294c99cb8e5742a90020c3101",
+  "newApkSha256": "66d03288c08ea857490c4215720eefae4d2a56b48c5fe82ca24f3acfb4aa3c4f",
+  "libraries": {
+    "arm64-v8a": {
+      "beforeSha256": "bf38be45bf5d6ad8ba961eaf9deda5fa7e032f3ff7d3929ba2a624567093bffa",
+      "afterSha256": "38e9d6b118d8dfff0c0eae02fa386769943d97c4aee606f24520887b3f947c39",
+      "beforeBytes": 2477320,
+      "afterBytes": 2479112,
+      "changed": true
+    },
+    "armeabi-v7a": {
+      "beforeSha256": "180d4113ebea599b2cbb44fe2d2634a7599a8d7afabbcb43670e0fe2839b006a",
+      "afterSha256": "3fcff8714dfd22fa9ccadd571fa077f21fb29cb99cc4034d8b85e983f80ccce9",
+      "beforeBytes": 1700248,
+      "afterBytes": 1701628,
+      "changed": true
+    },
+    "x86": {
+      "beforeSha256": "5a16c3f6370190033ae6cfb42b4c7d334eb120e706ad10232f5ea72b3d83d85d",
+      "afterSha256": "93a812d18db21355a9d41afb8cea7918bac4c12fa4ad7867163ac549cb228792",
+      "beforeBytes": 3019744,
+      "afterBytes": 3021196,
+      "changed": true
+    },
+    "x86_64": {
+      "beforeSha256": "3c5f7f3740b6511b55f3f8ba43c24eb1b38ab2fb9dc1ca5618287c3ca6221e13",
+      "afterSha256": "a66b55addf0a0d683c52fb9eccdfb62bb7ad3e8d3a64c4bf588255a3b04edc6b",
+      "beforeBytes": 2591976,
+      "afterBytes": 2593768,
+      "changed": true
+    }
+  }
+}

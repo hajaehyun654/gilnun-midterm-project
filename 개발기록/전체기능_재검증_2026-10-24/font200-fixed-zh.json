@@ -1,0 +1,22 @@
+[
+  {
+    "case": "Large text study back controls reachable",
+    "pass": true,
+    "at": 1792852253182
+  },
+  {
+    "case": "Large text goal tabs reachable",
+    "pass": true,
+    "at": 1792852257007
+  },
+  {
+    "case": "Large text speed quiz and last option reachable",
+    "pass": true,
+    "at": 1792852270605
+  },
+  {
+    "case": "Large text catalog detail controls reachable",
+    "pass": true,
+    "at": 1792852284768
+  }
+]

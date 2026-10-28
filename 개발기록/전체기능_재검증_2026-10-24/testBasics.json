@@ -1,0 +1,116 @@
+[
+  {
+    "case": "empty",
+    "learned": 0,
+    "review": 0,
+    "pass": true
+  },
+  {
+    "case": "Study has no mission goals",
+    "pass": true,
+    "at": 1792851355661
+  },
+  {
+    "case": "left",
+    "learned": 0,
+    "review": 1,
+    "pass": true
+  },
+  {
+    "case": "next-right",
+    "learned": 1,
+    "review": 1,
+    "pass": true
+  },
+  {
+    "case": "Left swipe advances card and adds review",
+    "pass": true,
+    "at": 1792851360654
+  },
+  {
+    "case": "undo-5",
+    "learned": 0,
+    "review": 1,
+    "pass": true
+  },
+  {
+    "case": "undo-6",
+    "learned": 0,
+    "review": 0,
+    "pass": true
+  },
+  {
+    "case": "Undo restores review swipe",
+    "pass": true,
+    "at": 1792851369188
+  },
+  {
+    "case": "audio-right",
+    "learned": 1,
+    "review": 0,
+    "pass": true
+  },
+  {
+    "case": "undo-9",
+    "learned": 0,
+    "review": 0,
+    "pass": true
+  },
+  {
+    "case": "Audio stop and right swipe work independently",
+    "pass": true,
+    "at": 1792851377546
+  },
+  {
+    "case": "back-left",
+    "learned": 0,
+    "review": 1,
+    "pass": true
+  },
+  {
+    "case": "undo-12",
+    "learned": 0,
+    "review": 0,
+    "pass": true
+  },
+  {
+    "case": "Back face audio and left swipe",
+    "pass": true,
+    "at": 1792851388351
+  },
+  {
+    "case": "Empty review and smart review states",
+    "pass": true,
+    "at": 1792851389179
+  },
+  {
+    "case": "Study category restaurant",
+    "pass": true,
+    "at": 1792851390788
+  },
+  {
+    "case": "Study category emergency",
+    "pass": true,
+    "at": 1792851391609
+  },
+  {
+    "case": "Study category shopping",
+    "pass": true,
+    "at": 1792851392399
+  },
+  {
+    "case": "Study category leisure",
+    "pass": true,
+    "at": 1792851394449
+  },
+  {
+    "case": "Study category review",
+    "pass": true,
+    "at": 1792851395252
+  },
+  {
+    "case": "Study category all",
+    "pass": true,
+    "at": 1792851397394
+  }
+]

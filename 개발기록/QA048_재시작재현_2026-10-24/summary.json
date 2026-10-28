@@ -1,0 +1,140 @@
+{
+  "generatedAt": "2026-10-23T22:01:46.566Z",
+  "total": 23,
+  "passed": 22,
+  "byMode": {
+    "cold": {
+      "total": 23,
+      "passed": 22
+    },
+    "audio": {
+      "total": 0,
+      "passed": 0
+    },
+    "warm": {
+      "total": 0,
+      "passed": 0
+    }
+  },
+  "allNativeRunnersPassed": false,
+  "allCrashBuffersMatchBaseline": false,
+  "crashBuffers": [
+    {
+      "file": "before-crash.txt",
+      "bytes": 85474,
+      "sha256": "a27960b1399aa46d98501b728f10a5bed9a3cb94de4893358d5f3ce66f15043d"
+    },
+    {
+      "file": "cold-0-crash.txt",
+      "bytes": 85474,
+      "sha256": "a27960b1399aa46d98501b728f10a5bed9a3cb94de4893358d5f3ce66f15043d"
+    },
+    {
+      "file": "cold-1-crash.txt",
+      "bytes": 85474,
+      "sha256": "a27960b1399aa46d98501b728f10a5bed9a3cb94de4893358d5f3ce66f15043d"
+    },
+    {
+      "file": "cold-16-crash.txt",
+      "bytes": 90953,
+      "sha256": "b732ec8b4ea6352a46447b96cfb4154c815256372d520a6f4d8df78901418d06"
+    },
+    {
+      "file": "cold-8-crash.txt",
+      "bytes": 85474,
+      "sha256": "a27960b1399aa46d98501b728f10a5bed9a3cb94de4893358d5f3ce66f15043d"
+    }
+  ],
+  "readyMsRange": [
+    6762,
+    17108
+  ],
+  "minObservedAfterLaunchMs": 8179,
+  "audioCoverage": [],
+  "hosts": [
+    {
+      "file": "cold-0-host.json",
+      "began": "2026-10-23T21:52:18.578Z",
+      "ended": "2026-10-23T21:52:48.895Z",
+      "exit": 0,
+      "runnerPassed": true
+    },
+    {
+      "file": "cold-1-host.json",
+      "began": "2026-10-23T21:53:07.136Z",
+      "ended": "2026-10-23T21:55:03.365Z",
+      "exit": 0,
+      "runnerPassed": true
+    },
+    {
+      "file": "cold-16-host.json",
+      "began": "2026-10-23T21:57:40.111Z",
+      "ended": "2026-10-23T21:59:11.357Z",
+      "exit": 0,
+      "runnerPassed": false
+    },
+    {
+      "file": "cold-8-host.json",
+      "began": "2026-10-23T21:55:35.915Z",
+      "ended": "2026-10-23T21:57:39.582Z",
+      "exit": 0,
+      "runnerPassed": true
+    }
+  ],
+  "stoppedAfterCrash": true,
+  "crashAttempt": 23,
+  "crashCount": 1,
+  "audioAndWarmTestsPerformed": false,
+  "status": "reproduced-unresolved",
+  "crash": {
+    "attempt": 23,
+    "pid": 12861,
+    "user": 15,
+    "uid": 1510192,
+    "atUtc": "2026-10-23T21:58:55.439313200Z",
+    "atKst": "2026-10-24 06:58:55.439313200+09:00",
+    "uptimeSeconds": 5,
+    "signal": "SIGSEGV",
+    "code": "SEGV_ACCERR",
+    "exitReason": "5 APP CRASH(NATIVE)",
+    "faultAddress": "0x0000751e2bce7000",
+    "hermesBuildId": "8d927b4d4757e3548fed384ed5666d66ee44c365",
+    "libcBuildId": "fa337969c798946280caa45e2d71a2e7",
+    "newNativeFatalSignalCount": 1
+  },
+  "installedApkSha256": "d2f7863e6801b7c8c020530c20090cef5878de7294c99cb8e5742a90020c3101",
+  "recovery": {
+    "at": "2026-10-23T22:00:52.685Z",
+    "launch": "Starting: Intent { cmp=com.gilnun.app/.MainActivity }\r\n",
+    "firstPid": "13551",
+    "secondPid": "13551",
+    "observedMs": 16994,
+    "studyTabReady": true,
+    "cardReady": true,
+    "progressText": "학습 완료 0 · 복습 0 · 연속 0일",
+    "pass": true
+  },
+  "applicationCodeChanged": false,
+  "restoration": {
+    "ownerDbHashMatches": true,
+    "ownerDbBeforeSha256": "a7a82e4a391cf1040a7bcb453880e3cb94674500d629b6706f7da914ed00ee94",
+    "ownerDbAfterSha256": "a7a82e4a391cf1040a7bcb453880e3cb94674500d629b6706f7da914ed00ee94",
+    "learned": 46,
+    "review": 6,
+    "activeUser": "0",
+    "fontScale": "1.0",
+    "fontMatchesBaseline": true,
+    "adbIdentity": "uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0",
+    "remainingUsers": "Users:\r\n\tUserInfo{0:Owner:4c13} running\r\n\tUserInfo{10:Gilnun:410}\r\n",
+    "originalUser10Preserved": true,
+    "qaUser15Removed": true,
+    "finalOwnerScreen": {
+      "at": "2026-10-23T22:04:03.755Z",
+      "activeUser": "0",
+      "pid": "13848",
+      "studyReady": true,
+      "cardReady": true,
+      "progressText": "학습 완료 46 · 복습 6 · 연속 3일"
+    }
+  }
+}

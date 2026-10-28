@@ -35,7 +35,8 @@
         }
       ],
       "expo-localization",
-      "expo-asset"
+      "expo-asset",
+      "./plugins/withHermesSerialExecutor.cjs"
     ]
   }
 }

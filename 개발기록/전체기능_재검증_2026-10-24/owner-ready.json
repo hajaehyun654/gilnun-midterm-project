@@ -1,0 +1,12 @@
+{
+  "activeUser": 0,
+  "fontScale": 1,
+  "ownerStudyScreenReady": true,
+  "pid": "16258",
+  "crashBufferBytes": 0,
+  "remainingUsers": "Users:\r\n\tUserInfo{0:Owner:4c13} running\r\n\tUserInfo{10:Gilnun:410}\r\n",
+  "networkRestored": {
+    "airplane": "0",
+    "wifi": "1"
+  }
+}

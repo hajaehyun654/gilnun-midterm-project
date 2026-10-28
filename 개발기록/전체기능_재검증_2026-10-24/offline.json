@@ -1,0 +1,11 @@
+{
+  "before": {
+    "airplane": "0",
+    "wifi": "1"
+  },
+  "during": {
+    "airplane": "1",
+    "wifi": "0"
+  },
+  "pass": true
+}

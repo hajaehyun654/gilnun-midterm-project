@@ -34,3 +34,8 @@ ios/build/
 *.log
 .DS_Store
 Thumbs.db
+
+# Reproducible image production review sheets and encoding staging
+디자인/간판_전체교체_2026-10-22/review-sheets/
+디자인/간판_전체교체_2026-10-22/ready/
+디자인/간판_정합성보완_2026-10-23/ready/

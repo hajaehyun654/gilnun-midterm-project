@@ -7,11 +7,11 @@ import { audioService } from '../audio/AudioService';
 import { useLearning } from '../progress/LearningBootstrap';
 import { LightModal } from '../ui/LightModal';
 
-export function LanguageButton() {
+export function LanguageButton({ compact = false }: { compact?: boolean }) {
   const { t, language, ready, openPicker } = useI18n();
   const { canAct } = useLearning();
-  return <Pressable onPress={() => { void audioService.stop().catch(() => {}); openPicker(); }} disabled={!ready || !canAct} accessibilityState={{ disabled: !ready || !canAct }} accessibilityRole="button" accessibilityLabel={`${t('language')}: ${languageNames[language]}`} testID="language-open" style={styles.button}>
-    <Text style={styles.text}>🌐 {languageNames[language]}</Text>
+  return <Pressable onPress={() => { void audioService.stop().catch(() => {}); openPicker(); }} disabled={!ready || !canAct} accessibilityState={{ disabled: !ready || !canAct }} accessibilityRole="button" accessibilityLabel={`${t('language')}: ${languageNames[language]}`} testID="language-open" style={[styles.button, compact && styles.compact]}>
+    <Text style={[styles.text, compact && styles.compactText]}>🌐 {languageNames[language]}</Text>
   </Pressable>;
 }
 
@@ -32,6 +32,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: 24, gap: 20, flexGrow: 1, justifyContent: 'center' },
   button: { minHeight: 48, padding: 12, borderRadius: 14, borderWidth: 1, borderColor: colors.border, justifyContent: 'center' },
+  compact: { minHeight: 44, paddingVertical: 8, paddingHorizontal: 10, borderRadius: 22 },
+  compactText: { fontSize: 13, lineHeight: 20 },
   selected: { backgroundColor: colors.accentSurface, borderColor: colors.primaryText },
   text: { color: colors.text, fontSize: 16, lineHeight: 25 },
   title: { color: colors.text, fontSize: 26, fontWeight: '700' },

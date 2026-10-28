@@ -12,6 +12,7 @@ import type { SignId, SignItem } from '../../core/model/SignItem';
 import { useAndroidBack } from '../../core/navigation/BackActions';
 import { StorageStatus, useLearning } from '../../core/progress/LearningBootstrap';
 import { colors } from '../../core/ui/theme';
+import { SignImageNotice } from '../../core/ui/SignImageNotice';
 import { LearningAction, learningStyles as styles } from '../shared/LearningComponents';
 import { filterSigns, type SignCategoryFilter } from '../../core/data/searchSigns';
 import { SignSearchControls } from '../shared/SignSearchControls';
@@ -23,6 +24,7 @@ function ReviewRow({ sign, disabled, open }: { sign: SignItem; disabled: boolean
   return <View style={styles.card}>
     {!failed && <Image source={signImages[sign.id]} resizeMode="contain" style={rowStyles.photo} accessibilityLabel={t('photo', { name: sign.nameKorean })} onError={() => setFailed(true)} />}
     {failed && <Text style={styles.body}>{t('photoError')}</Text>}
+    <SignImageNotice sign={sign} />
     <Text style={styles.heading} accessibilityRole="header">{sign.nameKorean}</Text>
     <Text style={styles.body}>{sign.pronunciationRoman}</Text>
     <Text style={styles.body}>{t(sign.category)} · {t('reviewStatus')}</Text>

@@ -1,0 +1,60 @@
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+GilnunRestart:
+INSTRUMENTATION_STATUS: id=UiAutomatorTestRunner
+INSTRUMENTATION_STATUS: test=testRestarts
+INSTRUMENTATION_STATUS: class=GilnunRestart
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: 1
+s_glBindAttribLocation: bind attrib 0 name position
+s_glBindAttribLocation: bind attrib 1 name color
+s_glBindAttribLocation: bind attrib 2 name localCoord
+RESTART cold 17 PASS pid=12261 ready=9090
+RESTART cold 18 PASS pid=12385 ready=6762
+RESTART cold 19 PASS pid=12506 ready=8094
+RESTART cold 20 PASS pid=12590 ready=7580
+RESTART cold 21 PASS pid=12661 ready=7671
+RESTART cold 22 PASS pid=12773 ready=10453
+INSTRUMENTATION_STATUS: numtests=1
+INSTRUMENTATION_STATUS: stream=
+Error in testRestarts:
+java.lang.RuntimeException: junit.framework.AssertionFailedError: Study tab not ready
+	at GilnunRestart.testRestarts(GilnunRestart.java:53)
+	at com.android.uiautomator.testrunner.UiAutomatorTestRunner.start(UiAutomatorTestRunner.java:160)
+	at com.android.uiautomator.testrunner.UiAutomatorTestRunner.run(UiAutomatorTestRunner.java:96)
+	at com.android.commands.uiautomator.RunTestCommand.run(RunTestCommand.java:91)
+	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:359)
+Caused by: junit.framework.AssertionFailedError: Study tab not ready
+	at GilnunRestart.waitStudy(GilnunRestart.java:17)
+	at GilnunRestart.testRestarts(GilnunRestart.java:45)
+	... 13 more
+
+INSTRUMENTATION_STATUS: id=UiAutomatorTestRunner
+INSTRUMENTATION_STATUS: test=testRestarts
+INSTRUMENTATION_STATUS: class=GilnunRestart
+INSTRUMENTATION_STATUS: stack=java.lang.RuntimeException: junit.framework.AssertionFailedError: Study tab not ready
+	at GilnunRestart.testRestarts(GilnunRestart.java:53)
+	at com.android.uiautomator.testrunner.UiAutomatorTestRunner.start(UiAutomatorTestRunner.java:160)
+	at com.android.uiautomator.testrunner.UiAutomatorTestRunner.run(UiAutomatorTestRunner.java:96)
+	at com.android.commands.uiautomator.RunTestCommand.run(RunTestCommand.java:91)
+	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:359)
+Caused by: junit.framework.AssertionFailedError: Study tab not ready
+	at GilnunRestart.waitStudy(GilnunRestart.java:17)
+	at GilnunRestart.testRestarts(GilnunRestart.java:45)
+	... 13 more
+
+INSTRUMENTATION_STATUS: current=1
+INSTRUMENTATION_STATUS_CODE: -1
+INSTRUMENTATION_STATUS: stream=
+Test results for WatcherResultPrinter=.E
+Time: 86.416
+
+FAILURES!!!
+Tests run: 1,  Failures: 0,  Errors: 1
+
+
+INSTRUMENTATION_STATUS_CODE: -1

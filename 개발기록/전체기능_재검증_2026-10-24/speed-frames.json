@@ -1,0 +1,92 @@
+[
+  {
+    "case": "Speed countdown observed 6587 ms",
+    "pass": true,
+    "at": 1792851843110
+  },
+  {
+    "case": "Speed photo hides again after replay; visible frame saved for review",
+    "pass": true,
+    "at": 1792851847384
+  },
+  {
+    "case": "speed question 1",
+    "pass": true,
+    "at": 1792851850366
+  },
+  {
+    "case": "speed question 2",
+    "pass": true,
+    "at": 1792851853911
+  },
+  {
+    "case": "speed question 3",
+    "pass": true,
+    "at": 1792851857889
+  },
+  {
+    "case": "speed question 4",
+    "pass": true,
+    "at": 1792851861773
+  },
+  {
+    "case": "speed question 5",
+    "pass": true,
+    "at": 1792851865808
+  },
+  {
+    "case": "speed question 6",
+    "pass": true,
+    "at": 1792851869843
+  },
+  {
+    "case": "speed question 7",
+    "pass": true,
+    "at": 1792851873840
+  },
+  {
+    "case": "speed question 8",
+    "pass": true,
+    "at": 1792851877839
+  },
+  {
+    "case": "speed question 9",
+    "pass": true,
+    "at": 1792851881672
+  },
+  {
+    "case": "speed question 10",
+    "pass": true,
+    "at": 1792851885470
+  },
+  {
+    "case": "speed question 11",
+    "pass": true,
+    "at": 1792851889471
+  },
+  {
+    "case": "speed question 12",
+    "pass": true,
+    "at": 1792851893484
+  },
+  {
+    "case": "speed question 13",
+    "pass": true,
+    "at": 1792851897517
+  },
+  {
+    "case": "speed question 14",
+    "pass": true,
+    "at": 1792851901508
+  },
+  {
+    "case": "speed question 15",
+    "pass": true,
+    "at": 1792851905634
+  },
+  {
+    "case": "speed results reached",
+    "pass": true,
+    "at": 1792851905637
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "case": "Smart review resumes pending card after restart",
+    "pass": true,
+    "at": 1792851569103
+  },
+  {
+    "case": "Smart outcome 0",
+    "pass": true,
+    "at": 1792851575835
+  },
+  {
+    "case": "Smart outcome 1",
+    "pass": true,
+    "at": 1792851582554
+  },
+  {
+    "case": "Smart outcome 2",
+    "pass": true,
+    "at": 1792851589286
+  },
+  {
+    "case": "Smart outcome 3",
+    "pass": true,
+    "at": 1792851596036
+  },
+  {
+    "case": "Smart outcome 4",
+    "pass": true,
+    "at": 1792851603036
+  },
+  {
+    "case": "Smart review completes six frozen cards",
+    "pass": true,
+    "at": 1792851603218
+  },
+  {
+    "case": "Daily review limit stays locked",
+    "pass": true,
+    "at": 1792851603934
+  },
+  {
+    "case": "Smart completion completes daily goal",
+    "pass": true,
+    "at": 1792851606245
+  }
+]

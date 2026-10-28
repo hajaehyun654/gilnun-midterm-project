@@ -16,7 +16,7 @@ import * as Haptics from 'expo-haptics';
 import type { Decision } from '../../core/progress/LearningDomain';
 import type { SignId } from '../../core/model/SignItem';
 import { audioService } from '../../core/audio/AudioService';
-import { TinderCardDeck, type DeckHandle } from './TinderCardDeck';
+import { TinderCardDeck } from './TinderCardDeck';
 import { missions } from '../../core/data/signCatalog';
 import { getMissionTextKeys } from '../../core/i18n/learningMessages';
 import { LearningAction, LearningProgress } from '../shared/LearningComponents';
@@ -34,7 +34,7 @@ export function StudyScreen({ route, navigation }: BottomTabScreenProps<RootTabP
   const [cardRevision, resetCard] = useState(0);
   const [turning, setTurning] = useState(false);
   const [entrance, setEntrance] = useState<-1 | 0 | 1>(0);
-  const deckController = useRef<DeckHandle>(null);
+  const [deckHeight, setDeckHeight] = useState(460);
   const scroll = useRef<ScrollView>(null);
   useLayoutEffect(() => { scroll.current?.scrollTo({ y: 0, animated: false }); }, [snapshot.deckVersion]);
   const scrollGesture = useMemo(() => Gesture.Native(), []);
@@ -87,14 +87,18 @@ export function StudyScreen({ route, navigation }: BottomTabScreenProps<RootTabP
   return (
     <SafeAreaView edges={['top', 'left', 'right']} style={styles.screen}>
       <GestureDetector gesture={scrollGesture}><ScrollView ref={scroll} contentContainerStyle={styles.content}>
-        <Text style={styles.brand} accessibilityRole="header">길눈 <Text style={styles.roman}>Gilnun</Text></Text>
-        <LanguageButton />
-        <Text style={styles.title} accessibilityRole="header">{t('studyTitle')}</Text>
-        <Text style={styles.description} accessibilityLiveRegion="polite">{t('sourceLabel', { name: sourceName })}</Text>
+        <View style={styles.toolbar}>
+          <Text style={styles.brand} accessibilityRole="header">길눈 <Text style={styles.roman}>{t('study')}</Text></Text>
+          <View style={styles.toolbarActions}>
+            <LanguageButton compact />
+            {summary.learned > 0 && <Pressable accessibilityRole="button" accessibilityLabel={t('restart')} disabled={!canInteract} testID="learning-restart" style={styles.iconButton}
+              onPress={() => Alert.alert(t('restart'), t('restartHint'), [{ text: t('cancel'), style: 'cancel' }, { text: t('restart'), onPress: () => { if (store.restartAll()) { setEntrance(0); setIndex(0); resetCard(value => value + 1); } } }])}><Text style={styles.icon}>↻</Text></Pressable>}
+          </View>
+        </View>
+        <Text style={styles.progress} accessibilityLiveRegion="polite">{t('progressSummary', { learned: summary.learned, review: summary.review, streak: summary.streak })}</Text>
+        {snapshot.recovered && <Text style={styles.progress}>{t('storageRecovered')}</Text>}
         {missionProgress && <LearningProgress learned={missionProgress.learned} total={missionProgress.total} />}
-        <StorageStatus />
-        <Text style={styles.description} accessibilityLiveRegion="polite">{t('progressSummary', { learned: summary.learned, review: summary.review, streak: summary.streak })}</Text>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.filters}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.filterBar} contentContainerStyle={styles.filters}>
           {([undefined, ...categories, 'review'] as const).map(item => (
             <Pressable key={item ?? 'all'} onPress={() => selectCategory(item)} accessibilityRole="button"
               disabled={!canInteract} accessibilityState={{ selected: source.type !== 'mission' && item === category, disabled: !canInteract }} testID={`category-${item ?? 'all'}`}
@@ -103,8 +107,12 @@ export function StudyScreen({ route, navigation }: BottomTabScreenProps<RootTabP
             </Pressable>
           ))}
         </ScrollView>
-        <Pressable accessibilityRole="button" disabled={!canInteract || snapshot.undoCount === 0} accessibilityState={{ disabled: !canInteract || snapshot.undoCount === 0 }}
-          testID="learning-undo" onPress={undo} style={[styles.chip, (!canInteract || !snapshot.undoCount) && styles.disabled]}><Text style={styles.chipText}>{t('undo')}</Text></Pressable>
+        <View style={styles.metadata}>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('undo')} disabled={!canInteract || snapshot.undoCount === 0} accessibilityState={{ disabled: !canInteract || snapshot.undoCount === 0 }}
+            testID="learning-undo" onPress={undo} style={[styles.iconButton, (!canInteract || !snapshot.undoCount) && styles.disabled]}><Text style={styles.icon}>↶</Text></Pressable>
+          <Text style={styles.source} numberOfLines={1} accessibilityLabel={t('sourceLabel', { name: sourceName })}>{sourceName}</Text>
+          {sign && <Text style={styles.position} accessibilityLiveRegion="polite">{t('position', { current: safeIndex + 1, total: deck.length })}</Text>}
+        </View>
         {!sign && <View style={styles.empty}>
           <Text style={styles.title} accessibilityRole="header">{complete ? '✓ ' : ''}{t(emptyTitle)}</Text>
           <Text style={styles.description}>{t(source.type === 'mission' && pendingReview ? 'missionNeedsReview' : source.type === 'review' ? 'reviewEmptyHint' : pendingReview ? 'reviewPending' : complete ? source.type === 'mission' ? 'missionQuizReady' : 'completionHint' : 'noCards', { count: pendingReview })}</Text>
@@ -114,39 +122,39 @@ export function StudyScreen({ route, navigation }: BottomTabScreenProps<RootTabP
           {source.type === 'mission' && <LearningAction title={t('backToMissions')} disabled={!canInteract} onPress={() => navigation.navigate('Missions')} />}
         </View>}
         {sign && <>
-          <View style={styles.metadata}>
-            <Text style={styles.description}>{t(sign.category)}</Text>
-            <Text style={styles.description} accessibilityLiveRegion="polite">{t('position', { current: safeIndex + 1, total: deck.length })}</Text>
-          </View>
-          <TinderCardDeck ref={deckController} key={`${sign.id}:${snapshot.deckVersion}:${cardRevision}`} sign={sign} nextSign={nextSign} active={active} disabled={!canAct || pickerOpen} paused={pickerOpen} scrollGesture={scrollGesture} audio={audio} entrance={position.version === snapshot.deckVersion ? entrance : 0} canDecide={canDecide} onDecision={commitDecision} onBusyChange={setTurning} />
-          <View style={styles.navigation}>
-            <Pressable accessibilityRole="button" disabled={!canInteract} accessibilityState={{ disabled: !canInteract }} testID="learning-review" onPress={() => deckController.current?.decide('review')} style={[styles.button, !canInteract && styles.disabled]}><Text style={styles.buttonText}>{t('reviewAction')}</Text></Pressable>
-            <Pressable accessibilityRole="button" disabled={!canInteract} accessibilityState={{ disabled: !canInteract }} testID="learning-learned" onPress={() => deckController.current?.decide('learned')} style={[styles.button, !canInteract && styles.disabled]}><Text style={styles.buttonText}>{t('learnedAction')}</Text></Pressable>
+          <View style={styles.stage} onLayout={event => setDeckHeight(Math.round(event.nativeEvent.layout.height))}>
+            <TinderCardDeck key={`${sign.id}:${snapshot.deckVersion}:${cardRevision}`} cardHeight={Math.max(300, deckHeight - 48)} sign={sign} nextSign={nextSign} active={active} disabled={!canAct || pickerOpen} paused={pickerOpen} scrollGesture={scrollGesture} audio={audio} entrance={position.version === snapshot.deckVersion ? entrance : 0} canDecide={canDecide} onDecision={commitDecision} onBusyChange={setTurning} />
           </View>
         </>}
-        {summary.learned > 0 && <Pressable accessibilityRole="button" disabled={!canInteract} testID="learning-restart" style={styles.chip}
-          onPress={() => Alert.alert(t('restart'), t('restartHint'), [{ text: t('cancel'), style: 'cancel' }, { text: t('restart'), onPress: () => { if (store.restartAll()) { setEntrance(0); setIndex(0); resetCard(value => value + 1); } } }])}><Text style={styles.chipText}>{t('restart')}</Text></Pressable>}
       </ScrollView></GestureDetector>
+      {(snapshot.saving || snapshot.saveError) && <View style={styles.storageOverlay}><StorageStatus /></View>}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 24, gap: 12, paddingBottom: 32 },
-  brand: { color: colors.primary, fontSize: 28, fontWeight: '800' },
+  content: { flexGrow: 1, padding: 16, gap: 8, paddingBottom: 12 },
+  toolbar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  toolbarActions: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  brand: { color: colors.primaryText, fontSize: 25, fontWeight: '800' },
   roman: { color: colors.muted, fontSize: 15 },
   title: { color: colors.text, fontSize: 24, fontWeight: '700', marginTop: 12 },
   description: { color: colors.muted, fontSize: 16, lineHeight: 25 },
-  filters: { gap: 8, paddingVertical: 8 },
+  progress: { color: colors.muted, fontSize: 13, lineHeight: 20 },
+  filterBar: { flexGrow: 0, flexShrink: 0, maxHeight: 60 },
+  filters: { gap: 8, paddingVertical: 4, alignItems: 'center' },
   chip: { borderWidth: 1, borderColor: colors.border, borderRadius: 24, paddingHorizontal: 16, minHeight: 48, justifyContent: 'center' },
   selectedChip: { backgroundColor: colors.accentSurface, borderColor: colors.primaryText },
   chipText: { color: colors.muted, fontSize: 14 },
   selectedText: { color: colors.primaryText, fontWeight: '700' },
   empty: { gap: 16, padding: 20, borderRadius: 20, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
-  metadata: { flexDirection: 'row', justifyContent: 'space-between', gap: 8 },
-  navigation: { flexDirection: 'row', gap: 12, marginTop: 8 },
-  button: { flex: 1, backgroundColor: colors.primaryText, padding: 14, borderRadius: 12, minHeight: 48, alignItems: 'center' },
-  buttonText: { color: colors.surface, fontWeight: '700', fontSize: 16 },
+  metadata: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  iconButton: { width: 44, minHeight: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  icon: { fontSize: 24, color: colors.muted },
+  source: { flex: 1, fontSize: 14, fontWeight: '600', color: colors.text },
+  position: { fontSize: 13, color: colors.muted, fontVariant: ['tabular-nums'] },
+  stage: { flex: 1, minHeight: 420 },
+  storageOverlay: { position: 'absolute', left: 16, right: 16, bottom: 52, zIndex: 20, paddingHorizontal: 16, borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   disabled: { opacity: 0.35 },
 });

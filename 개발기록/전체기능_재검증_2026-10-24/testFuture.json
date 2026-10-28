@@ -1,0 +1,7 @@
+[
+  {
+    "case": "Future storage version blocks app instead of discarding progress",
+    "pass": true,
+    "at": 1792852375478
+  }
+]

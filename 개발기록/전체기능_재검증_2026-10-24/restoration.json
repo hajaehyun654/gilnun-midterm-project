@@ -1,0 +1,12 @@
+{
+  "user": 11,
+  "ownerHash": "ebdb0476d1f4414e7ed677e76c7b4f097d30a10331548329417d4362ccd5125c",
+  "ownerLearned": 48,
+  "ownerReview": 29,
+  "font": "1.0",
+  "installedSha256": "66d03288c08ea857490c4215720eefae4d2a56b48c5fe82ca24f3acfb4aa3c4f",
+  "at": "2026-10-24T14:12:45.453Z",
+  "ownerHashMatches": true,
+  "activeUser": "0",
+  "remainingUsers": "Users:\r\n\tUserInfo{0:Owner:4c13} running\r\n\tUserInfo{10:Gilnun:410}\r\n"
+}

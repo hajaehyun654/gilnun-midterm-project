@@ -1,0 +1,17 @@
+[
+  {
+    "case": "Smart review answer hidden before reveal",
+    "pass": true,
+    "at": 1792851555003
+  },
+  {
+    "case": "Smart first answer advances without revealing next",
+    "pass": true,
+    "at": 1792851562083
+  },
+  {
+    "case": "Smart review can close midway",
+    "pass": true,
+    "at": 1792851562429
+  }
+]

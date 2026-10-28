@@ -10,6 +10,7 @@ import type { SignItem } from '../../core/model/SignItem';
 import { StorageStatus, useLearning } from '../../core/progress/LearningBootstrap';
 import { REVIEW_INTERVALS, type ReviewOutcome } from '../../core/progress/SmartReviewDomain';
 import { colors } from '../../core/ui/theme';
+import { SignImageNotice } from '../../core/ui/SignImageNotice';
 import { LightModal } from '../../core/ui/LightModal';
 import { LearningAction, learningStyles as common } from '../shared/LearningComponents';
 
@@ -27,6 +28,7 @@ function ReviewQuestion({ sign, enabled, days, answer }: { sign: SignItem; enabl
         accessibilityLabel={t('smartImage')} onLoad={() => setImage('ready')} onError={() => setImage('error')} />
     </View>}
     {image === 'loading' && <Text style={common.body}>{t('photoLoading')}</Text>}
+    <SignImageNotice sign={sign} />
     {image === 'error' && <>
       <Text style={common.body} accessibilityRole="alert">{t('quizPhotoError')}</Text>
       <LearningAction title={t('quizRetryPhoto')} disabled={!enabled} onPress={() => { setImage('loading'); setAttempt(value => value + 1); }} />
