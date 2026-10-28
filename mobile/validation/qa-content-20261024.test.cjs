@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '../..');
-const read = p => fs.readFileSync(path.join(root, p), 'utf8');
+// Git may check out text as CRLF on Windows; compare content independently of EOLs.
+const read = p => fs.readFileSync(path.join(root, p), 'utf8').replace(/\r\n/g, '\n');
 const amendments = JSON.parse(read('개발기록/QA_추가수정_2026-10-24_현지화.json'));
 const signs = JSON.parse(read('데이터/sample_signs.json'));
 test('QA-022~047: all 26 groups and 61 amended fields persist in canonical, prototype and mobile data', () => {
